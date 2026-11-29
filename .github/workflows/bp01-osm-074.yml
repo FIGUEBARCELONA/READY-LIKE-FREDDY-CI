@@ -1,0 +1,87 @@
+name: BP-01 OSM supplier discovery top-5 DE AT FR ES IT (lot 074)
+on:
+  push:
+    branches: [qa/bp-01-osm-discovery-074]
+    paths: ['.github/workflows/bp01-osm-074.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bp01-osm-074
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Overpass discovery per official LAU code (ODbL)
+        shell: bash
+        run: |
+          cat > units.json <<'UNITS'
+          [{"unit_key": "DE|DE_02000000", "country": "DE", "lau": "DE_02000000", "name": "Hamburg, Freie und Hansestadt", "rank": 2, "osm_tag": "de:amtlicher_gemeindeschluessel", "osm_value": "02000000"}, {"unit_key": "DE|DE_09162000", "country": "DE", "lau": "DE_09162000", "name": "München, Landeshauptstadt", "rank": 3, "osm_tag": "de:amtlicher_gemeindeschluessel", "osm_value": "09162000"}, {"unit_key": "DE|DE_05315000", "country": "DE", "lau": "DE_05315000", "name": "Köln, Stadt", "rank": 4, "osm_tag": "de:amtlicher_gemeindeschluessel", "osm_value": "05315000"}, {"unit_key": "DE|DE_06412000", "country": "DE", "lau": "DE_06412000", "name": "Frankfurt am Main, Stadt", "rank": 5, "osm_tag": "de:amtlicher_gemeindeschluessel", "osm_value": "06412000"}, {"unit_key": "AT|AT_90001", "country": "AT", "lau": "AT_90001", "name": "Wien", "rank": 1, "osm_tag": "ref:at:gkz", "osm_value": "90001"}, {"unit_key": "AT|AT_60101", "country": "AT", "lau": "AT_60101", "name": "Graz", "rank": 2, "osm_tag": "ref:at:gkz", "osm_value": "60101"}, {"unit_key": "AT|AT_40101", "country": "AT", "lau": "AT_40101", "name": "Linz", "rank": 3, "osm_tag": "ref:at:gkz", "osm_value": "40101"}, {"unit_key": "AT|AT_50101", "country": "AT", "lau": "AT_50101", "name": "Salzburg", "rank": 4, "osm_tag": "ref:at:gkz", "osm_value": "50101"}, {"unit_key": "AT|AT_70101", "country": "AT", "lau": "AT_70101", "name": "Innsbruck", "rank": 5, "osm_tag": "ref:at:gkz", "osm_value": "70101"}, {"unit_key": "FR|FR_75056", "country": "FR", "lau": "FR_75056", "name": "Paris", "rank": 1, "osm_tag": "ref:INSEE", "osm_value": "75056"}, {"unit_key": "FR|FR_13055", "country": "FR", "lau": "FR_13055", "name": "Marseille", "rank": 2, "osm_tag": "ref:INSEE", "osm_value": "13055"}, {"unit_key": "FR|FR_69123", "country": "FR", "lau": "FR_69123", "name": "Lyon", "rank": 3, "osm_tag": "ref:INSEE", "osm_value": "69123"}, {"unit_key": "FR|FR_31555", "country": "FR", "lau": "FR_31555", "name": "Toulouse", "rank": 4, "osm_tag": "ref:INSEE", "osm_value": "31555"}, {"unit_key": "FR|FR_06088", "country": "FR", "lau": "FR_06088", "name": "Nice", "rank": 5, "osm_tag": "ref:INSEE", "osm_value": "06088"}, {"unit_key": "ES|ES_28079", "country": "ES", "lau": "ES_28079", "name": "Madrid", "rank": 1, "osm_tag": "ine:municipio", "osm_value": "28079"}, {"unit_key": "ES|ES_08019", "country": "ES", "lau": "ES_08019", "name": "Barcelona", "rank": 2, "osm_tag": "ine:municipio", "osm_value": "08019"}, {"unit_key": "ES|ES_46250", "country": "ES", "lau": "ES_46250", "name": "València", "rank": 3, "osm_tag": "ine:municipio", "osm_value": "46250"}, {"unit_key": "ES|ES_41091", "country": "ES", "lau": "ES_41091", "name": "Sevilla", "rank": 4, "osm_tag": "ine:municipio", "osm_value": "41091"}, {"unit_key": "ES|ES_50297", "country": "ES", "lau": "ES_50297", "name": "Zaragoza", "rank": 5, "osm_tag": "ine:municipio", "osm_value": "50297"}, {"unit_key": "IT|IT_058091", "country": "IT", "lau": "IT_058091", "name": "Roma", "rank": 1, "osm_tag": "ref:ISTAT", "osm_value": "058091"}, {"unit_key": "IT|IT_015146", "country": "IT", "lau": "IT_015146", "name": "Milano", "rank": 2, "osm_tag": "ref:ISTAT", "osm_value": "015146"}, {"unit_key": "IT|IT_063049", "country": "IT", "lau": "IT_063049", "name": "Napoli", "rank": 3, "osm_tag": "ref:ISTAT", "osm_value": "063049"}, {"unit_key": "IT|IT_001272", "country": "IT", "lau": "IT_001272", "name": "Torino", "rank": 4, "osm_tag": "ref:ISTAT", "osm_value": "001272"}, {"unit_key": "IT|IT_082053", "country": "IT", "lau": "IT_082053", "name": "Palermo", "rank": 5, "osm_tag": "ref:ISTAT", "osm_value": "082053"}]
+          UNITS
+          cat > d.py <<'PY'
+
+          import json, hashlib, pathlib, time, urllib.request, urllib.parse, datetime, ssl
+          UA = 'RLF-CI/1.0 (READY LIKE FREDDY supplier discovery; github.com/FIGUEBARCELONA)'
+          units = json.loads(pathlib.Path('units.json').read_text())
+          out = pathlib.Path('osm'); out.mkdir()
+          ctx = ssl.create_default_context(); rep = []
+          for u in units:
+              q = ('[out:json][timeout:180];area["%s"="%s"]["boundary"="administrative"]->.a;'
+                   '(nwr["shop"="second_hand"](area.a);nwr["shop"="clothes"]["second_hand"~"^(yes|only)$"](area.a););out tags center;') % (u['osm_tag'], u['osm_value'])
+              row = dict(u, query=q, at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+              for attempt in range(2):
+                  try:
+                      req = urllib.request.Request('https://overpass-api.de/api/interpreter', data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': UA})
+                      with urllib.request.urlopen(req, timeout=240, context=ctx) as r:
+                          raw = r.read(); row['http'] = r.status
+                      sha = hashlib.sha256(raw).hexdigest(); (out / f"{u['country']}_{u['lau']}.json").write_bytes(raw)
+                      row.update(sha256=sha, elements=len(json.loads(raw).get('elements', [])), state='OK')
+                      break
+                  except Exception as e:
+                      row.update(state='ERROR', error=type(e).__name__ + ':' + str(e)[:120]); time.sleep(30)
+              rep.append(row); print(u['unit_key'], row.get('state'), row.get('elements')); time.sleep(10)
+          (out / 'osm_report.json').write_text(json.dumps(rep, ensure_ascii=False, indent=1))
+          PY
+          python3 d.py
+      - name: Encrypt and persist custody
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/recipient.crt" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIELTCCApWgAwIBAgIUHt+weSfqtE5+OCdRPLaWG80jeq8wDQYJKoZIhvcNAQEL
+          BQAwJjEkMCIGA1UEAwwbUkxGLUxPVDA3Mi1FVVJPU1RBVC1DVVNUT0RZMB4XDTI2
+          MTEyOTA1NDUzMVoXDTI2MTIwNjA1NDUzMVowJjEkMCIGA1UEAwwbUkxGLUxPVDA3
+          Mi1FVVJPU1RBVC1DVVNUT0RZMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKC
+          AYEA0yYquuLxs+1GKhMPVTcGbDsoLifXxQIBklEyRc2SfrR46bIBUmqmeD20xu6W
+          2cCb/+/CZvjGQets6uIGKGA9hH+qzeFukXgd0MV3YtMIQByHnPZGrH1kYtQdjqny
+          K8Wqi2eTkoqL1Fb3Ii5jqBdFNHEvR1b30zyz7dLvIqW82EK29bbsGtj0ozSCFWN0
+          UFLSIUkTnjkAJ20PtPBA+1hMl8YPTvCKu1SFlHz0KBvsO0NEgl8EP8tfz03zAEqG
+          //QDB7xwZGa4soYuksKxuhncEbfEmrSYFhIaALWxXn0hlQClw7I92CmyipXjIvnX
+          TTkVoTgAR4ARPz546b2kq3r6XjNC2Ag0LUeleOAVRA0oQ7zXo2UTgb7nY2bM4EZY
+          0931xTiNY9hUUQFbaLzYmxZ0G6CKJCRvo56YagcxFyvfm216mceHaeJmaHXGt8Tv
+          Qk74ugPVVZJq7G810IlU4ZwgwttuwojLwQW5mrbD5FnDg7gHzpTKshMK6f/9f0eG
+          9OfBAgMBAAGjUzBRMB0GA1UdDgQWBBTyBrtqpGm2HdpgdOFtsTivpYIl+zAfBgNV
+          HSMEGDAWgBTyBrtqpGm2HdpgdOFtsTivpYIl+zAPBgNVHRMBAf8EBTADAQH/MA0G
+          CSqGSIb3DQEBCwUAA4IBgQA2wCrp6GccP7hQDYgCooNfFDSkHtDB7sAgCLXYtbqx
+          AHrSHi2p3yP8Rjuav6OByecvhhGZj20j+9atcf1ZjxvtYvTz39+sZzyP0zOACm+r
+          Bw7YC88WsJpEOx0E2+nhHCm+V1p+fyQaIX6T4LyXLjuGEAQOPdfdq23xNo6f1Rmn
+          DMQfZk75LLVD///QTKurJcMDpDFDoZL3EAS1C/t0pfusryEJyGQ/G85VKQMHGeO6
+          ddTO3Q/MWds/fvUST7HzRDgnMCwFQ1Wkq0jYP41FnUrEBD41s+x7BLy24t2cKyTe
+          QZ1tA/VJltU56uFrWASqCO445rzFlbhUPi5+ucSKpQ9icCZK+a3QvDzek+LI2Zxn
+          dAEDTxNKlP4FWnaxmqS+YA+07Q+cwPnAfUVuOehsOKsWQuMopmznk2USrK/STVZM
+          QCv9wUJrh/Rrgx0ldi3TpvY28UUOR6fPQFl5iUNfbguVNNQcGMjghViCxAdlE6Bu
+          T424wYp7dOZ+pklWdxrRGxU=
+          -----END CERTIFICATE-----
+          CERT
+          tar -C osm -cf osm.tar .
+          mkdir out
+          openssl cms -encrypt -binary -aes-256-gcm -in osm.tar -outform DER -out out/osm.tar.cms "$RUNNER_TEMP/recipient.crt"
+          sha256sum osm.tar | tee out/plain_sha256.txt
+          (cd out && sha256sum osm.tar.cms > SHA256SUMS.txt)
+          cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "BP-01 OSM discovery custody, run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/bp01-osm-074
