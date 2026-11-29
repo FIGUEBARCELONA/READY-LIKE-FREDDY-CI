@@ -1,0 +1,111 @@
+name: F02-03 Eurostat LAU 2024 recapture (lot 072)
+on:
+  push:
+    branches: [qa/f02-03-eurostat-recapture-072]
+    paths: ['.github/workflows/eurostat-recapture-072.yml']
+permissions:
+  contents: write
+concurrency:
+  group: eurostat-lau-2024-recapture-072
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download, validate and hash the official original
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, ssl, urllib.request, urllib.parse, zipfile, datetime
+          from xml.etree import ElementTree as ET
+          url = 'https://ec.europa.eu/eurostat/documents/345175/501971/EU-27-LAU-2024-NUTS-2024.xlsx/12971f56-c035-dbab-4d9f-ff1dcc617bb3?t=1737036272863'
+          REF_SHA = '0838c7545d4ad5a90a0576e1044284bfd67fcff4d330e00aae45b98a625a289c'; REF_BYTES = 19425358; REF_SHEETS = 37
+          target = pathlib.Path('capture'); target.mkdir(exist_ok=False)
+          path = target / 'EU-27-LAU-2024-NUTS-2024.xlsx'
+          class StrictRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  u = urllib.parse.urlsplit(newurl)
+                  if u.scheme != 'https' or u.hostname != 'ec.europa.eu' or u.username or u.password or u.port not in (None, 443):
+                      raise ValueError('UNEXPECTED_REDIRECT ' + newurl)
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+          opener = urllib.request.build_opener(StrictRedirect(), urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+          sha = hashlib.sha256(); size = 0
+          with opener.open(urllib.request.Request(url, headers={'User-Agent': 'RLF-CI/1.0 source custody lot 072'}), timeout=90) as r, path.open('xb') as dest:
+              status = r.status; headers = {k: v for k, v in r.headers.items() if k.lower() in ('content-type','content-length','last-modified','etag','date','content-disposition','cache-control')}
+              mime = r.headers.get_content_type(); final_url = r.geturl()
+              while chunk := r.read(1 << 20):
+                  size += len(chunk); assert size <= 80 << 20; sha.update(chunk); dest.write(chunk)
+          if headers.get('Content-Length'): assert size == int(headers['Content-Length'])
+          ns = {'x': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+          with zipfile.ZipFile(path) as z:
+              infos = z.infolist(); names = [i.filename for i in infos]
+              crc = 'PASS' if z.testzip() is None else 'FAIL'
+              sheets = [s.attrib['name'] for s in ET.fromstring(z.read('xl/workbook.xml')).findall('x:sheets/x:sheet', ns)]
+              core = z.read('docProps/core.xml').decode('utf-8', 'replace') if 'docProps/core.xml' in names else None
+              members = sorted((i.filename, i.file_size, format(i.CRC, '08x')) for i in infos)
+          digest = sha.hexdigest()
+          report = {'source': url, 'final_url': final_url, 'retrieved_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                    'http_status': status, 'mime': mime, 'headers': headers, 'bytes': size, 'sha256': digest,
+                    'zip_crc': crc, 'zip_entries': len(names), 'sheets_count': len(sheets), 'sheets': sheets,
+                    'core_xml': core, 'members': members,
+                    'reference': {'sha256': REF_SHA, 'bytes': REF_BYTES, 'sheets': REF_SHEETS},
+                    'match': {'sha256': digest == REF_SHA, 'bytes': size == REF_BYTES, 'sheets': len(sheets) == REF_SHEETS},
+                    'status': 'CAPTURE_ONLY', 'production': 'NO_GO'}
+          (target / 'transport_report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+          print(json.dumps({k: report[k] for k in ('final_url','http_status','headers','bytes','sha256','zip_crc','zip_entries','sheets_count','match')}, ensure_ascii=False))
+          PY
+      - name: Encrypt original for restricted custody (recipient lot 072)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/recipient.crt" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIELTCCApWgAwIBAgIUHt+weSfqtE5+OCdRPLaWG80jeq8wDQYJKoZIhvcNAQEL
+          BQAwJjEkMCIGA1UEAwwbUkxGLUxPVDA3Mi1FVVJPU1RBVC1DVVNUT0RZMB4XDTI2
+          MTEyOTA1NDUzMVoXDTI2MTIwNjA1NDUzMVowJjEkMCIGA1UEAwwbUkxGLUxPVDA3
+          Mi1FVVJPU1RBVC1DVVNUT0RZMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKC
+          AYEA0yYquuLxs+1GKhMPVTcGbDsoLifXxQIBklEyRc2SfrR46bIBUmqmeD20xu6W
+          2cCb/+/CZvjGQets6uIGKGA9hH+qzeFukXgd0MV3YtMIQByHnPZGrH1kYtQdjqny
+          K8Wqi2eTkoqL1Fb3Ii5jqBdFNHEvR1b30zyz7dLvIqW82EK29bbsGtj0ozSCFWN0
+          UFLSIUkTnjkAJ20PtPBA+1hMl8YPTvCKu1SFlHz0KBvsO0NEgl8EP8tfz03zAEqG
+          //QDB7xwZGa4soYuksKxuhncEbfEmrSYFhIaALWxXn0hlQClw7I92CmyipXjIvnX
+          TTkVoTgAR4ARPz546b2kq3r6XjNC2Ag0LUeleOAVRA0oQ7zXo2UTgb7nY2bM4EZY
+          0931xTiNY9hUUQFbaLzYmxZ0G6CKJCRvo56YagcxFyvfm216mceHaeJmaHXGt8Tv
+          Qk74ugPVVZJq7G810IlU4ZwgwttuwojLwQW5mrbD5FnDg7gHzpTKshMK6f/9f0eG
+          9OfBAgMBAAGjUzBRMB0GA1UdDgQWBBTyBrtqpGm2HdpgdOFtsTivpYIl+zAfBgNV
+          HSMEGDAWgBTyBrtqpGm2HdpgdOFtsTivpYIl+zAPBgNVHRMBAf8EBTADAQH/MA0G
+          CSqGSIb3DQEBCwUAA4IBgQA2wCrp6GccP7hQDYgCooNfFDSkHtDB7sAgCLXYtbqx
+          AHrSHi2p3yP8Rjuav6OByecvhhGZj20j+9atcf1ZjxvtYvTz39+sZzyP0zOACm+r
+          Bw7YC88WsJpEOx0E2+nhHCm+V1p+fyQaIX6T4LyXLjuGEAQOPdfdq23xNo6f1Rmn
+          DMQfZk75LLVD///QTKurJcMDpDFDoZL3EAS1C/t0pfusryEJyGQ/G85VKQMHGeO6
+          ddTO3Q/MWds/fvUST7HzRDgnMCwFQ1Wkq0jYP41FnUrEBD41s+x7BLy24t2cKyTe
+          QZ1tA/VJltU56uFrWASqCO445rzFlbhUPi5+ucSKpQ9icCZK+a3QvDzek+LI2Zxn
+          dAEDTxNKlP4FWnaxmqS+YA+07Q+cwPnAfUVuOehsOKsWQuMopmznk2USrK/STVZM
+          QCv9wUJrh/Rrgx0ldi3TpvY28UUOR6fPQFl5iUNfbguVNNQcGMjghViCxAdlE6Bu
+          T424wYp7dOZ+pklWdxrRGxU=
+          -----END CERTIFICATE-----
+          CERT
+          mkdir -p out
+          openssl cms -encrypt -binary -aes-256-gcm -in capture/EU-27-LAU-2024-NUTS-2024.xlsx -outform DER -out out/EU-27-LAU-2024-NUTS-2024.xlsx.cms "$RUNNER_TEMP/recipient.crt"
+          cp capture/transport_report.json out/
+          (cd out && sha256sum EU-27-LAU-2024-NUTS-2024.xlsx.cms transport_report.json > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          sha256sum capture/EU-27-LAU-2024-NUTS-2024.xlsx
+      - name: Persist encrypted custody to a dedicated branch
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd out
+          git init -q -b custody
+          git config user.name 'rlf-ci'; git config user.email 'rlf-ci@users.noreply.github.com'
+          git add -A && git commit -q -m "Eurostat LAU 2024 encrypted custody, run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/eurostat-lau-2024-072
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eurostat-lau-2024-encrypted-custody-072
+          path: out/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
