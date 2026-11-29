@@ -1,0 +1,144 @@
+name: B02-16 pilot discovery Berlin DE_11000000 (lot 073)
+on:
+  push:
+    branches: [qa/f02-04-pilot-berlin-073]
+    paths: ['.github/workflows/pilot-berlin-073.yml']
+permissions:
+  contents: write
+concurrency:
+  group: pilot-berlin-073
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Discovery (OSM Overpass, ODbL) + robots.txt fail-closed + homepage capture
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, pathlib, time, random, urllib.request, urllib.parse, urllib.error, urllib.robotparser, datetime, ssl
+          UA = 'RLF-CI/1.0 (READY LIKE FREDDY supplier discovery; contact via github.com/FIGUEBARCELONA)'
+          now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()
+          out = pathlib.Path('pilot'); (out / 'html').mkdir(parents=True)
+          # Unitat pilot: LAU DE_11000000 (Berlin, Stadt). Contrast: OSM de:amtlicher_gemeindeschluessel = 11000000.
+          q = '[out:json][timeout:120];area["de:amtlicher_gemeindeschluessel"="11000000"]["boundary"="administrative"]->.a;(nwr["shop"="second_hand"](area.a);nwr["shop"="clothes"]["second_hand"~"^(yes|only)$"](area.a););out tags center;'
+          ctx = ssl.create_default_context()
+          def get(url, limit):
+              req = urllib.request.Request(url, headers={'User-Agent': UA})
+              try:
+                  with urllib.request.urlopen(req, timeout=25, context=ctx) as r:
+                      b = r.read(limit + 1)
+                      return r.status, r.geturl(), r.headers.get_content_type(), b[:limit], len(b) > limit
+              except urllib.error.HTTPError as e:
+                  return e.code, url, None, b'', False
+          body = urllib.parse.urlencode({'data': q}).encode()
+          req = urllib.request.Request('https://overpass-api.de/api/interpreter', data=body, headers={'User-Agent': UA})
+          with urllib.request.urlopen(req, timeout=180, context=ctx) as r:
+              raw = r.read()
+          (out / 'overpass_response.json').write_bytes(raw)
+          osm = json.loads(raw)
+          area_check = {'query': q, 'elements': len(osm.get('elements', [])), 'sha256': hashlib.sha256(raw).hexdigest(), 'at': now()}
+          cands = []
+          for e in osm.get('elements', []):
+              t = e.get('tags', {})
+              site = t.get('website') or t.get('contact:website') or t.get('url')
+              cands.append({'osm': f"{e['type']}/{e['id']}", 'name': t.get('name'), 'shop': t.get('shop'), 'second_hand': t.get('second_hand'),
+                            'clothes': t.get('clothes'), 'website': site, 'postcode': t.get('addr:postcode'), 'city': t.get('addr:city')})
+          last = {}
+          results = []
+          for c in cands:
+              row = dict(c)
+              site = c['website']
+              if not site:
+                  row['state'] = 'NO_WEBSITE_TAG'; results.append(row); continue
+              if not site.startswith(('http://', 'https://')): site = 'https://' + site
+              p = urllib.parse.urlsplit(site)
+              if p.scheme != 'https':
+                  site = urllib.parse.urlunsplit(('https', p.netloc, p.path, p.query, ''))
+                  p = urllib.parse.urlsplit(site)
+              host = (p.hostname or '').lower()
+              row['host'] = host
+              if not host:
+                  row['state'] = 'WEBSITE_INVALID'; results.append(row); continue
+              wait = last.get(host, 0) + 5 + random.random() - time.monotonic()
+              if wait > 0: time.sleep(wait)
+              try:
+                  st, fu, ct, rb, _ = get(f'https://{host}/robots.txt', 512 * 1024)
+              except Exception as e:
+                  st, rb = None, b''; row['robots_error'] = type(e).__name__
+              last[host] = time.monotonic()
+              row['robots_http'] = st
+              if st in (404, 410):
+                  allowed = True; row['robots'] = 'ROBOTS_ABSENT'
+              elif st == 200:
+                  rp = urllib.robotparser.RobotFileParser(); rp.parse(rb.decode('utf-8', 'replace').splitlines())
+                  allowed = rp.can_fetch('RLF-CI', site); row['robots'] = 'ROBOTS_RULE'
+                  row['robots_sha256'] = hashlib.sha256(rb).hexdigest()
+              else:
+                  allowed = False; row['robots'] = f'ROBOTS_HTTP_{st}' if st else 'ROBOTS_NETWORK_ERROR'
+              row['robots_allowed'] = allowed
+              if not allowed:
+                  row['state'] = 'ROBOTS_BLOCK'; results.append(row); continue
+              time.sleep(max(0, last[host] + 5 + random.random() - time.monotonic()))
+              try:
+                  st, fu, ct, hb, trunc = get(site, 4 * 1024 * 1024)
+              except Exception as e:
+                  row['state'] = 'TIMEOUT_OR_NETWORK'; row['error'] = type(e).__name__; results.append(row); continue
+              last[host] = time.monotonic()
+              row.update(home_http=st, final_url=fu, content_type=ct, truncated=trunc, captured_at=now())
+              if st in (401, 403, 429):
+                  row['state'] = 'DOMAIN_PARKED_HTTP_' + str(st)
+              elif st == 200 and hb:
+                  h = hashlib.sha256(hb).hexdigest(); (out / 'html' / f'{h}.html').write_bytes(hb)
+                  row.update(state='CAPTURED', home_sha256=h, bytes=len(hb))
+              else:
+                  row['state'] = f'HTTP_{st}'
+              results.append(row)
+          report = {'unit': 'DE|DE_11000000', 'lau_name': 'Berlin, Stadt', 'territorial_contrast': area_check, 'source': 'OpenStreetMap via Overpass API (ODbL 1.0)',
+                    'candidates': len(cands), 'results': results, 'finished_at': now()}
+          (out / 'pilot_report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1))
+          from collections import Counter
+          print(json.dumps({'elements': area_check['elements'], 'states': Counter(r['state'] for r in results)}, ensure_ascii=False))
+          PY
+      - name: Encrypt and persist custody
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/recipient.crt" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIELTCCApWgAwIBAgIUHt+weSfqtE5+OCdRPLaWG80jeq8wDQYJKoZIhvcNAQEL
+          BQAwJjEkMCIGA1UEAwwbUkxGLUxPVDA3Mi1FVVJPU1RBVC1DVVNUT0RZMB4XDTI2
+          MTEyOTA1NDUzMVoXDTI2MTIwNjA1NDUzMVowJjEkMCIGA1UEAwwbUkxGLUxPVDA3
+          Mi1FVVJPU1RBVC1DVVNUT0RZMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKC
+          AYEA0yYquuLxs+1GKhMPVTcGbDsoLifXxQIBklEyRc2SfrR46bIBUmqmeD20xu6W
+          2cCb/+/CZvjGQets6uIGKGA9hH+qzeFukXgd0MV3YtMIQByHnPZGrH1kYtQdjqny
+          K8Wqi2eTkoqL1Fb3Ii5jqBdFNHEvR1b30zyz7dLvIqW82EK29bbsGtj0ozSCFWN0
+          UFLSIUkTnjkAJ20PtPBA+1hMl8YPTvCKu1SFlHz0KBvsO0NEgl8EP8tfz03zAEqG
+          //QDB7xwZGa4soYuksKxuhncEbfEmrSYFhIaALWxXn0hlQClw7I92CmyipXjIvnX
+          TTkVoTgAR4ARPz546b2kq3r6XjNC2Ag0LUeleOAVRA0oQ7zXo2UTgb7nY2bM4EZY
+          0931xTiNY9hUUQFbaLzYmxZ0G6CKJCRvo56YagcxFyvfm216mceHaeJmaHXGt8Tv
+          Qk74ugPVVZJq7G810IlU4ZwgwttuwojLwQW5mrbD5FnDg7gHzpTKshMK6f/9f0eG
+          9OfBAgMBAAGjUzBRMB0GA1UdDgQWBBTyBrtqpGm2HdpgdOFtsTivpYIl+zAfBgNV
+          HSMEGDAWgBTyBrtqpGm2HdpgdOFtsTivpYIl+zAPBgNVHRMBAf8EBTADAQH/MA0G
+          CSqGSIb3DQEBCwUAA4IBgQA2wCrp6GccP7hQDYgCooNfFDSkHtDB7sAgCLXYtbqx
+          AHrSHi2p3yP8Rjuav6OByecvhhGZj20j+9atcf1ZjxvtYvTz39+sZzyP0zOACm+r
+          Bw7YC88WsJpEOx0E2+nhHCm+V1p+fyQaIX6T4LyXLjuGEAQOPdfdq23xNo6f1Rmn
+          DMQfZk75LLVD///QTKurJcMDpDFDoZL3EAS1C/t0pfusryEJyGQ/G85VKQMHGeO6
+          ddTO3Q/MWds/fvUST7HzRDgnMCwFQ1Wkq0jYP41FnUrEBD41s+x7BLy24t2cKyTe
+          QZ1tA/VJltU56uFrWASqCO445rzFlbhUPi5+ucSKpQ9icCZK+a3QvDzek+LI2Zxn
+          dAEDTxNKlP4FWnaxmqS+YA+07Q+cwPnAfUVuOehsOKsWQuMopmznk2USrK/STVZM
+          QCv9wUJrh/Rrgx0ldi3TpvY28UUOR6fPQFl5iUNfbguVNNQcGMjghViCxAdlE6Bu
+          T424wYp7dOZ+pklWdxrRGxU=
+          -----END CERTIFICATE-----
+          CERT
+          tar -C pilot -cf pilot.tar .
+          mkdir out
+          openssl cms -encrypt -binary -aes-256-gcm -in pilot.tar -outform DER -out out/pilot.tar.cms "$RUNNER_TEMP/recipient.crt"
+          sha256sum pilot.tar | tee out/plain_sha256.txt
+          (cd out && sha256sum pilot.tar.cms > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "B02-16 Berlin pilot custody, run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/pilot-berlin-073
