@@ -1,0 +1,196 @@
+name: B02-16 S01-S12 evidence collection Berlin (lot 074)
+on:
+  push:
+    branches: [qa/b02-16-s01-s12-berlin-074]
+    paths: ['.github/workflows/s01-s12-berlin-074.yml']
+permissions:
+  contents: write
+concurrency:
+  group: s01-s12-berlin-074
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Read-only evidence collection (robots fail-closed, no forms, no POST)
+        shell: bash
+        run: |
+          cat > hosts.json <<'HOSTS'
+          [{"host": "www.vintagerevivals.de", "osm": "node/78252235", "name": "Vintage Revivals", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.vintagerevivals.de/de/", "prev": "CAPTURED"}, {"host": "www.humana-second-hand.de", "osm": "node/315819123", "name": "Humana", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.humana-second-hand.de/mode/shops.html", "prev": "CAPTURED"}, {"host": "standard-saubere-sachen.de", "osm": "node/1575536738", "name": "standard saubere sachen", "second_hand_tag": "yes", "shop": "clothes", "home": "https://standard-saubere-sachen.de/", "prev": "ROBOTS_BLOCK"}, {"host": "www.dasneueschwarz.de", "osm": "node/1608905763", "name": "Das neue Schwarz", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.dasneueschwarz.de/", "prev": "ROBOTS_BLOCK"}, {"host": "www.resales.de", "osm": "node/1918505325", "name": "ReSales Secondhand", "second_hand_tag": "yes", "shop": "clothes", "home": "https://www.resales.de/de/", "prev": "CAPTURED"}, {"host": "www.madonna-adon.de", "osm": "node/1979921472", "name": "Madonna", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.madonna-adon.de/", "prev": "ROBOTS_BLOCK"}, {"host": "www.sachensucher-secondhand.de", "osm": "node/2278362356", "name": "Sachensucher-Secondhand", "second_hand_tag": null, "shop": "second_hand", "home": "https://www.sachensucher-secondhand.de/", "prev": "ROBOTS_BLOCK"}, {"host": "www.anziehend-secondhand.de", "osm": "node/2335134600", "name": "Anziehend", "second_hand_tag": null, "shop": "second_hand", "home": "https://www.anziehend-secondhand.de/", "prev": "ROBOTS_BLOCK"}, {"host": "wsiura.berlin", "osm": "node/2360837453", "name": "Wsiura", "second_hand_tag": "only", "shop": "clothes", "home": "https://wsiura.berlin", "prev": "CAPTURED"}, {"host": "checkpoint-cinema.com", "osm": "node/2496651183", "name": "Checkpoint", "second_hand_tag": "yes", "shop": "clothes", "home": "https://checkpoint-cinema.com/", "prev": "CAPTURED"}, {"host": "www.thefreshseeds.de", "osm": "node/2935259501", "name": "The Fresh Seeds", "second_hand_tag": null, "shop": "second_hand", "home": "https://www.thefreshseeds.de/", "prev": "ROBOTS_BLOCK"}, {"host": "troedel-bernauer.de", "osm": "node/3081226520", "name": "Trödel Bernauer", "second_hand_tag": null, "shop": "second_hand", "home": "https://troedel-bernauer.de/", "prev": "CAPTURED"}, {"host": "www.vintageberlin.de", "osm": "node/3442698426", "name": "Vintage Berlin", "second_hand_tag": "yes", "shop": "clothes", "home": "https://www.vintageberlin.de/", "prev": "CAPTURED"}, {"host": "yukalou.de", "osm": "node/3442728020", "name": "Yukalou", "second_hand_tag": "only", "shop": "clothes", "home": "https://yukalou.de/verify_main.html", "prev": "CAPTURED"}, {"host": "www.trollby.com", "osm": "node/3693993453", "name": "Trollby", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.trollby.com", "prev": "CAPTURED"}, {"host": "in-rotation.com", "osm": "node/3905406787", "name": "In Rotation", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.in-rotation.com/", "prev": "CAPTURED"}, {"host": "drei-kaese-hoch.de", "osm": "node/4125458390", "name": "Drei Käse Hoch", "second_hand_tag": null, "shop": "second_hand", "home": "https://drei-kaese-hoch.berlin/", "prev": "CAPTURED"}, {"host": "www.ariane-secondhand.de", "osm": "node/4280143617", "name": "Ariane", "second_hand_tag": null, "shop": "second_hand", "home": "https://ariane-secondhand.de/", "prev": "CAPTURED"}, {"host": "www.second-hemd-berlin.de", "osm": "node/4339053548", "name": "Second Hemd", "second_hand_tag": "yes", "shop": "clothes", "home": "https://www.second-hemd-berlin.de/", "prev": "ROBOTS_BLOCK"}, {"host": "www.findlingboutique.de", "osm": "node/5082327735", "name": "Findling Secondhand", "second_hand_tag": "yes", "shop": "clothes", "home": "https://www.findlingboutique.de/", "prev": "ROBOTS_BLOCK"}, {"host": "kinderhilfe-ev.de", "osm": "node/5204360757", "name": "KiezKinderLaden", "second_hand_tag": "yes", "shop": "clothes", "home": "https://www.kinderhilfe.de/", "prev": "CAPTURED"}, {"host": "pinkcadillac.de", "osm": "node/5316634841", "name": "Pink Cadillac", "second_hand_tag": null, "shop": "second_hand", "home": "https://pinkcadillac.de/", "prev": "ROBOTS_BLOCK"}, {"host": "www.pinel.de", "osm": "node/5709076469", "name": "Waren ohne Mängel", "second_hand_tag": "only", "shop": "second_hand", "home": "https://www.pinel.de/", "prev": "CAPTURED"}, {"host": "rosenrot-in-kreuzberg.blogspot.com", "osm": "node/6440633933", "name": "Rosenrot", "second_hand_tag": "yes", "shop": "clothes", "home": "https://rosenrot-in-kreuzberg.blogspot.com", "prev": "CAPTURED"}, {"host": "www.moebelspenden.de", "osm": "node/6727133389", "name": "Möbelspendenlager Hilfe mit Herz", "second_hand_tag": null, "shop": "second_hand", "home": "https://www.moebelspenden.de", "prev": "CAPTURED"}, {"host": "www.veistberlin.com", "osm": "node/6746815516", "name": "VEIST", "second_hand_tag": null, "shop": "second_hand", "home": "https://www.veistberlin.com/", "prev": "CAPTURED"}, {"host": "www.fachfrau-berlin.de", "osm": "node/7069825841", "name": "Fachfrau", "second_hand_tag": null, "shop": "second_hand", "home": "https://www.fachfrau-berlin.de/", "prev": "CAPTURED"}, {"host": "www.moons-berlin.de", "osm": "node/7143740781", "name": "Moons", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.moons-berlin.de/", "prev": "ROBOTS_BLOCK"}, {"host": "www.pfeilundpiefke.de", "osm": "node/7387452980", "name": "pfeil & piefke", "second_hand_tag": "yes", "shop": "clothes", "home": "https://www.pfeilundpiefke.de/", "prev": "ROBOTS_BLOCK"}, {"host": "www.kindermarktplatz.com", "osm": "node/7422294537", "name": "Kindermarktplatz", "second_hand_tag": null, "shop": "second_hand", "home": "https://www.kindermarktplatz.com/", "prev": "ROBOTS_BLOCK"}, {"host": "hahayoureugly.de", "osm": "node/7541757194", "name": "Buzzer", "second_hand_tag": "yes", "shop": "clothes", "home": "https://hahayoureugly.de/", "prev": "CAPTURED"}, {"host": "bastienbrune.com", "osm": "node/7705812126", "name": "Basement", "second_hand_tag": null, "shop": "second_hand", "home": "https://bastienbrune.com/", "prev": "CAPTURED"}, {"host": "www.derkleinesalon.de", "osm": "node/7834355943", "name": "Der Kleine Salon", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.derkleinesalon.de", "prev": "CAPTURED"}, {"host": "www.reuse-koepenick.de", "osm": "node/8149767943", "name": "ReUse-Shop Köpenick", "second_hand_tag": "only", "shop": "second_hand", "home": "https://reuse-koepenick.de/", "prev": "CAPTURED"}, {"host": "humana-second-hand.de", "osm": "node/8572859823", "name": "Humana", "second_hand_tag": "only", "shop": "clothes", "home": "https://humana-second-hand.de/mode/shops.html#berlin", "prev": "CAPTURED"}, {"host": "gewandhaus-verleih.de", "osm": "node/8637878914", "name": "Gewandhaus", "second_hand_tag": "only", "shop": "clothes", "home": "https://gewandhaus-verleih.de/", "prev": "ROBOTS_BLOCK"}, {"host": "www.zweimalgut.de", "osm": "node/9236039461", "name": "zweimalgut Charity Shop", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.zweimalgut.de/", "prev": "CAPTURED"}, {"host": "www.spitze-berlin.de", "osm": "node/9699872478", "name": "Ankauf Spitze", "second_hand_tag": null, "shop": "second_hand", "home": "https://www.spitze-berlin.de/", "prev": "CAPTURED"}, {"host": "www.platane19.de", "osm": "node/9733482946", "name": "Der 2. Hand Haushaltswarenladen", "second_hand_tag": null, "shop": "second_hand", "home": "https://www.platane19.de/laeden/gebrauchtwarenlaeden/neuer-gebrauchtwarenladen/", "prev": "CAPTURED"}, {"host": "soeur-berlin.de", "osm": "node/10049766455", "name": "Soeur", "second_hand_tag": null, "shop": "second_hand", "home": "https://soeur-berlin.de/", "prev": "ROBOTS_BLOCK"}, {"host": "www.homefullofclothes.com", "osm": "node/10075130770", "name": "HFOC Luxury", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.homefullofclothes.com/", "prev": "CAPTURED"}, {"host": "www.femme-designer-secondhand.de", "osm": "node/10648363523", "name": "Femme", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.femme-designer-secondhand.de/", "prev": "CAPTURED"}, {"host": "www.2emechance.com", "osm": "node/12291446741", "name": "2ème Chance", "second_hand_tag": "only", "shop": "clothes", "home": "https://www.2emechance.com/", "prev": "CAPTURED"}, {"host": "drk-berlin-zentrum.de", "osm": "node/12656557001", "name": "Rotkreuz-Laden Second-Hand", "second_hand_tag": null, "shop": "second_hand", "home": "https://www.drk-berlin-zentrum.de/", "prev": "CAPTURED"}, {"host": "socialladen.de", "osm": "node/12803772084", "name": "Socialladen", "second_hand_tag": null, "shop": "second_hand", "home": "https://socialladen.de/", "prev": "CAPTURED"}, {"host": "www.nochmall.de", "osm": "way/12207772", "name": "NochMall", "second_hand_tag": "only", "shop": "second_hand", "home": "https://www.nochmall.de", "prev": "CAPTURED"}, {"host": "www.johannesstift-diakonie.de", "osm": "way/67015093", "name": "Huckepack Fundgrube", "second_hand_tag": null, "shop": "second_hand", "home": "https://www.johannesstift-diakonie.de/teilhabe-paedagogik/huckepack/", "prev": "CAPTURED"}]
+          HOSTS
+          cat > collector.py <<'PY'
+          import json, hashlib, pathlib, time, random, re, ssl, datetime, urllib.request, urllib.parse, urllib.error, urllib.robotparser
+          from concurrent.futures import ThreadPoolExecutor
+          from html.parser import HTMLParser
+          from xml.etree import ElementTree as ET
+          UA = 'RLF-CI/1.0 (READY LIKE FREDDY supplier verification; read-only; github.com/FIGUEBARCELONA)'
+          HOSTS = json.loads(pathlib.Path('hosts.json').read_text())
+          OUT = pathlib.Path('collect'); (OUT / 'pages').mkdir(parents=True)
+          CTX = ssl.create_default_context(); now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()
+          MAXB = 4 * 1024 * 1024
+          PRODUCT_HINT = re.compile(r'/(products?|produkt|artikel|item|p|shop|vintage)/[^/?#]+', re.I)
+          TERMS = {'impressum': re.compile(r'impressum|imprint|legal-notice|legal', re.I), 'agb': re.compile(r'agb|terms|conditions|geschaeftsbedingungen|geschäftsbedingungen', re.I),
+                   'versand': re.compile(r'versand|shipping|lieferung|delivery', re.I), 'widerruf': re.compile(r'widerruf|returns?|rueckgabe|rückgabe|retoure', re.I),
+                   'zahlung': re.compile(r'zahlung|payment', re.I)}
+          class Links(HTMLParser):
+              def __init__(s): super().__init__(); s.links = []; s.jsonld = []; s._ld = False; s._buf = []; s.forms = []; s.text = []
+              def handle_starttag(s, tag, a):
+                  a = dict(a)
+                  if tag == 'a' and a.get('href'): s.links.append((a['href'], a.get('title') or ''))
+                  if tag == 'script' and (a.get('type') or '').lower() == 'application/ld+json': s._ld = True; s._buf = []
+                  if tag == 'form': s.forms.append(a.get('action') or '')
+                  if tag in ('button', 'input') and re.search(r'warenkorb|cart|kaufen|add', ' '.join(str(v) for v in a.values() if v), re.I): s.forms.append('BUTTON:' + ' '.join(str(v) for v in a.values() if v)[:120])
+              def handle_endtag(s, tag):
+                  if tag == 'script' and s._ld: s._ld = False; s.jsonld.append(''.join(s._buf))
+              def handle_data(s, d):
+                  if s._ld: s._buf.append(d)
+                  elif len(s.text) < 4000: s.text.append(d)
+          def fetch(url):
+              req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'de,en;q=0.8'})
+              try:
+                  with urllib.request.urlopen(req, timeout=25, context=CTX) as r:
+                      b = r.read(MAXB + 1); return r.status, r.geturl(), r.headers.get_content_type(), b[:MAXB]
+              except urllib.error.HTTPError as e: return e.code, url, None, b''
+          def ld_products(blobs):
+              out = []
+              def walk(o):
+                  if isinstance(o, dict):
+                      t = o.get('@type'); ts = t if isinstance(t, list) else [t]
+                      if 'Product' in ts: out.append(o)
+                      for v in o.values(): walk(v)
+                  elif isinstance(o, list):
+                      for v in o: walk(v)
+              for b in blobs:
+                  try: walk(json.loads(b))
+                  except Exception: pass
+              return out
+          def work(h):
+              host = h['host']; rec = {'host': host, 'osm': h['osm'], 'name': h['name'], 'requests': [], 'pages': {}}
+              last = [0.0]
+              def get(url, kind):
+                  u = urllib.parse.urlsplit(url)
+                  if u.scheme != 'https' or (u.hostname or '').lower() != host: return None
+                  if kind != 'robots' and not rp.can_fetch('RLF-CI', url): rec['requests'].append({'url': url, 'kind': kind, 'skipped': 'ROBOTS_DISALLOW'}); return None
+                  w = last[0] + 5 + random.random() - time.monotonic()
+                  if w > 0: time.sleep(w)
+                  try: st, fu, ct, b = fetch(url)
+                  except Exception as e:
+                      last[0] = time.monotonic(); rec['requests'].append({'url': url, 'kind': kind, 'error': type(e).__name__}); return None
+                  last[0] = time.monotonic()
+                  sha = hashlib.sha256(b).hexdigest() if b else None
+                  if b: (OUT / 'pages' / f'{sha}').write_bytes(b)
+                  item = {'url': url, 'final_url': fu, 'kind': kind, 'http': st, 'content_type': ct, 'sha256': sha, 'bytes': len(b), 'at': now()}
+                  rec['requests'].append(item)
+                  if st in (401, 403, 429): rec['parked'] = f'HTTP_{st}'; raise StopIteration
+                  return item, b
+              rp = urllib.robotparser.RobotFileParser()
+              try:
+                  r = get(f'https://{host}/robots.txt', 'robots')
+                  if r is None: rec['robots'] = 'ROBOTS_NETWORK_ERROR'; return rec
+                  item, b = r
+                  if item['http'] in (404, 410): rp.parse([]); rec['robots'] = 'ROBOTS_ABSENT'
+                  elif item['http'] == 200: rp.parse(b.decode('utf-8', 'replace').splitlines()); rec['robots'] = 'ROBOTS_RULE'; rec['robots_sha256'] = item['sha256']
+                  else: rec['robots'] = f"ROBOTS_HTTP_{item['http']}"; return rec
+                  home = get(h['home'] if h['home'].startswith('https://') else f'https://{host}/', 'home')
+                  if home is None or home[0]['http'] != 200: rec['home'] = 'UNAVAILABLE'; return rec
+                  p = Links(); p.feed(home[1].decode('utf-8', 'replace')); rec['pages']['home'] = home[0]['sha256']
+                  base = home[0]['final_url']
+                  links = [(urllib.parse.urljoin(base, href), t) for href, t in p.links]
+                  links = [(u.split('#')[0], t) for u, t in links if (urllib.parse.urlsplit(u).hostname or '').lower() == host]
+                  for name, rx in TERMS.items():
+                      cand = next((u for u, t in links if rx.search(u) or rx.search(t)), None)
+                      if cand:
+                          g = get(cand, name)
+                          if g and g[0]['http'] == 200: rec['pages'][name] = g[0]['sha256']; rec[name + '_url'] = cand
+                  sm = list(rp.site_maps() or [])
+                  if not sm: sm = [f'https://{host}/sitemap.xml']
+                  prods = []
+                  for s in sm[:2]:
+                      g = get(s, 'sitemap')
+                      if not g or g[0]['http'] != 200: continue
+                      try:
+                          root = ET.fromstring(g[1]); locs = [e.text.strip() for e in root.iter() if e.tag.endswith('loc') and e.text]
+                      except ET.ParseError: continue
+                      subs = [l for l in locs if l.endswith('.xml') or 'sitemap' in l.lower()]
+                      if subs and len(subs) == len(locs):
+                          psub = [l for l in subs if re.search(r'product', l, re.I)] or subs
+                          g2 = get(psub[0], 'sitemap')
+                          if g2 and g2[0]['http'] == 200:
+                              try: locs = [e.text.strip() for e in ET.fromstring(g2[1]).iter() if e.tag.endswith('loc') and e.text]
+                              except ET.ParseError: locs = []
+                      prods += [l for l in locs if PRODUCT_HINT.search(urllib.parse.urlsplit(l).path) and not l.endswith('.xml')]
+                      if prods: break
+                  if not prods: prods = [u for u, _ in links if PRODUCT_HINT.search(urllib.parse.urlsplit(u).path)]
+                  rec['product_candidates'] = len(prods)
+                  for u in prods[:4]:
+                      g = get(u, 'product')
+                      if not g or g[0]['http'] != 200: continue
+                      pp = Links(); pp.feed(g[1].decode('utf-8', 'replace'))
+                      lp = ld_products(pp.jsonld)
+                      txt = ' '.join(pp.text)
+                      info = {'url': u, 'sha256': g[0]['sha256'], 'jsonld_products': len(lp), 'cart_signals': [f for f in pp.forms if re.search(r'cart|warenkorb|basket|checkout|kasse', f, re.I)][:5]}
+                      if lp:
+                          o = lp[0]; off = o.get('offers'); off = off[0] if isinstance(off, list) and off else off if isinstance(off, dict) else {}
+                          img = o.get('image'); img = img[0] if isinstance(img, list) and img else img
+                          info.update(name=o.get('name'), brand=(o.get('brand') or {}).get('name') if isinstance(o.get('brand'), dict) else o.get('brand'),
+                                      price=off.get('price'), currency=off.get('priceCurrency'), availability=off.get('availability'), image=img if isinstance(img, str) else None,
+                                      description_len=len(str(o.get('description') or '')), condition=off.get('itemCondition'))
+                      info['brand_mentions'] = sorted({b for b in ['fred perry', 'stone island', 'lacoste', 'ben sherman', 'lonsdale', 'sergio tacchini', 'fila', 'diadora', 'lyle & scott', 'c.p. company', 'cp company'] if b in txt.lower()})
+                      rec.setdefault('products', []).append(info)
+                      if info.get('availability') and 'InStock' in str(info['availability']): break
+                  hometxt = ' '.join(p.text).lower()
+                  rec['home_signals'] = {k: (k in hometxt) for k in ['second hand', 'secondhand', 'gebraucht', 'vintage', 'pre-loved', 'preloved', 'fred perry', 'warenkorb', 'cart', 'kasse', 'checkout', 'paypal', 'visa', 'mastercard', 'kreditkarte']}
+              except StopIteration:
+                  pass
+              rec['finished'] = now()
+              return rec
+          with ThreadPoolExecutor(max_workers=8) as ex: res = list(ex.map(work, HOSTS))
+          (OUT / 'collect_report.json').write_text(json.dumps({'hosts': len(HOSTS), 'results': res, 'at': now()}, ensure_ascii=False, indent=1))
+          from collections import Counter
+          print(json.dumps({'hosts': len(res), 'robots': Counter(r.get('robots') for r in res), 'with_product': sum(1 for r in res if r.get('products')),
+                            'jsonld': sum(1 for r in res if any(p.get('jsonld_products') for p in r.get('products', []))), 'impressum': sum(1 for r in res if 'impressum' in r['pages']),
+                            'parked': sum(1 for r in res if r.get('parked'))}, default=str))
+          PY
+          python3 collector.py
+      - name: Encrypt and persist custody
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/recipient.crt" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIELTCCApWgAwIBAgIUHt+weSfqtE5+OCdRPLaWG80jeq8wDQYJKoZIhvcNAQEL
+          BQAwJjEkMCIGA1UEAwwbUkxGLUxPVDA3Mi1FVVJPU1RBVC1DVVNUT0RZMB4XDTI2
+          MTEyOTA1NDUzMVoXDTI2MTIwNjA1NDUzMVowJjEkMCIGA1UEAwwbUkxGLUxPVDA3
+          Mi1FVVJPU1RBVC1DVVNUT0RZMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKC
+          AYEA0yYquuLxs+1GKhMPVTcGbDsoLifXxQIBklEyRc2SfrR46bIBUmqmeD20xu6W
+          2cCb/+/CZvjGQets6uIGKGA9hH+qzeFukXgd0MV3YtMIQByHnPZGrH1kYtQdjqny
+          K8Wqi2eTkoqL1Fb3Ii5jqBdFNHEvR1b30zyz7dLvIqW82EK29bbsGtj0ozSCFWN0
+          UFLSIUkTnjkAJ20PtPBA+1hMl8YPTvCKu1SFlHz0KBvsO0NEgl8EP8tfz03zAEqG
+          //QDB7xwZGa4soYuksKxuhncEbfEmrSYFhIaALWxXn0hlQClw7I92CmyipXjIvnX
+          TTkVoTgAR4ARPz546b2kq3r6XjNC2Ag0LUeleOAVRA0oQ7zXo2UTgb7nY2bM4EZY
+          0931xTiNY9hUUQFbaLzYmxZ0G6CKJCRvo56YagcxFyvfm216mceHaeJmaHXGt8Tv
+          Qk74ugPVVZJq7G810IlU4ZwgwttuwojLwQW5mrbD5FnDg7gHzpTKshMK6f/9f0eG
+          9OfBAgMBAAGjUzBRMB0GA1UdDgQWBBTyBrtqpGm2HdpgdOFtsTivpYIl+zAfBgNV
+          HSMEGDAWgBTyBrtqpGm2HdpgdOFtsTivpYIl+zAPBgNVHRMBAf8EBTADAQH/MA0G
+          CSqGSIb3DQEBCwUAA4IBgQA2wCrp6GccP7hQDYgCooNfFDSkHtDB7sAgCLXYtbqx
+          AHrSHi2p3yP8Rjuav6OByecvhhGZj20j+9atcf1ZjxvtYvTz39+sZzyP0zOACm+r
+          Bw7YC88WsJpEOx0E2+nhHCm+V1p+fyQaIX6T4LyXLjuGEAQOPdfdq23xNo6f1Rmn
+          DMQfZk75LLVD///QTKurJcMDpDFDoZL3EAS1C/t0pfusryEJyGQ/G85VKQMHGeO6
+          ddTO3Q/MWds/fvUST7HzRDgnMCwFQ1Wkq0jYP41FnUrEBD41s+x7BLy24t2cKyTe
+          QZ1tA/VJltU56uFrWASqCO445rzFlbhUPi5+ucSKpQ9icCZK+a3QvDzek+LI2Zxn
+          dAEDTxNKlP4FWnaxmqS+YA+07Q+cwPnAfUVuOehsOKsWQuMopmznk2USrK/STVZM
+          QCv9wUJrh/Rrgx0ldi3TpvY28UUOR6fPQFl5iUNfbguVNNQcGMjghViCxAdlE6Bu
+          T424wYp7dOZ+pklWdxrRGxU=
+          -----END CERTIFICATE-----
+          CERT
+          tar -C collect -cf collect.tar .
+          mkdir out
+          openssl cms -encrypt -binary -aes-256-gcm -in collect.tar -outform DER -out out/collect.tar.cms "$RUNNER_TEMP/recipient.crt"
+          sha256sum collect.tar | tee out/plain_sha256.txt
+          (cd out && sha256sum collect.tar.cms > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "B02-16 S01-S12 Berlin custody, run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/s01-s12-berlin-074
