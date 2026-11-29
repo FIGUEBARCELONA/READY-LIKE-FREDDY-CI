@@ -1,14 +1,17 @@
-"""B02-16 / B-074-03 (lot 102): read-only retry for the 15 Berlin hosts whose robots.txt was unreadable in lot 074.
+"""B02-16: read-only retry with connection diagnosis for hosts whose robots.txt was unreadable (lot 102 Berlin; lot 103 EU5).
+
+Lot 103 fix (C-103-01): the attempt offsets are measured from each host's own start, not from the start of the run, so the
+three attempts are really >= 60 s and >= 180 s apart for every host (in lot 102 eight hosts got shorter gaps).
 
 Rules (unchanged from lot 074 unless stated):
 - GET only; no forms, no POST, no cart, no payment (D-075-01).
 - robots.txt is fail-closed: nothing beyond robots.txt is fetched unless robots.txt was read over HTTPS (200) or is absent (404/410).
 - At least 6 s between two requests to the same domain (lot 074: 5 s).
 - HTTP 401/403/429 stops all work on that host.
-- New in lot 102: a connection diagnosis for every attempt (DNS, TCP 443, TLS handshake with certificate verification, HTTPS robots,
-  HTTP robots probe). Three attempts per host, 0 s / >= 60 s / >= 180 s after the start. The diagnosis never bypasses verification:
+- Lot 102: a connection diagnosis for every attempt (DNS, TCP 443, TLS handshake with certificate verification, HTTPS robots,
+  HTTP robots probe). Three attempts per host, 0 s / >= 60 s / >= 180 s after that host's first attempt. The diagnosis never bypasses verification:
   a host whose certificate does not verify is recorded as such and is not collected.
-- New in lot 102: if the OSM host does not answer but the same name with or without 'www.' does, the alias is diagnosed and, if its
+- Lot 102: if the OSM host does not answer but the same name with or without 'www.' does, the alias is diagnosed and, if its
   robots.txt allows it, collected with host_used = alias and alias_of = OSM host, for human review.
 """
 import datetime
@@ -37,7 +40,6 @@ CTX = ssl.create_default_context()
 MAXB = 4 * 1024 * 1024
 MIN_GAP_S = 6.0
 ATTEMPT_OFFSETS_S = (0, 60, 180)
-T0 = time.monotonic()
 PRODUCT_HINT = re.compile(r'/(products?|produkt|artikel|item|p|shop|vintage)/[^/?#]+', re.I)
 TERMS = {'impressum': re.compile(r'impressum|imprint|legal-notice|legal', re.I),
          'agb': re.compile(r'agb|terms|conditions|geschaeftsbedingungen|geschäftsbedingungen', re.I),
@@ -287,8 +289,9 @@ def work(h):
     host = h['host']
     rec = {'host': host, 'osm': h['osm'], 'name': h['name'], 'requests': [], 'pages': {}, 'attempts': [], 'host_used': None}
     pacers = {host: Pacer(), alias_of(host): Pacer()}
+    t_host = time.monotonic()  # C-103-01: offsets per host
     for i, off in enumerate(ATTEMPT_OFFSETS_S, 1):
-        w = T0 + off - time.monotonic()
+        w = t_host + off - time.monotonic()
         if w > 0:
             time.sleep(w)
         a = {'attempt': i, 'primary': diagnose(host, pacers[host])}
@@ -308,9 +311,9 @@ def work(h):
 
 
 if __name__ == '__main__':
-    with ThreadPoolExecutor(max_workers=5) as ex:
+    with ThreadPoolExecutor(max_workers=10) as ex:  # 10 different domains at a time; pacing is per domain
         res = list(ex.map(work, HOSTS))
-    (OUT / 'collect_report.json').write_text(json.dumps({'hosts': len(HOSTS), 'results': res, 'at': now(), 'collector': 'b02_16_retry_102',
+    (OUT / 'collect_report.json').write_text(json.dumps({'hosts': len(HOSTS), 'results': res, 'at': now(), 'collector': 'b02_16_retry/1.1 (C-103-01)',
                                                          'min_gap_s': MIN_GAP_S, 'attempt_offsets_s': ATTEMPT_OFFSETS_S}, ensure_ascii=False, indent=1))
     from collections import Counter
     print(json.dumps({'hosts': len(res), 'robots': Counter(r.get('robots') for r in res), 'alias': sum(1 for r in res if r.get('alias_of')),
