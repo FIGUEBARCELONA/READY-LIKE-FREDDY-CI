@@ -1,12 +1,12 @@
-name: B02-16 S01-S12 collection for lot 107 discovered hosts
+name: B02-16 S01-S12 collection for lot 108 discovered hosts
 on:
   push:
-    branches: [qa/b02-16-collect-107]
-    paths: ['.github/workflows/b02-16-collect-107.yml', 'scripts/b02_16_collect_107_hosts.json']
+    branches: [qa/b02-16-collect-108]
+    paths: ['.github/workflows/b02-16-collect-108.yml', 'scripts/b02_16_collect_108_hosts.json']
 permissions:
   contents: write
 concurrency:
-  group: b02-16-collect-107
+  group: b02-16-collect-108
   cancel-in-progress: false
 jobs:
   discover:
@@ -18,7 +18,7 @@ jobs:
         shell: bash
         timeout-minutes: 310
         continue-on-error: true
-        run: python3 scripts/b02_16_collect.py scripts/b02_16_collect_107_hosts.json
+        run: python3 scripts/b02_16_collect.py scripts/b02_16_collect_108_hosts.json
       - name: Encrypt and persist custody
         if: always()
         shell: bash
@@ -59,5 +59,5 @@ jobs:
           sha256sum collect.tar | tee out/plain_sha256.txt
           (cd out && sha256sum collect.tar.cms > SHA256SUMS.txt)
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "B02-16 S01-S12 collection custody (lot 107), run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/b02-16-collect-107
+          git add -A && git commit -q -m "B02-16 S01-S12 collection custody (lot 108), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/b02-16-collect-108
