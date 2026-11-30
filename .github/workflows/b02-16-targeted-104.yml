@@ -1,22 +1,22 @@
-name: B02-16 robots retry EU5 35 hosts (lot 103 EU5)
+name: B02-16 targeted capture 8 candidates (lot 104)
 on:
   push:
-    branches: [qa/b02-16-robots-retry-eu5-103]
-    paths: ['.github/workflows/b02-16-robots-retry-eu5-103.yml', 'scripts/b02_16_retry.py', 'scripts/b02_16_retry_eu5_103_hosts.json']
+    branches: [qa/b02-16-targeted-104]
+    paths: ['.github/workflows/b02-16-targeted-104.yml', 'scripts/b02_16_retry.py', 'scripts/b02_16_targeted.py', 'scripts/b02_16_targeted_104_hosts.json']
 permissions:
   contents: write
 concurrency:
-  group: b02-16-robots-retry-eu5-103
+  group: b02-16-targeted-104
   cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Read-only retry (GET only, robots fail-closed, >= 6 s per domain, 3 attempts with diagnosis)
+      - name: Targeted read-only capture (GET only, robots fail-closed, >= 6 s per domain, no cart, no payment)
         shell: bash
-        run: python3 scripts/b02_16_retry.py scripts/b02_16_retry_eu5_103_hosts.json
+        run: python3 scripts/b02_16_targeted.py scripts/b02_16_targeted_104_hosts.json
       - name: Encrypt and persist custody
         shell: bash
         env:
@@ -56,5 +56,5 @@ jobs:
           sha256sum collect.tar | tee out/plain_sha256.txt
           (cd out && sha256sum collect.tar.cms > SHA256SUMS.txt && cat SHA256SUMS.txt)
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "B02-16 robots retry EU5 custody (lot 103 EU5), run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/b02-16-robots-retry-eu5-103
+          git add -A && git commit -q -m "B02-16 targeted capture custody (lot 104), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/b02-16-targeted-104

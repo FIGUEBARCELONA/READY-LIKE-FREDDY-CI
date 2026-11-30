@@ -33,9 +33,7 @@ from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 
 UA = 'RLF-CI/1.0 (READY LIKE FREDDY supplier verification; read-only; github.com/FIGUEBARCELONA)'
-HOSTS = json.loads(pathlib.Path(sys.argv[1]).read_text())
-OUT = pathlib.Path('collect')
-(OUT / 'pages').mkdir(parents=True)
+OUT = pathlib.Path('collect')  # created in main(), so the module can be imported (lot 104: scripts/b02_16_targeted.py)
 CTX = ssl.create_default_context()
 MAXB = 4 * 1024 * 1024
 MIN_GAP_S = 6.0
@@ -177,8 +175,11 @@ def ld_products(blobs):
     return out
 
 
-def collect(h, host, pacer, rec):
-    """Lot 074 collection logic, unchanged except the pacing (>= 6 s) and host = the host that answered."""
+def collect(h, host, pacer, rec, terms=None, extra_paths=None, max_products=4):
+    """Lot 074 collection logic, unchanged except the pacing (>= 6 s) and host = the host that answered. Lot 104: optional
+    multilingual terms, fallback paths per term (only fetched if no link was found and robots.txt allows them) and a product cap."""
+    terms = terms or TERMS
+    extra_paths = extra_paths or {}
     def get(url, kind):
         u = urllib.parse.urlsplit(url)
         if u.scheme != 'https' or (u.hostname or '').lower() != host:
@@ -219,12 +220,13 @@ def collect(h, host, pacer, rec):
         base = home[0]['final_url']
         links = [(urllib.parse.urljoin(base, href), t) for href, t in p.links]
         links = [(u.split('#')[0], t) for u, t in links if (urllib.parse.urlsplit(u).hostname or '').lower() == host]
-        for name, rx in TERMS.items():
-            cand = next((u for u, t in links if rx.search(u) or rx.search(t)), None)
-            if cand:
+        for name, rx in terms.items():
+            cands = [u for u, t in links if rx.search(u) or rx.search(t)][:1] or [f'https://{host}{p}' for p in extra_paths.get(name, ())]
+            for cand in cands:
                 g = get(cand, name)
                 if g and g[0]['http'] == 200:
                     rec['pages'][name] = g[0]['sha256']; rec[name + '_url'] = cand
+                    break
         sm = list(rp.site_maps() or []) or [f'https://{host}/sitemap.xml']
         prods = []
         for s in sm[:2]:
@@ -250,7 +252,7 @@ def collect(h, host, pacer, rec):
         if not prods:
             prods = [u for u, _ in links if PRODUCT_HINT.search(urllib.parse.urlsplit(u).path)]
         rec['product_candidates'] = len(prods)
-        for u in prods[:4]:
+        for u in prods[:max_products]:
             g = get(u, 'product')
             if not g or g[0]['http'] != 200:
                 continue
@@ -311,6 +313,8 @@ def work(h):
 
 
 if __name__ == '__main__':
+    HOSTS = json.loads(pathlib.Path(sys.argv[1]).read_text())
+    (OUT / 'pages').mkdir(parents=True)
     with ThreadPoolExecutor(max_workers=10) as ex:  # 10 different domains at a time; pacing is per domain
         res = list(ex.map(work, HOSTS))
     (OUT / 'collect_report.json').write_text(json.dumps({'hosts': len(HOSTS), 'results': res, 'at': now(), 'collector': 'b02_16_retry/1.1 (C-103-01)',
