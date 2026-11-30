@@ -1,10 +1,13 @@
-"""B02-16 / BP-01 (lot 107): OSM discovery (Overpass, ODbL) for the next Layer A units of the work queue.
+"""B02-16 / BP-01 (lot 107, v2): OSM discovery (Overpass, ODbL) for the next Layer A units of the work queue.
 
 Area resolution is evidence based and fail-closed: inside the country boundary (ISO3166-1), look for administrative relations whose
 official-code tags (any ref*, EHAK:code, dicofre, teryt:*) equal the LAU code (or its usual written forms), and accept a relation
 only if exactly one candidate also has a name compatible with the official LAU name. Otherwise, try the exact LAU name; if that is
 not exactly one relation either, the unit is AREA_NOT_RESOLVED with every candidate recorded. No tag or area is assumed.
 The shop query is the one used in lot 074. Overpass is queried at most once every 10 s; 2 attempts per query.
+v2 (lot 107): the exact official name is tried first (indexed, fast) and confirmed against the code tags; the code query (unindexed
+key regex) is only a fallback, limited to municipal admin levels, with a 90 s server timeout and one attempt. The report is written
+after every unit, so a job timeout never loses the units already done.
 """
 import datetime
 import hashlib
@@ -49,12 +52,12 @@ def name_ok(lau_name, tags):
     return None
 
 
-def overpass(q):
+def overpass(q, attempts=2):
     w = _last[0] + GAP_S - time.monotonic()
     if w > 0:
         time.sleep(w)
     err = None
-    for attempt in range(2):
+    for attempt in range(attempts):
         try:
             req = urllib.request.Request(API, data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': UA})
             with urllib.request.urlopen(req, timeout=240, context=CTX) as r:
@@ -64,7 +67,8 @@ def overpass(q):
         except Exception as e:  # noqa: BLE001 — recorded, never swallowed
             err = f'{type(e).__name__}: {str(e)[:160]}'
             _last[0] = time.monotonic()
-            time.sleep(30)
+            if attempt + 1 < attempts:
+                time.sleep(30)
     return None, err
 
 
@@ -82,40 +86,52 @@ def save(name, raw):
     return sha
 
 
+def _cands(raw, u, forms):
+    return [{'id': e['id'], 'tags': e.get('tags', {}), 'name_match': name_ok(u['name'], e.get('tags', {})),
+             'code_tags': {k: v for k, v in e.get('tags', {}).items() if re.match(KEYS, k) and v in forms}} for e in json.loads(raw).get('elements', [])]
+
+
+def _brief(cands):
+    return [{k: c[k] for k in ('id', 'name_match', 'code_tags')} | {'name': c['tags'].get('name'), 'admin_level': c['tags'].get('admin_level')} for c in cands]
+
+
 def resolve(u):
-    cc = u['country'] if u['country'] != 'GR' else 'GR'
+    cc = u['country']
     forms = code_forms(u['lau'])
+    rec = {'code_forms': forms, 'at': now()}
+    q1 = (f'[out:json][timeout:120];area["ISO3166-1"="{cc}"]["admin_level"="2"]->.c;'
+          f'rel(area.c)["boundary"="administrative"]["name"="{u["name"]}"];out tags;')
+    raw, err = overpass(q1)
+    rec['name_query'] = q1
+    if raw is not None:
+        rec['name_sha256'] = save(f"{u['country']}_{u['lau']}.resolve_name.json", raw)
+        named = _cands(raw, u, forms)
+        rec['name_candidates'] = _brief(named)
+        coded = [c for c in named if c['code_tags']]
+        if len(named) == 1 or len(coded) == 1:
+            best = named[0] if len(named) == 1 else coded[0]
+            rec.update(state='RESOLVED', method='EXACT_NAME+CODE' if best['code_tags'] else 'EXACT_NAME', relation=best['id'],
+                       name=best['tags'].get('name'), code_tags=best['code_tags'])
+            return rec
+    else:
+        rec['name_error'] = err
     rx = '^(' + '|'.join(re.escape(f) for f in forms) + ')$'
-    q = (f'[out:json][timeout:180];area["ISO3166-1"="{cc}"]["admin_level"="2"]->.c;'
-         f'rel(area.c)["boundary"="administrative"][~"{KEYS}"~"{rx}"];out tags;')
-    raw, err = overpass(q)
-    rec = {'code_query': q, 'code_forms': forms, 'at': now()}
-    if raw is None:
-        rec.update(state='ERROR', error=err)
+    q2 = (f'[out:json][timeout:90];area["ISO3166-1"="{cc}"]["admin_level"="2"]->.c;'
+          f'rel(area.c)["boundary"="administrative"]["admin_level"~"^([4-9]|10)$"][~"{KEYS}"~"{rx}"];out tags;')
+    raw2, err2 = overpass(q2, attempts=1)
+    rec['code_query'] = q2
+    if raw2 is None:
+        rec.update(state='AREA_NOT_RESOLVED', reason=f'exact name: {len(rec.get("name_candidates") or [])} relations; code query error {err2}')
         return rec
-    rec['code_sha256'] = save(f"{u['country']}_{u['lau']}.resolve_code.json", raw)
-    cands = [{'id': e['id'], 'tags': e.get('tags', {}), 'name_match': name_ok(u['name'], e.get('tags', {})),
-              'code_tags': {k: v for k, v in e.get('tags', {}).items() if re.match(KEYS, k) and v in forms}} for e in json.loads(raw).get('elements', [])]
-    rec['code_candidates'] = [{k: c[k] for k in ('id', 'name_match', 'code_tags')} | {'name': c['tags'].get('name'), 'admin_level': c['tags'].get('admin_level')} for c in cands]
+    rec['code_sha256'] = save(f"{u['country']}_{u['lau']}.resolve_code.json", raw2)
+    cands = _cands(raw2, u, forms)
+    rec['code_candidates'] = _brief(cands)
     ok = [c for c in cands if c['name_match']]
     if len(ok) == 1:
         rec.update(state='RESOLVED', method='CODE+NAME', relation=ok[0]['id'], name=ok[0]['tags'].get('name'), matched_name=ok[0]['name_match'],
                    code_tags=ok[0]['code_tags'])
-        return rec
-    q2 = (f'[out:json][timeout:180];area["ISO3166-1"="{cc}"]["admin_level"="2"]->.c;'
-          f'rel(area.c)["boundary"="administrative"]["name"="{u["name"]}"];out tags;')
-    raw2, err2 = overpass(q2)
-    rec['name_query'] = q2
-    if raw2 is None:
-        rec.update(state='AREA_NOT_RESOLVED', reason=f'code: {len(ok)} candidates with compatible name; name query error {err2}')
-        return rec
-    rec['name_sha256'] = save(f"{u['country']}_{u['lau']}.resolve_name.json", raw2)
-    named = json.loads(raw2).get('elements', [])
-    rec['name_candidates'] = [{'id': e['id'], 'name': e.get('tags', {}).get('name'), 'admin_level': e.get('tags', {}).get('admin_level')} for e in named]
-    if len(named) == 1:
-        rec.update(state='RESOLVED', method='EXACT_NAME', relation=named[0]['id'], name=named[0].get('tags', {}).get('name'))
     else:
-        rec.update(state='AREA_NOT_RESOLVED', reason=f'code: {len(ok)} candidates with compatible name; exact name: {len(named)} relations')
+        rec.update(state='AREA_NOT_RESOLVED', reason=f'exact name: {len(rec.get("name_candidates") or [])} relations; code: {len(ok)} candidates with compatible name')
     return rec
 
 
@@ -140,5 +156,6 @@ if __name__ == '__main__':
         else:
             row.update(state=row['resolution']['state'], elements=None)
         rep.append(row)
+        (OUT / 'osm_report.json').write_text(json.dumps(rep, ensure_ascii=False, indent=1))  # v2: després de cada unitat
         print(u['unit_key'], row['resolution'].get('state'), row['resolution'].get('method'), row['resolution'].get('name'), row.get('state'), row.get('elements'))
     (OUT / 'osm_report.json').write_text(json.dumps(rep, ensure_ascii=False, indent=1))
