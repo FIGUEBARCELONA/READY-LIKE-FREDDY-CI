@@ -12,7 +12,7 @@ v3 (lot 109): if every candidate carries the same official code and a compatible
 unit (e.g. Tallinn municipality, admin_level 7, and city, admin_level 8, both EHAK 0784): the containing one (lowest admin_level)
 is chosen, method *_NESTED. Different codes or names still give AREA_NOT_RESOLVED.
 v3 (lot 109) also: in lot 108, 7 of 25 units were lost to Overpass HTTP 502/504. A query that fails with a transient error (HTTP 5xx,
-timeout, network) is now tried 3 times (code query: 2) with a 30 s and then 90 s pause; every failed attempt is recorded. A
+timeout, network; from lot 110 also HTTP 429) is now tried 3 times (code query: 2) with a 30 s and then 90 s pause; every failed attempt is recorded. A
 deterministic HTTP answer (4xx) is not retried. The 10 s minimum gap between queries is kept.
 """
 import datetime
@@ -58,7 +58,7 @@ def name_ok(lau_name, tags):
     return None
 
 
-TRANSIENT = re.compile(r'HTTP Error 5\d\d|timed out|[Tt]imeout|URLError|Connection(Reset|Refused|Aborted)|RemoteDisconnected|IncompleteRead')
+TRANSIENT = re.compile(r'HTTP Error (5\d\d|429)|timed out|[Tt]imeout|URLError|Connection(Reset|Refused|Aborted)|RemoteDisconnected|IncompleteRead')
 TRIES = []  # v3: every failed attempt, for the report
 
 
