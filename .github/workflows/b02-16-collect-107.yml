@@ -1,24 +1,24 @@
-name: B02-16 OSM discovery 25 Layer A units (lot 107, v2)
+name: B02-16 S01-S12 collection for lot 107 discovered hosts
 on:
   push:
-    branches: [qa/b02-16-discovery-107b]
-    paths: ['.github/workflows/b02-16-discovery-107b.yml', 'scripts/b02_16_discovery.py', 'scripts/b02_16_discovery_107_units.json']
+    branches: [qa/b02-16-collect-107]
+    paths: ['.github/workflows/b02-16-collect-107.yml', 'scripts/b02_16_collect_107_hosts.json']
 permissions:
   contents: write
 concurrency:
-  group: b02-16-discovery-107b
+  group: b02-16-collect-107
   cancel-in-progress: false
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
-      - name: Overpass discovery with evidence-based area resolution (ODbL)
+      - name: Read-only S01-S12 collection (GET only, robots fail-closed, >= 6 s per domain, no cart, no payment)
         shell: bash
-        timeout-minutes: 130
+        timeout-minutes: 310
         continue-on-error: true
-        run: python3 scripts/b02_16_discovery.py scripts/b02_16_discovery_107_units.json
+        run: python3 scripts/b02_16_collect.py scripts/b02_16_collect_107_hosts.json
       - name: Encrypt and persist custody
         if: always()
         shell: bash
@@ -53,11 +53,11 @@ jobs:
           +iHuNh4WswN9VEc9Lg==
           -----END CERTIFICATE-----
           CERT
-          tar -C osm -cf osm.tar .
+          tar -C collect -cf collect.tar .
           mkdir out
-          openssl cms -encrypt -binary -aes-256-gcm -in osm.tar -outform DER -out out/osm.tar.cms "$RUNNER_TEMP/recipient.crt"
-          sha256sum osm.tar | tee out/plain_sha256.txt
-          (cd out && sha256sum osm.tar.cms > SHA256SUMS.txt)
+          openssl cms -encrypt -binary -aes-256-gcm -in collect.tar -outform DER -out out/collect.tar.cms "$RUNNER_TEMP/recipient.crt"
+          sha256sum collect.tar | tee out/plain_sha256.txt
+          (cd out && sha256sum collect.tar.cms > SHA256SUMS.txt)
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "B02-16 OSM discovery custody (lot 107 v2), run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/b02-16-discovery-107b
+          git add -A && git commit -q -m "B02-16 S01-S12 collection custody (lot 107), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/b02-16-collect-107

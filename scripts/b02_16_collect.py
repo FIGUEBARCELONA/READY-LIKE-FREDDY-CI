@@ -66,10 +66,18 @@ def work(h):
 if __name__ == '__main__':
     hosts = json.loads(pathlib.Path(sys.argv[1]).read_text())
     (base.OUT / 'pages').mkdir(parents=True)
+    from concurrent.futures import as_completed
+    res = []
+
+    def dump(final):
+        (base.OUT / 'collect_report.json').write_text(json.dumps({'hosts': len(hosts), 'results': res, 'at': base.now(), 'complete': final,
+                                                                  'collector': 'b02_16_collect/1.0 (lot 107)', 'min_gap_s': base.MIN_GAP_S,
+                                                                  'attempt_offsets_s': base.ATTEMPT_OFFSETS_S}, ensure_ascii=False, indent=1))
     with ThreadPoolExecutor(max_workers=12) as ex:
-        res = list(ex.map(work, hosts))
-    (base.OUT / 'collect_report.json').write_text(json.dumps({'hosts': len(hosts), 'results': res, 'at': base.now(), 'collector': 'b02_16_collect/1.0 (lot 107)',
-                                                              'min_gap_s': base.MIN_GAP_S, 'attempt_offsets_s': base.ATTEMPT_OFFSETS_S}, ensure_ascii=False, indent=1))
+        for f in as_completed([ex.submit(work, h) for h in hosts]):
+            res.append(f.result())
+            dump(False)  # cada host acabat queda escrit: un límit de temps no perd res del que s'ha fet
+    dump(True)
     from collections import Counter
     print(json.dumps({'hosts': len(res), 'robots': Counter(r.get('robots') for r in res), 'with_product': sum(1 for r in res if r.get('products')),
                       'parked': sum(1 for r in res if r.get('parked'))}, default=str))
