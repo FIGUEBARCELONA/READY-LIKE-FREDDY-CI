@@ -8,6 +8,9 @@ The shop query is the one used in lot 074. Overpass is queried at most once ever
 v2 (lot 107): the exact official name is tried first (indexed, fast) and confirmed against the code tags; the code query (unindexed
 key regex) is only a fallback, limited to municipal admin levels, with a 90 s server timeout and one attempt. The report is written
 after every unit, so a job timeout never loses the units already done.
+v3 (lot 109): if every candidate carries the same official code and a compatible name, they are nested representations of the same
+unit (e.g. Tallinn municipality, admin_level 7, and city, admin_level 8, both EHAK 0784): the containing one (lowest admin_level)
+is chosen, method *_NESTED. Different codes or names still give AREA_NOT_RESOLVED.
 """
 import datetime
 import hashlib
@@ -95,6 +98,18 @@ def _brief(cands):
     return [{k: c[k] for k in ('id', 'name_match', 'code_tags')} | {'name': c['tags'].get('name'), 'admin_level': c['tags'].get('admin_level')} for c in cands]
 
 
+def _nested(cands):
+    """v3: si tots els candidats tenen el mateix codi oficial i nom compatible, el que els conté (admin_level més baix)."""
+    if len(cands) < 2 or not all(c['code_tags'] and c['name_match'] for c in cands):
+        return None
+    if len({tuple(sorted(set(c['code_tags'].values()))) for c in cands}) != 1:
+        return None
+    levels = [int(c['tags'].get('admin_level') or 99) for c in cands]
+    if levels.count(min(levels)) != 1:
+        return None
+    return cands[levels.index(min(levels))]
+
+
 def resolve(u):
     cc = u['country']
     forms = code_forms(u['lau'])
@@ -108,6 +123,10 @@ def resolve(u):
         named = _cands(raw, u, forms)
         rec['name_candidates'] = _brief(named)
         coded = [c for c in named if c['code_tags']]
+        nested = _nested(coded) if len(coded) > 1 else None
+        if nested:
+            rec.update(state='RESOLVED', method='EXACT_NAME+CODE_NESTED', relation=nested['id'], name=nested['tags'].get('name'), code_tags=nested['code_tags'])
+            return rec
         if len(named) == 1 or len(coded) == 1:
             best = named[0] if len(named) == 1 else coded[0]
             rec.update(state='RESOLVED', method='EXACT_NAME+CODE' if best['code_tags'] else 'EXACT_NAME', relation=best['id'],
@@ -127,6 +146,10 @@ def resolve(u):
     cands = _cands(raw2, u, forms)
     rec['code_candidates'] = _brief(cands)
     ok = [c for c in cands if c['name_match']]
+    nested = _nested(ok) if len(ok) > 1 else None
+    if nested:
+        rec.update(state='RESOLVED', method='CODE+NAME_NESTED', relation=nested['id'], name=nested['tags'].get('name'), code_tags=nested['code_tags'])
+        return rec
     if len(ok) == 1:
         rec.update(state='RESOLVED', method='CODE+NAME', relation=ok[0]['id'], name=ok[0]['tags'].get('name'), matched_name=ok[0]['name_match'],
                    code_tags=ok[0]['code_tags'])
