@@ -1,4 +1,4 @@
-"""B02-16 / BP-01 (lot 107, v2): OSM discovery (Overpass, ODbL) for the next Layer A units of the work queue.
+"""B02-16 / BP-01 (lot 107 v2; lot 109 v3): OSM discovery (Overpass, ODbL) for the next Layer A units of the work queue.
 
 Area resolution is evidence based and fail-closed: inside the country boundary (ISO3166-1), look for administrative relations whose
 official-code tags (any ref*, EHAK:code, dicofre, teryt:*) equal the LAU code (or its usual written forms), and accept a relation
@@ -11,6 +11,9 @@ after every unit, so a job timeout never loses the units already done.
 v3 (lot 109): if every candidate carries the same official code and a compatible name, they are nested representations of the same
 unit (e.g. Tallinn municipality, admin_level 7, and city, admin_level 8, both EHAK 0784): the containing one (lowest admin_level)
 is chosen, method *_NESTED. Different codes or names still give AREA_NOT_RESOLVED.
+v3 (lot 109) also: in lot 108, 7 of 25 units were lost to Overpass HTTP 502/504. A query that fails with a transient error (HTTP 5xx,
+timeout, network) is now tried 3 times (code query: 2) with a 30 s and then 90 s pause; every failed attempt is recorded. A
+deterministic HTTP answer (4xx) is not retried. The 10 s minimum gap between queries is kept.
 """
 import datetime
 import hashlib
@@ -55,12 +58,16 @@ def name_ok(lau_name, tags):
     return None
 
 
-def overpass(q, attempts=2):
-    w = _last[0] + GAP_S - time.monotonic()
-    if w > 0:
-        time.sleep(w)
+TRANSIENT = re.compile(r'HTTP Error 5\d\d|timed out|[Tt]imeout|URLError|Connection(Reset|Refused|Aborted)|RemoteDisconnected|IncompleteRead')
+TRIES = []  # v3: every failed attempt, for the report
+
+
+def overpass(q, attempts=3):
     err = None
     for attempt in range(attempts):
+        w = _last[0] + GAP_S - time.monotonic()
+        if w > 0:
+            time.sleep(w)
         try:
             req = urllib.request.Request(API, data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': UA})
             with urllib.request.urlopen(req, timeout=240, context=CTX) as r:
@@ -70,8 +77,11 @@ def overpass(q, attempts=2):
         except Exception as e:  # noqa: BLE001 — recorded, never swallowed
             err = f'{type(e).__name__}: {str(e)[:160]}'
             _last[0] = time.monotonic()
+            TRIES.append({'at': now(), 'attempt': attempt + 1, 'error': err, 'query_sha256': hashlib.sha256(q.encode()).hexdigest()})
+            if not TRANSIENT.search(err):
+                break
             if attempt + 1 < attempts:
-                time.sleep(30)
+                time.sleep(30 if attempt == 0 else 90)
     return None, err
 
 
@@ -137,7 +147,7 @@ def resolve(u):
     rx = '^(' + '|'.join(re.escape(f) for f in forms) + ')$'
     q2 = (f'[out:json][timeout:90];area["ISO3166-1"="{cc}"]["admin_level"="2"]->.c;'
           f'rel(area.c)["boundary"="administrative"]["admin_level"~"^([4-9]|10)$"][~"{KEYS}"~"{rx}"];out tags;')
-    raw2, err2 = overpass(q2, attempts=1)
+    raw2, err2 = overpass(q2, attempts=2)
     rec['code_query'] = q2
     if raw2 is None:
         rec.update(state='AREA_NOT_RESOLVED', reason=f'exact name: {len(rec.get("name_candidates") or [])} relations; code query error {err2}')
@@ -172,12 +182,14 @@ if __name__ == '__main__':
     OUT.mkdir()
     rep = []
     for u in units:
+        TRIES.clear()
         row = dict(u, resolution=resolve(u))
         if row['resolution'].get('state') == 'RESOLVED':
             s = shops(u, row['resolution']['relation'])
             row.update(query=s['query'], at=s['at'], state=s['state'], elements=s.get('elements'), sha256=s.get('sha256'), error=s.get('error'))
         else:
             row.update(state=row['resolution']['state'], elements=None)
+        row['failed_attempts'] = list(TRIES)
         rep.append(row)
         (OUT / 'osm_report.json').write_text(json.dumps(rep, ensure_ascii=False, indent=1))  # v2: després de cada unitat
         print(u['unit_key'], row['resolution'].get('state'), row['resolution'].get('method'), row['resolution'].get('name'), row.get('state'), row.get('elements'))
