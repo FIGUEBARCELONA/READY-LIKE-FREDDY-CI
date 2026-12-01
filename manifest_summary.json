@@ -1,0 +1,326 @@
+{
+ "task": "N-16",
+ "source": "https://data.commoncrawl.org/projects/host-index-testing/v2.paths.gz",
+ "started_at": "2026-12-01T14:36:43+00:00",
+ "eu_tlds": [
+  "at",
+  "be",
+  "bg",
+  "cy",
+  "cz",
+  "de",
+  "dk",
+  "ee",
+  "es",
+  "fi",
+  "fr",
+  "gr",
+  "hr",
+  "hu",
+  "ie",
+  "it",
+  "lt",
+  "lu",
+  "lv",
+  "mt",
+  "nl",
+  "pl",
+  "pt",
+  "ro",
+  "se",
+  "si",
+  "sk",
+  "eu"
+ ],
+ "columns": [
+  "surt_host_name",
+  "url_host_tld",
+  "fetch_200",
+  "fetch_200_lote_pct",
+  "hcrank10"
+ ],
+ "terms_of_use": {
+  "url": "https://commoncrawl.org/terms-of-use",
+  "status": 200,
+  "bytes": 47805,
+  "sha256": "f3a78ff0010829ccbf29069c84c4fcba3e84e29fba07d81169bebfe485a9a4be",
+  "at": "2026-12-01T14:36:44+00:00"
+ },
+ "paths_listing": {
+  "url": "https://data.commoncrawl.org/projects/host-index-testing/v2.paths.gz",
+  "status": 200,
+  "bytes": 2491,
+  "sha256": "f2d0e8b06373d7bb81e0891e8e4e3996a9a4915ab177b3e864e3313945bef1ce",
+  "at": "2026-12-01T14:36:44+00:00"
+ },
+ "paths_total": 780,
+ "crawls_listed": [
+  "CC-MAIN-2021-49",
+  "CC-MAIN-2022-05",
+  "CC-MAIN-2022-21",
+  "CC-MAIN-2022-27",
+  "CC-MAIN-2022-33",
+  "CC-MAIN-2022-40",
+  "CC-MAIN-2022-49",
+  "CC-MAIN-2023-06",
+  "CC-MAIN-2023-14",
+  "CC-MAIN-2023-23",
+  "CC-MAIN-2023-40",
+  "CC-MAIN-2023-50",
+  "CC-MAIN-2024-10",
+  "CC-MAIN-2024-18",
+  "CC-MAIN-2024-22",
+  "CC-MAIN-2024-26",
+  "CC-MAIN-2024-30",
+  "CC-MAIN-2024-33",
+  "CC-MAIN-2024-38",
+  "CC-MAIN-2024-42",
+  "CC-MAIN-2024-46",
+  "CC-MAIN-2024-51",
+  "CC-MAIN-2025-05",
+  "CC-MAIN-2025-08",
+  "CC-MAIN-2025-13",
+  "CC-MAIN-2025-18"
+ ],
+ "selection": "ALL_FILES_OF_CRAWL_FILTERED_BY_TLD",
+ "crawl": "CC-MAIN-2025-18",
+ "files_selected": 30,
+ "rows_by_tld_all": {
+  "com": 164521990,
+  "cn": 23315909,
+  "net": 14697370,
+  "org": 9971147,
+  "ru": 8638596,
+  "de": 6671982,
+  "uk": 4641201,
+  "fr": 3684505,
+  "br": 3359213,
+  "pl": 3312391,
+  "nl": 2993540,
+  "jp": 2569531,
+  "info": 2456025,
+  "io": 2375837,
+  "cz": 2234457,
+  "xyz": 2103404,
+  "co": 2086145,
+  "top": 2080477,
+  "eu": 2030071,
+  "it": 2007096,
+  "es": 1657137,
+  "biz": 1612417,
+  "site": 1526289,
+  "online": 1470498,
+  "au": 1403986,
+  "me": 1329538,
+  "kr": 1302125,
+  "shop": 1255185,
+  "ca": 1218654,
+  "dk": 1182227,
+  "se": 1175975,
+  "ch": 1053484,
+  "in": 939698,
+  "be": 814684,
+  "id": 712889,
+  "hu": 695246,
+  "at": 685902,
+  "cc": 648737,
+  "us": 642813,
+  "store": 629105,
+  "app": 572061,
+  "edu": 553039,
+  "ro": 497758,
+  "ua": 485018,
+  "ir": 475703,
+  "tw": 472104,
+  "fi": 385933,
+  "dev": 381213,
+  "gr": 379119,
+  "no": 366998,
+  "vn": 365829,
+  "ar": 353144,
+  "cfd": 347549,
+  "za": 346899,
+  "icu": 337281,
+  "tr": 328835,
+  "pt": 325604,
+  "sk": 325097,
+  "nz": 308705,
+  "club": 307336
+ },
+ "rows_total": 309118989,
+ "rows_eu": {
+  "at": 685902,
+  "be": 814684,
+  "bg": 105652,
+  "cy": 13133,
+  "cz": 2234457,
+  "de": 6671982,
+  "dk": 1182227,
+  "ee": 103911,
+  "es": 1657137,
+  "fi": 385933,
+  "fr": 3684505,
+  "gr": 379119,
+  "hr": 107220,
+  "hu": 695246,
+  "ie": 169418,
+  "it": 2007096,
+  "lt": 149641,
+  "lu": 48105,
+  "lv": 85634,
+  "mt": 8362,
+  "nl": 2993540,
+  "pl": 3312391,
+  "pt": 325604,
+  "ro": 497758,
+  "se": 1175975,
+  "si": 131906,
+  "sk": 325097,
+  "eu": 2030071
+ },
+ "rows_eu_fetch_200_gt_0": {
+  "at": 258475,
+  "be": 288169,
+  "bg": 31258,
+  "cy": 4616,
+  "cz": 383267,
+  "de": 2507782,
+  "dk": 224744,
+  "ee": 43673,
+  "es": 293263,
+  "fi": 138166,
+  "fr": 802511,
+  "gr": 139620,
+  "hr": 48037,
+  "hu": 167003,
+  "ie": 60843,
+  "it": 675490,
+  "lt": 61366,
+  "lu": 16108,
+  "lv": 29755,
+  "mt": 2841,
+  "nl": 858428,
+  "pl": 605864,
+  "pt": 92151,
+  "ro": 172006,
+  "se": 271980,
+  "si": 50051,
+  "sk": 120030,
+  "eu": 311661
+ },
+ "outputs": {
+  "hosts_at.tsv.gz": {
+   "bytes": 9946839,
+   "sha256": "1ba057d8348dbf43ea09a5de066404fe6855983d7c5ef32858bf8649ecf0ef8c"
+  },
+  "hosts_be.tsv.gz": {
+   "bytes": 11909079,
+   "sha256": "baa020d630d830f48fd40645724e10db1be8b09de02066995a13531f1b2312f1"
+  },
+  "hosts_bg.tsv.gz": {
+   "bytes": 1420197,
+   "sha256": "b08de403960139b2889da44c6f44140088063e9c14487a932a4910ebd86cbbda"
+  },
+  "hosts_cy.tsv.gz": {
+   "bytes": 179708,
+   "sha256": "535b24e2d41922f450b18ad31905567e62d6a7f9dd33c770fa675b10f9e55475"
+  },
+  "hosts_cz.tsv.gz": {
+   "bytes": 24413170,
+   "sha256": "ad33e9f52d004ae7068e4e2258ec4bc8895b81e644a47023348904e80ad38870"
+  },
+  "hosts_de.tsv.gz": {
+   "bytes": 97445437,
+   "sha256": "376f787f88547ae0db9ca11583678a6f8e43dd281d69947fe24d9552d0ec326c"
+  },
+  "hosts_dk.tsv.gz": {
+   "bytes": 13542565,
+   "sha256": "97c9a4e4c5551e3d3d89fc50a8e7d423b69b5e8484687b936c23c72a28762b78"
+  },
+  "hosts_ee.tsv.gz": {
+   "bytes": 1365031,
+   "sha256": "83d3b92b1869466045b866936c83d9bfe7d42fe7c961abb7515b034c52b48f54"
+  },
+  "hosts_es.tsv.gz": {
+   "bytes": 20900178,
+   "sha256": "81c79d434d254cda108481ca704821388ca02692cfae52d1774786628b8722cf"
+  },
+  "hosts_fi.tsv.gz": {
+   "bytes": 5517448,
+   "sha256": "06f0331f96046d0fbc81bbe7b658baa60ea8848aa2a2db3ed5fe22e340e431fd"
+  },
+  "hosts_fr.tsv.gz": {
+   "bytes": 48612405,
+   "sha256": "91809018915093d78085ccab21efcd5b7ae21970f815eaafe98ebec4dcd6d7c2"
+  },
+  "hosts_gr.tsv.gz": {
+   "bytes": 5338769,
+   "sha256": "d13a5ae17e3ff76089caf7f359b1323630a799c3a40186288c38d5c57dbb69b6"
+  },
+  "hosts_hr.tsv.gz": {
+   "bytes": 1561456,
+   "sha256": "a6a6deb5d22921e9807451bdd7b379b6eadd456cfa3156aec536385cd6144686"
+  },
+  "hosts_hu.tsv.gz": {
+   "bytes": 10179719,
+   "sha256": "e5ff5197e19496e9d0f0e6243a8ede99458584b5b70f172937406d421a4da013"
+  },
+  "hosts_ie.tsv.gz": {
+   "bytes": 2353120,
+   "sha256": "533eb215a770bb85dbe3db5d72300676bf2d46f8611e1d1c7bb4d71931a85ed3"
+  },
+  "hosts_it.tsv.gz": {
+   "bytes": 29138564,
+   "sha256": "f498349d5074e9d715a47bca65739b26d0f99c52a2d5ffac409f513acf0bbca7"
+  },
+  "hosts_lt.tsv.gz": {
+   "bytes": 2001693,
+   "sha256": "aa320e93ca6bb5e541f6a0e5c81315e4c145cd34b216e54cabd96d4ea107f1e1"
+  },
+  "hosts_lu.tsv.gz": {
+   "bytes": 628501,
+   "sha256": "c8b0e87b1766318ade7d5ce6d695332f4b016b65da093cd34e6af9154599c5c3"
+  },
+  "hosts_lv.tsv.gz": {
+   "bytes": 1140443,
+   "sha256": "944262cbf399d3ad571c497d8f3fc4ab584098c4c4992d4e5c3ffc27749716f8"
+  },
+  "hosts_mt.tsv.gz": {
+   "bytes": 114349,
+   "sha256": "7613f4110d4275ab75eac1c4a210ac65adce18158669341ee82d60628b316e36"
+  },
+  "hosts_nl.tsv.gz": {
+   "bytes": 41721894,
+   "sha256": "354a463ebe63eec954c9f2934f6edfd8153996c7f8984da6f40c999c5b382194"
+  },
+  "hosts_pl.tsv.gz": {
+   "bytes": 40429125,
+   "sha256": "106dbe2e32268ee55e0ba161021415fa9348f0e3abd91768b982f5ed3f752873"
+  },
+  "hosts_pt.tsv.gz": {
+   "bytes": 4661281,
+   "sha256": "9fafd698ce714b38c7857abdcf5cf9e3b2ed5f734b1dc534da92b15936d3a214"
+  },
+  "hosts_ro.tsv.gz": {
+   "bytes": 6880959,
+   "sha256": "eeeb58b79cd53da044061a9965c9003f75c905b30d326a2b1d9822b9d2a9870b"
+  },
+  "hosts_se.tsv.gz": {
+   "bytes": 14783204,
+   "sha256": "5d67e6f461652e5e7ac3f24d4d7e9a939cf66ac425f7e925b09a8079cb87e08b"
+  },
+  "hosts_si.tsv.gz": {
+   "bytes": 1799163,
+   "sha256": "8553c9024997c885abbdd5e4e77318c9970039be1c368db7d69f61687c487ff8"
+  },
+  "hosts_sk.tsv.gz": {
+   "bytes": 4455752,
+   "sha256": "fc8e4f09099cc6814b28d71c15ab598947ad4bdd720275f6e512c37b87571bb2"
+  },
+  "hosts_eu.tsv.gz": {
+   "bytes": 22908774,
+   "sha256": "f922cd05d909d50c308ccf8f745f2414b08e83b1cebccd08d01827ab6f248a30"
+  }
+ },
+ "finished_at": "2026-12-01T14:49:36+00:00"
+}
