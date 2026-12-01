@@ -1,0 +1,1485 @@
+{
+ "contract": "RLF-SECONDHAND-TERMS/1.0",
+ "version": "1.0.0",
+ "task": "N-17",
+ "decision": "D-111-06",
+ "created_at": "2026-12-01",
+ "changelog": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-01",
+   "change": "Primera versió: llengües oficials nacionals dels 27 països, anglès i cooficials regionals d’Espanya (ca, eu, gl)."
+  }
+ ],
+ "source_notes": {
+  "PLA_N17": "terme citat literalment a la tasca N-17 del pla vigent",
+  "DECISIO_D111_06": "terme citat literalment a la decisió D-111-06 (font F1)",
+  "EUR_LEX_32006L0112": "Directiva 2006/112/CE, títol XII, capítol 4, versió alemanya: «Sonderregelungen für Gebrauchtgegenstände, Kunstgegenstände, Sammlungsstücke und Antiquitäten» (EUR-Lex, consultat el 2026-12-01)",
+  "CONEIXEMENT_AGENT": "coneixement lingüístic de l’agent; NO verificat a cap font en aquesta versió (la lectura de fonts es va aturar per límit de l’eina WebFetch); el rendiment real es mesura al pilot N-25"
+ },
+ "precision_notes": {
+  "ALTA": "terme específic de comerç de segona mà",
+  "MITJANA": "terme freqüent però també d’altres sectors (p. ex. vehicles)",
+  "BAIXA": "terme general amb molt soroll; només amb un altre senyal"
+ },
+ "country_languages": {
+  "AT": {
+   "official": [
+    "de"
+   ],
+   "regional": []
+  },
+  "BE": {
+   "official": [
+    "nl",
+    "fr",
+    "de"
+   ],
+   "regional": []
+  },
+  "BG": {
+   "official": [
+    "bg"
+   ],
+   "regional": []
+  },
+  "CY": {
+   "official": [
+    "el",
+    "tr"
+   ],
+   "regional": []
+  },
+  "CZ": {
+   "official": [
+    "cs"
+   ],
+   "regional": []
+  },
+  "DE": {
+   "official": [
+    "de"
+   ],
+   "regional": []
+  },
+  "DK": {
+   "official": [
+    "da"
+   ],
+   "regional": []
+  },
+  "EE": {
+   "official": [
+    "et"
+   ],
+   "regional": []
+  },
+  "ES": {
+   "official": [
+    "es"
+   ],
+   "regional": [
+    "ca",
+    "eu",
+    "gl"
+   ]
+  },
+  "FI": {
+   "official": [
+    "fi",
+    "sv"
+   ],
+   "regional": []
+  },
+  "FR": {
+   "official": [
+    "fr"
+   ],
+   "regional": []
+  },
+  "GR": {
+   "official": [
+    "el"
+   ],
+   "regional": []
+  },
+  "HR": {
+   "official": [
+    "hr"
+   ],
+   "regional": []
+  },
+  "HU": {
+   "official": [
+    "hu"
+   ],
+   "regional": []
+  },
+  "IE": {
+   "official": [
+    "ga",
+    "en"
+   ],
+   "regional": []
+  },
+  "IT": {
+   "official": [
+    "it"
+   ],
+   "regional": []
+  },
+  "LT": {
+   "official": [
+    "lt"
+   ],
+   "regional": []
+  },
+  "LU": {
+   "official": [
+    "lb",
+    "fr",
+    "de"
+   ],
+   "regional": []
+  },
+  "LV": {
+   "official": [
+    "lv"
+   ],
+   "regional": []
+  },
+  "MT": {
+   "official": [
+    "mt",
+    "en"
+   ],
+   "regional": []
+  },
+  "NL": {
+   "official": [
+    "nl"
+   ],
+   "regional": []
+  },
+  "PL": {
+   "official": [
+    "pl"
+   ],
+   "regional": []
+  },
+  "PT": {
+   "official": [
+    "pt"
+   ],
+   "regional": []
+  },
+  "RO": {
+   "official": [
+    "ro"
+   ],
+   "regional": []
+  },
+  "SE": {
+   "official": [
+    "sv"
+   ],
+   "regional": []
+  },
+  "SI": {
+   "official": [
+    "sl"
+   ],
+   "regional": []
+  },
+  "SK": {
+   "official": [
+    "sk"
+   ],
+   "regional": []
+  }
+ },
+ "languages": {
+  "en": {
+   "name": "English",
+   "terms": [
+    {
+     "term": "vintage",
+     "host_form": "vintage",
+     "precision": "ALTA",
+     "source": "PLA_N17",
+     "verified": true,
+     "translit": null
+    },
+    {
+     "term": "secondhand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "PLA_N17",
+     "verified": true,
+     "translit": null
+    },
+    {
+     "term": "second-hand",
+     "host_form": "second-hand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "preloved",
+     "host_form": "preloved",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "pre-loved",
+     "host_form": "pre-loved",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "preowned",
+     "host_form": "preowned",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "thrift",
+     "host_form": "thrift",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "charity shop",
+     "host_form": "charityshop",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "consignment",
+     "host_form": "consignment",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "resale",
+     "host_form": "resale",
+     "precision": "BAIXA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "used",
+     "host_form": "used",
+     "precision": "BAIXA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "de": {
+   "name": "Deutsch",
+   "terms": [
+    {
+     "term": "gebraucht",
+     "host_form": "gebraucht",
+     "precision": "ALTA",
+     "source": "PLA_N17",
+     "verified": true,
+     "translit": null
+    },
+    {
+     "term": "Gebrauchtgegenstände",
+     "host_form": "gebrauchtgegenstande",
+     "precision": "MITJANA",
+     "source": "EUR_LEX_32006L0112",
+     "verified": true,
+     "translit": null
+    },
+    {
+     "term": "Gebrauchtwaren",
+     "host_form": "gebrauchtwaren",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "Second-Hand",
+     "host_form": "second-hand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "Secondhand-Laden",
+     "host_form": "secondhand-laden",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "Trödel",
+     "host_form": "trodel",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "Trödelladen",
+     "host_form": "trodelladen",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "Flohmarkt",
+     "host_form": "flohmarkt",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "Vintage-Laden",
+     "host_form": "vintage-laden",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "nl": {
+   "name": "Nederlands",
+   "terms": [
+    {
+     "term": "tweedehands",
+     "host_form": "tweedehands",
+     "precision": "ALTA",
+     "source": "PLA_N17",
+     "verified": true,
+     "translit": null
+    },
+    {
+     "term": "kringloop",
+     "host_form": "kringloop",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "kringloopwinkel",
+     "host_form": "kringloopwinkel",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "tweedehandswinkel",
+     "host_form": "tweedehandswinkel",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "rommelmarkt",
+     "host_form": "rommelmarkt",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "gebruikt",
+     "host_form": "gebruikt",
+     "precision": "BAIXA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "fr": {
+   "name": "Français",
+   "terms": [
+    {
+     "term": "friperie",
+     "host_form": "friperie",
+     "precision": "ALTA",
+     "source": "PLA_N17",
+     "verified": true,
+     "translit": null
+    },
+    {
+     "term": "occasion",
+     "host_form": "occasion",
+     "precision": "MITJANA",
+     "source": "DECISIO_D111_06",
+     "verified": true,
+     "translit": null
+    },
+    {
+     "term": "d'occasion",
+     "host_form": "doccasion",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "seconde main",
+     "host_form": "secondemain",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "dépôt-vente",
+     "host_form": "depot-vente",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "dépôt vente",
+     "host_form": "depotvente",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "brocante",
+     "host_form": "brocante",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "vide-grenier",
+     "host_form": "vide-grenier",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "ressourcerie",
+     "host_form": "ressourcerie",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "recyclerie",
+     "host_form": "recyclerie",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "it": {
+   "name": "Italiano",
+   "terms": [
+    {
+     "term": "usato",
+     "host_form": "usato",
+     "precision": "ALTA",
+     "source": "PLA_N17",
+     "verified": true,
+     "translit": null
+    },
+    {
+     "term": "usati",
+     "host_form": "usati",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "seconda mano",
+     "host_form": "secondamano",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "mercatino usato",
+     "host_form": "mercatinousato",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "mercatino dell'usato",
+     "host_form": "mercatinodellusato",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "conto vendita",
+     "host_form": "contovendita",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "rigattiere",
+     "host_form": "rigattiere",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "es": {
+   "name": "Español",
+   "terms": [
+    {
+     "term": "segunda mano",
+     "host_form": "segundamano",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "ropa usada",
+     "host_form": "ropausada",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "usado",
+     "host_form": "usado",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "ropa vintage",
+     "host_form": "ropavintage",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "rastro",
+     "host_form": "rastro",
+     "precision": "BAIXA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "tienda solidaria",
+     "host_form": "tiendasolidaria",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "pt": {
+   "name": "Português",
+   "terms": [
+    {
+     "term": "segunda mão",
+     "host_form": "segundamao",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "usados",
+     "host_form": "usados",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "roupa usada",
+     "host_form": "roupausada",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "feira da ladra",
+     "host_form": "feiradaladra",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "brechó",
+     "host_form": "brecho",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "ca": {
+   "name": "Català",
+   "terms": [
+    {
+     "term": "segona mà",
+     "host_form": "segonama",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "roba de segona mà",
+     "host_form": "robadesegonama",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "usat",
+     "host_form": "usat",
+     "precision": "BAIXA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "eu": {
+   "name": "Euskara",
+   "terms": [
+    {
+     "term": "bigarren esku",
+     "host_form": "bigarrenesku",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "bigarren eskuko",
+     "host_form": "bigarreneskuko",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "gl": {
+   "name": "Galego",
+   "terms": [
+    {
+     "term": "segunda man",
+     "host_form": "segundaman",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "roupa usada",
+     "host_form": "roupausada",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "da": {
+   "name": "Dansk",
+   "terms": [
+    {
+     "term": "genbrug",
+     "host_form": "genbrug",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "genbrugsbutik",
+     "host_form": "genbrugsbutik",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "brugt",
+     "host_form": "brugt",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "loppemarked",
+     "host_form": "loppemarked",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "genbrugstøj",
+     "host_form": "genbrugstoj",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "sv": {
+   "name": "Svenska",
+   "terms": [
+    {
+     "term": "begagnat",
+     "host_form": "begagnat",
+     "precision": "ALTA",
+     "source": "PLA_N17",
+     "verified": true,
+     "translit": null
+    },
+    {
+     "term": "begagnad",
+     "host_form": "begagnad",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "loppis",
+     "host_form": "loppis",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "återbruk",
+     "host_form": "aterbruk",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "secondhandbutik",
+     "host_form": "secondhandbutik",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "fi": {
+   "name": "Suomi",
+   "terms": [
+    {
+     "term": "kirpputori",
+     "host_form": "kirpputori",
+     "precision": "ALTA",
+     "source": "PLA_N17",
+     "verified": true,
+     "translit": null
+    },
+    {
+     "term": "kirppis",
+     "host_form": "kirppis",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "käytetty",
+     "host_form": "kaytetty",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "kierrätys",
+     "host_form": "kierratys",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "kierrätyskeskus",
+     "host_form": "kierratyskeskus",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "et": {
+   "name": "Eesti",
+   "terms": [
+    {
+     "term": "kasutatud",
+     "host_form": "kasutatud",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "taaskasutus",
+     "host_form": "taaskasutus",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "kaltsukas",
+     "host_form": "kaltsukas",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "lv": {
+   "name": "Latviešu",
+   "terms": [
+    {
+     "term": "lietots",
+     "host_form": "lietots",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "lietoti",
+     "host_form": "lietoti",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "lietotas drēbes",
+     "host_form": "lietotasdrebes",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "humpalas",
+     "host_form": "humpalas",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "lt": {
+   "name": "Lietuvių",
+   "terms": [
+    {
+     "term": "dėvėti",
+     "host_form": "deveti",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "dėvėtų drabužių",
+     "host_form": "devetudrabuziu",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "naudoti",
+     "host_form": "naudoti",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "naudotas",
+     "host_form": "naudotas",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "pl": {
+   "name": "Polski",
+   "terms": [
+    {
+     "term": "używane",
+     "host_form": "uzywane",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "używana odzież",
+     "host_form": "uzywanaodziez",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "lumpeks",
+     "host_form": "lumpeks",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "ciucholand",
+     "host_form": "ciucholand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "komis",
+     "host_form": "komis",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "cs": {
+   "name": "Čeština",
+   "terms": [
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "použité",
+     "host_form": "pouzite",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "bazar",
+     "host_form": "bazar",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "použité oblečení",
+     "host_form": "pouziteobleceni",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "sk": {
+   "name": "Slovenčina",
+   "terms": [
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "použité",
+     "host_form": "pouzite",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "bazár",
+     "host_form": "bazar",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "použité oblečenie",
+     "host_form": "pouziteoblecenie",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "sl": {
+   "name": "Slovenščina",
+   "terms": [
+    {
+     "term": "rabljeno",
+     "host_form": "rabljeno",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "rabljena oblačila",
+     "host_form": "rabljenaoblacila",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "bolšji sejem",
+     "host_form": "bolsjisejem",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "hr": {
+   "name": "Hrvatski",
+   "terms": [
+    {
+     "term": "rabljeno",
+     "host_form": "rabljeno",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "polovno",
+     "host_form": "polovno",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "rabljena odjeća",
+     "host_form": "rabljenaodjeca",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "buvljak",
+     "host_form": "buvljak",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "hu": {
+   "name": "Magyar",
+   "terms": [
+    {
+     "term": "használt",
+     "host_form": "hasznalt",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "használt ruha",
+     "host_form": "hasznaltruha",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "turkáló",
+     "host_form": "turkalo",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "bolhapiac",
+     "host_form": "bolhapiac",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "ro": {
+   "name": "Română",
+   "terms": [
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "mâna a doua",
+     "host_form": "manaadoua",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "haine second hand",
+     "host_form": "hainesecondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "consignație",
+     "host_form": "consignatie",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "folosit",
+     "host_form": "folosit",
+     "precision": "BAIXA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "ga": {
+   "name": "Gaeilge",
+   "terms": [
+    {
+     "term": "athláimhe",
+     "host_form": "athlaimhe",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "éadaí athláimhe",
+     "host_form": "eadaiathlaimhe",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "mt": {
+   "name": "Malti",
+   "terms": [
+    {
+     "term": "użat",
+     "host_form": "uzat",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "lb": {
+   "name": "Lëtzebuergesch",
+   "terms": [
+    {
+     "term": "Second-Hand",
+     "host_form": "second-hand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "gebraucht",
+     "host_form": "gebraucht",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "tr": {
+   "name": "Türkçe",
+   "terms": [
+    {
+     "term": "ikinci el",
+     "host_form": "ikinciel",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    },
+    {
+     "term": "kullanılmış",
+     "host_form": "kullanilmis",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": null
+    }
+   ]
+  },
+  "bg": {
+   "name": "Български",
+   "terms": [
+    {
+     "term": "втора употреба",
+     "host_form": "vtoraupotreba",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": "ALFABET_NO_LLATI: transliteració llatina usual en noms de domini"
+    },
+    {
+     "term": "втора ръка",
+     "host_form": "vtoraraka",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": "ALFABET_NO_LLATI: transliteració llatina usual en noms de domini"
+    },
+    {
+     "term": "секънд хенд",
+     "host_form": "sekandhend",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": "ALFABET_NO_LLATI: transliteració llatina usual en noms de domini"
+    },
+    {
+     "term": "употребявани",
+     "host_form": "upotrebyavani",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": "ALFABET_NO_LLATI: transliteració llatina usual en noms de domini"
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": "ALFABET_NO_LLATI: transliteració llatina usual en noms de domini"
+    }
+   ]
+  },
+  "el": {
+   "name": "Ελληνικά",
+   "terms": [
+    {
+     "term": "μεταχειρισμένα",
+     "host_form": "metaxeirismena",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": "ALFABET_NO_LLATI: transliteració llatina usual en noms de domini"
+    },
+    {
+     "term": "μεταχειρισμένα",
+     "host_form": "metacheirismena",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": "ALFABET_NO_LLATI: transliteració llatina usual en noms de domini"
+    },
+    {
+     "term": "παλαιοπωλείο",
+     "host_form": "palaiopoleio",
+     "precision": "MITJANA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": "ALFABET_NO_LLATI: transliteració llatina usual en noms de domini"
+    },
+    {
+     "term": "second hand",
+     "host_form": "secondhand",
+     "precision": "ALTA",
+     "source": "CONEIXEMENT_AGENT",
+     "verified": false,
+     "translit": "ALFABET_NO_LLATI: transliteració llatina usual en noms de domini"
+    }
+   ]
+  }
+ },
+ "content_sha256": "4ec8cfbb17af3d2fbc1657533e9d70b820b6aa1682d7b54e361561bc0101c617"
+}

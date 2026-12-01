@@ -1,0 +1,401 @@
+{
+ "contract": "RLF-F2-SEEDS/1.0",
+ "version": "1.0.0",
+ "task": "N-20",
+ "decision": "D-111-06",
+ "created_at": "2026-12-01",
+ "rule": "Llavor = pàgina pública de guia, directori o administració que llista botigues de segona mà d’una ciutat, trobada amb cerca web i registrada amb la consulta i la data. La llavor no és cap font de dades de proveïdor: només aporta enllaços a llocs web candidats.",
+ "seeds": [
+  {
+   "id": "F2-001",
+   "country": "DE",
+   "city": "Berlin",
+   "url": "https://www.visitberlin.de/de/blog/11-stilvolle-vintage-laeden-berlins",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "Berlin Secondhand Läden Liste Vintage Shops Übersicht",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-002",
+   "country": "DE",
+   "city": "Berlin",
+   "url": "https://visitberlin.de/en/blog/11-tips-second-hand-shopping-berlin",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "Berlin Secondhand Läden Liste Vintage Shops Übersicht",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-003",
+   "country": "DE",
+   "city": "Berlin",
+   "url": "https://www.top10berlin.de/en/tags/second-hand",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "Berlin Secondhand Läden Liste Vintage Shops Übersicht",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-004",
+   "country": "DE",
+   "city": "Berlin",
+   "url": "https://www.the-berliner.com/berlin/ultimate-vintage-shopping-guide/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "Berlin Secondhand Läden Liste Vintage Shops Übersicht",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-005",
+   "country": "FR",
+   "city": "Paris",
+   "url": "https://www.timeout.fr/paris/shopping/friperie",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "friperies Paris liste adresses meilleures friperies vintage",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-006",
+   "country": "FR",
+   "city": "Paris",
+   "url": "https://parisjetaime.com/article/seconde-main-a081",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "friperies Paris liste adresses meilleures friperies vintage",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-007",
+   "country": "FR",
+   "city": "Paris",
+   "url": "https://www.paris.fr/pages/ou-sont-les-friperies-sociales-et-solidaires-de-paris-28729",
+   "kind": "ADMINISTRACIO_PUBLICA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "friperies Paris liste adresses meilleures friperies vintage",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-008",
+   "country": "FR",
+   "city": "Paris",
+   "url": "https://friptadium.com/blogs/actualites/friperies-paris-meilleures-adresses",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "friperies Paris liste adresses meilleures friperies vintage",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-009",
+   "country": "NL",
+   "city": "Amsterdam",
+   "url": "https://www.bartsboekje.com/kringloopwinkels-amsterdam/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "kringloopwinkels Amsterdam overzicht vintage winkels lijst",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-010",
+   "country": "NL",
+   "city": "Amsterdam",
+   "url": "https://www.bartsboekje.com/vintage-amsterdam/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "kringloopwinkels Amsterdam overzicht vintage winkels lijst",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-011",
+   "country": "NL",
+   "city": "Amsterdam",
+   "url": "https://www.iamsterdam.com/zien-en-doen/winkels-en-markten/vintage-kleding",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "kringloopwinkels Amsterdam overzicht vintage winkels lijst",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-012",
+   "country": "NL",
+   "city": "Amsterdam",
+   "url": "https://www.saltinourhair.com/nl/nederland/vintage-winkels-amsterdam/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "kringloopwinkels Amsterdam overzicht vintage winkels lijst",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-013",
+   "country": "ES",
+   "city": "Madrid",
+   "url": "https://www.timeout.es/madrid/es/tiendas/tiendas-vintage-y-de-segunda-mano-en-madrid",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "tiendas de segunda mano Madrid listado ropa vintage",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-014",
+   "country": "ES",
+   "city": "Madrid",
+   "url": "https://www.ifema.es/visita-madrid/turismo/mejores-tiendas-segunda-mano-madrid",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "tiendas de segunda mano Madrid listado ropa vintage",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-015",
+   "country": "ES",
+   "city": "Madrid",
+   "url": "https://www.salir.com/tiendas-de-ropa-de-segunda-mano-en-madrid-art-975.html",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "tiendas de segunda mano Madrid listado ropa vintage",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-016",
+   "country": "IT",
+   "city": "Milano",
+   "url": "https://www.milanofree.it/milano/locali/negozi-vintage-e-second-hand-a-milano-dove-comprare-e-vendere-usato.html",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "negozi vintage Milano elenco abbigliamento usato",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-017",
+   "country": "IT",
+   "city": "Milano",
+   "url": "https://italysegreta.com/it/gli-8-migliori-negozi-vintage-di-milano/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "negozi vintage Milano elenco abbigliamento usato",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-018",
+   "country": "IT",
+   "city": "Milano",
+   "url": "https://www.mentelocale.it/milano/7755-negozi-vintage-milano-centro-non-solo-6-indirizzi-fare-affari-second-hand.htm",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "negozi vintage Milano elenco abbigliamento usato",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-019",
+   "country": "DK",
+   "city": "København",
+   "url": "https://visitcopenhagen.com/copenhagen/activities/second-hand-and-vintage-shopping-copenhagen",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand butikker København liste genbrug vintage",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-020",
+   "country": "DK",
+   "city": "København",
+   "url": "https://hovedstaden.rodekors.dk/thriftlikealocal/",
+   "kind": "ONG",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand butikker København liste genbrug vintage",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-021",
+   "country": "DK",
+   "city": "København",
+   "url": "https://roadbook.com/copenhagen/city-guide/best-vintage-shops-markets-boutiques",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand butikker København liste genbrug vintage",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-022",
+   "country": "DK",
+   "city": "København",
+   "url": "https://www.voguescandinavia.com/articles/best-vintage-stores-in-copenhagen",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand butikker København liste genbrug vintage",
+    "observed_at": "2026-12-01"
+   }
+  },
+  {
+   "id": "F2-023",
+   "country": "DK",
+   "city": "København",
+   "url": "https://www.krak.dk/genbrugsbutikker/firmaer/3",
+   "kind": "DIRECTORI",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand butikker København liste genbrug vintage",
+    "observed_at": "2026-12-01"
+   }
+  }
+ ],
+ "countries_with_seeds": [
+  "DE",
+  "DK",
+  "ES",
+  "FR",
+  "IT",
+  "NL"
+ ],
+ "gaps": [
+  {
+   "country": "AT",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "BE",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "BG",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "CY",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "CZ",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "EE",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "FI",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "GR",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "HR",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "HU",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "IE",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "LT",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "LU",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "LV",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "MT",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "PL",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "PT",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "RO",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "SE",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "SI",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  },
+  {
+   "country": "SK",
+   "status": "COVERAGE_GAP",
+   "reason": "sense llavors en aquesta versió (primera tanda: 6 capitals o grans ciutats); es completa en versions següents i al pilot N-25"
+  }
+ ]
+}

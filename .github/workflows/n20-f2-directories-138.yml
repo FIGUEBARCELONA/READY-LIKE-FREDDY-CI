@@ -1,0 +1,67 @@
+name: N-20 F2 directory seeds collection (lot 138)
+on:
+  push:
+    branches: [qa/n20-f2-directories-138]
+    paths: ['.github/workflows/n20-f2-directories-138.yml', 'scripts/n20/**']
+permissions:
+  contents: write
+concurrency:
+  group: n20-f2-directories-138
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only collection of seed pages (robots fail-closed, 5 s per host)
+        shell: bash
+        timeout-minutes: 40
+        continue-on-error: true
+        run: python3 scripts/n20/n20_f2_collect.py out_data
+      - name: Encrypt and persist custody
+        if: always()
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/recipient.crt" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEKTCCApGgAwIBAgIUMFOctLLHZYzSUNkp60evbaXJY5wwDQYJKoZIhvcNAQEL
+          BQAwJDEiMCAGA1UEAwwZUkxGLUxPVDEwNy1TMDFTMTItQ1VTVE9EWTAeFw0yNjEx
+          MzAwMjQzNTlaFw0yNjEyMzAwMjQzNTlaMCQxIjAgBgNVBAMMGVJMRi1MT1QxMDct
+          UzAxUzEyLUNVU1RPRFkwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQDE
+          WaA6Z8fz1VF57NlN55Qm3MKpgsEHZkHiDUVOmUiB3/YsEa2jJ7VY9XrRUwx0T4pG
+          QQh32Epxa6YW8ppdxDASYY+krxUN5Hv6vlpd4cN5Wd1wsVZaj4VhWiUWvyGH0i1u
+          7KMVNU7+LyrdEwxTYWLZfUQidS1JmvE8iqUX5eS6cJuI9oZaWRIoSVT5xbh+lCO6
+          +3/VftNDqo1M0H2v1AvvsQm2KafSwRyik3Gvs/15q3c5sJP17g9J6tZfMvXnMhNi
+          QuV5jOqGAkImOjmy0Vm1sUMWh8HgwF5C0FoYfQ4dqwANpDENAj+3G4da+LPwdZXh
+          k+rP3bS3H/87bMFA9+n03hllrAWnPQGDTKJ8MRnhQBbheptzMeqOW248Pu4/kuNB
+          zWJOuyw+r8U5WMuycpfTaO7pEJfSVsfWVz0fbH4mLSJFQC7ipafKPorQRAivBAJM
+          6ibLLlXqcsIeWXAcQzjPf7/dHCu7Gj5RGRksHKXHj2vV5qYDG7Akx5l4qS8GGrcC
+          AwEAAaNTMFEwHQYDVR0OBBYEFDN5zxnYY3olxSuCjGRAUZ7FHB7BMB8GA1UdIwQY
+          MBaAFDN5zxnYY3olxSuCjGRAUZ7FHB7BMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZI
+          hvcNAQELBQADggGBAAVALAhy9XHvfG4K1rpCAadNPnK9CmKpv0D8vzKhsgEYUnU0
+          ZcM38EXfpTsoTs0w0r0VSG/WfgPdO5/zdm+tAsvC79W5uypc8ktS9JJ7MYsLLBUp
+          UQMK+Lq4i8pdNGlFuAa9fwogqJ2poB6e9oqkAuaSiUM16Zru99aXmDdLumo0gC0g
+          0ZYZjJuMhhYVz2UuK/MX7+gRCwGaoyRAjtoiX963imtDpGNi7n4BSJhdH9sZuX8x
+          v3wCLJexz1nesuuLkm38B+JZqms/b0gVHQcc8/VJ2Ii/dutAjdv1fWKXbeTRJ134
+          vkxYd0oiy7N82obBe+sFrQN5AfVNAWPpjVZq+U0RmGdJIB7hwN2fm1gI+8TzkJaf
+          D+swIDi5uqh2SJMRIAdghVBjBmgtlI3g9dTDM4eP6bDTGZKQwC2uxQjYeYr10xN+
+          m0f4z1d3j3Oc/3RRXpr5NqYGexyvVPqIDtpTsd/c1MX5jG14trJn00mN5RnEEUXo
+          +iHuNh4WswN9VEc9Lg==
+          -----END CERTIFICATE-----
+          CERT
+          mkdir -p out_data
+          tar -C out_data -cf f2.tar .
+          mkdir out
+          openssl cms -encrypt -binary -aes-256-gcm -in f2.tar -outform DER -out f2.tar.cms "$RUNNER_TEMP/recipient.crt"
+          sha256sum f2.tar | tee out/plain_sha256.txt
+          sha256sum f2.tar.cms | tee out/cms_sha256.txt
+          split -b 90m -d -a 3 f2.tar.cms out/f2.tar.cms.part-
+          if [ -f out_data/manifest.json ]; then python3 -c "import json;m=json.load(open('out_data/manifest.json'));m.pop('requests',None);json.dump(m,open('out/manifest_summary.json','w'),indent=1)"; fi
+          (cd out && sha256sum f2.tar.cms.part-* > SHA256SUMS.txt)
+          cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "N-20 F2 custody (lot 138), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/n20-f2-directories-138
