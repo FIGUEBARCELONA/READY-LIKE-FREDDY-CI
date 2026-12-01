@@ -1,0 +1,623 @@
+{
+ "contract": "RLF-SOURCE-PILOT/1.0",
+ "countries": [
+  "DE",
+  "EE"
+ ],
+ "pool_sizes": {
+  "DE": {
+   "F1": 3717,
+   "F2": 27,
+   "F3": 0,
+   "F4": 1,
+   "F5": 0
+  },
+  "EE": {
+   "F1": 39,
+   "F2": 0,
+   "F3": 9,
+   "F4": 0,
+   "F5": 28
+  }
+ },
+ "sample_n": 40,
+ "samples": {
+  "DE": {
+   "F1": [
+    {
+     "domain_key": "hanseflohmarkt.de",
+     "host": "hanseflohmarkt.de"
+    },
+    {
+     "domain_key": "petis-secondhand.de",
+     "host": "petis-secondhand.de"
+    },
+    {
+     "domain_key": "elektro-delfs.de",
+     "host": "elektro-delfs.de"
+    },
+    {
+     "domain_key": "secondhandman.de",
+     "host": "secondhandman.de"
+    },
+    {
+     "domain_key": "xn--mdelsflohmarkt-schwalbach-lec.de",
+     "host": "xn--mdelsflohmarkt-schwalbach-lec.de"
+    },
+    {
+     "domain_key": "pflegebrauchtwissenschaft.de",
+     "host": "pflegebrauchtwissenschaft.de"
+    },
+    {
+     "domain_key": "vintagesax.de",
+     "host": "vintagesax.de"
+    },
+    {
+     "domain_key": "gebraucht-und-gut.de",
+     "host": "gebraucht-und-gut.de"
+    },
+    {
+     "domain_key": "gebrauchtwagenhalle.de",
+     "host": "gebrauchtwagenhalle.de"
+    },
+    {
+     "domain_key": "gebrauchtfahrzeugpreise.de",
+     "host": "gebrauchtfahrzeugpreise.de"
+    },
+    {
+     "domain_key": "soeruper-troedeltrupp.de",
+     "host": "soeruper-troedeltrupp.de"
+    },
+    {
+     "domain_key": "xn--gebrauchtes-gerst-kaufen-9sc.de",
+     "host": "xn--gebrauchtes-gerst-kaufen-9sc.de"
+    },
+    {
+     "domain_key": "gothrift.de",
+     "host": "gothrift.de"
+    },
+    {
+     "domain_key": "bookthrift.blogspot.de",
+     "host": "bookthrift.blogspot.de"
+    },
+    {
+     "domain_key": "flohmarktbyferocia.blogspot.de",
+     "host": "flohmarktbyferocia.blogspot.de"
+    },
+    {
+     "domain_key": "1a-gebrauchte-drucker.de",
+     "host": "1a-gebrauchte-drucker.de"
+    },
+    {
+     "domain_key": "nachtflohmarkt-glonn.de",
+     "host": "nachtflohmarkt-glonn.de"
+    },
+    {
+     "domain_key": "gebrauchtwagen.mini.de",
+     "host": "gebrauchtwagen.mini.de"
+    },
+    {
+     "domain_key": "zeitlos-secondhand.de",
+     "host": "zeitlos-secondhand.de"
+    },
+    {
+     "domain_key": "petras-gebraucht-welt.de",
+     "host": "petras-gebraucht-welt.de"
+    },
+    {
+     "domain_key": "charistroedel5008.myblog.de",
+     "host": "charistroedel5008.myblog.de"
+    },
+    {
+     "domain_key": "gebrauchte-campingmobile.de",
+     "host": "gebrauchte-campingmobile.de"
+    },
+    {
+     "domain_key": "gebrauchtemitsubishiersatzteile.de",
+     "host": "gebrauchtemitsubishiersatzteile.de"
+    },
+    {
+     "domain_key": "rappelkisten-flohmarkt.de",
+     "host": "rappelkisten-flohmarkt.de"
+    },
+    {
+     "domain_key": "kinderfahrradanhaenger-gebraucht-guenstig.de",
+     "host": "kinderfahrradanhaenger-gebraucht-guenstig.de"
+    },
+    {
+     "domain_key": "vintageveloberlin.de",
+     "host": "vintageveloberlin.de"
+    },
+    {
+     "domain_key": "troedelkaffee.de",
+     "host": "troedelkaffee.de"
+    },
+    {
+     "domain_key": "gebrauchtewagen-kaufen.de",
+     "host": "gebrauchtewagen-kaufen.de"
+    },
+    {
+     "domain_key": "onlyyourvintage.de",
+     "host": "onlyyourvintage.de"
+    },
+    {
+     "domain_key": "vintage-radio-shop.de",
+     "host": "vintage-radio-shop.de"
+    },
+    {
+     "domain_key": "testumgebung-flohmarkt-marburg.de",
+     "host": "atmrstools.testumgebung-flohmarkt-marburg.de"
+    },
+    {
+     "domain_key": "susansdiaryvintagestylemeets.blogspot.de",
+     "host": "susansdiaryvintagestylemeets.blogspot.de"
+    },
+    {
+     "domain_key": "db-gebrauchtzug.de",
+     "host": "db-gebrauchtzug.de"
+    },
+    {
+     "domain_key": "gebrauchtebrenner.de",
+     "host": "gebrauchtebrenner.de"
+    },
+    {
+     "domain_key": "flohmarkt-lokal.de",
+     "host": "flohmarkt-lokal.de"
+    },
+    {
+     "domain_key": "flohmarkt-karlsruhe.de",
+     "host": "flohmarkt-karlsruhe.de"
+    },
+    {
+     "domain_key": "antikundtroedelhalle-leutzsch.de",
+     "host": "antikundtroedelhalle-leutzsch.de"
+    },
+    {
+     "domain_key": "second-hand-exclusive.de",
+     "host": "second-hand-exclusive.de"
+    },
+    {
+     "domain_key": "gebrauchte-it.de",
+     "host": "gebrauchte-it.de"
+    },
+    {
+     "domain_key": "gebrauchte-immobilie.de",
+     "host": "gebrauchte-immobilie.de"
+    }
+   ],
+   "F2": [
+    {
+     "domain_key": "siebenstern-berlin.de",
+     "host": "www.siebenstern-berlin.de"
+    },
+    {
+     "domain_key": "glencheck-berlin.de",
+     "host": "www.glencheck-berlin.de"
+    },
+    {
+     "domain_key": "lunettes-selection.de",
+     "host": "lunettes-selection.de"
+    },
+    {
+     "domain_key": "vintageberlin.de",
+     "host": "www.vintageberlin.de"
+    },
+    {
+     "domain_key": "kinderhilfe.de",
+     "host": "www.kinderhilfe.de"
+    },
+    {
+     "domain_key": "socialladen.de",
+     "host": "www.socialladen.de"
+    },
+    {
+     "domain_key": "ohnefragetoll.de",
+     "host": "www.ohnefragetoll.de"
+    },
+    {
+     "domain_key": "paulsboutiqueberlin.de",
+     "host": "www.paulsboutiqueberlin.de"
+    },
+    {
+     "domain_key": "humana-second-hand.de",
+     "host": "www.humana-second-hand.de"
+    },
+    {
+     "domain_key": "fraeuleinanders.de",
+     "host": "www.fraeuleinanders.de"
+    },
+    {
+     "domain_key": "soeur-berlin.de",
+     "host": "www.soeur-berlin.de"
+    },
+    {
+     "domain_key": "findus-berlin.de",
+     "host": "www.findus-berlin.de"
+    },
+    {
+     "domain_key": "picknweight.de",
+     "host": "picknweight.de"
+    },
+    {
+     "domain_key": "kostuemverleih-berlin.de",
+     "host": "www.kostuemverleih-berlin.de"
+    },
+    {
+     "domain_key": "tipberlinmediagroup.de",
+     "host": "tipberlinmediagroup.de"
+    },
+    {
+     "domain_key": "garments-vintage.de",
+     "host": "www.garments-vintage.de"
+    },
+    {
+     "domain_key": "spitze-berlin.de",
+     "host": "www.spitze-berlin.de"
+    },
+    {
+     "domain_key": "vintagerevivals.de",
+     "host": "www.vintagerevivals.de"
+    },
+    {
+     "domain_key": "purzelbaum-berlin.de",
+     "host": "www.purzelbaum-berlin.de"
+    },
+    {
+     "domain_key": "dasneueschwarz.de",
+     "host": "www.dasneueschwarz.de"
+    },
+    {
+     "domain_key": "trashschick.de",
+     "host": "www.trashschick.de"
+    },
+    {
+     "domain_key": "resales.de",
+     "host": "www.resales.de"
+    },
+    {
+     "domain_key": "nosocksnopanties.de",
+     "host": "www.nosocksnopanties.de"
+    },
+    {
+     "domain_key": "limonadenbaum.de",
+     "host": "www.limonadenbaum.de"
+    },
+    {
+     "domain_key": "gewandhaus-secondhand.de",
+     "host": "gewandhaus-secondhand.de"
+    },
+    {
+     "domain_key": "retronia.de",
+     "host": "www.retronia.de"
+    },
+    {
+     "domain_key": "visitcopenhagen.de",
+     "host": "www.visitcopenhagen.de"
+    }
+   ],
+   "F3": [],
+   "F4": [
+    {
+     "domain_key": "casino-schnelle-auszahlung.de",
+     "host": "casino-schnelle-auszahlung.de"
+    }
+   ],
+   "F5": []
+  },
+  "EE": {
+   "F1": [
+    {
+     "domain_key": "vintagestyle.ee",
+     "host": "vintagestyle.ee"
+    },
+    {
+     "domain_key": "kasutatudautod.mollerauto.ee",
+     "host": "kasutatudautod.mollerauto.ee"
+    },
+    {
+     "domain_key": "kasutatudmasinad.rotator.ee",
+     "host": "kasutatudmasinad.rotator.ee"
+    },
+    {
+     "domain_key": "paavlikaltsukas.ee",
+     "host": "paavlikaltsukas.ee"
+    },
+    {
+     "domain_key": "vintagetallinn.ee",
+     "host": "vintagetallinn.ee"
+    },
+    {
+     "domain_key": "kasutatudvolvo.ee",
+     "host": "kasutatudvolvo.ee"
+    },
+    {
+     "domain_key": "kasutatudrehvid.ee",
+     "host": "kasutatudrehvid.ee"
+    },
+    {
+     "domain_key": "vintagedisain.ee",
+     "host": "vintagedisain.ee"
+    },
+    {
+     "domain_key": "vintagecountryhouse.ee",
+     "host": "vintagecountryhouse.ee"
+    },
+    {
+     "domain_key": "thrifty.ee",
+     "host": "thrifty.ee"
+    },
+    {
+     "domain_key": "kasutatud.balticagromachinery.ee",
+     "host": "kasutatud.balticagromachinery.ee"
+    },
+    {
+     "domain_key": "kasutatudvaruosad.ee",
+     "host": "kasutatudvaruosad.ee"
+    },
+    {
+     "domain_key": "vintagemoobel.ee",
+     "host": "vintagemoobel.ee"
+    },
+    {
+     "domain_key": "vintagebazar.ee",
+     "host": "vintagebazar.ee"
+    },
+    {
+     "domain_key": "taaskasutuskeskus.ee",
+     "host": "taaskasutuskeskus.ee"
+    },
+    {
+     "domain_key": "vintagefactory.ee",
+     "host": "vintagefactory.ee"
+    },
+    {
+     "domain_key": "tallinnvintage.ee",
+     "host": "tallinnvintage.ee"
+    },
+    {
+     "domain_key": "kasutatud.infoauto.ee",
+     "host": "kasutatud.infoauto.ee"
+    },
+    {
+     "domain_key": "kasutatud.ee",
+     "host": "pildid.kasutatud.ee"
+    },
+    {
+     "domain_key": "kasutatud.baltem.ee",
+     "host": "kasutatud.baltem.ee"
+    },
+    {
+     "domain_key": "vintagechick.ee",
+     "host": "vintagechick.ee"
+    },
+    {
+     "domain_key": "taaskasutusnadal.blogspot.com.ee",
+     "host": "taaskasutusnadal.blogspot.com.ee"
+    },
+    {
+     "domain_key": "prelovedlastekirbukas.ee",
+     "host": "prelovedlastekirbukas.ee"
+    },
+    {
+     "domain_key": "kasutatud-tostukid.simeri.ee",
+     "host": "kasutatud-tostukid.simeri.ee"
+    },
+    {
+     "domain_key": "kasutatudarvuti.ee",
+     "host": "kasutatudarvuti.ee"
+    },
+    {
+     "domain_key": "kasutatudkodumasinad.ee",
+     "host": "kasutatudkodumasinad.ee"
+    },
+    {
+     "domain_key": "svetavintage.ee",
+     "host": "svetavintage.ee"
+    },
+    {
+     "domain_key": "kasutatudraamat.ee",
+     "host": "kasutatudraamat.ee"
+    },
+    {
+     "domain_key": "kasutatud.autra.ee",
+     "host": "kasutatud.autra.ee"
+    },
+    {
+     "domain_key": "xn--kasutatud-slearvutid-zec.ee",
+     "host": "xn--kasutatud-slearvutid-zec.ee"
+    },
+    {
+     "domain_key": "taaskasutuskoda.ee",
+     "host": "taaskasutuskoda.ee"
+    },
+    {
+     "domain_key": "kasutatud-arvutid.ee",
+     "host": "kasutatud-arvutid.ee"
+    },
+    {
+     "domain_key": "taaskasutuspood.ee",
+     "host": "taaskasutuspood.ee"
+    },
+    {
+     "domain_key": "kasutatudmoobel.ee",
+     "host": "kasutatudmoobel.ee"
+    },
+    {
+     "domain_key": "kasutatudraamatud.ee",
+     "host": "kasutatudraamatud.ee"
+    },
+    {
+     "domain_key": "kasutatudtehnika.alwark.ee",
+     "host": "kasutatudtehnika.alwark.ee"
+    },
+    {
+     "domain_key": "secondhand.photopoint.ee",
+     "host": "secondhand.photopoint.ee"
+    },
+    {
+     "domain_key": "kasutatudrehv.ee",
+     "host": "kasutatudrehv.ee"
+    },
+    {
+     "domain_key": "taaskasutus.ee",
+     "host": "taaskasutus.ee"
+    }
+   ],
+   "F2": [],
+   "F3": [
+    {
+     "domain_key": "paavlikaltsukas.ee",
+     "host": "paavlikaltsukas.ee"
+    },
+    {
+     "domain_key": "retro-vintage.biz",
+     "host": "retro-vintage.biz"
+    },
+    {
+     "domain_key": "balticsecondhand.eu",
+     "host": "balticsecondhand.eu"
+    },
+    {
+     "domain_key": "retrovintage.net",
+     "host": "retrovintage.net"
+    },
+    {
+     "domain_key": "svetavintage.ee",
+     "host": "svetavintage.ee"
+    },
+    {
+     "domain_key": "retrovintage.me",
+     "host": "retrovintage.me"
+    },
+    {
+     "domain_key": "retrovintage.store",
+     "host": "retrovintage.store"
+    },
+    {
+     "domain_key": "retro-vintage.shop",
+     "host": "retro-vintage.shop"
+    },
+    {
+     "domain_key": "komisjonka.eu",
+     "host": "komisjonka.eu"
+    }
+   ],
+   "F4": [],
+   "F5": [
+    {
+     "domain_key": "co.uk",
+     "host": "co.uk"
+    },
+    {
+     "domain_key": "rmk.ee",
+     "host": "rmk.ee"
+    },
+    {
+     "domain_key": "taltech.ee",
+     "host": "taltech.ee"
+    },
+    {
+     "domain_key": "ria.ee",
+     "host": "ria.ee"
+    },
+    {
+     "domain_key": "visittallinn.ee",
+     "host": "visittallinn.ee"
+    },
+    {
+     "domain_key": "funrent.ee",
+     "host": "funrent.ee"
+    },
+    {
+     "domain_key": "regjeringen.no",
+     "host": "regjeringen.no"
+    },
+    {
+     "domain_key": "inforegister.ee",
+     "host": "inforegister.ee"
+    },
+    {
+     "domain_key": "ut.ee",
+     "host": "ut.ee"
+    },
+    {
+     "domain_key": "rik.ee",
+     "host": "rik.ee"
+    },
+    {
+     "domain_key": "laikas.lt",
+     "host": "laikas.lt"
+    },
+    {
+     "domain_key": "envir.ee",
+     "host": "envir.ee"
+    },
+    {
+     "domain_key": "hinnavaatlus.ee",
+     "host": "hinnavaatlus.ee"
+    },
+    {
+     "domain_key": "regia.ee",
+     "host": "regia.ee"
+    },
+    {
+     "domain_key": "astri.ee",
+     "host": "astri.ee"
+    },
+    {
+     "domain_key": "finn.no",
+     "host": "finn.no"
+    },
+    {
+     "domain_key": "err.ee",
+     "host": "err.ee"
+    },
+    {
+     "domain_key": "gov.uk",
+     "host": "gov.uk"
+    },
+    {
+     "domain_key": "terredeshommes.nl",
+     "host": "terredeshommes.nl"
+    },
+    {
+     "domain_key": "karlerss.com",
+     "host": "karlerss.com"
+    },
+    {
+     "domain_key": "postimees.ee",
+     "host": "postimees.ee"
+    },
+    {
+     "domain_key": "tradera.com",
+     "host": "tradera.com"
+    },
+    {
+     "domain_key": "europa.eu",
+     "host": "europa.eu"
+    },
+    {
+     "domain_key": "kliimaministeerium.ee",
+     "host": "kliimaministeerium.ee"
+    },
+    {
+     "domain_key": "utlib.ee",
+     "host": "utlib.ee"
+    },
+    {
+     "domain_key": "voog.com",
+     "host": "voog.com"
+    },
+    {
+     "domain_key": "riigiteataja.ee",
+     "host": "riigiteataja.ee"
+    },
+    {
+     "domain_key": "sei.org",
+     "host": "sei.org"
+    }
+   ]
+  }
+ },
+ "seed": "N-25"
+}
