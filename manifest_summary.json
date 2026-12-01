@@ -1,0 +1,159 @@
+{
+ "task": "N-18",
+ "crawl": "CC-MAIN-2025-18",
+ "generic_tlds": [
+  "com",
+  "net",
+  "org",
+  "info",
+  "biz",
+  "shop",
+  "store",
+  "online",
+  "site",
+  "co",
+  "boutique",
+  "fashion",
+  "clothing",
+  "style",
+  "me"
+ ],
+ "forms": 118,
+ "rlfmini_sha256": {
+  "./data/sources/second_hand_terms/terms_v1.json": "5583bf5f0aefa31e24d0585af27436f4288dd651bf4548017a286cad3b613ee9",
+  "./shared/rlf_core/exit_contract.py": "1cbd16daff883801357bdfce854d13bcf6886e96ec3e5049186aee2ea369d78f",
+  "./tools/f1_hosts.py": "637796efe5561fcd6f5d3cf26e148a183bb288f0b7edf6198d5adf870c1da605",
+  "./tools/second_hand_terms.py": "ee0fa04fce7f99c4d849fd7fceac02867c18fdfed3bfa75fdc9909508d500b7e"
+ },
+ "started_at": "2026-12-01T19:15:47+00:00",
+ "paths_listing": {
+  "url": "https://data.commoncrawl.org/projects/host-index-testing/v2.paths.gz",
+  "status": 200,
+  "bytes": 2491,
+  "sha256": "f2d0e8b06373d7bb81e0891e8e4e3996a9a4915ab177b3e864e3313945bef1ce",
+  "at": "2026-12-01T19:15:48+00:00"
+ },
+ "outputs": {
+  "candidates_GENERIC_com.csv.gz": {
+   "tld": "com",
+   "hosts_matched": 150381,
+   "candidates": 90344,
+   "prefilter_survivors": 1404206,
+   "hosts_scanned": 164521990,
+   "sha256": "b0814e205b39af1803f03fbbc53ae79bac563a4afe39cd052670a3343dd91c38"
+  },
+  "candidates_GENERIC_net.csv.gz": {
+   "tld": "net",
+   "hosts_matched": 5712,
+   "candidates": 4851,
+   "prefilter_survivors": 199917,
+   "hosts_scanned": 14697370,
+   "sha256": "9ba95337e9510e9a8ec3ec317cee1d441f249ec1bf088de606deba1f09cfe3cb"
+  },
+  "candidates_GENERIC_org.csv.gz": {
+   "tld": "org",
+   "hosts_matched": 4055,
+   "candidates": 3939,
+   "prefilter_survivors": 49046,
+   "hosts_scanned": 9971147,
+   "sha256": "3c0c01a1be0a6b8791e4516c9a426eb1e174416a24383fd7b222d4358ea79dd6"
+  },
+  "candidates_GENERIC_info.csv.gz": {
+   "tld": "info",
+   "hosts_matched": 2368,
+   "candidates": 2319,
+   "prefilter_survivors": 13229,
+   "hosts_scanned": 2456025,
+   "sha256": "b56dee5a08c63f4ae53ef9d4f3bfb17b1f584e55b9b0802ddb728cb3318b85bd"
+  },
+  "candidates_GENERIC_biz.csv.gz": {
+   "tld": "biz",
+   "hosts_matched": 1518,
+   "candidates": 1478,
+   "prefilter_survivors": 6618,
+   "hosts_scanned": 1612417,
+   "sha256": "9ce4bdd5e45c35cf984f483005913d474c2ea79277838446d8f13f7599f73875"
+  },
+  "candidates_GENERIC_shop.csv.gz": {
+   "tld": "shop",
+   "hosts_matched": 2122,
+   "candidates": 1701,
+   "prefilter_survivors": 13627,
+   "hosts_scanned": 1255185,
+   "sha256": "8f6dd096ab73a80540d882712cb1258f4401c11abcbe089e83f5da79d066c993"
+  },
+  "candidates_GENERIC_store.csv.gz": {
+   "tld": "store",
+   "hosts_matched": 1006,
+   "candidates": 993,
+   "prefilter_survivors": 2001,
+   "hosts_scanned": 629105,
+   "sha256": "51c4de7f5859ede9c7e938fb33600623dcb1f550f331b76a8b16a8890863ac33"
+  },
+  "candidates_GENERIC_online.csv.gz": {
+   "tld": "online",
+   "hosts_matched": 1014,
+   "candidates": 990,
+   "prefilter_survivors": 4717,
+   "hosts_scanned": 1470498,
+   "sha256": "715b54334b7b07c9f3184df242e914cd612f133caa530a74164a49c334bba589"
+  },
+  "candidates_GENERIC_site.csv.gz": {
+   "tld": "site",
+   "hosts_matched": 1358,
+   "candidates": 1347,
+   "prefilter_survivors": 8537,
+   "hosts_scanned": 1526289,
+   "sha256": "474bc447bbc04903367ad48d2476950e86983ed33c8be52d2eed5f05f60f091c"
+  },
+  "candidates_GENERIC_co.csv.gz": {
+   "tld": "co",
+   "hosts_matched": 1762,
+   "candidates": 1747,
+   "prefilter_survivors": 5091,
+   "hosts_scanned": 2086145,
+   "sha256": "5bbb3b1396980e47872666406fd08541669146eb3d6bb7a1f124d97e305ea622"
+  },
+  "candidates_GENERIC_boutique.csv.gz": {
+   "tld": "boutique",
+   "hosts_matched": 32,
+   "candidates": 32,
+   "prefilter_survivors": 49,
+   "hosts_scanned": 9482,
+   "sha256": "4bb9353e5d782d30e37fad4c785e8e76547b0a545374512d5dda16a3c2bedc3d"
+  },
+  "candidates_GENERIC_fashion.csv.gz": {
+   "tld": "fashion",
+   "hosts_matched": 3,
+   "candidates": 3,
+   "prefilter_survivors": 11,
+   "hosts_scanned": 5910,
+   "sha256": "770b48bf8dd5ab506e3ae8c2a80b67747ab17bc737d75534b44ddfb66425a52b"
+  },
+  "candidates_GENERIC_clothing.csv.gz": {
+   "tld": "clothing",
+   "hosts_matched": 14,
+   "candidates": 14,
+   "prefilter_survivors": 14,
+   "hosts_scanned": 2759,
+   "sha256": "324050cd0998f677347324ae3cf7a9b298303245f4116659b8cdab920d12ed8c"
+  },
+  "candidates_GENERIC_style.csv.gz": {
+   "tld": "style",
+   "hosts_matched": 3,
+   "candidates": 3,
+   "prefilter_survivors": 7,
+   "hosts_scanned": 4466,
+   "sha256": "067c76b00bb85037b03017526bfc41510f29abfecc6d0cc8b30eec12b30ee77f"
+  },
+  "candidates_GENERIC_me.csv.gz": {
+   "tld": "me",
+   "hosts_matched": 411,
+   "candidates": 404,
+   "prefilter_survivors": 3655,
+   "hosts_scanned": 1329538,
+   "sha256": "24af7d7ac43183dd213bf6f7eb8e6f40a50e094db122c67ae6e6ac341dc2213e"
+  }
+ },
+ "finished_at": "2026-12-01T19:21:45+00:00"
+}
