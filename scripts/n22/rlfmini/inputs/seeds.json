@@ -1,0 +1,279 @@
+{
+ "contract": "RLF-F4-SNOWBALL/1.0",
+ "rule": "prefiltre PASSA sobre la pàgina d’inici custodiada",
+ "seeds": [
+  {
+   "collection": "lot107_collect",
+   "country": "SE",
+   "home_sha256": "a1a6488c49801f3efb96a2ad6a4257430cfcb710a0112cf6589706a06e71d6f8",
+   "host": "brandstationenstore.se",
+   "url": "https://brandstationenstore.se"
+  },
+  {
+   "collection": "lot108_collect",
+   "country": "NL",
+   "home_sha256": "5b8d6dfc32537500761ce730c67e134a0891c87f7fd599b1b982af86c321aabe",
+   "host": "ensovintage.com",
+   "url": "https://ensovintage.com/"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "BE",
+   "home_sha256": "4345ba4ea9b5ba82930b22421eb9b36ddde1fb1b4fc4ed8f67f473373527a48c",
+   "host": "fannshop.be",
+   "url": "https://fann.be/"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "SE",
+   "home_sha256": "51ddf873feb8e1e87128ddeb3b79938816f44e95fb9b8eeed13fb8698a0bb6ac",
+   "host": "friendsofleon.se",
+   "url": "https://friendsofleon.se"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "FI",
+   "home_sha256": "ba0ceee19aeec42a5561cd90a054f776d9fc9a42b69d5c0dce30d7706cff4949",
+   "host": "jakeandipi.com",
+   "url": "https://jakeandipi.com"
+  },
+  {
+   "collection": "lot109_collect",
+   "country": "DK",
+   "home_sha256": "d19b25eba3583d7d343774b9af5b9a739a3b0044ed7e81396a4243c4df0bf69c",
+   "host": "kirppu.dk",
+   "url": "https://kirppu.dk/butik/tilst/"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "FI",
+   "home_sha256": "ef8a82d51f883f5b707aa38a30366ab2f6585f74bd2190fc40b54fc56d09a1ee",
+   "host": "luxuryhelsinki.fi",
+   "url": "https://luxuryhelsinki.fi/"
+  },
+  {
+   "collection": "lot109_collect",
+   "country": "DK",
+   "home_sha256": "b675dfeb2e8429afb8d8bc7374e54af5d234ea92a9f184cf5751be8e5e005f22",
+   "host": "missionafrikagenbrug.dk",
+   "url": "https://missionafrikagenbrug.dk/en/a/store-locator/aalborg-noerregade-genbrug"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "FI",
+   "home_sha256": "1b9b6694e3495140cf71313a811563ffd169791ea27cdeb0c220652f314c472b",
+   "host": "ninyes.fi",
+   "url": "https://ninyes.fi/"
+  },
+  {
+   "collection": "lot109_collect",
+   "country": "DK",
+   "home_sha256": "1a855d416b842cbc4fe6f0dc8affe038cd9b83394e7f459a3d9528d77fa439aa",
+   "host": "popcultgang.dk",
+   "url": "https://popcultgang.dk/"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "SE",
+   "home_sha256": "f7954997ce80fe2e8a34c16feed4e8c72d81ac9427c4a851caba1b4b8e42518d",
+   "host": "popstockholm.se",
+   "url": "https://www.popstockholm.se/"
+  },
+  {
+   "collection": "lot108_collect",
+   "country": "NL",
+   "home_sha256": "799acd85f1617de2434709ab640b5c9b44cf603d47454301746a0177f577b92e",
+   "host": "rejoes.com",
+   "url": "https://rejoes.com/"
+  },
+  {
+   "collection": "lot109_collect",
+   "country": "DK",
+   "home_sha256": "5d84604636f9d0d7003c1ed66ccada662a6e2e11735a378cb902ad6c053ce150",
+   "host": "reusers.dk",
+   "url": "https://reusers.dk/pages/reusers-aalborg-saelg-og-shop-secondhand-i-aalborg"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "SE",
+   "home_sha256": "03f689727cbc8317ec3bbff34d1c3a8fc1b0b8896f345893d81336b770d0530d",
+   "host": "secondsunrise.se",
+   "url": "https://secondsunrise.se/"
+  },
+  {
+   "collection": "lot108_collect",
+   "country": "NL",
+   "home_sha256": "8f84c775b374506a926bcf061fffa2d36411a9c0d9aee84a906f47f6c0b0c62a",
+   "host": "setpret.nl",
+   "url": "https://setpret.nl"
+  },
+  {
+   "collection": "lot109_collect",
+   "country": "FI",
+   "home_sha256": "63126db15030d0621a2129eede0c4dd72f6ed7817c28cc7e2c8d91b31d867571",
+   "host": "silinteri.fi",
+   "url": "https://silinteri.fi/tampere/"
+  },
+  {
+   "collection": "lot110_collect",
+   "country": "SE",
+   "home_sha256": "25f87781f8964cdb800006c8c303501eef45bc32a721fc4ab4607bcf3f99b311",
+   "host": "tigrisantiques.com",
+   "url": "https://tigrisantiques.com/"
+  },
+  {
+   "collection": "lot109_collect",
+   "country": "FI",
+   "home_sha256": "586d24c86901ababfd18f141d761355b0d747167ff56f371c325ba1d05f8f51c",
+   "host": "trashion.fi",
+   "url": "https://trashion.fi/"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "SE",
+   "home_sha256": "54bb99f03c23f176f35695133741fa03006b3ca5b3817592a1c66d618438aa9b",
+   "host": "twisttango.com",
+   "url": "https://twisttango.com/se"
+  },
+  {
+   "collection": "lot108_collect",
+   "country": "FI",
+   "home_sha256": "affa720e86e1561ea5b22b7c3b889e0a8d950635c9ba1c840223af935630b401",
+   "host": "vermo.fi",
+   "url": "https://vermo.fi/konttitori"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "SE",
+   "home_sha256": "b408736f11e640fa58205bf9bc63eed6ada137754fb5581e36c484b1525e12e0",
+   "host": "vintrotastic.com",
+   "url": "https://www.vintrotastic.com/"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "CZ",
+   "home_sha256": "b024b1aa65323d060ce468abed20908220f1b1b80776d067d31cab29cc1bf230",
+   "host": "www.almovintage.cz",
+   "url": "https://www.almovintage.cz"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "HU",
+   "home_sha256": "4439d5649a527008941fe7df276ab0f170f07578da1d62b1e86fde44b996bbe6",
+   "host": "www.alteregoshop.hu",
+   "url": "https://www.alteregoshop.hu"
+  },
+  {
+   "collection": "lot110_collect",
+   "country": "SE",
+   "home_sha256": "c8eb5a0eb3fcc690f54413c100e13ea89a632c66f95d98ef65795d7a8f56ff87",
+   "host": "www.aplace.com",
+   "url": "https://www.aplace.com/en/stores"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "BG",
+   "home_sha256": "5bce9d3cd9085d649f53df9624e3190bdbacf065eb35fa9e8fb579bac612f5ad",
+   "host": "www.bidonite.com",
+   "url": "https://bidonite.com/"
+  },
+  {
+   "collection": "lot109_collect",
+   "country": "DK",
+   "home_sha256": "018675f50dab755b53685dcba5fa298a0097ef953d18c59e2c6c57aaa0e99764",
+   "host": "www.charitycenter.dk",
+   "url": "https://www.lifedanmark.dk/life-genbrug-suldrup"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "BE",
+   "home_sha256": "a483296c5576f8a286c55d2963aecbfcc3a113bc595040927be0c0b5aee644c2",
+   "host": "www.closetstories.be",
+   "url": "https://closetstories.be/"
+  },
+  {
+   "collection": "lot110_collect",
+   "country": "SE",
+   "home_sha256": "808e257a7ea4880a8922640fe5fde45e15dd684a3a78bab4ac261c7edf637fd7",
+   "host": "www.fabcollective.se",
+   "url": "https://www.fabcollective.se/fabstudio"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "SE",
+   "home_sha256": "f9b8268bcc173233fa3e37cbcccb4fc3238b4dba26ddc63b407d65db73eac1f7",
+   "host": "www.humanasecondhand.se",
+   "url": "https://www.humanasecondhand.se"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "BE",
+   "home_sha256": "8c9aa7ca13b1ffbc554344c6261c1d158154662007234691d2cf54b65fdaad6f",
+   "host": "www.katastroffashion.com",
+   "url": "https://www.katastroffashion.com/"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "BE",
+   "home_sha256": "d21cd5416bf49a016a29bbbdcc55cfd3e435b2016a88f76578cfd29dc15fd6f0",
+   "host": "www.kringwinkel.be",
+   "url": "https://www.kringwinkel.be/winkels/kringwinkel-ekeren"
+  },
+  {
+   "collection": "lot109_collect",
+   "country": "FI",
+   "home_sha256": "03d3227af0f34542467654daf2be22c1b9832318c68d1a165d672b0e9bb6f291",
+   "host": "www.lumindo.fi",
+   "url": "https://www.lumindo.fi/"
+  },
+  {
+   "collection": "lot109_collect",
+   "country": "FI",
+   "home_sha256": "38c08be0125f6fa879c5db0501f1af456d2be5b474c304cd200cd0ea5e4f3fca",
+   "host": "www.mieladesignroom.fi",
+   "url": "https://www.mieladesignroom.fi/"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "SE",
+   "home_sha256": "65dbd32026e396317f49c7c375d8308232ea7de4ec3cc5a8407f58c180c9f9f8",
+   "host": "www.mjretro.se",
+   "url": "https://www.mjretro.se/"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "FI",
+   "home_sha256": "80e75667adc5ba7db2e85b12d53e3eb673bbce772a4dc6f0c85c46400082d0b4",
+   "host": "www.ontheblock.fi",
+   "url": "https://www.ontheblock.fi/"
+  },
+  {
+   "collection": "lot109_collect",
+   "country": "EE",
+   "home_sha256": "4a90241eb68a616f301a7f3e399cc37f0d54fac30aed872da3af2b9ed1926795",
+   "host": "www.paavlikaltsukas.ee",
+   "url": "https://www.paavlikaltsukas.ee/"
+  },
+  {
+   "collection": "lot109_collect",
+   "country": "FI",
+   "home_sha256": "1a667d12975379e6bac9ace52b3cba3d1c859524be990217fd589a773e703484",
+   "host": "www.projectdoom.fi",
+   "url": "https://www.projectdoom.fi/"
+  },
+  {
+   "collection": "lot107_collect",
+   "country": "FI",
+   "home_sha256": "ae4f7ca64361263b1772255e99aea244ea06abb42bddae73f783e47a3ab0453a",
+   "host": "www.relove.fi",
+   "url": "https://www.relove.fi/"
+  },
+  {
+   "collection": "lot108_collect",
+   "country": "NL",
+   "home_sha256": "b43d9dd1d9b3f0e3d4a435626b3bf23d62706b9f556687dc9df4c138c4507ff3",
+   "host": "www.relovexchange.com",
+   "url": "https://www.relovexchange.com"
+  }
+ ]
+}
