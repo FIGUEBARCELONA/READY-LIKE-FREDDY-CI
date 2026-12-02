@@ -1,0 +1,77 @@
+name: P-02 prefilter tranche A (lot 145)
+on:
+  push:
+    branches: [qa/p02-screen-145]
+    paths: ['.github/workflows/p02-screen-145.yml', 'scripts/p02/**']
+permissions:
+  contents: write
+concurrency:
+  group: p02-screen-145
+  cancel-in-progress: false
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 28
+      matrix:
+        queue: ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "EU", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only prefilter (robots fail-closed, crawl-delay, 5 s per host, prefilter N-19)
+        shell: bash
+        timeout-minutes: 300
+        continue-on-error: true
+        run: python3 scripts/p02/p02_screen_runner.py "${{ matrix.queue }}" out_data
+      - name: Encrypt and persist custody
+        if: always()
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          Q: ${{ matrix.queue }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/recipient.crt" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEKTCCApGgAwIBAgIUMFOctLLHZYzSUNkp60evbaXJY5wwDQYJKoZIhvcNAQEL
+          BQAwJDEiMCAGA1UEAwwZUkxGLUxPVDEwNy1TMDFTMTItQ1VTVE9EWTAeFw0yNjEx
+          MzAwMjQzNTlaFw0yNjEyMzAwMjQzNTlaMCQxIjAgBgNVBAMMGVJMRi1MT1QxMDct
+          UzAxUzEyLUNVU1RPRFkwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQDE
+          WaA6Z8fz1VF57NlN55Qm3MKpgsEHZkHiDUVOmUiB3/YsEa2jJ7VY9XrRUwx0T4pG
+          QQh32Epxa6YW8ppdxDASYY+krxUN5Hv6vlpd4cN5Wd1wsVZaj4VhWiUWvyGH0i1u
+          7KMVNU7+LyrdEwxTYWLZfUQidS1JmvE8iqUX5eS6cJuI9oZaWRIoSVT5xbh+lCO6
+          +3/VftNDqo1M0H2v1AvvsQm2KafSwRyik3Gvs/15q3c5sJP17g9J6tZfMvXnMhNi
+          QuV5jOqGAkImOjmy0Vm1sUMWh8HgwF5C0FoYfQ4dqwANpDENAj+3G4da+LPwdZXh
+          k+rP3bS3H/87bMFA9+n03hllrAWnPQGDTKJ8MRnhQBbheptzMeqOW248Pu4/kuNB
+          zWJOuyw+r8U5WMuycpfTaO7pEJfSVsfWVz0fbH4mLSJFQC7ipafKPorQRAivBAJM
+          6ibLLlXqcsIeWXAcQzjPf7/dHCu7Gj5RGRksHKXHj2vV5qYDG7Akx5l4qS8GGrcC
+          AwEAAaNTMFEwHQYDVR0OBBYEFDN5zxnYY3olxSuCjGRAUZ7FHB7BMB8GA1UdIwQY
+          MBaAFDN5zxnYY3olxSuCjGRAUZ7FHB7BMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZI
+          hvcNAQELBQADggGBAAVALAhy9XHvfG4K1rpCAadNPnK9CmKpv0D8vzKhsgEYUnU0
+          ZcM38EXfpTsoTs0w0r0VSG/WfgPdO5/zdm+tAsvC79W5uypc8ktS9JJ7MYsLLBUp
+          UQMK+Lq4i8pdNGlFuAa9fwogqJ2poB6e9oqkAuaSiUM16Zru99aXmDdLumo0gC0g
+          0ZYZjJuMhhYVz2UuK/MX7+gRCwGaoyRAjtoiX963imtDpGNi7n4BSJhdH9sZuX8x
+          v3wCLJexz1nesuuLkm38B+JZqms/b0gVHQcc8/VJ2Ii/dutAjdv1fWKXbeTRJ134
+          vkxYd0oiy7N82obBe+sFrQN5AfVNAWPpjVZq+U0RmGdJIB7hwN2fm1gI+8TzkJaf
+          D+swIDi5uqh2SJMRIAdghVBjBmgtlI3g9dTDM4eP6bDTGZKQwC2uxQjYeYr10xN+
+          m0f4z1d3j3Oc/3RRXpr5NqYGexyvVPqIDtpTsd/c1MX5jG14trJn00mN5RnEEUXo
+          +iHuNh4WswN9VEc9Lg==
+          -----END CERTIFICATE-----
+          CERT
+          mkdir -p out_data out rows_data pages_data
+          cp out_data/rows_$Q.csv.gz out_data/manifest_$Q.json rows_data/ || true
+          cp out_data/pages_$Q.tar pages_data/ || true
+          for x in rows_$Q:rows_data pages_$Q:pages_data; do
+            n=${x%%:*}; d=${x#*:}
+            tar -C "$d" -cf "$n.tar" .
+            openssl cms -encrypt -binary -aes-256-gcm -in "$n.tar" -outform DER -out "$n.tar.cms" "$RUNNER_TEMP/recipient.crt"
+            sha256sum "$n.tar" | tee "out/${n}_plain_sha256.txt"
+            sha256sum "$n.tar.cms" | tee "out/${n}_cms_sha256.txt"
+            split -b 90m -d -a 3 "$n.tar.cms" "out/$n.tar.cms.part-"
+            rm "$n.tar" "$n.tar.cms"
+          done
+          (cd out && sha256sum *.part-* > SHA256SUMS.txt)
+          cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "P-02 prefilter custody $Q (lot 145), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p02-screen-145-$Q
