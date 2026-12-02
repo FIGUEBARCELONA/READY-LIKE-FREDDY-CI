@@ -46,15 +46,18 @@ def cdx() -> list[dict]:
     base = f'https://index.commoncrawl.org/{CRAWL}-index'
     recs = []
     for pat in kh.URL_PATTERNS:
-        q = urllib.parse.urlencode({'url': pat, 'output': 'json', 'filter': ['status:200', 'mime:text/html']}, doseq=True)
-        n = int(json.loads(get(f'{base}?{q}&showNumPages=true'))['pages'])
+        q = urllib.parse.urlencode({'url': pat, 'output': 'json'})
+        first = get(f'{base}?{q}&showNumPages=true')
+        n = int(json.loads(first)['pages']) if first.strip() else 0
         for page in range(n):
             body = get(f'{base}?{q}&page={page}')
             for line in body.decode('utf-8', 'replace').splitlines():
                 try:
-                    recs.append(json.loads(line))
+                    r = json.loads(line)
                 except json.JSONDecodeError:
-                    pass
+                    continue
+                if str(r.get('status')) == '200' and 'html' in str(r.get('mime', '')) + str(r.get('mime-detected', '')):
+                    recs.append(r)
             time.sleep(1.0)
     return recs
 
