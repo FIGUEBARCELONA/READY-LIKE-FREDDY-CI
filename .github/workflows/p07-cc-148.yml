@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: p07-cc-148
+  group: p07-cc-148-shards
   cancel-in-progress: false
 jobs:
   screen:
