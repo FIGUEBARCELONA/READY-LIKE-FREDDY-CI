@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 2
       matrix:
         queue: ["CC-MAIN-2025-18", "CC-MAIN-2024-33", "CC-MAIN-2023-50", "CC-MAIN-2022-49", "CC-MAIN-2021-49", "CC-MAIN-2020-50", "CC-MAIN-2019-51", "CC-MAIN-2018-51"]
     steps:

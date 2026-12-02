@@ -6,7 +6,7 @@ records_<CRAWL>.tar (raw gzip WARC members of product pages), manifest_<CRAWL>.j
 """
 from __future__ import annotations
 
-import base64, concurrent.futures as cf, csv, gzip, hashlib, io, json, sys, tarfile, time, urllib.error, urllib.parse, urllib.request
+import base64, concurrent.futures as cf, csv, gzip, hashlib, http.client, io, json, random, sys, tarfile, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -21,12 +21,13 @@ OUT = Path(sys.argv[2] if len(sys.argv) > 2 else 'out_data')
 LOG: list[dict] = []
 
 
-def get(url: str, headers: dict | None = None, tries: int = 6) -> bytes:
-    wait = 5.0
+def get(url: str, headers: dict | None = None, tries: int = 10) -> bytes:
+    """GET with polite exponential back-off (Common Crawl asks clients to slow down on 503 SlowDown)."""
+    wait = 10.0
     for i in range(tries):
         req = urllib.request.Request(url, headers={'User-Agent': UA, **(headers or {})})
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=120) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             LOG.append({'url': url[:200], 'status': e.code, 'try': i})
@@ -34,10 +35,10 @@ def get(url: str, headers: dict | None = None, tries: int = 6) -> bytes:
                 return b''
             if e.code not in (429, 500, 502, 503, 504):
                 raise
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
             LOG.append({'url': url[:200], 'error': type(e).__name__, 'try': i})
-        time.sleep(wait)
-        wait *= 2
+        time.sleep(wait + random.random() * wait)
+        wait = min(wait * 2, 300.0)
     raise OSError('gave up ' + url[:120])
 
 
@@ -95,7 +96,7 @@ def fetch(rec: dict) -> tuple[dict, bytes | None, bytes | None]:
     try:
         member = get('https://data.commoncrawl.org/' + rec['filename'], {'Range': f'bytes={off}-{off + ln - 1}'})
         body = payload(member)
-    except (OSError, EOFError, ValueError) as e:
+    except (OSError, EOFError, ValueError, http.client.HTTPException) as e:
         return {**rec, 'fetch_error': type(e).__name__}, None, None
     d = base64.b32encode(hashlib.sha1(body).digest()).decode()
     return {**rec, 'payload_sha1_b32': d, 'digest_ok': d == rec.get('digest')}, member, body
@@ -115,7 +116,7 @@ def main() -> int:
             latest[r['url']] = r
     cands = sorted(latest.values(), key=lambda r: r['url'])[:kh.MAX_FETCH_PER_CRAWL]
     rows, members = [], {}
-    with cf.ThreadPoolExecutor(max_workers=4) as ex:
+    with cf.ThreadPoolExecutor(max_workers=2) as ex:
         for meta, member, body in ex.map(fetch, cands):
             if body is None:
                 rows.append({'crawl': CRAWL, **{k: meta.get(k, '') for k in ('url', 'timestamp', 'filename', 'offset', 'length', 'digest')},
