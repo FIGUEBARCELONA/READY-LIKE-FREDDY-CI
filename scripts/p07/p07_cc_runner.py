@@ -1,7 +1,6 @@
 """P-07 (RLF, lot 148): official Fred Perry product pages from Common Crawl public copies (CDX index + WARC records).
 
-Never contacts fredperry.com: only index.commoncrawl.org (sequential, back-off on 503/429) and data.commoncrawl.org (byte
-ranges). Uses an identical copy of the RLF tree code (scripts/p07/rlfmini, SHA-256 checked). Usage: <CRAWL> out_data
+Never contacts fredperry.com: only data.commoncrawl.org (cluster.idx, byte ranges of the CDX shards and of the WARC files). Uses an identical copy of the RLF tree code (scripts/p07/rlfmini, SHA-256 checked). Usage: <CRAWL> out_data
 Output: cdx_<CRAWL>.jsonl.gz (candidate records), products_<CRAWL>.csv.gz (parsed facts + provenance),
 records_<CRAWL>.tar (raw gzip WARC members of product pages), manifest_<CRAWL>.json.
 """
@@ -42,23 +41,45 @@ def get(url: str, headers: dict | None = None, tries: int = 6) -> bytes:
     raise OSError('gave up ' + url[:120])
 
 
+SURT_PREFIX = 'com,fredperry)/'
+
+
 def cdx() -> list[dict]:
-    base = f'https://index.commoncrawl.org/{CRAWL}-index'
+    """Reads the public CDX shards on data.commoncrawl.org directly (cluster.idx + byte ranges of cdx-NNNNN.gz),
+    avoiding the rate-limited index server. Keeps status-200 HTML captures of www.fredperry.com."""
+    base = f'https://data.commoncrawl.org/cc-index/collections/{CRAWL}/indexes/'
+    req = urllib.request.Request(base + 'cluster.idx', headers={'User-Agent': UA})
+    blocks, prev = [], None
+    with urllib.request.urlopen(req, timeout=120) as r:
+        for raw in r:
+            line = raw.decode('utf-8', 'replace').rstrip('\n')
+            key = line.split(' ', 1)[0]
+            parts = line.split('\t')
+            if key >= SURT_PREFIX and prev is not None and not blocks:
+                blocks.append(prev)  # the block before the first match may contain matches
+            if key.startswith(SURT_PREFIX):
+                blocks.append(parts)
+            elif blocks and key > SURT_PREFIX:
+                blocks.append(parts)  # one block after the last match
+                break
+            prev = parts
     recs = []
-    for pat in kh.URL_PATTERNS:
-        q = urllib.parse.urlencode({'url': pat, 'output': 'json'})
-        first = get(f'{base}?{q}&showNumPages=true')
-        n = int(json.loads(first)['pages']) if first.strip() else 0
-        for page in range(n):
-            body = get(f'{base}?{q}&page={page}')
-            for line in body.decode('utf-8', 'replace').splitlines():
-                try:
-                    r = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                if str(r.get('status')) == '200' and 'html' in str(r.get('mime', '')) + str(r.get('mime-detected', '')):
-                    recs.append(r)
-            time.sleep(1.0)
+    for b in blocks:
+        fname, off, ln = b[1], int(b[2]), int(b[3])
+        data = gzip.decompress(get(base + fname, {'Range': f'bytes={off}-{off + ln - 1}'}))
+        for line in data.decode('utf-8', 'replace').splitlines():
+            surt, _, rest = line.partition(' ')
+            if not surt.startswith(SURT_PREFIX):
+                continue
+            try:
+                r = json.loads(rest.split(' ', 1)[1])
+            except (IndexError, json.JSONDecodeError):
+                continue
+            if str(r.get('status')) == '200' and 'html' in str(r.get('mime', '')) + str(r.get('mime-detected', '')) \
+                    and urllib.parse.urlsplit(r.get('url', '')).hostname == 'www.fredperry.com':
+                r['timestamp'] = rest.split(' ', 1)[0]
+                recs.append(r)
+    LOG.append({'cluster_blocks': len(blocks)})
     return recs
 
 
