@@ -1,12 +1,12 @@
-name: P-02 prefilter tranche A (lot 145)
+name: P-02 prefilter tranche A (lot 149, requeue)
 on:
   push:
-    branches: [qa/p02-screen-145]
-    paths: ['.github/workflows/p02-screen-145.yml', 'scripts/p02/**']
+    branches: [qa/p02-requeue-149-a]
+    paths: ['.github/workflows/p02-requeue-149-a.yml', 'scripts/p02/**']
 permissions:
   contents: write
 concurrency:
-  group: p02-screen-145
+  group: p02-requeue-149-a
   cancel-in-progress: false
 jobs:
   screen:
@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       max-parallel: 28
       matrix:
-        queue: ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "EU", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]
+        queue: ["EU-1", "EU-2", "EU-3", "EU-4"]
     steps:
       - uses: actions/checkout@v4
       - name: Read-only prefilter (robots fail-closed, crawl-delay, 5 s per host, prefilter N-19)
@@ -73,5 +73,5 @@ jobs:
           done
           (cd out && sha256sum *.part-* > SHA256SUMS.txt)
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "P-02 prefilter custody $Q (lot 145), run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p02-screen-145-$Q
+          git add -A && git commit -q -m "P-02 prefilter custody $Q (lot 149, requeue), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p02-requeue-149-a-$Q
