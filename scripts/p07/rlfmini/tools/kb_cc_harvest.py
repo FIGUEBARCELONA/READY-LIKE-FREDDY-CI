@@ -12,9 +12,14 @@ imatges de la marca no es baixen (P08 i D-111-08/09/10: només fotos reals amb d
 """
 from __future__ import annotations
 
+import base64
+import gzip
+import hashlib
 import html
 import json
 import re
+import tarfile
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -88,3 +93,60 @@ def parse_product(raw: bytes, url: str) -> dict[str, Any] | None:
             'price': _text(offers.get('price') if isinstance(offers, dict) else '') or meta.get('product:price:amount', ''),
             'currency': _text(offers.get('priceCurrency') if isinstance(offers, dict) else '') or meta.get('product:price:currency', ''),
             'image_urls': ';'.join(str(i) for i in images[:6] if isinstance(i, str)), 'jsonld': bool(prods)}
+
+
+def _b32sha1(data: bytes) -> str:
+    """Args: bytes. Returns: SHA-1 en base32, el format dels digests de Common Crawl."""
+    return base64.b32encode(hashlib.sha1(data).digest()).decode()
+
+
+def warc_digests(member: bytes) -> dict[str, Any]:
+    """Args: un registre WARC comprimit (gzip) tal com el retorna la lectura per rang. Returns: URI, digests declarats a la
+    capçalera WARC i digests calculats sobre el bloc exacte (`Content-Length`) i sobre el contingut (bloc sense capçaleres HTTP).
+
+    El bloc acaba on diu `Content-Length`; els dos CRLF finals separen registres i no formen part del bloc (C-148-02)."""
+    raw = gzip.decompress(member)
+    head, _, rest = raw.partition(b'\r\n\r\n')
+    fields = {}
+    for line in head.decode('utf-8', 'replace').split('\r\n')[1:]:
+        k, _, v = line.partition(':')
+        fields[k.strip().lower()] = v.strip()
+    length = int(fields.get('content-length', '-1'))
+    if length < 0 or len(rest) < length:
+        raise ValueError('WARC_BLOCK_TRUNCATED')
+    block = rest[:length]
+    _, sep, payload = block.partition(b'\r\n\r\n')
+    return {'target_uri': fields.get('warc-target-uri', ''),
+            'payload_digest_header': fields.get('warc-payload-digest', '').removeprefix('sha1:'),
+            'block_digest_header': fields.get('warc-block-digest', '').removeprefix('sha1:'),
+            'block_sha1_b32': _b32sha1(block), 'payload_sha1_b32': _b32sha1(payload if sep else b'')}
+
+
+def record_member_name(filename: str, offset: str | int) -> str:
+    """Args: fitxer WARC i posició del CDX. Returns: nom del membre al tar de registres custodiat pel runner."""
+    return f"records/{filename.replace('/', '_')}@{int(offset)}.warc.gz"
+
+
+def verify_records(records_tar: str | Path, rows: list[dict[str, str]]) -> list[dict[str, Any]]:
+    """Args: tar de registres WARC custodiat i files de fitxes (amb filename, offset, url i digest del CDX). Returns: una fila
+    per fitxa amb els digests recalculats; `digest_ok` = 1 només si el contingut coincideix amb el digest del CDX i amb el de la
+    capçalera WARC, el bloc coincideix amb el seu digest declarat i la URI és la de la fitxa."""
+    out = []
+    with tarfile.open(records_tar) as tf:
+        names = set(tf.getnames())
+        for r in rows:
+            name = record_member_name(r['filename'], r['offset'])
+            base = {k: r.get(k, '') for k in ('url', 'timestamp', 'filename', 'offset', 'digest')}
+            if name not in names:
+                out.append({**base, 'payload_sha1_b32': '', 'block_sha1_b32': '', 'digest_ok': 0, 'error': 'RECORD_ABSENT'})
+                continue
+            try:
+                d = warc_digests(tf.extractfile(name).read())
+            except (OSError, EOFError, ValueError) as exc:
+                out.append({**base, 'payload_sha1_b32': '', 'block_sha1_b32': '', 'digest_ok': 0, 'error': type(exc).__name__})
+                continue
+            ok = (d['payload_sha1_b32'] == r.get('digest') == d['payload_digest_header']
+                  and d['block_sha1_b32'] == d['block_digest_header'] and d['target_uri'] == r.get('url'))
+            out.append({**base, 'payload_sha1_b32': d['payload_sha1_b32'], 'block_sha1_b32': d['block_sha1_b32'],
+                        'digest_ok': int(ok), 'error': ''})
+    return out
