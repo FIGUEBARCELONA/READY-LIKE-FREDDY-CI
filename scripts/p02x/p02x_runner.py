@@ -1,0 +1,101 @@
+"""P-02b (RLF, lot 150): prefilter + S01-S12 collection in one job, so no internal list is ever published (M-149-01).
+
+The CI repository is public and must not hold the session's derived lists (which sellers passed the prefilter). Instead each
+job re-runs the identical prefilter (scripts/p02x/rlfmini, SHA-256 checked, same code as lot 145) on a contiguous part of a
+public queue (D-145-01), and immediately runs the read-only S01-S12 collector (scripts/b02_16_collect.py rules: GET only,
+robots fail-closed, >= 6 s per domain, 401/403/429 stops the host, no forms, no cart, no payment) on the hosts whose verdict is
+PASSA or PARCIAL. Both outputs are encrypted (CMS) before they leave the runner.
+Usage: python3 p02x_runner.py <A|B> <QUEUE> <PART 1-based> <PARTS> out_data
+"""
+from __future__ import annotations
+
+import hashlib
+import http.client
+import json
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+MINI = HERE / 'rlfmini'
+sys.path.insert(0, str(MINI))
+sys.path.insert(0, str(HERE))
+from projects.rlf_suppliers_eu27.domain_guard import DomainGuard  # noqa: E402
+from projects.rlf_suppliers_eu27.throttle import DomainThrottle  # noqa: E402
+from tools import p02_screen as ps, prefilter as pf  # noqa: E402
+import b02_16_collect as col  # noqa: E402
+
+UA = 'RLF-CI/1.0 (+https://github.com/FIGUEBARCELONA/ready-like-freddy-ci; P-02 prefilter and S01-S12 collection, read-only)'
+TRANCHE, QUEUE, PART, PARTS = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+OUT = Path(sys.argv[5] if len(sys.argv) > 5 else 'out_data')
+NAME = f'{TRANCHE}_{QUEUE}-{PART}of{PARTS}'
+THREADS = 24
+T0 = time.monotonic()
+BUDGET_S = 270 * 60  # stop starting new hosts before the 300-min step limit; every finished host is already written
+
+
+def fetch(url: str) -> tuple[int, bytes]:
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,text/plain;q=0.9,*/*;q=0.5'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status, r.read(pf.MAX_BYTES + 1)[:pf.MAX_BYTES]
+    except urllib.error.HTTPError as e:
+        return e.code, b''
+    except http.client.HTTPException as e:
+        raise OSError(type(e).__name__) from e
+
+
+def main() -> int:
+    expected = {l.split(None, 1)[1].strip(): l.split()[0] for l in (HERE / 'rlfmini_sha256.txt').read_text().splitlines()}
+    actual = {f'./{p.relative_to(MINI).as_posix()}': hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in sorted(MINI.rglob('*')) if p.is_file() and '__pycache__' not in p.parts}
+    assert actual == expected, 'rlfmini mismatch'
+    items = json.loads((MINI / 'inputs' / f'{TRANCHE}_queue_{QUEUE}.json').read_text(encoding='utf-8'))
+    k = (len(items) + PARTS - 1) // PARTS
+    items = items[(PART - 1) * k:PART * k]
+    terms = pf._terms(MINI)
+    started = datetime.now(timezone.utc).isoformat(timespec='seconds')
+    with tempfile.TemporaryDirectory() as tmp:
+        res = ps.screen(items, fetch, terms, threads=THREADS,
+                        throttle_factory=lambda: DomainThrottle(min_interval=5.0, jitter=1.0),
+                        guard_factory=lambda i: DomainGuard(Path(tmp) / f'guard_{i}.sqlite3'))
+    meta = {'task': 'P-02', 'tranche': TRANCHE, 'queue': QUEUE, 'part': PART, 'parts': PARTS, 'user_agent': UA, 'threads': THREADS,
+            'started_at': started, 'finished_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+            'input_sha256': actual[f'./inputs/{TRANCHE}_queue_{QUEUE}.json'], 'rlfmini_sha256': actual}
+    man = ps.write_runner_outputs(OUT / 'screen', NAME, res, meta)
+    hosts = [{'host': r['host'], 'home': f"https://{r['host']}/", 'osm': None, 'name': None, 'unit': f"{r.get('country') or 'GEN'}|P02B"}
+             for r in res['rows'] if r.get('verdict') in ('PASSA', 'PARCIAL')]
+    col.base.OUT = OUT / 'collect'
+    (col.base.OUT / 'pages').mkdir(parents=True, exist_ok=True)
+    done: list[dict] = []
+    skipped: list[str] = []
+
+    def dump(final: bool) -> None:
+        (col.base.OUT / 'collect_report.json').write_text(json.dumps(
+            {'hosts': len(hosts), 'results': done, 'not_started_budget': skipped, 'at': col.base.now(), 'complete': final,
+             'collector': 'b02_16_collect/1.0 (lot 107) via p02x_runner (lot 150)', 'min_gap_s': col.base.MIN_GAP_S,
+             'attempt_offsets_s': col.base.ATTEMPT_OFFSETS_S}, ensure_ascii=False, indent=1))
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        futs = []
+        for h in hosts:
+            futs.append(ex.submit(lambda h=h: None if time.monotonic() - T0 > BUDGET_S else col.work(h)))
+        for h, f in zip(hosts, futs):
+            r = f.result()
+            if r is None:
+                skipped.append(h['host'])
+            else:
+                done.append(r)
+                dump(False)
+    dump(not skipped)
+    print(json.dumps({'name': NAME, 'screened': man['rows'], 'verdicts': man['verdicts'], 'collect_hosts': len(hosts),
+                      'collected': len(done), 'not_started_budget': len(skipped)}))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
