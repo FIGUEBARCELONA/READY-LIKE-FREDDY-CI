@@ -1,0 +1,81 @@
+name: Native photogrammetry toolchain probe
+on:
+  push:
+    branches:
+      - qa/native-toolchain-probe-20261204
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Inspect runner and official release manifests
+        shell: bash
+        run: |
+          set -eu
+          uname -a
+          cat /etc/os-release
+          for spec in 'cdcseacave/openMVS v2.4.0' 'KhronosGroup/glTF-Validator 2.0.0-dev.3.10'; do
+            read -r repo tag <<< "$spec"
+            echo "RELEASE: $repo $tag"
+            curl --fail --silent --show-error --location --max-time 40 "https://api.github.com/repos/$repo/releases/tags/$tag" | jq '{tag_name,published_at,assets:[.assets[]|{name,size,digest,browser_download_url}]}'
+          done
+      - name: Install distribution COLMAP and inspect CLI
+        shell: bash
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends colmap
+          dpkg-query -W colmap
+          command -v colmap
+          sha256sum "$(command -v colmap)"
+          ldd "$(command -v colmap)" | tee /tmp/colmap-ldd
+          if grep -q 'not found' /tmp/colmap-ldd; then exit 1; fi
+          QT_QPA_PLATFORM=offscreen colmap -h
+          QT_QPA_PLATFORM=offscreen colmap feature_extractor -h
+          QT_QPA_PLATFORM=offscreen colmap exhaustive_matcher -h
+      - name: Inspect downloadable validator and OpenMVS packages
+        shell: bash
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import json, urllib.request, hashlib, pathlib, re, subprocess, tarfile, zipfile
+          root=pathlib.Path('/tmp/native-probe');root.mkdir(exist_ok=True)
+          for repo,tag in [('cdcseacave/openMVS','v2.4.0'),('KhronosGroup/glTF-Validator','2.0.0-dev.3.10')]:
+              url=f'https://api.github.com/repos/{repo}/releases/tags/{tag}'
+              with urllib.request.urlopen(url,timeout=40) as r: release=json.load(r)
+              assets=[a for a in release['assets'] if re.search(r'linux|ubuntu',a['name'],re.I) and re.search(r'64|amd64|x86_64',a['name'],re.I) and not re.search(r'arm|aarch|cuda|debug|sha256|\.txt$',a['name'],re.I) and re.search(r'\.(zip|tar\.gz|tgz)$',a['name'],re.I)]
+              if len(assets)!=1:
+                  print('HOLD ambiguous or absent official Linux archive:',repo,[a['name'] for a in assets]);continue
+              asset=assets[0];print('ASSET',asset['name'],asset.get('digest'),asset['size'])
+              if asset['size']>300*1024**2: print('HOLD archive exceeds probe budget');continue
+              archive=root/asset['name']
+              with urllib.request.urlopen(asset['browser_download_url'],timeout=60) as r, archive.open('wb') as f:
+                  while chunk:=r.read(1024*1024):f.write(chunk)
+              with archive.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+              print('DOWNLOADED_SHA256',digest)
+              if asset.get('digest')!='sha256:'+digest:
+                  print('HOLD published digest absent or mismatch');continue
+              folder=root/repo.split('/')[-1];folder.mkdir(exist_ok=True)
+              if zipfile.is_zipfile(archive):
+                  with zipfile.ZipFile(archive) as z:
+                      for n in z.namelist():
+                          p=pathlib.PurePosixPath(n)
+                          if p.is_absolute() or '..' in p.parts: raise ValueError('unsafe archive')
+                      z.extractall(folder)
+              else:
+                  with tarfile.open(archive) as t:t.extractall(folder,filter='data')
+              for name in ['InterfaceCOLMAP','DensifyPointCloud','ReconstructMesh','RefineMesh','TextureMesh','TransformScene','gltf_validator']:
+                  hits=[p for p in folder.rglob(name) if p.is_file()]
+                  for p in hits:
+                      p.chmod(0o755)
+                      with p.open('rb') as f: h=hashlib.file_digest(f,'sha256').hexdigest()
+                      print('BINARY',name,h,flush=True)
+                      subprocess.run(['ldd',str(p)],check=False,timeout=20)
+                      try:
+                          r=subprocess.run([str(p),'-h'],capture_output=True,text=True,timeout=30)
+                          print('CLI_EXIT',name,r.returncode)
+                          print((r.stdout+r.stderr)[:20000])
+                      except subprocess.TimeoutExpired: print('HOLD help timeout',name)
+          PY
