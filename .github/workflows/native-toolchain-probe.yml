@@ -1,4 +1,4 @@
-name: Native Khronos validator probe
+name: Public photographic reconstruction reference
 on:
   push:
     branches:
@@ -6,39 +6,76 @@ on:
 permissions:
   contents: read
 jobs:
-  validator:
+  reference:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 12
+    env:
+      QT_QPA_PLATFORM: offscreen
+      OMP_NUM_THREADS: "2"
     steps:
-      - name: Fetch official native validator and verify CLI
+      - name: Install and verify coexisting official tools
         shell: bash
         run: |
-          set -eu
-          mkdir -p /tmp/validator
-          cd /tmp/validator
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends colmap
+          mkdir -p /tmp/ref/bin /tmp/ref/mvs /tmp/ref/validator
+          cd /tmp/ref
+          curl -fLsS --max-time 100 https://github.com/cdcseacave/openMVS/releases/download/v2.4.0/OpenMVS_Ubuntu_x64.zip -o mvs.zip
+          echo '7104ae1ddd6ca38fbca9e0e4a70b20af59e21e0b497eb7181c864fbf38ca8d00  mvs.zip' | sha256sum -c
+          unzip -q mvs.zip -d mvs
           curl -fLsS --max-time 60 https://github.com/KhronosGroup/glTF-Validator/releases/download/2.0.0-dev.3.10/gltf_validator-2.0.0-dev.3.10-linux64.tar.xz -o validator.tar.xz
-          sha256sum validator.tar.xz
-          tar -xJf validator.tar.xz --no-same-owner --no-same-permissions
-          bin="$(find . -type f -name gltf_validator -print -quit)"
-          test -n "$bin"
-          chmod +x "$bin"
-          sha256sum "$bin"
-          set +e
-          "$bin" --help > help.txt 2>&1
-          code=$?
-          set -e
-          cat help.txt
-          test "$code" -le 1
-          grep -q "glTF 2.0 Validator, version 2.0.0-dev.3.10" help.txt
-          echo "NATIVE_VALIDATOR_CLI_OK"
-      - name: Verify native validator against official public sample
+          echo '168eba887964125abe17ae97899b38d0b3cfd73c266c78424c194929ddcbc522  validator.tar.xz' | sha256sum -c
+          tar -xJf validator.tar.xz -C validator --no-same-owner --no-same-permissions
+          for t in InterfaceCOLMAP DensifyPointCloud ReconstructMesh RefineMesh TextureMesh TransformScene gltf_validator; do
+            p="$(find /tmp/ref/mvs /tmp/ref/validator -type f -name "$t" -print -quit)"
+            test -n "$p"
+            chmod +x "$p"
+            ln -s "$p" "/tmp/ref/bin/$t"
+          done
+          echo /tmp/ref/bin >> "$GITHUB_PATH"
+          sha256sum "$(command -v colmap)" /tmp/ref/bin/*
+          echo 'COEXISTENCE_8_TOOLS_OK'
+      - name: Recover published photographic test set only
         shell: bash
         run: |
-          set -eu
-          cd /tmp/validator
-          bin="$(find . -type f -name gltf_validator -print -quit)"
-          curl -fLsS --max-time 60 https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Avocado/glTF-Binary/Avocado.glb -o Avocado.glb
-          sha256sum Avocado.glb
-          "$bin" Avocado.glb
-          python3 -c 'import json; r=json.load(open("Avocado.glb.report.json")); print(r["issues"]); assert r["issues"]["numErrors"]==0'
-          echo "NATIVE_VALIDATOR_SAMPLE_OK"
+          set -euxo pipefail
+          cd /tmp/ref
+          git clone --depth 1 https://github.com/openMVG/ImageDataset_SceauxCastle.git reference
+          git -C reference rev-parse HEAD
+          cat reference/Readme.txt
+          find reference/images -type f -print0 | sort -z | xargs -0 sha256sum
+          mkdir -p sparse dense sparse_txt
+      - name: Reconstruct original photographs and register cameras
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd /tmp/ref
+          colmap feature_extractor --database_path database.db --image_path reference/images --SiftExtraction.use_gpu 0 --SiftExtraction.max_image_size 1600 --SiftExtraction.num_threads 2
+          colmap exhaustive_matcher --database_path database.db --SiftMatching.use_gpu 0 --SiftMatching.num_threads 2
+          colmap mapper --database_path database.db --image_path reference/images --output_path sparse --Mapper.num_threads 2
+          test "$(find sparse -name images.bin | wc -l)" -eq 1
+          model="$(dirname "$(find sparse -name images.bin -print -quit)")"
+          colmap model_converter --input_path "$model" --output_path sparse_txt --output_type TXT
+          colmap image_undistorter --image_path reference/images --input_path "$model" --output_path dense --output_type COLMAP --max_image_size 1000
+          head -n 4 sparse_txt/images.txt
+          sha256sum sparse_txt/cameras.txt sparse_txt/images.txt sparse_txt/points3D.txt
+      - name: Dense reconstruction, mesh, refine, texture and validate
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd /tmp/ref
+          InterfaceCOLMAP -i dense -o scene.mvs --image-folder /tmp/ref/dense/images
+          DensifyPointCloud scene.mvs --resolution-level 1 --max-resolution 1000 --min-resolution 320 --max-threads 2
+          test -s scene_dense.mvs
+          test -s scene_dense.ply
+          ReconstructMesh -i scene_dense.mvs -p scene_dense.ply -o scene_dense_mesh.mvs --close-holes 0 --max-threads 2
+          test -s scene_dense_mesh.ply
+          RefineMesh scene_dense.mvs -m scene_dense_mesh.ply -o scene_refined.mvs --close-holes 0 --resolution-level 1 --max-threads 2
+          test -s scene_refined.ply
+          TextureMesh -i scene_dense.mvs -m scene_refined.ply -o scene_textured.mvs --export-type glb --close-holes 0 --virtual-face-images 0 --max-threads 2
+          test -s scene_textured.glb
+          gltf_validator scene_textured.glb
+          python3 -c 'import json; r=json.load(open("scene_textured.glb.report.json")); print(r["issues"]); assert r["issues"]["numErrors"]==0'
+          sha256sum scene_dense.ply scene_dense_mesh.ply scene_refined.ply scene_textured.glb scene_textured.glb.report.json
+          echo 'REFERENCE_NATIVE_CHAIN_OK'
