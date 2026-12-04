@@ -23,7 +23,13 @@ jobs:
           test -n "$bin"
           chmod +x "$bin"
           sha256sum "$bin"
-          "$bin" --help
+          set +e
+          "$bin" --help > help.txt 2>&1
+          code=$?
+          set -e
+          cat help.txt
+          test "$code" -le 1
+          grep -q "glTF 2.0 Validator, version 2.0.0-dev.3.10" help.txt
           echo "NATIVE_VALIDATOR_CLI_OK"
       - name: Verify native validator against official public sample
         shell: bash
