@@ -1,0 +1,82 @@
+name: Public retail gallery completion
+on:
+  push:
+    branches: [qa/native-toolchain-probe-20261204]
+    paths: [.github/workflows/public-retail-gallery-custody-20261205.yml]
+permissions:
+  contents: read
+jobs:
+  custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch already referenced gallery renditions
+        shell: bash
+        run: |
+          mkdir -p evidence
+          cat > /tmp/transfer-cert.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIDMzCCAhugAwIBAgIUWOQ3w2p44n3QfSIcvBcIMSeP1yQwDQYJKoZIhvcNAQEL
+          BQAwKTEnMCUGA1UEAwweUHVibGljIHNvdXJjZSBjdXN0b2R5IHRyYW5zZmVyMB4X
+          DTI2MTIwNTAzMDYzOFoXDTI2MTIwNzAzMDYzOFowKTEnMCUGA1UEAwweUHVibGlj
+          IHNvdXJjZSBjdXN0b2R5IHRyYW5zZmVyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+          MIIBCgKCAQEAkM1q1fkUy9oZobfjbMoFPfvicCa5lCrwvoWWVGJeUzJL3Y3j0o22
+          lJKKp/8eUXcD52GrMJXKBjU6CU9E0nytbJ+PwlFcYFZoygUiOxvAUQ/FgoCqZNWR
+          Etx0aq1IPaWo6SM1HQiprPuSgI3m+mUdmok/HBPqllCOBRU+E5yrMRLJHl7zQbDg
+          asU62rYrbkqW5DHh737NS9pIKIbaX46ZKuoRwvyUNeWo0Q37aX2pz8b0JoxU8EF/
+          LJj54vedO68nkCx/TJMtjZZHdRxO5+s5fLwZzVhMjbMcwvbv6nx6ypGkbXFfTktb
+          s6SOMZ558E6LLD6MqOmc9+USXWfBgTOhTwIDAQABo1MwUTAdBgNVHQ4EFgQUlX3p
+          OonZzrrG7UtXPo/w9rpP5qowHwYDVR0jBBgwFoAUlX3pOonZzrrG7UtXPo/w9rpP
+          5qowDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAK+MrnOVnFwA4
+          QPHASjLe2jak1Ao6ApPS2vv580b75MaGUOWT2IskiyD8NUGqkxoXX0b3CsqjMRT+
+          ytbWs7nHwlTM7WpV0vxL/T6B8q8VD2tn2iyMruPpxTC4GFwelM0hoZslWotgYZK0
+          h3Vu6RTZPAC7Rl5Gpmvyccm5L07BUgGRYq/qavUNopppm7qwubOT8+02Ma5ayAvI
+          +h50ATRRCCQJstGFtKUcTgQEtxqzHfqZxP7tB5J0F5a6/aIkZIC/KyEuqgrd3QqQ
+          HxEGginVb8NxaLKVy4/DEdyO4zv2Nv/CWPlmJQp5d0z/Qt8iQeL9ZvOHdhQmub+i
+          NFSfWYxGRw==
+          -----END CERTIFICATE-----
+          CERT
+          python - <<'PY'
+          import urllib.request as u, urllib.parse as p, urllib.robotparser as rp, json, pathlib, hashlib, time, datetime
+          root=pathlib.Path('evidence')
+          ua='PublicRetailResearch/1.0'
+          class NoRedirect(u.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw): return None
+          opener=u.build_opener(NoRedirect())
+          host='https://cdn.shopify.com'
+          def get(url):
+              assert p.urlsplit(url).netloc=='cdn.shopify.com'
+              with opener.open(u.Request(url,headers={'User-Agent':ua}),timeout=20) as f:
+                  data=f.read(12000001)
+                  if len(data)>12000000:raise ValueError('size limit')
+                  return data,f.headers.get('Content-Type','')
+          b,_=get(host+'/robots.txt');(root/'robots-cdn.shopify.com.txt').write_bytes(b)
+          robots=rp.RobotFileParser();robots.parse(b.decode('utf-8','replace').splitlines())
+          delay=max(2,robots.crawl_delay(ua) or robots.crawl_delay('*') or 2)
+          if delay>15:raise ValueError('crawl delay outside budget')
+          groups={
+            '01SET2611':['IMG_3499_f320a45e-398e-46c3-87d9-1b3ce9f655da.jpg?v=1788504529','IMG_3500_4c1c5276-d8eb-42d8-a7e2-6cdb7cc85137.jpg?v=1788504529','IMG_3501_210cbf73-db1f-48dd-bf2c-9374c651c8cd.jpg?v=1788504529','IMG_3502_5b21c8e5-e3bd-481c-914c-25f698ca19be.jpg?v=1788504529'],
+            '01SET2621':['IMG_3403_b75e8e61-1cdc-4071-a1c8-4ed6a49610e0.jpg?v=1788504657','IMG_3404_e0e1bca4-3c03-49fb-92c5-09ad3f5f5f7b.jpg?v=1788504657','IMG_3405_27c15bf4-7cb7-4270-a7ea-cae09c2c6e4b.jpg?v=1788504657','IMG_3408_2575e238-927d-4998-9aa1-2b0e0db22f6a.jpg?v=1788504657','IMG_3409_82b5618c-b848-4d4b-a183-044c01bfe54f.jpg?v=1788504657'],
+            '01SET2627':['IMG_3351_de0e8825-3bce-420a-b25b-bcf6bc16189a.jpg?v=1788504746','IMG_3352_1f82ced2-4155-457e-8226-0947efbbb0c9.jpg?v=1788504746','IMG_3353_3f459988-04f2-4302-a4c6-191799daf1c0.jpg?v=1788504746','IMG_3354_d735c304-3036-48f1-b4cf-d792498e3fc2.jpg?v=1788504746']}
+          events=[]
+          for sku,urls in groups.items():
+              d=root/sku;d.mkdir()
+              for i,name in enumerate(urls,6):
+                  url=host+'/s/files/1/0759/0572/8835/files/'+name
+                  if not robots.can_fetch(ua,url):events.append({'url':url,'error':'robots denied'});continue
+                  time.sleep(delay)
+                  try:
+                      b,t=get(url);dest=d/('image-%02d.jpg'%i);dest.write_bytes(b)
+                      events.append({'url':url,'path':str(dest.relative_to(root)),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'content_type':t,'observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()})
+                  except Exception as e:events.append({'url':url,'error':str(e)})
+          (root/'manifest.json').write_text(json.dumps(events,indent=2))
+          print('GALLERY_RENDITIONS',sum('path' in x for x in events),'ERRORS',sum('error' in x for x in events))
+          PY
+          (cd evidence && zip -q -r /tmp/gallery.zip .)
+          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/gallery.zip -outform DER -out /tmp/gallery.cms /tmp/transfer-cert.pem
+          sha256sum /tmp/gallery.cms
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-retail-gallery-custody
+          path: /tmp/gallery.cms
+          retention-days: 1
