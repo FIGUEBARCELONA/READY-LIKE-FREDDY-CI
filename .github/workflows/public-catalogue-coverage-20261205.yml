@@ -1,0 +1,126 @@
+name: Public catalogue coverage for exact model sourcing
+on:
+  push:
+    branches: [qa/native-toolchain-probe-20261204]
+    paths: [.github/workflows/public-catalogue-coverage-20261205.yml]
+permissions:
+  contents: read
+jobs:
+  custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Fetch public evidence and preserve source bytes
+        shell: bash
+        run: |
+          mkdir -p evidence
+          cat > /tmp/transfer-cert.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIDMzCCAhugAwIBAgIUWOQ3w2p44n3QfSIcvBcIMSeP1yQwDQYJKoZIhvcNAQEL
+          BQAwKTEnMCUGA1UEAwweUHVibGljIHNvdXJjZSBjdXN0b2R5IHRyYW5zZmVyMB4X
+          DTI2MTIwNTAzMDYzOFoXDTI2MTIwNzAzMDYzOFowKTEnMCUGA1UEAwweUHVibGlj
+          IHNvdXJjZSBjdXN0b2R5IHRyYW5zZmVyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+          MIIBCgKCAQEAkM1q1fkUy9oZobfjbMoFPfvicCa5lCrwvoWWVGJeUzJL3Y3j0o22
+          lJKKp/8eUXcD52GrMJXKBjU6CU9E0nytbJ+PwlFcYFZoygUiOxvAUQ/FgoCqZNWR
+          Etx0aq1IPaWo6SM1HQiprPuSgI3m+mUdmok/HBPqllCOBRU+E5yrMRLJHl7zQbDg
+          asU62rYrbkqW5DHh737NS9pIKIbaX46ZKuoRwvyUNeWo0Q37aX2pz8b0JoxU8EF/
+          LJj54vedO68nkCx/TJMtjZZHdRxO5+s5fLwZzVhMjbMcwvbv6nx6ypGkbXFfTktb
+          s6SOMZ558E6LLD6MqOmc9+USXWfBgTOhTwIDAQABo1MwUTAdBgNVHQ4EFgQUlX3p
+          OonZzrrG7UtXPo/w9rpP5qowHwYDVR0jBBgwFoAUlX3pOonZzrrG7UtXPo/w9rpP
+          5qowDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAK+MrnOVnFwA4
+          QPHASjLe2jak1Ao6ApPS2vv580b75MaGUOWT2IskiyD8NUGqkxoXX0b3CsqjMRT+
+          ytbWs7nHwlTM7WpV0vxL/T6B8q8VD2tn2iyMruPpxTC4GFwelM0hoZslWotgYZK0
+          h3Vu6RTZPAC7Rl5Gpmvyccm5L07BUgGRYq/qavUNopppm7qwubOT8+02Ma5ayAvI
+          +h50ATRRCCQJstGFtKUcTgQEtxqzHfqZxP7tB5J0F5a6/aIkZIC/KyEuqgrd3QqQ
+          HxEGginVb8NxaLKVy4/DEdyO4zv2Nv/CWPlmJQp5d0z/Qt8iQeL9ZvOHdhQmub+i
+          NFSfWYxGRw==
+          -----END CERTIFICATE-----
+          CERT
+          python - <<'PY'
+          import urllib.request as u, urllib.parse as p, urllib.robotparser as rp, json, pathlib, hashlib, time, datetime
+          root=pathlib.Path('evidence')
+          ua='PublicRetailResearch/1.0'
+          class NoRedirect(u.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw): return None
+          opener=u.build_opener(NoRedirect())
+          robots={}; last={}; events=[]
+          def raw(url):
+              s=p.urlsplit(url); host=s.netloc
+              assert s.scheme=='https' and host in {'just-casual.com','baylinevintage.com','cdn.shopify.com'}
+              time.sleep(max(0,2-(time.monotonic()-last.get(host,0))))
+              try:
+                  with opener.open(u.Request(url,headers={'User-Agent':ua}),timeout=15) as f:
+                      data=f.read(16000001)
+                      if len(data)>16000000:raise ValueError('size limit')
+                      return data, f.headers.get('Content-Type',''),f.status
+              finally:last[host]=time.monotonic()
+          def get(url,dest):
+              s=p.urlsplit(url);host=s.netloc
+              if host not in robots:
+                  b,_,_=raw('https://'+host+'/robots.txt')
+                  q=rp.RobotFileParser();q.parse(b.decode('utf-8','replace').splitlines());robots[host]=q
+                  (root/('robots-'+host+'.txt')).write_bytes(b)
+              if not robots[host].can_fetch(ua,url):raise ValueError('robots denied')
+              delay=max(2,robots[host].crawl_delay(ua) or robots[host].crawl_delay('*') or 2)
+              if delay>15:raise ValueError('crawl delay outside budget')
+              time.sleep(max(0,delay-(time.monotonic()-last.get(host,0))))
+              b,t,status=raw(url);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+              events.append({'url':url,'path':str(dest.relative_to(root)),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'content_type':t,'http_status':status,'observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()})
+              return b
+          import re,html
+          # Collection pages are public; no cart, login, checkout or purchase.
+          results=[]
+          collection='https://baylinevintage.com/collections/fred-perry'
+          urls=[]
+          try:
+              b=get(collection,root/'bayline-collection.html')
+              for link in re.findall(r'href=["\']([^"\']*?/products/[^"\']+)["\']',b.decode('utf-8','replace')):
+                  link=p.urljoin(collection,html.unescape(link)).split('?')[0]
+                  if p.urlsplit(link).netloc=='baylinevintage.com' and 'fred-perry' in link and link not in urls:
+                      urls.append(link)
+              print('COLLECTION_PRODUCT_LINKS',len(urls))
+          except Exception as e:events.append({'key':'collection','error':str(e)})
+          # Additional directly observed specialist offers, separate from collection pagination.
+          urls.extend([
+            'https://just-casual.com/products/fred-perry-polo-turkis-gr-m',
+            'https://just-casual.com/products/fred-perry-polo-schwarz-dunkelrot-gr-m',
+            'https://just-casual.com/products/fred-perry-polo-marineblau-hellblau-gr-l',
+            'https://just-casual.com/products/fred-perry-polo-dunkelgrun-orange-gr-l',
+            'https://just-casual.com/en/products/fred-perry-polo-blau-gr-l-slim-fit',
+            'https://just-casual.com/en/products/fred-perry-polo-gelb-gr-xl-slim-fit'])
+          urls=list(dict.fromkeys(urls))
+          seen=set()
+          for index,url in enumerate(urls[:36]):
+              key='offer-%02d'%index
+              try:
+                  b=get(url+'.js',root/key/'product.json');j=json.loads(b)
+                  if type(j.get('id')) is not int or len(j.get('variants',[]))!=1:raise ValueError('unresolved product variant')
+                  v=j['variants'][0]
+                  identity=(p.urlsplit(url).netloc,j['id'],v.get('id'))
+                  if identity in seen:raise ValueError('duplicate provider product and variant')
+                  seen.add(identity)
+                  if j.get('vendor','').strip().lower()!='fred perry' and 'fred perry' not in j.get('title','').lower():raise ValueError('not declared Fred Perry')
+                  available=j.get('available') is True and v.get('available') is True
+                  result={'key':key,'url':url,'product_id':j['id'],'variant_id':v.get('id'),'available':available,'price_minor':v.get('price'),'gallery_expected':len(j.get('images',[])),'label_recovered':False}
+                  results.append(result)
+                  if not available or type(v.get('price')) is not int or v['price']<=0:continue
+                  # Only a source-declared label filename, not a guessed photo role.
+                  candidates=[p.urljoin(url,x) for x in j.get('images',[]) if isinstance(x,str) and re.search(r'waskaart|waslabel|care.label|pflegeetikett',p.urlsplit(x).path,re.I)]
+                  if candidates:
+                      image=candidates[0];suffix=p.urlsplit(image).path.rsplit('.',1)[-1].lower()
+                      if suffix in ['jpg','jpeg','png','webp']:
+                          try:get(image,root/key/('declared-care-label.'+suffix));result['label_recovered']=True
+                          except Exception as e:events.append({'key':key,'error':str(e)})
+              except Exception as e:events.append({'key':key,'error':str(e)})
+          print('PRODUCT_SNAPSHOTS',len(results),'AVAILABLE_REPORTED',sum(x['available'] for x in results),'LABEL_BYTES_RECOVERED',sum(x['label_recovered'] for x in results),'ERRORS',sum('error' in x for x in events))
+          (root/'manifest.json').write_text(json.dumps({'events':events,'results':results},indent=2))
+          print('GALLERY_RENDITIONS',sum(x['label_recovered'] for x in results),'ERRORS',sum('error' in x for x in events))
+          PY
+          (cd evidence && zip -q -r /tmp/catalogue-coverage.zip .)
+          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/catalogue-coverage.zip -outform DER -out /tmp/catalogue-coverage.cms /tmp/transfer-cert.pem
+          sha256sum /tmp/catalogue-coverage.cms
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-catalogue-coverage
+          path: /tmp/catalogue-coverage.cms
+          retention-days: 1
