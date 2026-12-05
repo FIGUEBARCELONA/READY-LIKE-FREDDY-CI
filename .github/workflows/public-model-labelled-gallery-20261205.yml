@@ -1,0 +1,100 @@
+name: Model-labelled public gallery custody
+on:
+  push:
+    branches: [qa/native-toolchain-probe-20261204]
+    paths: [.github/workflows/public-model-labelled-gallery-20261205.yml]
+permissions:
+  contents: read
+jobs:
+  custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch public evidence and preserve source bytes
+        shell: bash
+        run: |
+          mkdir -p evidence
+          cat > /tmp/transfer-cert.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIDMzCCAhugAwIBAgIUWOQ3w2p44n3QfSIcvBcIMSeP1yQwDQYJKoZIhvcNAQEL
+          BQAwKTEnMCUGA1UEAwweUHVibGljIHNvdXJjZSBjdXN0b2R5IHRyYW5zZmVyMB4X
+          DTI2MTIwNTAzMDYzOFoXDTI2MTIwNzAzMDYzOFowKTEnMCUGA1UEAwweUHVibGlj
+          IHNvdXJjZSBjdXN0b2R5IHRyYW5zZmVyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+          MIIBCgKCAQEAkM1q1fkUy9oZobfjbMoFPfvicCa5lCrwvoWWVGJeUzJL3Y3j0o22
+          lJKKp/8eUXcD52GrMJXKBjU6CU9E0nytbJ+PwlFcYFZoygUiOxvAUQ/FgoCqZNWR
+          Etx0aq1IPaWo6SM1HQiprPuSgI3m+mUdmok/HBPqllCOBRU+E5yrMRLJHl7zQbDg
+          asU62rYrbkqW5DHh737NS9pIKIbaX46ZKuoRwvyUNeWo0Q37aX2pz8b0JoxU8EF/
+          LJj54vedO68nkCx/TJMtjZZHdRxO5+s5fLwZzVhMjbMcwvbv6nx6ypGkbXFfTktb
+          s6SOMZ558E6LLD6MqOmc9+USXWfBgTOhTwIDAQABo1MwUTAdBgNVHQ4EFgQUlX3p
+          OonZzrrG7UtXPo/w9rpP5qowHwYDVR0jBBgwFoAUlX3pOonZzrrG7UtXPo/w9rpP
+          5qowDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAK+MrnOVnFwA4
+          QPHASjLe2jak1Ao6ApPS2vv580b75MaGUOWT2IskiyD8NUGqkxoXX0b3CsqjMRT+
+          ytbWs7nHwlTM7WpV0vxL/T6B8q8VD2tn2iyMruPpxTC4GFwelM0hoZslWotgYZK0
+          h3Vu6RTZPAC7Rl5Gpmvyccm5L07BUgGRYq/qavUNopppm7qwubOT8+02Ma5ayAvI
+          +h50ATRRCCQJstGFtKUcTgQEtxqzHfqZxP7tB5J0F5a6/aIkZIC/KyEuqgrd3QqQ
+          HxEGginVb8NxaLKVy4/DEdyO4zv2Nv/CWPlmJQp5d0z/Qt8iQeL9ZvOHdhQmub+i
+          NFSfWYxGRw==
+          -----END CERTIFICATE-----
+          CERT
+          python - <<'PY'
+          import urllib.request as u, urllib.parse as p, urllib.robotparser as rp, json, pathlib, hashlib, time, datetime
+          root=pathlib.Path('evidence')
+          ua='PublicRetailResearch/1.0'
+          class NoRedirect(u.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw): return None
+          opener=u.build_opener(NoRedirect())
+          robots={}; last={}; events=[]
+          def raw(url):
+              s=p.urlsplit(url); host=s.netloc
+              assert s.scheme=='https' and host in {'just-casual.com','baylinevintage.com','cdn.shopify.com'}
+              time.sleep(max(0,2-(time.monotonic()-last.get(host,0))))
+              try:
+                  with opener.open(u.Request(url,headers={'User-Agent':ua}),timeout=15) as f:
+                      data=f.read(16000001)
+                      if len(data)>16000000:raise ValueError('size limit')
+                      return data, f.headers.get('Content-Type',''),f.status
+              finally:last[host]=time.monotonic()
+          def get(url,dest):
+              s=p.urlsplit(url);host=s.netloc
+              if host not in robots:
+                  b,_,_=raw('https://'+host+'/robots.txt')
+                  q=rp.RobotFileParser();q.parse(b.decode('utf-8','replace').splitlines());robots[host]=q
+                  (root/('robots-'+host+'.txt')).write_bytes(b)
+              if not robots[host].can_fetch(ua,url):raise ValueError('robots denied')
+              delay=max(2,robots[host].crawl_delay(ua) or robots[host].crawl_delay('*') or 2)
+              if delay>15:raise ValueError('crawl delay outside budget')
+              time.sleep(max(0,delay-(time.monotonic()-last.get(host,0))))
+              b,t,status=raw(url);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+              events.append({'url':url,'path':str(dest.relative_to(root)),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'content_type':t,'http_status':status,'observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()})
+              return b
+          products={
+           'jc-khaki':('https://just-casual.com/en/products/fred-perry-polo-khaki-gr-xl',10709801992531,54275625025875),
+           'bv-blue':('https://baylinevintage.com/products/blauwe-fred-perry-m3600-twin-tipped-poloshirt-pique-polo-maat-m',16148234502474,64139207344458)}
+          results=[]
+          for key,(url,pid,vid) in products.items():
+              try:
+                  b=get(url+'.js',root/key/'product.json');j=json.loads(b)
+                  if j.get('id')!=pid or len(j.get('variants',[]))!=1 or j['variants'][0].get('id')!=vid:raise ValueError('identity changed')
+                  if not(j.get('available') is True and j['variants'][0].get('available') is True):raise ValueError('no longer available')
+                  got=0
+                  for i,x in enumerate(j.get('images',[])):
+                      if i>=24:raise ValueError('gallery budget')
+                      url2=p.urljoin(url,x);suffix=p.urlsplit(url2).path.rsplit('.',1)[-1].lower()
+                      if suffix not in ['jpg','jpeg','png','webp']:raise ValueError('unsupported file')
+                      try:get(url2,root/key/('image-%02d.'%i+suffix));got+=1
+                      except Exception as e:events.append({'key':key,'image_index':i,'error':str(e)})
+                  results.append({'key':key,'expected':len(j['images']),'recovered':got})
+              except Exception as e:events.append({'key':key,'error':str(e)})
+          try:get('https://baylinevintage.com/policies/terms-of-service',root/'bayline-terms.html')
+          except Exception as e:events.append({'key':'bayline-terms','error':str(e)})
+          (root/'manifest.json').write_text(json.dumps({'events':events,'results':results},indent=2))
+          print('GALLERY_RENDITIONS',sum(x['recovered'] for x in results),'ERRORS',sum('error' in x for x in events))
+          PY
+          (cd evidence && zip -q -r /tmp/model-gallery.zip .)
+          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/model-gallery.zip -outform DER -out /tmp/model-gallery.cms /tmp/transfer-cert.pem
+          sha256sum /tmp/model-gallery.cms
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-model-labelled-gallery
+          path: /tmp/model-gallery.cms
+          retention-days: 1
