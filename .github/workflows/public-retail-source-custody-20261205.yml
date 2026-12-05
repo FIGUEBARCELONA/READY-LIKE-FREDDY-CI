@@ -1,0 +1,108 @@
+name: Public retail source custody
+on:
+  push:
+    branches: [qa/native-toolchain-probe-20261204]
+    paths: [.github/workflows/public-retail-source-custody-20261205.yml]
+permissions:
+  contents: read
+jobs:
+  custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch public pages and permitted source photos
+        shell: bash
+        run: |
+          mkdir -p evidence
+          cat > /tmp/transfer-cert.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIDMzCCAhugAwIBAgIUWOQ3w2p44n3QfSIcvBcIMSeP1yQwDQYJKoZIhvcNAQEL
+          BQAwKTEnMCUGA1UEAwweUHVibGljIHNvdXJjZSBjdXN0b2R5IHRyYW5zZmVyMB4X
+          DTI2MTIwNTAzMDYzOFoXDTI2MTIwNzAzMDYzOFowKTEnMCUGA1UEAwweUHVibGlj
+          IHNvdXJjZSBjdXN0b2R5IHRyYW5zZmVyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+          MIIBCgKCAQEAkM1q1fkUy9oZobfjbMoFPfvicCa5lCrwvoWWVGJeUzJL3Y3j0o22
+          lJKKp/8eUXcD52GrMJXKBjU6CU9E0nytbJ+PwlFcYFZoygUiOxvAUQ/FgoCqZNWR
+          Etx0aq1IPaWo6SM1HQiprPuSgI3m+mUdmok/HBPqllCOBRU+E5yrMRLJHl7zQbDg
+          asU62rYrbkqW5DHh737NS9pIKIbaX46ZKuoRwvyUNeWo0Q37aX2pz8b0JoxU8EF/
+          LJj54vedO68nkCx/TJMtjZZHdRxO5+s5fLwZzVhMjbMcwvbv6nx6ypGkbXFfTktb
+          s6SOMZ558E6LLD6MqOmc9+USXWfBgTOhTwIDAQABo1MwUTAdBgNVHQ4EFgQUlX3p
+          OonZzrrG7UtXPo/w9rpP5qowHwYDVR0jBBgwFoAUlX3pOonZzrrG7UtXPo/w9rpP
+          5qowDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAK+MrnOVnFwA4
+          QPHASjLe2jak1Ao6ApPS2vv580b75MaGUOWT2IskiyD8NUGqkxoXX0b3CsqjMRT+
+          ytbWs7nHwlTM7WpV0vxL/T6B8q8VD2tn2iyMruPpxTC4GFwelM0hoZslWotgYZK0
+          h3Vu6RTZPAC7Rl5Gpmvyccm5L07BUgGRYq/qavUNopppm7qwubOT8+02Ma5ayAvI
+          +h50ATRRCCQJstGFtKUcTgQEtxqzHfqZxP7tB5J0F5a6/aIkZIC/KyEuqgrd3QqQ
+          HxEGginVb8NxaLKVy4/DEdyO4zv2Nv/CWPlmJQp5d0z/Qt8iQeL9ZvOHdhQmub+i
+          NFSfWYxGRw==
+          -----END CERTIFICATE-----
+          CERT
+          python - <<'PY'
+          import urllib.request as u, urllib.parse as p, urllib.robotparser as rp, json, pathlib, hashlib, time, datetime, re, html
+          root=pathlib.Path('evidence')
+          ua='PublicRetailResearch/1.0'
+          robots={}; events=[]; last={}
+          class NoRedirect(u.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw): return None
+          opener=u.build_opener(NoRedirect())
+          def raw(url):
+              domain=p.urlsplit(url).netloc
+              if p.urlsplit(url).scheme!='https' or domain not in {'vintageecoes.com','www.vintageecoes.com','cdn.shopify.com','www.fredperry.com'}:raise ValueError('host not allowed')
+              time.sleep(max(0,2-(time.monotonic()-last.get(domain,0))))
+              try:
+                  with opener.open(u.Request(url,headers={'User-Agent':ua}),timeout=20) as f:
+                      data=f.read(12000001)
+                      if len(data)>12000000:raise ValueError('size limit')
+                      return data, f.headers.get('Content-Type','')
+              finally:last[domain]=time.monotonic()
+          def get(url,dest):
+              s=p.urlsplit(url); host=s.netloc
+              if host not in robots:
+                  b,_=raw('https://'+host+'/robots.txt')
+                  q=rp.RobotFileParser();q.parse(b.decode('utf-8','replace').splitlines());robots[host]=q
+                  (root/('robots-'+host+'.txt')).write_bytes(b)
+              if not robots[host].can_fetch(ua,url):raise ValueError('robots denied')
+              delay=robots[host].crawl_delay(ua) or robots[host].crawl_delay('*') or 2
+              if delay>15:raise ValueError('crawl delay outside budget')
+              time.sleep(max(0,delay-(time.monotonic()-last.get(host,0))))
+              b,t=raw(url);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+              events.append({'url':url,'path':str(dest.relative_to(root)),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'content_type':t,'observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()})
+              return b
+          base='https://vintageecoes.com'
+          links=[]
+          try:
+              b=get(base+'/en/collections/polos/fred-perry',root/'collection.html')
+              for x in re.findall(r'href=["\']([^"\']*?/products/[^"\']+)["\']',b.decode('utf8','replace')):
+                  x=p.urljoin(base,html.unescape(x)).split('?')[0];handle=p.urlsplit(x).path.split('/products/')[-1].strip('/')
+                  if 'fred-perry' in handle and handle not in links:links.append(handle)
+          except Exception as e:events.append({'stage':'collection','error':str(e)})
+          if 'polo-fred-perry-taglia-l-xl-1' not in links:links.append('polo-fred-perry-taglia-l-xl-1')
+          results=[]
+          for handle in links[:3]:
+              if not re.fullmatch('[a-z0-9-]+',handle):continue
+              d=root/handle;url=base+'/en/products/'+handle
+              try:
+                  get(url,d/'page.html')
+                  b=get(url+'.js',d/'product.json');j=json.loads(b)
+                  if not isinstance(j,dict) or not j.get('id'):raise ValueError('no product ID')
+                  images=[]
+                  for i,x in enumerate(j.get('images',[])[:6]):
+                      if not isinstance(x,str):continue
+                      x=p.urljoin(base,x);suffix=p.urlsplit(x).path.rsplit('.',1)[-1].lower()
+                      if suffix not in ['jpg','jpeg','png','webp']:continue
+                      try:get(x,d/('image-%02d.'%i+suffix));images.append(x)
+                      except Exception as e:events.append({'stage':'image','error':str(e)})
+                  results.append({'handle':handle,'id':j['id'],'available':j.get('available'),'images_recovered':len(images)})
+              except Exception as e:events.append({'stage':'product','handle':handle,'error':str(e)})
+          try:get('https://www.fredperry.com/us/get-ready/m3600-m3600-350.html',root/'official-m3600-350.html')
+          except Exception as e:events.append({'stage':'manufacturer','error':str(e)})
+          (root/'manifest.json').write_text(json.dumps({'events':events,'results':results},indent=2))
+          print('PRODUCT_SNAPSHOTS',len(results),'PHOTO_BYTES_RECOVERED',sum(x['images_recovered'] for x in results),'ERRORS',sum('error' in x for x in events))
+          PY
+          (cd evidence && zip -q -r /tmp/source.zip .)
+          openssl cms -encrypt -binary -aes-256-gcm -in /tmp/source.zip -outform DER -out /tmp/source.cms /tmp/transfer-cert.pem
+          sha256sum /tmp/source.cms
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-retail-source-custody
+          path: /tmp/source.cms
+          retention-days: 1
