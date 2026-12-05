@@ -10,15 +10,46 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Recover known public scan and decompress
+      - name: Fetch official public museum packages
         shell: bash
         run: |
           mkdir -p evidence
-          base='https://3d-api.si.edu/content/document/3d_package:46dbecc1-d2f2-41b3-8ce5-ed6d4084d79b'
-          curl --fail --max-time 40 --silent --show-error "$base/NMAH-cs_058323_2-20k-thumb.glb" -o evidence/original.glb
-          echo 'fb44ce5bd939e031a05e3f44f9aca1034f6f6b5a14bef65216c91aefbc9cc125  evidence/original.glb' | sha256sum -c
+          python - <<'PY'
+          import urllib.request,json,hashlib,struct,pathlib,urllib.parse
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Public museum scan QA benchmark"}),timeout=30) as f:
+                  return f.read(30000001)
+          gym="https://3d-api.si.edu/content/document/3d_package:46dbecc1-d2f2-41b3-8ce5-ed6d4084d79b/"
+          base="https://3d-api.si.edu/content/document/3d_package:3f809c4d-1786-47bf-aa97-6be7ee8e58b7/"
+          for url,filename in [(gym,"gym-document.json"),(base,"shirt-document.json")]:
+              doc=get(url+"document.json")
+              pathlib.Path("evidence/"+filename).write_bytes(doc)
+              print(filename,hashlib.sha256(doc).hexdigest())
+          obj=json.loads(pathlib.Path("evidence/shirt-document.json").read_bytes())
+          def walk(x):
+              if isinstance(x,dict):
+                  for v in x.values():yield from walk(v)
+              elif isinstance(x,list):
+                  for v in x:yield from walk(v)
+              elif isinstance(x,str) and x.lower().endswith(".glb"):yield x
+          urls=sorted(set(urllib.parse.urljoin(base,x) for x in walk(obj)),key=lambda x: (not ("medium" in x and "2048" in x), "thumb" in x, "high" in x, x))
+          print("GLB_URLS",json.dumps(urls))
+          for url in urls:
+              if not url.startswith(base):continue
+              data=get(url)
+              if len(data)>30000000 or data[:4]!=b"glTF":continue
+              n=struct.unpack_from("<I",data,12)[0];g=json.loads(data[20:20+n])
+              faces=sum(g["accessors"][p["indices"]]["count"]//3 for m in g["meshes"] for p in m["primitives"] if "indices" in p)
+              if not g.get("images") or faces>250000:continue
+              pathlib.Path("evidence/original.glb").write_bytes(data)
+              pathlib.Path("evidence/source.json").write_text(json.dumps({"url":url,"sha256":hashlib.sha256(data).hexdigest(),"faces":faces,"bytes":len(data),"scope":"CC0 museum benchmark only"},indent=2))
+              break
+          assert pathlib.Path("evidence/original.glb").exists()
+          PY
           npm install --prefix /tmp/gltf-qa --no-audit --no-fund @gltf-transform/cli@4.2.1
+          /tmp/gltf-qa/node_modules/.bin/gltf-transform --version
           /tmp/gltf-qa/node_modules/.bin/gltf-transform copy evidence/original.glb evidence/garment.glb
+          cp /tmp/gltf-qa/package-lock.json evidence/decoder-package-lock.json
           python - <<'PY'
           import json,hashlib,struct,pathlib
           def load(p):
@@ -31,16 +62,16 @@ jobs:
                   v=g['bufferViews'][im['bufferView']];off=v.get('byteOffset',0)
                   textures.append(hashlib.sha256(b[off:off+v['byteLength']]).hexdigest())
               faces=sum(g['accessors'][p['indices']]['count']//3 for m in g['meshes'] for p in m['primitives'])
-              return dict(sha256=hashlib.sha256(data).hexdigest(),bytes=len(data),faces=faces,texture_hashes=sorted(textures),extensions=g.get('extensionsRequired',[]),materials=g['materials'],accessors=[{k:a.get(k) for k in ['type','componentType','count','min','max']} for a in g['accessors']])
+              return dict(sha256=hashlib.sha256(data).hexdigest(),bytes=len(data),faces=faces,texture_hashes=sorted(textures),extensions=g.get('extensionsRequired',[]),generator=g['asset'].get('generator'),materials=g['materials'])
           before=load('evidence/original.glb');after=load('evidence/garment.glb')
           print('ORIGINAL',json.dumps(before));print('DECODED',json.dumps(after))
           assert before['texture_hashes']==after['texture_hashes']
-          assert before['faces']==after['faces']==20000
+          assert before['faces']==after['faces']
           assert 'KHR_draco_mesh_compression' not in after['extensions']
-          pathlib.Path('evidence/scan.json').write_text(json.dumps({'source':'https://3d.si.edu/object/3d/gymnasium-suit-3-piece:46dbecc1-d2f2-41b3-8ce5-ed6d4084d79b','scope':'public CC0 museum benchmark only, not commercial inventory','original':before,'decoded':after},indent=2))
+          pathlib.Path('evidence/scan.json').write_text(json.dumps({'source':'https://3d.si.edu/object/3d/shirtwaist:3f809c4d-1786-47bf-aa97-6be7ee8e58b7','scope':'public CC0 museum benchmark only, not commercial inventory','original':before,'decoded':after},indent=2))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: public-smithsonian-garment
+          name: public-smithsonian-shirtwaist
           path: evidence/
           retention-days: 1
