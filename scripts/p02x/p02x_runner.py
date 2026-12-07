@@ -1,4 +1,4 @@
-"""P-02b (RLF, lot 150): prefilter + S01-S12 collection in one job, so no internal list is ever published (M-149-01).
+"""P-02b (RLF, lot 150; read deadline lot 153): prefilter + S01-S12 collection in one job, so no internal list is ever published (M-149-01).
 
 The CI repository is public and must not hold the session's derived lists (which sellers passed the prefilter). Instead each
 job re-runs the identical prefilter (scripts/p02x/rlfmini, SHA-256 checked, same code as lot 145) on a contiguous part of a
@@ -20,6 +20,30 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
+
+# Lot 153 (M-152-01): a response that drips bytes slower than the socket timeout kept one prefilter job reading until the 300-min
+# step limit (no output twice for the same queue range). Every HTTP response read now has a hard wall-clock deadline; past it the
+# read raises TimeoutError (an OSError), which the prefilter and the collector already record as a network failure (HOLD).
+import http.client as _hc  # noqa: E402
+READ_DEADLINE_S = 90
+
+
+def _read_with_deadline(self, amt=None):
+    t0 = self.__dict__.setdefault('_rlf_t0', time.monotonic())
+    want = float('inf') if amt is None else amt
+    out, n = [], 0
+    while n < want:
+        if time.monotonic() - t0 > READ_DEADLINE_S:
+            raise TimeoutError('RLF_READ_DEADLINE')
+        b = self.read1(int(min(65536, want - n)))  # returns what has arrived, so the deadline is checked between arrivals
+        if not b:
+            break
+        out.append(b)
+        n += len(b)
+    return b''.join(out)
+
+
+_hc.HTTPResponse.read = _read_with_deadline
 
 HERE = Path(__file__).resolve().parent
 MINI = HERE / 'rlfmini'
