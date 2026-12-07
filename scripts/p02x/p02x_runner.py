@@ -1,4 +1,4 @@
-"""P-02b (RLF, lot 150; read deadline lot 153): prefilter + S01-S12 collection in one job, so no internal list is ever published (M-149-01).
+"""P-02b (RLF, lot 150; read deadline lot 153; fetch deadline lot 159): prefilter + S01-S12 collection in one job, so no internal list is ever published (M-149-01).
 
 The CI repository is public and must not hold the session's derived lists (which sellers passed the prefilter). Instead each
 job re-runs the identical prefilter (scripts/p02x/rlfmini, SHA-256 checked, same code as lot 145) on a contiguous part of a
@@ -14,6 +14,7 @@ import http.client
 import json
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -63,7 +64,15 @@ T0 = time.monotonic()
 BUDGET_S = 270 * 60  # stop starting new hosts before the 300-min step limit; every finished host is already written
 
 
-def fetch(url: str) -> tuple[int, bytes]:
+# Lot 159 (M-152-01): with the read deadline, two parts (A_EU-67of96, B_G12-95of96) still ran into the 300-min step limit with no
+# output. The read deadline only covers HTTPResponse.read; DNS resolution (getaddrinfo has no timeout) and a status line or headers
+# dripped byte by byte (HTTPResponse.begin, before read) were still unbounded. Every prefilter fetch now runs in a daemon thread with
+# a hard wall-clock deadline; past it the fetch raises TimeoutError (an OSError), recorded by the prefilter as a network failure
+# (HOLD_XARXA), exactly like any other network error. The stuck daemon thread is abandoned and the process exits normally.
+FETCH_DEADLINE_S = 120
+
+
+def _fetch(url: str) -> tuple[int, bytes]:
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html,text/plain;q=0.9,*/*;q=0.5'})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
@@ -72,6 +81,24 @@ def fetch(url: str) -> tuple[int, bytes]:
         return e.code, b''
     except http.client.HTTPException as e:
         raise OSError(type(e).__name__) from e
+
+
+def fetch(url: str) -> tuple[int, bytes]:
+    box: dict = {}
+
+    def run() -> None:
+        try:
+            box['r'] = _fetch(url)
+        except BaseException as e:  # noqa: BLE001 - re-raised in the caller's thread
+            box['e'] = e
+    th = threading.Thread(target=run, daemon=True)
+    th.start()
+    th.join(FETCH_DEADLINE_S)
+    if th.is_alive():
+        raise TimeoutError('RLF_FETCH_DEADLINE')
+    if 'e' in box:
+        raise box['e']
+    return box['r']
 
 
 def main() -> int:

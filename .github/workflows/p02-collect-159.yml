@@ -1,12 +1,12 @@
-name: P-02b prefilter + S01-S12 collection, selection derived on the runner (lot 153, relaunch of A_EU-9of12 and B_G12-24of24 with a read deadline)
+name: P-02b prefilter + S01-S12 collection, selection derived on the runner (lot 159, relaunch of A_EU-67of96 and B_G12-95of96 with a fetch deadline)
 on:
   push:
-    branches: [qa/p02-collect-153]
-    paths: ['.github/workflows/p02-collect-153.yml', 'scripts/p02x/**']
+    branches: [qa/p02-collect-159]
+    paths: ['.github/workflows/p02-collect-159.yml', 'scripts/p02x/**']
 permissions:
   contents: write
 concurrency:
-  group: p02-collect-153
+  group: p02-collect-159
   cancel-in-progress: false
 jobs:
   run:
@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        include: [{"t": "A", "q": "EU", "p": 62, "n": 96}, {"t": "A", "q": "EU", "p": 63, "n": 96}, {"t": "A", "q": "EU", "p": 64, "n": 96}, {"t": "A", "q": "EU", "p": 65, "n": 96}, {"t": "A", "q": "EU", "p": 66, "n": 96}, {"t": "A", "q": "EU", "p": 67, "n": 96}, {"t": "A", "q": "EU", "p": 68, "n": 96}, {"t": "A", "q": "EU", "p": 69, "n": 96}, {"t": "A", "q": "EU", "p": 70, "n": 96}, {"t": "B", "q": "G12", "p": 91, "n": 96}, {"t": "B", "q": "G12", "p": 92, "n": 96}, {"t": "B", "q": "G12", "p": 93, "n": 96}, {"t": "B", "q": "G12", "p": 94, "n": 96}, {"t": "B", "q": "G12", "p": 95, "n": 96}]
+        include: [{"t": "A", "q": "EU", "p": 67, "n": 96}, {"t": "B", "q": "G12", "p": 95, "n": 96}]
     steps:
       - uses: actions/checkout@v4
       - name: Prefilter then S01-S12 collection (read-only, robots fail-closed, >= 5-6 s per host, no cart, no payment)
@@ -68,5 +68,5 @@ jobs:
           rm run.tar run.tar.cms
           (cd out && sha256sum *.part-* > SHA256SUMS.txt)
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "P-02b prefilter+collection custody $N (lot 153), run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p02-collect-153-$N
+          git add -A && git commit -q -m "P-02b prefilter+collection custody $N (lot 159), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p02-collect-159-$N
