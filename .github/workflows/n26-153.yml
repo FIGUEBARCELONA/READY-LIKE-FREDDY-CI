@@ -1,0 +1,97 @@
+name: N-26 Fred Perry product pages and photos with a runner-held key (lot 153)
+on:
+  push:
+    branches: [qa/n26-153]
+    paths: ['.github/workflows/n26-153.yml', 'scripts/n26x/**']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: n26-153
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore the runner-held private key (never leaves GitHub's cache; created on this branch only)
+        id: key
+        uses: actions/cache/restore@v4
+        with:
+          path: rlfkey
+          key: rlf-n26-key-153
+      - name: Create the key pair and publish only the certificate
+        if: steps.key.outputs.cache-hit != 'true'
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p rlfkey pub
+          openssl req -x509 -newkey rsa:3072 -nodes -keyout rlfkey/key.pem -out pub/n26_153_recipient.crt -days 30 -subj "/CN=RLF-N26-153-RUNNER"
+          sha256sum pub/n26_153_recipient.crt | tee pub/SHA256SUMS.txt
+          cd pub && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "N-26 lot 153: runner certificate for the encrypted seed list, run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/n26-153-cert
+      - name: Save the private key to this branch's cache
+        if: steps.key.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: rlfkey
+          key: rlf-n26-key-153
+      - name: Decrypt the seed list and capture Fred Perry product pages and photos (read-only, robots fail-closed, >= 6 s per host, no cart, no payment)
+        if: hashFiles('scripts/n26x/seeds.cms') != ''
+        shell: bash
+        timeout-minutes: 300
+        continue-on-error: true
+        run: |
+          openssl cms -decrypt -binary -inform DER -in scripts/n26x/seeds.cms -inkey rlfkey/key.pem -out "$RUNNER_TEMP/hosts.json"
+          python3 scripts/n26x/n26_fetch.py "$RUNNER_TEMP/hosts.json" collect
+      - name: Encrypt and persist custody, then delete the key cache
+        if: always() && hashFiles('scripts/n26x/seeds.cms') != ''
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/recipient.crt" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEKTCCApGgAwIBAgIUMFOctLLHZYzSUNkp60evbaXJY5wwDQYJKoZIhvcNAQEL
+          BQAwJDEiMCAGA1UEAwwZUkxGLUxPVDEwNy1TMDFTMTItQ1VTVE9EWTAeFw0yNjEx
+          MzAwMjQzNTlaFw0yNjEyMzAwMjQzNTlaMCQxIjAgBgNVBAMMGVJMRi1MT1QxMDct
+          UzAxUzEyLUNVU1RPRFkwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQDE
+          WaA6Z8fz1VF57NlN55Qm3MKpgsEHZkHiDUVOmUiB3/YsEa2jJ7VY9XrRUwx0T4pG
+          QQh32Epxa6YW8ppdxDASYY+krxUN5Hv6vlpd4cN5Wd1wsVZaj4VhWiUWvyGH0i1u
+          7KMVNU7+LyrdEwxTYWLZfUQidS1JmvE8iqUX5eS6cJuI9oZaWRIoSVT5xbh+lCO6
+          +3/VftNDqo1M0H2v1AvvsQm2KafSwRyik3Gvs/15q3c5sJP17g9J6tZfMvXnMhNi
+          QuV5jOqGAkImOjmy0Vm1sUMWh8HgwF5C0FoYfQ4dqwANpDENAj+3G4da+LPwdZXh
+          k+rP3bS3H/87bMFA9+n03hllrAWnPQGDTKJ8MRnhQBbheptzMeqOW248Pu4/kuNB
+          zWJOuyw+r8U5WMuycpfTaO7pEJfSVsfWVz0fbH4mLSJFQC7ipafKPorQRAivBAJM
+          6ibLLlXqcsIeWXAcQzjPf7/dHCu7Gj5RGRksHKXHj2vV5qYDG7Akx5l4qS8GGrcC
+          AwEAAaNTMFEwHQYDVR0OBBYEFDN5zxnYY3olxSuCjGRAUZ7FHB7BMB8GA1UdIwQY
+          MBaAFDN5zxnYY3olxSuCjGRAUZ7FHB7BMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZI
+          hvcNAQELBQADggGBAAVALAhy9XHvfG4K1rpCAadNPnK9CmKpv0D8vzKhsgEYUnU0
+          ZcM38EXfpTsoTs0w0r0VSG/WfgPdO5/zdm+tAsvC79W5uypc8ktS9JJ7MYsLLBUp
+          UQMK+Lq4i8pdNGlFuAa9fwogqJ2poB6e9oqkAuaSiUM16Zru99aXmDdLumo0gC0g
+          0ZYZjJuMhhYVz2UuK/MX7+gRCwGaoyRAjtoiX963imtDpGNi7n4BSJhdH9sZuX8x
+          v3wCLJexz1nesuuLkm38B+JZqms/b0gVHQcc8/VJ2Ii/dutAjdv1fWKXbeTRJ134
+          vkxYd0oiy7N82obBe+sFrQN5AfVNAWPpjVZq+U0RmGdJIB7hwN2fm1gI+8TzkJaf
+          D+swIDi5uqh2SJMRIAdghVBjBmgtlI3g9dTDM4eP6bDTGZKQwC2uxQjYeYr10xN+
+          m0f4z1d3j3Oc/3RRXpr5NqYGexyvVPqIDtpTsd/c1MX5jG14trJn00mN5RnEEUXo
+          +iHuNh4WswN9VEc9Lg==
+          -----END CERTIFICATE-----
+          CERT
+          mkdir -p collect out
+          tar -C collect -cf collect.tar .
+          openssl cms -encrypt -binary -aes-256-gcm -in collect.tar -outform DER -out collect.tar.cms "$RUNNER_TEMP/recipient.crt"
+          sha256sum collect.tar | tee out/plain_sha256.txt
+          sha256sum collect.tar.cms | tee out/cms_sha256.txt
+          split -b 90m -d -a 3 collect.tar.cms out/collect.tar.cms.part-
+          (cd out && sha256sum *.part-* > SHA256SUMS.txt)
+          gh cache delete rlf-n26-key-153 -R "${{ github.repository }}" || true
+          rm -rf rlfkey
+          cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "N-26 Fred Perry product pages custody (lot 153), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/n26-153-collect
