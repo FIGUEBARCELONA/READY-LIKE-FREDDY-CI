@@ -1,12 +1,12 @@
-name: P-02b prefilter + S01-S12 collection, selection derived on the runner (lot 159, relaunch of A_EU-67of96 and B_G12-95of96 with a fetch deadline)
+name: P-02b prefilter + S01-S12 collection, selection derived on the runner (lot 167, relaunch of A_EU-67of96 and B_G12-95of96 with a per-host deadline and stack diagnostics)
 on:
   push:
-    branches: [qa/p02-collect-159]
-    paths: ['.github/workflows/p02-collect-159.yml', 'scripts/p02x/**']
+    branches: [qa/p02-collect-167]
+    paths: ['.github/workflows/p02-collect-167.yml', 'scripts/p02x/**']
 permissions:
   contents: write
 concurrency:
-  group: p02-collect-159
+  group: p02-collect-167
   cancel-in-progress: false
 jobs:
   run:
@@ -68,5 +68,5 @@ jobs:
           rm run.tar run.tar.cms
           (cd out && sha256sum *.part-* > SHA256SUMS.txt)
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "P-02b prefilter+collection custody $N (lot 159), run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p02-collect-159-$N
+          git add -A && git commit -q -m "P-02b prefilter+collection custody $N (lot 167), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p02-collect-167-$N
