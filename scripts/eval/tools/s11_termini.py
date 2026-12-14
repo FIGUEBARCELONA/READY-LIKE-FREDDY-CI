@@ -6,7 +6,8 @@ o el món) en qualsevol de les llengües de la UE, i decidir S11 sense cap estim
 Regles:
 1. **Termini declarat.** Un nombre o un interval de dies o setmanes a prop d'una paraula d'entrega o d'enviament de la llengua de
    la pàgina; els terminis de devolució o desistiment no compten.
-2. **Destí.** Cada termini s'assigna al destí més proper que el precedeix dins la mateixa frase: Espanya, UE/Europa,
+2. **Destí.** Cada termini s'assigna al destí que el segueix just després («… to the rest of the EU», C-192-02) o, si no
+   n'hi ha, al destí més proper que el precedeix dins la mateixa frase: Espanya, UE/Europa,
    estranger/món, el país de la botiga o «nacional» (domèstic) o cap (genèric). Decideix el nivell més específic per a Espanya que
    la botiga declari (Espanya > UE > món); un termini domèstic o genèric no prova res per a Espanya (R14) i el criteri queda
    UNKNOWN amb el camp exacte que falta.
@@ -45,6 +46,7 @@ RETURN = re.compile(r'widerruf|rückgabe|rücksend|retour|return|devoluci|desist
                     r'returrätt|ånger|fortryd|palautu|peruuttam|tagastam|atteik|grąžin|elállás|retur|odustan|odstop|отказ|επιστροφ', re.I)
 HANDLING = re.compile(r'bearbeitung|versandbereit|verschickt\s+innerhalb|versand\s+innerhalb|dispatch|processing|handling|ships?\s+within|'
                       r'préparation|exp[ée]di\w*\s+sous|traitement|preparaci|se\s+env[ií]a\s+en|spedit\w*\s+entro|elaborazion|'
+                      r'leaves?\s+(?:us|our\s+(?:warehouse|workshop|studio|shop))\s+within|sent\s+out\s+within|'
                       r'ready\s+(?:for\s+shipment|to\s+ship)|versandfertig|verwerk|verzonden\s+binnen|realizacj|wysyłk\w*\s+w\s+ciągu|expedic|expedier|afsend|käsittely|käsitell', re.I)
 SPAIN = re.compile(r'spanien|spain|españa|espagne|spagna|spanje|espanha|hiszpani|španěls|španiels|espanja|hispaania|spānij|ispanij|'
                    r'spanyolorsz|spania|španjolsk|španij|испания|ισπανί', re.I)
@@ -64,6 +66,10 @@ HANDLING_NEXT = re.compile(r'(?:dispatch|ship)\w*\s+(?:all\s+)?(?:orders\s+)?(?:
                            r'am\s+n[äa]chsten\s+Werktag\s+(?:versendet|verschickt|versandt)', re.I)
 DOMESTIC = re.compile(r'\binland|innerhalb\s+(?:deutschlands|österreichs)|\bdomestic|\bnational\b|\bnacional|\bnazionale|binnenland|'
                       r'krajow|tuzem|inrikes|indenland|kotimaa|eesti\s+sees|belföld|vnitrostát|na\s+území', re.I)
+# C-192-02: el destí que segueix el termini («3 to 7 working days to the rest of the EU», «2 working days within France»)
+AFTER_DEST = re.compile(r'^\s*(?:\(\w+\)\s*)?(?:to|for|within|in|into|across|nach|innerhalb|vers|pour|en|dans|a|al|para|hacia|naar|binnen|'
+                        r'per|in\s+tutta|verso|para\s+o|do|till|til|inom)\s+(?:the\s+|die\s+|la\s+|le\s+|l[’\']|el\s+|het\s+|de\s+)?'
+                        r'(?P<dest>[^.;,()]{2,40})', re.I)
 EXPRESS = re.compile(r'express|exprés|expres|ekspres|urgent|\beil|premium|priority|prioritair|prioridad|prioritari|spoedlevering|kurier|'
                      r'pikatoimitus|експрес|εξπρές|επείγ', re.I)
 
@@ -101,6 +107,15 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
                 outside = kind in ('EU', 'WORLD') and OUTSIDE.search(before[:h.start()][-30:])
                 marks.append((h.end(), 'NON_EU' if outside else kind))
         dest = max(marks)[1] if marks else 'GENERIC'
+        a = AFTER_DEST.match(re.split(r'\s+(?:and|und|et|y|e|en|og|och|ja|i)\s+', text[m.end():m.end() + 60])[0])
+        if a:
+            post = a.group('dest')
+            kinds = [k for k, pat in (('SPAIN', SPAIN), ('EU', EUROPE), ('WORLD', WORLD), ('DOMESTIC', DOMESTIC)) + ((('DOMESTIC', home),) if home else ())
+                     if pat.search(post)]
+            if kinds:
+                dest = 'NON_EU' if kinds[0] in ('EU', 'WORLD') and OUTSIDE.search(text[m.end():m.end() + a.start('dest')]) else kinds[0]
+            elif re.match(r'[A-ZÀ-Þ]', post.strip()):
+                dest = 'OTHER_COUNTRY'
         out.append({'days_max': days, 'declared': m.group(0), 'business': business, 'n_hi': hi if m.group('day') else None,
                     'destination': dest, 'express': bool(EXPRESS.search(re.split(r'[,(]', before)[-1])),
                     'handling': is_handling,
@@ -115,7 +130,7 @@ def evaluate(text: str, home: re.Pattern[str] | None = None, domestic_is_spain: 
     terms = extract_terms(text, home)
     if domestic_is_spain:
         terms = [{**t, 'destination': 'SPAIN'} if t['destination'] in ('DOMESTIC', 'GENERIC') else t for t in terms]
-    hand = [t for t in terms if t['handling'] and t['destination'] not in ('DOMESTIC', 'NON_EU')]
+    hand = [t for t in terms if t['handling'] and t['destination'] not in ('DOMESTIC', 'NON_EU', 'OTHER_COUNTRY')]
     nxt = HANDLING_NEXT.search(text)
     if nxt:
         hand.append({'days_max': calendar_days(1, True), 'business': True, 'n_hi': 1, 'declared': nxt.group(0)})
