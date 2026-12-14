@@ -1,0 +1,30 @@
+name: "F5 N-23 prefiltre dels hosts del pilot (D-176-01, lot 187)"
+on:
+  push:
+    branches: [qa/f5-prefiltre-187]
+    paths: ['.github/workflows/f5-prefiltre-187.yml', 'scripts/f5p187/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prefilter (one GET per host after robots.txt, fail-closed; no cart, no account)
+        shell: bash
+        run: |
+          mkdir -p out/plain
+          cd scripts/f5p187 && python3 run_prefilter.py hosts.json ../../out/plain/verdicts.json
+      - name: Persist verdicts (plain, D-187-01; verdicts only, no page bodies)
+        if: always()
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd out && (cd plain && sha256sum * > ../PLAIN_SHA256SUMS.txt)
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "F5 prefilter verdicts (lot 187, D-176-01), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/f5-prefiltre-187-r${{ github.run_number }}
