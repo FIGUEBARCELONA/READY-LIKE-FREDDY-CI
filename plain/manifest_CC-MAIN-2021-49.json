@@ -1,0 +1,36 @@
+{
+ "task": "P-07",
+ "crawl": "CC-MAIN-2021-49",
+ "user_agent": "rlf-ci/1.0 (+https://github.com/FIGUEBARCELONA/ready-like-freddy-ci; P-07 Common Crawl public data, read-only)",
+ "started_at": "2026-12-14T07:51:33+00:00",
+ "finished_at": "2026-12-14T07:51:48+00:00",
+ "cdx_records": 3912,
+ "candidates": 2,
+ "fetched": 2,
+ "processed": 2,
+ "complete": true,
+ "products": 2,
+ "digest_ok": 2,
+ "log": [
+  {
+   "url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-49/indexes/cdx-00068.gz",
+   "error": "IncompleteRead",
+   "try": 0
+  },
+  {
+   "cluster_blocks": 4
+  },
+  {
+   "sku_filter": 25,
+   "matching_urls": 2
+  }
+ ],
+ "rlfmini_sha256": {
+  "./tools/kb_cc_harvest.py": "fe4f80518aad727cbde803f2e0deaadef5130e54f5b222ac39ae9f4bfd3c4c88"
+ },
+ "files": {
+  "products_CC-MAIN-2021-49.csv.gz": "8660b19852f8a8455f4b8e6f704cc009f5d2d6ad1e75ed754cf1036a8d7dbd76",
+  "cdx_CC-MAIN-2021-49.jsonl.gz": "ba0e4e93e657b6e6100b8d33bf0d9066681caf21199fafe23da4b6f95f2575fa",
+  "records_CC-MAIN-2021-49.tar": "dd33fa105afcb0f3e8869b90c19b21b0876c3b54954512da4412d7afd6aa6a96"
+ }
+}
