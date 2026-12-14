@@ -1,17 +1,21 @@
-name: "P-02 recollida S01-S12 lot 187 (fitxes_recollida, 172 botigues amb 8 o més criteris PASS)"
+name: "P-02 recollida S01-S12 lot 188 (fitxes_recollida amb carrils C-187-03, 1.088 botigues amb 5 a 7 criteris PASS i cap FAIL, 12 trams)"
 on:
   push:
-    branches: [qa/p02-recollida-187]
-    paths: ['.github/workflows/p02-recollida-187.yml', 'scripts/p187/**']
+    branches: [qa/p02-recollida-188]
+    paths: ['.github/workflows/p02-recollida-188.yml', 'scripts/p188/**']
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: p02-recollida-187
+  group: p02-recollida-188
   cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +25,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p out_data
-          cd scripts/p187 && python3 -m tools.fitxes_recollida hosts.json --out ../../out_data/collect_187.tar --run-id "p02-recollida-187-${{ github.run_id }}" --workers 12 | tee ../../out_data/summary.json
+          cd scripts/p188 && python3 -m tools.fitxes_recollida hosts_${{ matrix.chunk }}.json --out ../../out_data/collect_188_c${{ matrix.chunk }}.tar --run-id "p02-recollida-188-${{ github.run_id }}-c${{ matrix.chunk }}" --workers 12 | tee ../../out_data/summary.json
       - name: Encrypt and persist custody, with a plain copy (D-187-01)
         if: always()
         shell: bash
@@ -69,5 +73,5 @@ jobs:
           for f in out_data/*; do n=$(basename "$f"); if [ "$(stat -c%s "$f")" -gt 94371840 ]; then split -b 90m -d -a 3 "$f" "out/plain/$n.part-"; else cp "$f" out/plain/; fi; done
           (cd out && sha256sum *.part-* > SHA256SUMS.txt && (cd plain && sha256sum * > ../PLAIN_SHA256SUMS.txt))
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "P-02 S01-S12 collection custody (lot 187, D-187-01 plain copy), run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p02-recollida-187-r${{ github.run_number }}
+          git add -A && git commit -q -m "P-02 S01-S12 collection custody (lot 188, D-187-01 plain copy), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p02-recollida-188-r${{ github.run_number }}-c${{ matrix.chunk }}
