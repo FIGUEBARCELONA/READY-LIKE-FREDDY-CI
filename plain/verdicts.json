@@ -1,0 +1,505 @@
+{
+ "contract": "RLF-PREFILTER/1.0",
+ "hosts": 23,
+ "results": [
+  {
+   "host": "campercontact.com",
+   "verdict": "PARCIAL",
+   "missing": [
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://campercontact.com/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://campercontact.com/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 380808
+    }
+   ],
+   "at": "2026-12-14T09:22:50+00:00"
+  },
+  {
+   "host": "edu.ee",
+   "verdict": "ACCES_NO_PERMES",
+   "requests": [
+    {
+     "url": "https://edu.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_NETWORK_ERROR",
+     "http_status": null
+    }
+   ],
+   "reason": "ROBOTS_NETWORK_ERROR",
+   "at": "2026-12-14T09:22:51+00:00"
+  },
+  {
+   "host": "eesti.ca",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://eesti.ca/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://eesti.ca/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 84265
+    }
+   ],
+   "at": "2026-12-14T09:22:53+00:00"
+  },
+  {
+   "host": "emta.ee",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO"
+   ],
+   "requests": [
+    {
+     "url": "https://emta.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://emta.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 202362
+    }
+   ],
+   "at": "2026-12-14T09:22:55+00:00"
+  },
+  {
+   "host": "etuovi.com",
+   "verdict": "PARCIAL",
+   "missing": [
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://etuovi.com/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://etuovi.com/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 715222
+    }
+   ],
+   "at": "2026-12-14T09:22:57+00:00"
+  },
+  {
+   "host": "fin.ee",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://fin.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://fin.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 174725
+    }
+   ],
+   "at": "2026-12-14T09:23:00+00:00"
+  },
+  {
+   "host": "humanae.ee",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO"
+   ],
+   "requests": [
+    {
+     "url": "https://humanae.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://humanae.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 29222
+    }
+   ],
+   "at": "2026-12-14T09:23:02+00:00"
+  },
+  {
+   "host": "johvi.ee",
+   "verdict": "ACCES_NO_PERMES",
+   "requests": [
+    {
+     "url": "https://johvi.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_NETWORK_ERROR",
+     "http_status": null
+    }
+   ],
+   "reason": "ROBOTS_NETWORK_ERROR",
+   "at": "2026-12-14T09:23:29+00:00"
+  },
+  {
+   "host": "kaup24.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://kaup24.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://kaup24.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 313873
+    }
+   ],
+   "at": "2026-12-14T09:23:31+00:00"
+  },
+  {
+   "host": "kovtp.ee",
+   "verdict": "ACCES_NO_PERMES",
+   "requests": [
+    {
+     "url": "https://kovtp.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_NETWORK_ERROR",
+     "http_status": null
+    }
+   ],
+   "reason": "ROBOTS_NETWORK_ERROR",
+   "at": "2026-12-14T09:23:32+00:00"
+  },
+  {
+   "host": "mtvuutiset.fi",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://mtvuutiset.fi/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://mtvuutiset.fi/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 542315
+    }
+   ],
+   "at": "2026-12-14T09:23:34+00:00"
+  },
+  {
+   "host": "muziker.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://muziker.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://muziker.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 249498
+    }
+   ],
+   "at": "2026-12-14T09:23:36+00:00"
+  },
+  {
+   "host": "oiguskantsler.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "CARRETO"
+   ],
+   "requests": [
+    {
+     "url": "https://oiguskantsler.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://oiguskantsler.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 66636
+    }
+   ],
+   "at": "2026-12-14T09:23:40+00:00"
+  },
+  {
+   "host": "okidoki.ee",
+   "verdict": "DOMINI_ATURAT",
+   "requests": [
+    {
+     "url": "https://okidoki.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://okidoki.ee/",
+     "kind": "home",
+     "http_status": 403,
+     "bytes": 0
+    }
+   ],
+   "reason": "HTTP_403",
+   "at": "2026-12-14T09:23:41+00:00"
+  },
+  {
+   "host": "pitea.se",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://pitea.se/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://pitea.se/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 27592
+    }
+   ],
+   "at": "2026-12-14T09:23:44+00:00"
+  },
+  {
+   "host": "rodakorset.se",
+   "verdict": "PARCIAL",
+   "missing": [
+    "FITXES_DE_PRODUCTE"
+   ],
+   "requests": [
+    {
+     "url": "https://rodakorset.se/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://rodakorset.se/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 84191
+    }
+   ],
+   "at": "2026-12-14T09:23:46+00:00"
+  },
+  {
+   "host": "rreuse.org",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO"
+   ],
+   "requests": [
+    {
+     "url": "https://rreuse.org/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://rreuse.org/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 37609
+    }
+   ],
+   "at": "2026-12-14T09:23:50+00:00"
+  },
+  {
+   "host": "ssb.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://ssb.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://ssb.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 500187
+    }
+   ],
+   "at": "2026-12-14T09:23:53+00:00"
+  },
+  {
+   "host": "tlu.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://tlu.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://tlu.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 177889
+    }
+   ],
+   "at": "2026-12-14T09:23:57+00:00"
+  },
+  {
+   "host": "ttu.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://ttu.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://ttu.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 172827
+    }
+   ],
+   "at": "2026-12-14T09:24:01+00:00"
+  },
+  {
+   "host": "uuskasutus.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://uuskasutus.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://uuskasutus.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 192326
+    }
+   ],
+   "at": "2026-12-14T09:24:04+00:00"
+  },
+  {
+   "host": "visitestonia.com",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://visitestonia.com/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://visitestonia.com/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 339972
+    }
+   ],
+   "at": "2026-12-14T09:24:06+00:00"
+  },
+  {
+   "host": "wikiwand.com",
+   "verdict": "DOMINI_ATURAT",
+   "requests": [
+    {
+     "url": "https://wikiwand.com/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://wikiwand.com/",
+     "kind": "home",
+     "http_status": 403,
+     "bytes": 0
+    }
+   ],
+   "reason": "HTTP_403",
+   "at": "2026-12-14T09:24:07+00:00"
+  }
+ ]
+}
