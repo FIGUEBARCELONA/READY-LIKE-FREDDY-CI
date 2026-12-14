@@ -64,7 +64,9 @@ jobs:
           split -b 90m -d -a 3 run.tar.cms out/run.tar.cms.part-
           rm run.tar run.tar.cms
           # D-187-01 (owner, 2026-12-14): public shop pages also as a plain copy next to the encrypted custody.
-          cp out_data/* out/plain/
+          # GitHub refuses files over 100 MB: split big plain files into 90 MB parts; whole-file hashes kept apart.
+          (cd out_data && sha256sum *) > out/PLAIN_WHOLE_SHA256.txt
+          for f in out_data/*; do n=$(basename "$f"); if [ "$(stat -c%s "$f")" -gt 94371840 ]; then split -b 90m -d -a 3 "$f" "out/plain/$n.part-"; else cp "$f" out/plain/; fi; done
           (cd out && sha256sum *.part-* > SHA256SUMS.txt && (cd plain && sha256sum * > ../PLAIN_SHA256SUMS.txt))
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
           git add -A && git commit -q -m "P-02 S01-S12 collection custody (lot 187, D-187-01 plain copy), run ${{ github.run_id }}"
