@@ -31,6 +31,9 @@ PATTERNS = {
     'square': rb'\bsq0(?:atp|csp)-[0-9A-Za-z_\-]{22,}',
     'paypal_braintree': rb'access_token\$production\$[0-9a-z]{16}\$[0-9a-f]{32}',
     'facebook_token': rb'\bEAA[0-9A-Za-z]{90,}',
+    'mapbox_token': rb'\b[ps]k\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}',
+    'hubspot_pat': rb'\bpat-(?:na|eu)1-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b',
+    'doppler_or_pulumi': rb'\b(?:dp\.pt\.|pul-)[A-Za-z0-9]{40,}',
 }
 RX = {k: re.compile(v) for k, v in PATTERNS.items()}
 
