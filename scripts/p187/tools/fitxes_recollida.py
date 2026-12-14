@@ -412,13 +412,15 @@ def product_info(url: str, sha: str | None, body: bytes) -> dict[str, Any]:
 
 
 def work(h: dict[str, Any], pages: dict[str, bytes], policy: Policy, *, sleep: Callable[[float], None] | None = None,
-         getter: Callable[..., tuple[int, str, str | None, bytes]] = http_get) -> dict[str, Any]:
-    """Un host: fins a tres intents de diagnosi (amb l'àlies www/apex si cal) i, si robots.txt és llegible, la recollida."""
+         getter: Callable[..., tuple[int, str, str | None, bytes]] = http_get, edge_pacer: Pacer | None = None) -> dict[str, Any]:
+    """Un host: fins a tres intents de diagnosi (amb l'àlies www/apex si cal) i, si robots.txt és llegible, la recollida.
+    Amb `edge_pacer` (C-187-03), totes les peticions del host i del seu àlies comparteixen la separació de la seva vora de xarxa."""
     netloc = h['host']
     sleep = sleep or time.sleep
     rec: dict[str, Any] = {'host': netloc, 'osm': h.get('osm'), 'name': h.get('name'), 'unit': h.get('unit'), 'requests': [], 'pages': {},
                            'attempts': [], 'host_used': None, 'mode': CONTRACT}
-    pacers = {netloc: Pacer(policy, sleep), alias_of(netloc): Pacer(policy, sleep)}
+    pacers = ({netloc: edge_pacer, alias_of(netloc): edge_pacer} if edge_pacer is not None
+              else {netloc: Pacer(policy, sleep), alias_of(netloc): Pacer(policy, sleep)})
     t_host = time.monotonic()
     for i, off in enumerate(policy.attempt_offsets_s, 1):
         w = t_host + off - time.monotonic()
@@ -458,9 +460,33 @@ def write_custody(path: Path, report: dict[str, Any], pages: dict[str, bytes]) -
     return hashlib.sha256(raw).hexdigest()
 
 
+def edge_key(netloc: str, resolver: Callable[[str], list[str]] | None = None) -> str:
+    """C-187-03. Args: host i resolució DNS (per defecte, IPv4 del sistema). Returns: la vora de xarxa del host (xarxa /24
+    de la primera IPv4, p. ex. totes les botigues d'una mateixa plataforma allotjada) o el mateix host si no resol."""
+    def system(n: str) -> list[str]:
+        """Returns: adreces IPv4 del host (buit si no resol)."""
+        try:
+            return sorted({ai[4][0] for ai in socket.getaddrinfo(n, 443, type=socket.SOCK_STREAM) if '.' in ai[4][0] and ':' not in ai[4][0]})
+        except OSError:
+            return []
+    ips = (resolver or system)(netloc)
+    return 'edge:' + '.'.join(ips[0].split('.')[:3]) + '.0/24' if ips else 'host:' + netloc
+
+
+def lanes(hosts: list[dict[str, Any]], resolver: Callable[[str], list[str]] | None = None) -> list[list[dict[str, Any]]]:
+    """C-187-03. Returns: els hosts agrupats per vora de xarxa, en l'ordre d'entrada. Una vora compartida (plataforma
+    allotjada) respon amb HTTP 429 si rep peticions de diverses botigues alhora: cada carril es recorre en sèrie."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    for h in hosts:
+        out.setdefault(edge_key(h['host'], resolver), []).append(h)
+    return list(out.values())
+
+
 def run(hosts: list[dict[str, Any]], out_tar: str | Path, *, policy: Policy = Policy(), workers: int = 12, run_id: str = '',
-        sleep: Callable[[float], None] | None = None, getter: Callable[..., tuple[int, str, str | None, bytes]] = http_get) -> dict[str, Any]:
-    """Recull tots els hosts (un fil per domini, la separació és per domini) i desa la custòdia.
+        sleep: Callable[[float], None] | None = None, getter: Callable[..., tuple[int, str, str | None, bytes]] = http_get,
+        resolver: Callable[[str], list[str]] | None = None) -> dict[str, Any]:
+    """Recull tots els hosts i desa la custòdia. Un fil per carril de vora de xarxa (C-187-03): dins un carril, els hosts van
+    en sèrie i comparteixen la separació mínima; els carrils van en paral·lel.
     Returns: SUCCESS amb el resum i el SHA-256 del tar; REJECT si la llista és buida o algun host no és vàlid."""
     if not hosts:
         return make_result('REJECT', reason='NO_HOSTS')
@@ -470,16 +496,25 @@ def run(hosts: list[dict[str, Any]], out_tar: str | Path, *, policy: Policy = Po
     if policy.allow_loopback_http and any(not is_loopback(h['host']) for h in hosts):
         return make_result('REJECT', reason='LOOPBACK_POLICY_ON_PUBLIC_HOST')
     pages: dict[str, bytes] = {}
+    groups = lanes(hosts, resolver)
+
+    def lane(group: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Returns: els registres dels hosts del carril, recollits en sèrie amb una sola separació compartida."""
+        p = Pacer(policy, sleep)
+        return [work(h, pages, policy, sleep=sleep, getter=getter, edge_pacer=p) for h in group]
     with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
-        res = list(ex.map(lambda h: work(h, pages, policy, sleep=sleep, getter=getter), hosts))
+        done = {r['host']: r for g in ex.map(lane, groups) for r in g}
+    res = [done[h['host']] for h in hosts]
     forbidden = [q for r in res for q in r['requests'] if q.get('skipped') == 'E08_NO_CART_ACCOUNT_PAYMENT']
     report = {'hosts': len(hosts), 'results': res, 'at': now(), 'complete': True, 'collector': CONTRACT, 'run': run_id,
-              'min_gap_s': policy.min_gap_s, 'attempt_offsets_s': list(policy.attempt_offsets_s), 'methods': ['GET']}
+              'min_gap_s': policy.min_gap_s, 'attempt_offsets_s': list(policy.attempt_offsets_s), 'methods': ['GET'],
+              'pacing': 'C-187-03: un carril per vora de xarxa /24, separació compartida'}
     sha = write_custody(Path(out_tar), report, pages)
     summary = {'run': run_id, 'hosts': len(res), 'custody': str(out_tar), 'custody_sha256': sha, 'pages': len(pages),
                'robots': {k: sum(1 for r in res if r.get('robots') == k) for k in sorted({str(r.get('robots')) for r in res})},
                'with_product': sum(1 for r in res if r.get('products')), 'parked': sum(1 for r in res if r.get('parked')),
-               'requests': sum(1 for r in res for q in r['requests'] if 'http' in q), 'refused_e08': len(forbidden)}
+               'requests': sum(1 for r in res for q in r['requests'] if 'http' in q), 'refused_e08': len(forbidden),
+               'lanes': len(groups), 'largest_lane': max(len(g) for g in groups)}
     return make_result('SUCCESS', data=summary)
 
 
