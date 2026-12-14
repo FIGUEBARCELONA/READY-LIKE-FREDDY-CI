@@ -1,0 +1,25 @@
+name: "KB pilot lot 192: factual excerpts from Common Crawl copies of official product pages"
+on:
+  push:
+    branches: [qa/kb-pilot-192]
+    paths: ['.github/workflows/kb-pilot-192.yml', 'scripts/kbpilot/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe (Common Crawl only, digest-checked)
+        run: mkdir -p out && cp scripts/kbpilot/records.json out/ && python3 scripts/kbpilot/probe.py scripts/kbpilot/records.json out
+      - name: Persist
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "KB pilot excerpts, run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-pilot-192-r${{ github.run_number }}
