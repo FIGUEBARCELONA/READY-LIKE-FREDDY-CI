@@ -215,6 +215,28 @@ GIFT = re.compile(r'gift[\s-]?card|gift[\s-]?voucher|voucher|gutschein|geschenkk
                   r'karta[\s-]podarunkowa|bon[\s-]podarunkowy|d[áa]rkov[áa][\s-](?:karta|poukaz)|aj[áa]nd[ée]kk[áa]rtya|kinkekaart|dāvanu[\s-]karte|'
                   r'dovanų[\s-]kort|poklon[\s-]bon|darilni[\s-]bon|ваучер|подаръчна|δωροκάρτα|δωροεπιταγή', re.I)
 DOMESTIC = re.compile(r"(?:nur|ausschließlich|ausschliesslich)\s+innerhalb\s+Deutschlands|Lieferung erfolgt (?:nur )?innerhalb Deutschlands|livraison (?:uniquement )?en France m[ée]tropolitaine|livraisons?\s+(?:se\s+font|sont\s+effectu[ée]es|s[’']effectuent|est\s+effectu[ée]e)\s+(?:uniquement|exclusivement|seulement)\s+en\s+France(?:\s+m[ée]tropol\w*)?|solo (?:in|per l[’'])Italia|(?:s[oó]lo|[uú]nicamente) (?:a|en|dentro de) (?:la )?Pen[ií]nsula|nur innerhalb Österreichs|nur nach Österreich", re.I)
+# C-191-01: «només dins del país» explícit en la resta de llengües de la UE-27 (taaskasutuspood.ee: «Teenust pakume ainult Eesti
+# piires»). Sempre amb el marcador d'exclusivitat i el país de la botiga.
+DOMESTIC_EU = re.compile(r"\b(?:ainult|üksnes)\s+Eesti(?:\s+piires|sse|s)\b|\b(?:vain|ainoastaan)\s+Suome(?:en|ssa|n\s+sisällä)\b|"
+                         r"\b(?:alleen|uitsluitend|enkel)\s+(?:binnen|in|naar)\s+(?:Nederland|België|Belgie)\b|"
+                         r"\b(?:tylko|wyłącznie|jedynie)\s+na\s+terenie\s+(?:Polski|Rzeczypospolitej\s+Polskiej|kraju)\b|"
+                         r"\b(?:pouze|jen)\s+(?:v\s+rámci|po|na\s+území|v)\s+(?:České\s+republiky|České\s+republice|ČR)\b|"
+                         r"\b(?:iba|len|výhradne)\s+(?:v\s+rámci|na\s+území|po)\s+(?:Slovenska|SR|Slovenskej\s+republiky)\b|"
+                         r"\b(?:endast|bara|enbart)\s+(?:inom|i|till)\s+Sverige\b|\bkun\s+(?:i|inden\s+for|til)\s+Danmark\b|"
+                         r"\b(?:apenas|somente|só)\s+(?:para|em|no|dentro\s+de)\s+Portugal(?:\s+Continental)?\b|"
+                         r"\bcsak\s+Magyarország(?:on|ra|\s+területén)\b|\b(?:samo|isključivo)\s+(?:unutar|na\s+području|u)\s+(?:Hrvatske|RH)\b|"
+                         r"\b(?:samo|izključno)\s+(?:v|znotraj)\s+Sloveniji\b|\b(?:tikai|vienīgi)\s+Latvijā\b|\b(?:tik|tiktai)\s+Lietuvoje\b|"
+                         r"\b(?:doar|numai|exclusiv)\s+(?:în|pe\s+teritoriul)\s+Rom[âa]niei\b|\bсамо\s+(?:в|на\s+територията\s+на)\s+България\b|"
+                         r"μόνο\s+(?:εντός|στην)\s+Ελλάδα|\b(?:only|exclusively)\s+(?:within|in|to)\s+(?:Ireland|Malta|Cyprus|Estonia|Finland|the\s+Netherlands|Belgium|Poland|Czech\s+Republic|Sweden|Denmark|Portugal|Greece|Austria|Germany|France|Italy)\b|"
+                         r"\bnur\s+(?:innerhalb\s+(?:Luxemburgs|Belgiens)|nach\s+Luxemburg)\b", re.I)
+
+
+# C-191-01: una menció de l'estranger («Skal varen sendes til udlandet…») contradiu el «només dins del país»: UNKNOWN, mai FAIL.
+ABROAD = re.compile(r'udland\w*|Ausland\w*|l[\'’]étranger|abroad|overseas|buitenland\w*|ulkomail\w*|ulkomaille|välismaa\w*|zagranic\w*|'
+                    r'zahraničí|zahraniči\w*|utlandet|estero|extranjero|estrangeiro|külföld\w*|inozemstv\w*|ārzem\w*|užsien\w*|'
+                    r'străinătate|чужбина|чужбината|εξωτερικό|international\w*|internacional\w*|internazional\w*', re.I)
+
+
 # Àrea de lliurament declarada positivament i limitada a un país (sense «nur»): «Wir liefern (mit DHL) innerhalb Deutschlands».
 # C-103-02: cal un verb de lliurament (no n'hi ha prou amb «Versand … innerhalb Deutschlands», que sol ser una tarifa) i el país no pot
 # anar seguit d'altres destinacions («en France et dans la plupart des pays européens»).
@@ -576,12 +598,12 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
     has_withdrawal = bool(pg.get('widerruf')) or bool(pg.get('agb') and terms_section(agb_text, 'widerruf'))
     if pg.get('agb') and has_withdrawal and ver:
         area = DELIVERY_AREA.search(ver)
-        dom = DOMESTIC.search(ver) or area
+        dom = DOMESTIC.search(ver) or DOMESTIC_EU.search(ver) or area
         es = ships_to_spain(ver)
         spanish = country == 'ES'  # C-189-05: una botiga establerta a Espanya hi envia amb el seu enviament domèstic
         if spanish:
             dom, es = None, es or s11t.DELIVERY.search(ver)
-        if dom and FOREIGN.search(ver):
+        if dom and (FOREIGN.search(ver) or (not area and not DOMESTIC.search(ver) and ABROAD.search(ver))):
             checks['S11_TERMS_LOGISTICS'] = unk('enviament declarat limitat però també s’esmenta un destí estranger: contradicció a revisar', [ver_sha])
         elif dom:
             checks['S11_TERMS_LOGISTICS'] = ev(ver_sha, 'FAIL', f'àrea de lliurament declarada que no inclou Espanya: «{_excerpt(ver, dom)}»')
@@ -640,6 +662,11 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             checks['S11_TERMS_LOGISTICS'] = c
         elif dd:
             checks['S11_TERMS_LOGISTICS'] = {**s11, 'reason': f"{s11['reason']}; {dd['reason']}", 'carrier_deduction': dd}
+    if 'S11_TERMS_LOGISTICS' not in checks and pg.get('agb'):  # C-191-01: sense secció d'enviament, «només dins del país» a les condicions
+        at = col.text(pg['agb']) or ''
+        dm = DOMESTIC.search(at) or DOMESTIC_EU.search(at)
+        if dm and country != 'ES' and not FOREIGN.search(at) and not ABROAD.search(at):
+            checks['S11_TERMS_LOGISTICS'] = ev(pg['agb'], 'FAIL', f'C-191-01: les condicions limiten el lliurament al país de la botiga: «{_excerpt(at, dm)}»')
     agb = col.text(pg.get('agb'))
     if r.get('robots') in ('ROBOTS_RULE', 'ROBOTS_ABSENT') and agb and prod is not None:
         hit = PROHIBIT.search(agb)
