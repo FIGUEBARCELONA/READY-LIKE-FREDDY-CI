@@ -1,0 +1,25 @@
+name: "P-05: validació VIES dels NIF-IVA declarats (segona font oficial)"
+on:
+  push:
+    branches: [qa/vies-190]
+    paths: ['.github/workflows/vies-190.yml', 'scripts/vies/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate (GET only, robots fail-closed, 4 s between requests)
+        run: mkdir -p out && cp scripts/vies/queries.json out/queries.json && python3 scripts/vies/check.py scripts/vies/queries.json out
+      - name: Persist custody (official public VIES answers)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "P-05 VIES validation, run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/vies-190-r${{ github.run_number }}
