@@ -6,9 +6,11 @@ import gzip
 import hashlib
 import html
 import json
+import random
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 
 UA = 'RLF-agent/1.0 (+Common Crawl record fetch; GET only)'
@@ -17,13 +19,25 @@ KW = re.compile(r'(?i)made in [A-Z][a-z]+|laurel|twin[ -]tipped|tipped|collar|cu
                 r'rib(?:bed)?|knit|jersey|lining|pocket|factory|portugal|england|japan|china|leicester|style code|product code')
 
 
-def fetch(r: dict) -> bytes:
-    """Fetch one WARC record by byte range from data.commoncrawl.org."""
+def fetch(r: dict, tries: int = 10) -> bytes:
+    """Fetch one WARC record by byte range from data.commoncrawl.org, with the polite exponential back-off of the P-07
+    runner (Common Crawl asks clients to slow down on 503 SlowDown)."""
     off, ln = int(r['offset']), int(r['length'])
-    req = urllib.request.Request('https://data.commoncrawl.org/' + r['filename'],
-                                 headers={'User-Agent': UA, 'Range': f'bytes={off}-{off + ln - 1}'})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return resp.read()
+    wait = 10.0
+    for _ in range(tries):
+        req = urllib.request.Request('https://data.commoncrawl.org/' + r['filename'],
+                                     headers={'User-Agent': UA, 'Range': f'bytes={off}-{off + ln - 1}'})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504):
+                raise
+        except OSError:
+            pass
+        time.sleep(wait + random.random() * wait)
+        wait = min(wait * 2, 300.0)
+    raise OSError('gave up after back-off')
 
 
 def payload(rec: bytes) -> bytes:
@@ -63,7 +77,7 @@ def main(src: str, out: str) -> None:
         except Exception as x:
             e['error'] = f'{type(x).__name__}: {x}'
         res.append(e)
-        time.sleep(1)
+        time.sleep(3)
     json.dump(res, open(f'{out}/excerpts.json', 'w'), ensure_ascii=False, indent=1)
     print(sum(1 for e in res if e.get('digest_ok')), 'digest ok of', len(res))
 
