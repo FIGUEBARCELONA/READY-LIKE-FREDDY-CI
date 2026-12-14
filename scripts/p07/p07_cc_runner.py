@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 MINI = HERE / 'rlfmini'
 sys.path.insert(0, str(MINI))
 from tools import kb_cc_harvest as kh  # noqa: E402
+from tools import kb_fitxa_oficial as kf  # noqa: E402
 
 UA = 'rlf-ci/1.0 (+https://github.com/FIGUEBARCELONA/ready-like-freddy-ci; P-07 Common Crawl public data, read-only)'
 CRAWL = sys.argv[1]
@@ -154,6 +155,9 @@ def main() -> int:
         latest = {u: r for u, r in latest.items() if any(s in u.lower() for s in skus)
                   and urllib.parse.urlsplit(u).path.strip('/').split('/')[0] not in non_en}
         LOG.append({'sku_filter': len(skus), 'matching_urls': len(latest)})
+    if os.environ.get('RLF_ENGLISH_ONLY') == '1' and not skus:  # lot 193: English official pages only (Level A field extraction)
+        latest = {u: r for u, r in latest.items() if kf.english(kf.locale(u))}
+        LOG.append({'english_only': len(latest)})
     cands = sorted(latest.values(), key=lambda r: r['url'])[:kh.MAX_FETCH_PER_CRAWL]
     rows, members = [], {}
     done = 0

@@ -1,13 +1,13 @@
-name: "P-07 KB from Common Crawl public copies (lot 184, B09-17, English pages of 25 SKUs)"
+name: "P-07 KB Level A fields from the official pages in Common Crawl public copies (lot 193, B09-17, English pages, tools/kb_fitxa_oficial.py)"
 on:
   push:
-    branches: [qa/p07-cc-184]
-    paths: ['.github/workflows/p07-cc-184.yml', 'scripts/p07/**']
+    branches: [qa/kb-camps-193]
+    paths: ['.github/workflows/kb-camps-193.yml', 'scripts/p07/**']
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: p07-cc-184-shards
+  group: kb-camps-193
   cancel-in-progress: false
 jobs:
   screen:
@@ -25,9 +25,13 @@ jobs:
         timeout-minutes: 100
         continue-on-error: true
         env:
-          RLF_SKU_FILTER: "SY3660-102,SY3660-T60,K3309-105,SK6517-608,K6534-102,K8118-143,SJ6000-129,SG1110-297,SD4104-102,M6177-145,M7303-612,K3320-395,SK6518-M26,M3600-U98,M2-157,L7220-J89,ST9010-F36,J7322-102,J7109-385,M3574-102,T5510-102,J7318-608,M12-16C,SE6013-102,M3574-608"
+          RLF_ENGLISH_ONLY: "1"
           RLF_BUDGET_S: "5400"
         run: python3 scripts/p07/p07_cc_runner.py "${{ matrix.queue }}" out_data
+      - name: Level A fields from the official attribute table (facts and provenance only)
+        if: always()
+        continue-on-error: true
+        run: python3 -I scripts/p07/facts.py "${{ matrix.queue }}" out_data
       - name: Encrypt and persist custody
         if: always()
         shell: bash
@@ -64,7 +68,7 @@ jobs:
           -----END CERTIFICATE-----
           CERT
           mkdir -p out_data out rows_data pages_data
-          cp out_data/products_$Q.csv.gz out_data/cdx_$Q.jsonl.gz out_data/manifest_$Q.json rows_data/ || true
+          cp out_data/products_$Q.csv.gz out_data/cdx_$Q.jsonl.gz out_data/manifest_$Q.json out_data/facts_$Q.json rows_data/ || true
           cp out_data/records_$Q.tar pages_data/ || true
           for x in rows_$Q:rows_data pages_$Q:pages_data; do
             n=${x%%:*}; d=${x#*:}
@@ -75,10 +79,11 @@ jobs:
             split -b 90m -d -a 3 "$n.tar.cms" "out/$n.tar.cms.part-"
             rm "$n.tar" "$n.tar.cms"
           done
-          # lot 184 (approved by the owner 2026-12-14): the filtered output is small and holds only public Common Crawl data
-          # (structured facts and the raw WARC members of official product pages), so a plain copy goes next to the encrypted custody.
-          mkdir -p out/plain && cp rows_data/* pages_data/* out/plain/ 2>/dev/null || true
+          # lot 193: the public repository only gets short structured facts with provenance (facts, CDX rows, manifest);
+          # the WARC members of the brand pages stay in the encrypted custody only.
+          mkdir -p out/plain && cp rows_data/* out/plain/ 2>/dev/null || true
+          rm -f out/plain/products_$Q.csv.gz
           (cd out && sha256sum *.part-* > SHA256SUMS.txt && (cd plain && sha256sum * > ../PLAIN_SHA256SUMS.txt || true))
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "P-07 Common Crawl custody $Q (lot 184, B09-17: English pages of 25 SKUs), run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p07-cc-184-r${{ github.run_number }}-$Q
+          git add -A && git commit -q -m "P-07 Level A fields custody $Q (lot 193, B09-17), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-camps-193-r${{ github.run_number }}-$Q
