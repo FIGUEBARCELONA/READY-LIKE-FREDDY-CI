@@ -1,0 +1,79 @@
+[
+ {
+  "id": "dhl_de_spanien_privat",
+  "url": "https://www.dhl.de/de/privatkunden/pakete-versenden/weltweit-versenden/land/spanien.html",
+  "at_utc": "2026-12-14T15:08:15Z",
+  "robots": "ROBOTS_RULE",
+  "status": 200,
+  "final_url": "https://www.dhl.de/de/privatkunden/pakete-versenden/weltweit-versenden/land/spanien.html",
+  "content_type": "text/html;charset=UTF-8",
+  "sha256": "35f9d1b3209094e97ba646d3c23881caa7a414773362bbd398776e720b950089",
+  "file": "dhl_de_spanien_privat.bin"
+ },
+ {
+  "id": "gls_de_spain",
+  "url": "https://gls-pakete.de/en/private-shipping/shipping-to-spain",
+  "at_utc": "2026-12-14T15:08:22Z",
+  "robots": "ROBOTS_RULE",
+  "error": "HTTPError: HTTP Error 403: Forbidden"
+ },
+ {
+  "id": "posteit_delivery_europe",
+  "url": "https://www.poste.it/prodotti/poste-delivery-europe.html",
+  "at_utc": "2026-12-14T15:08:28Z",
+  "robots": "ROBOTS_RULE",
+  "status": 200,
+  "final_url": "https://www.poste.it/pacchi/poste-delivery-europe/",
+  "content_type": "text/html",
+  "sha256": "6ca1b0910d3c9b367f456b29eb855479840e3d42687503f9e61d058550aab7d6",
+  "file": "posteit_delivery_europe.bin"
+ },
+ {
+  "id": "correos_paquete_estandar",
+  "url": "https://www.correos.es/es/es/particulares/enviar/envios-nacionales/envios-economicos/paquete-estandar",
+  "at_utc": "2026-12-14T15:08:38Z",
+  "robots": "ROBOTS_RULE",
+  "status": 200,
+  "final_url": "https://www.correos.es/es/es/particulares/enviar/envios-nacionales/envios-economicos/paquete-estandar",
+  "content_type": "text/html;charset=utf-8",
+  "sha256": "993d65018faebbcdd1447a5ffe07c7384d54c6718d3ef865a00ebbc65cd486f1",
+  "file": "correos_paquete_estandar.bin"
+ },
+ {
+  "id": "postnl_intl_times",
+  "url": "https://www.postnl.nl/en/sending/sending-a-parcel/international-parcel/estimated-international-delivery-times/",
+  "at_utc": "2026-12-14T15:08:49Z",
+  "robots": "ROBOTS_UNREADABLE_TimeoutError"
+ },
+ {
+  "id": "colissimo_spain",
+  "url": "https://www.colissimo.entreprise.laposte.fr/en/shipping-parcels-spain",
+  "at_utc": "2026-12-14T15:09:25Z",
+  "robots": "ROBOTS_RULE",
+  "error": "HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Temporarily"
+ },
+ {
+  "id": "postnord_intl",
+  "url": "https://www.postnord.se/en/private/sending/letters-and-parcels/parcel-post-international",
+  "at_utc": "2026-12-14T15:09:36Z",
+  "robots": "ROBOTS_UNREADABLE_403"
+ },
+ {
+  "id": "dhl_nl_spain",
+  "url": "https://dhlecommerce.nl/en/consumer/send-a-parcel-to-spain",
+  "at_utc": "2026-12-14T15:09:42Z",
+  "robots": "ROBOTS_RULE",
+  "status": 200,
+  "final_url": "https://www.dhlecommerce.nl/en/consumer/send-a-parcel-to-spain",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "1b0f181c7a91b39da8d71c6db8bbdb1870306de57807257e806155387b449de6",
+  "file": "dhl_nl_spain.bin"
+ },
+ {
+  "id": "gls_de_spain_retry",
+  "url": "https://gls-pakete.de/en/private-shipping/shipping-to-spain",
+  "at_utc": "2026-12-14T15:09:48Z",
+  "robots": "ROBOTS_RULE",
+  "error": "HTTPError: HTTP Error 403: Forbidden"
+ }
+]

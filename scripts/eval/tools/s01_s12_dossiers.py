@@ -17,6 +17,8 @@ l'arbre i comprova que cada pàgina té el SHA-256 del seu nom (adreçament per 
   · C-187-01 (lot 187): país d'una botiga amb TLD genèric inferit de l'avís legal (`infer_country`). Les custòdies del runner
     porten també una còpia plana de les pàgines públiques (D-187-01, Nivell 6;
     `docs/source-register/RLF_DECISIO_NIVELL6_D-187-01.md`), que és la que llegeix aquesta eina.
+  · C-190-01 (lot 190): S01/S02 només amb forma jurídica o identificador (límit de paraula), codi postal oficial i país dins
+    d'un mateix bloc, sense selectors de país/moneda ni país de fora de la UE (`legal_block`, `address_block`, `infer_country`).
 La decisió final la fa sempre `supplier_eligibility.evaluate_supplier` (FAIL ⇒ REJECT; UNKNOWN ⇒ HOLD; ELEGIBLE només 12/12 amb
 deduplicació i dues revisions). Funció de lectura: no escriu enlloc; la CLI desa el resultat on se li indiqui.
 """
@@ -41,12 +43,12 @@ from tools import s11_transportista as s11c
 CHECKS = ('S01_LEGAL_ID', 'S02_EU', 'S03_SECOND_HAND', 'S04_OWN_WEBSITE', 'S05_INDIVIDUAL_PRODUCT_URL', 'S06_STOCK',
           'S07_REAL_THIRD_PARTY_PHOTO', 'S08_TEXT_AND_ATTRIBUTES', 'S09_ADD_TO_CART', 'S10_CARD_CHECKOUT', 'S11_TERMS_LOGISTICS',
           'S12_PUBLIC_MONITORING_ALLOWED')
-RULE = 'D-075-01 + B02-16 lot 101 + D-111-02/03/04 (N-09, lot 127) + D-111-01 (N-10, lot 128) + C-187-01 (país de l’avís legal)'
+RULE = 'D-075-01 + B02-16 lot 101 + D-111-02/03/04 (N-09, lot 127) + D-111-01 (N-10, lot 128) + C-187-01 (país de l’avís legal) + C-190-01 (bloc legal únic)'
 BLOCK = ('S04_OWN_WEBSITE', 'S05_INDIVIDUAL_PRODUCT_URL', 'S07_REAL_THIRD_PARTY_PHOTO', 'S08_TEXT_AND_ATTRIBUTES', 'S09_ADD_TO_CART')
-LEGAL = {'DE': r'\b(GmbH|UG|e\.\s?K\.|GbR|KG|AG|e\.\s?V\.|gGmbH|Inhaber(?:in)?|Inh\.)', 'AT': r'\b(GmbH|e\.\s?U\.|OG|KG|AG|Verein|Inhaber(?:in)?|UID|FN\s?\d)',
+LEGAL = {'DE': r'\b(GmbH|UG|e\.\s?K\.|GbR|KG|AG|e\.\s?V\.|gGmbH|Inhaber(?:in)?|Inh\.)', 'AT': r'\b(GmbH|e\.\s?U\.|OG|KG|AG|Verein|Inhaber(?:in)?|UID|FN\s?\d+\s?[a-z]?)',
          'FR': r'\b(SARL|SAS|SASU|EURL|SIRET|SIREN|RCS|auto-?entrepreneur|micro-?entreprise|association)', 'ES': r'\b(S\.\s?L\.|S\.\s?A\.|CIF|NIF|aut[oó]nom[oa])',
          'IT': r'\b(S\.r\.l\.|S\.p\.A\.|s\.n\.c\.|s\.a\.s\.|P\.\s?IVA|Partita IVA|ditta individuale|cooperativa)'}
-ADDR = {k: r'\b\d{4,5}\s+\w+' for k in LEGAL}
+ADDR = {k: r'\b\d{4,5},?\s+\(?\s*\w+' for k in LEGAL}
 # Lot 107: resta de la UE-27 (forma jurídica o identificador oficial, format de codi postal i nom del país o capital).
 LEGAL.update({
     'BE': r'\b(B\.?V\.?|BVBA|N\.?V\.?|SRL|S\.?A\.?|VZW|ASBL|SComm|ondernemingsnummer|KBO|BCE|num[ée]ro d.entreprise|BTW\s?BE|TVA\s?BE)',
@@ -78,14 +80,85 @@ ADDR.update({'BE': r'\b\d{4}\s+\w+', 'NL': r'\b\d{4}\s?[A-Z]{2}\b', 'LU': r'\bL-
              'IE': r'\b[AC-FHKNPRTV-Y]\d{2}\s?[0-9AC-FHKNPRTV-Y]{4}\b', 'MT': r'\b[A-Z]{3}\s?\d{4}\b'})
 COUNTRYWORD = {'DE': r'Deutschland|Germany|Berlin|Hamburg|München|Köln|Frankfurt', 'AT': r'Österreich|Austria|Wien|Graz|Linz|Salzburg|Innsbruck',
                'FR': r'France|Paris|Marseille|Lyon|Toulouse|Nice', 'ES': r'España|Spain|Madrid|Barcelona|Val[eè]ncia|Zaragoza', 'IT': r'Italia|Italy|Roma|Milano|Napoli|Torino|Palermo'}
-COUNTRYWORD.update({'BE': r'Belgi[eëu]|Belgique|Belgium|Antwerpen|Gent|Bruxelles|Brussel', 'NL': r'Nederland|Netherlands|Amsterdam|Rotterdam|Utrecht',
-                    'LU': r'Luxembourg|Luxemburg|Lëtzebuerg', 'PL': r'Polska|Poland|Warszawa|Kraków|Łódź|Wrocław', 'CZ': r'Česk[áo]|Czech|Praha|Brno',
+COUNTRYWORD.update({'BE': r'Belgi[eëu]|Belgique|Belgium|Antwerpen|Antwerp|Gent|Ghent|Bruxelles|Brussel|Brussels|Liège|Luik', 'NL': r'Nederland|Netherlands|Amsterdam|Rotterdam|Utrecht',
+                    'LU': r'Luxembourg|Luxemburg|Lëtzebuerg', 'PL': r'Polska|Poland|Warszawa|Kraków|Łódź|Wrocław', 'CZ': r'Česk[áo]|Czech|Czechia|Czech Republic|Praha|Prague|Brno',
                     'SK': r'Slovensk[oá]|Slovakia|Bratislava|Košice', 'SE': r'Sverige|Sweden|Stockholm|Göteborg|Malmö', 'DK': r'Danmark|Denmark|København|Aarhus',
                     'FI': r'Suomi|Finland|Helsinki|Espoo|Tampere', 'EE': r'Eesti|Estonia|Tallinn|Tartu', 'LV': r'Latvija|Latvia|Rīga|Riga',
                     'LT': r'Lietuva|Lithuania|Vilnius|Kaunas', 'PT': r'Portugal|Lisboa|Porto|Sintra', 'RO': r'Rom[aâ]nia|Romania|Bucure[sșş]ti|Cluj',
                     'HU': r'Magyarország|Hungary|Budapest|Debrecen', 'HR': r'Hrvatska|Croatia|Zagreb|Split', 'SI': r'Slovenija|Slovenia|Ljubljana|Maribor',
                     'BG': r'България|Bulgaria|София|Sofia|Пловдив|Plovdiv', 'GR': r'Ελλάδα|Ελλάς|Greece|Αθήνα|Athens|Θεσσαλονίκη',
                     'CY': r'Κύπρος|Cyprus|Λεμεσός|Limassol|Λευκωσία|Nicosia|Στρόβολος', 'IE': r'Ireland|Éire|Dublin|Cork', 'MT': r'Malta|Valletta|San Pawl'})
+# C-190-01: cada forma jurídica o identificador acaba en un límit de paraula («SA» no és dins de «SATISFIED»), i la forma, l'adreça i
+# el país s'han de trobar junts (finestra de 200 caràcters, sense selectors de país o moneda): mai a llocs diferents de la pàgina.
+# El NIF-IVA de la UE en el format oficial del país (ES B12345678, DE 123456789, NL 123456789B01…) també identifica l'empresa,
+# i a DE/AT també el número de registre mercantil (HRB/HRA, Firmenbuch) i la menció del número d'IVA.
+_VAT_FMT = {'AT': r'ATU\s?\d{8}', 'BE': r'BE\s?0?\d{3}[. ]?\d{3}[. ]?\d{3}', 'BG': r'BG\s?\d{9,10}', 'CY': r'CY\s?\d{8}[A-Z]',
+            'CZ': r'CZ\s?\d{8,10}', 'DE': r'DE\s?\d{3}\s?\d{3}\s?\d{3}', 'DK': r'DK\s?\d{2}\s?\d{2}\s?\d{2}\s?\d{2}', 'EE': r'EE\s?\d{9}',
+            'GR': r'EL\s?\d{9}', 'ES': r'ES\s?[A-Z0-9]\d{7}[A-Z0-9]', 'FI': r'FI\s?\d{8}', 'FR': r'FR\s?[0-9A-Z]{2}\s?\d{3}\s?\d{3}\s?\d{3}',
+            'HR': r'HR\s?\d{11}', 'HU': r'HU\s?\d{8}', 'IE': r'IE\s?\d{7}[A-Z]{1,2}', 'IT': r'IT\s?\d{11}', 'LT': r'LT\s?\d{9,12}',
+            'LU': r'LU\s?\d{8}', 'LV': r'LV\s?\d{11}', 'MT': r'MT\s?\d{8}', 'NL': r'NL\s?\d{9}\s?B\s?\d{2}', 'PL': r'PL\s?\d{10}',
+            'PT': r'PT\s?\d{9}', 'RO': r'RO\s?\d{2,10}', 'SE': r'SE\s?\d{12}', 'SI': r'SI\s?\d{8}', 'SK': r'SK\s?\d{10}'}
+_REG_EXTRA = {'DE': r'|USt-?\s?Id(?:Nr)?\.?|Umsatzsteuer-?\s?Identifikationsnummer|HR[AB]\s?\d+|Handelsregister|Registergericht',
+              'AT': r'|ATU\d{8}|Firmenbuch(?:nummer)?|FN\s?\d+\s?[a-z]?|Firmenbuchgericht'}
+LEGAL = {k: r'(?:' + v + _REG_EXTRA.get(k, '') + r'|(?<![A-Z0-9])' + _VAT_FMT[k] + r')(?!\w)' for k, v in LEGAL.items()}
+
+
+# C-190-01: el nom del país o de la ciutat és una paraula sencera («Roma» no és dins de «Romandie»), també en majúscules (ITALY),
+# i un bloc amb un país de fora de la UE (Suïssa, Estats Units, Regne Unit…) no estableix cap país UE-27.
+COUNTRYWORD = {k: r'(?<!\w)(?:' + v + '|' + v.upper() + r')(?!\w)' for k, v in COUNTRYWORD.items()}
+NON_EU = re.compile(r'(?<!\w)(?:Switzerland|Schweiz|Suisse|Svizzera|Suiza|United States|USA|U\.S\.A\.|[ÉE]tats[- ]Unis|Estados Unidos|Stati Uniti|'
+                    r'Vereinigte Staaten|Verenigde Staten|United Kingdom|UK|Royaume[- ]Uni|Reino Unido|Regno Unito|Vereinigtes Königreich|'
+                    r'England|Scotland|Wales|Norway|Norge|Norwegen|Iceland|Turkey|Türkiye|Ukraine|Україна|Russia|China|Hong Kong|Delaware|'
+                    r'Liechtenstein|Monaco|Andorra|Serbia|Bosnia|Albania|Montenegro|North Macedonia|Moldova|Georgia|Israel|Canada|Australia|Japan)(?!\w)')
+
+
+# C-190-01: etiquetes d'identificador oficial que només existeixen en un país (o el NIF-IVA amb el prefix del país).
+UNIQUE_ID = {'DE': r'USt-?\s?Id(?:Nr)?\.?|Umsatzsteuer-?\s?Identifikationsnummer|Handelsregister|HR[AB]\s?\d+', 'AT': r'Firmenbuch\w*|FN\s?\d+\s?[a-z]',
+             'FR': r'SIRET|SIREN', 'IT': r'P\.\s?IVA|Partita IVA', 'NL': r'KvK|Kamer van Koophandel', 'BE': r'ondernemingsnummer|KBO|BCE',
+             'PL': r'NIP|REGON|KRS', 'SK': r'IČ\s?DPH', 'DK': r'CVR(?:-?nr\.?)?', 'FI': r'Y-tunnus', 'EE': r'registrikood', 'HR': r'OIB',
+             'SI': r'matična številka|ID za DDV', 'HU': r'adószám|cégjegyzékszám', 'RO': r'Nr\.?\s?Reg\.?\s?Com|J\d{2}/\d+', 'PT': r'NIPC',
+             'GR': r'ΑΦΜ|ΓΕΜΗ', 'LT': r'įmonės kodas'}
+UNIQUE_ID = {k: r'(?<!\w)(?:' + UNIQUE_ID.get(k, r'(?!)') + r'|' + _VAT_FMT[k] + r')(?!\w)' for k in LEGAL}
+
+
+# Països amb codi postal de 4 xifres sense lletres (es confon amb un any o una quantitat): sempre cal el nom del país o d'una ciutat.
+WORD_REQUIRED = frozenset({'AT', 'BE', 'BG', 'CY', 'DK', 'HU', 'SI'})
+ADDR_STRICT = {'DE': r'\b\d{5},?\s+\w+', 'FR': r'\b\d{5},?\s+\w+', 'ES': r'\b\d{5},?\s+\w+', 'IT': r'\b\d{5},?\s+\(?\s*\w+'}
+_YEAR = re.compile(r'(?:19|20)\d\d')
+DISTINCT_POSTCODE = frozenset({'NL', 'LU', 'LV', 'LT', 'PL', 'PT', 'IE', 'MT'})  # format amb lletres o guió: mai un any
+
+
+def _strip_selectors(text: str) -> str:
+    """C-190-01. Args: text. Returns: el text sense selectors de país, moneda o idioma."""
+    return SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', text)))
+
+
+def _addr_near(win: str, country: str, need_word: bool) -> re.Match | None:
+    """C-190-01. Args: finestra de text, país i si cal el nom del país. Returns: el codi postal del país a la finestra (format
+    estricte quan el país ve del domini; mai un any), amb el nom del país o d'una ciutat quan cal; None si no n'hi ha."""
+    word = need_word or country in WORD_REQUIRED
+    for m in re.finditer(ADDR[country] if word else ADDR_STRICT.get(country, ADDR[country]), win):
+        if (country not in DISTINCT_POSTCODE and _YEAR.fullmatch(re.match(r'\D*(\d+)', m.group(0)).group(1))
+                and not re.match(r'\s*(?:' + COUNTRYWORD[country] + ')', win[m.start() + len(re.match(r'\D*\d+', m.group(0)).group(0)):])):
+            continue  # un any (© 2026 …), tret que el segueixi una ciutat del país (2000 Antwerpen)
+        if win[m.end():m.end() + 1] in ('/', ')', '-') and re.fullmatch(r'\d+', m.group(0)) or win[max(0, m.start() - 1):m.start()] in ('/', '+', '('):
+            continue  # part d'un telèfon (0574/989475, (+39)…), no un codi postal
+        if not word or re.search(COUNTRYWORD[country], win):
+            return m
+    return None
+
+
+def address_block(text: str, country: str, window: int = 200, known: bool = True) -> re.Match | None:
+    """C-190-01. Args: text d'una pàgina, país i si el país ve del domini. Returns: un codi postal del país segons `_addr_near`
+    (amb el nom del país o d'una ciutat a ≤`window` caràcters quan cal), després de treure els selectors; None si no n'hi ha."""
+    text = _strip_selectors(text)
+    for m in re.finditer(ADDR[country], text):
+        win = text[max(0, m.start() - window):m.end() + window]
+        if not NON_EU.search(win) and _addr_near(win, country, need_word=not known):
+            return m
+    return None
+
+
 # C-103-03: una menció genèrica d'Europa/UE no prova que s'enviï a Espanya («keinen Versand mehr in die EU»). FOREIGN només impedeix
 # el FAIL; el PASS exigeix SPAIN_EXPLICIT (Espanya o tota la UE/món) sense negació a prop.
 FOREIGN = re.compile(r'Spanien|Spain|España|Espagne|Spagna|EU-Länder|EU-Ausland|europaweit|EU-weit|Europe|Europa|europ[ée]en\w*|europäisch\w*|europe[oi]\w*|'
@@ -125,7 +198,9 @@ SECOND = re.compile(r'second[\s-]?hand|gebraucht|pre[\s-]?loved|pre[\s-]?owned|g
                     r'tweedehands|gebruikt|używan\w*|z drugiej ręki|použit\w*|z druhé ruky|z druhej ruky|begagnad\w*|brugt\w*|genbrug|käytet\w*|'
                     r'kasutatud|lietot\w*|naudot\w*|dėvėt\w*|segunda m[ãa]o|second[ăa] m[âa]n[ăa]|purtat\w*|használt|rabljen\w*|polovn\w*|rabljen|'
                     r'употребяван\w*|втора употреба|μεταχειρισμέν\w*|second-hand|vintage pre-owned', re.I)
-SELECTOR = re.compile(r'(?:[A-ZÀ-Ý][\w.\- ]{1,40}\s+(?:EUR|USD|GBP|CHF|SEK|DKK|PLN|CZK|HUF|RON|BGN)\s*[€$£]?\s*){4,}')
+# C-190-01: també les monedes de fora de la UE dels selectors (Bosnia & Herzegovina BAM КМ…), que tallaven la cadena.
+SELECTOR = re.compile(r'(?:[A-ZÀ-Ý][\w.\-&\' ]{1,40}\s+(?:EUR|USD|GBP|CHF|SEK|DKK|NOK|ISK|PLN|CZK|HUF|RON|BGN|BAM|RSD|MKD|ALL|MDL|UAH|TRY|GEL|'
+                      r'AMD|AZN|BYN|RUB|CAD|AUD|NZD|JPY|CNY|HKD|SGD|ILS|AED|KRW|INR|BRL|MXN|ZAR)\s*(?:[€$£¥₺₴₽]|kr|zł|Kč|Ft|lei|лв|КМ|ден|din|Lek|L|₾|֏|₼|Br|₪|₩|₹|R\$?|\S{1,3})?\s*){4,}')
 # C-107-01: també el selector amb el símbol de la moneda entre parèntesis («Bulgaria / България (лв) Czech Republic (Kč) … España (€)»).
 SELECTOR_SYMBOL = re.compile(r'(?:[^\W\d_][^()\n]{1,40}?\s*\((?:€|£|\$|kr|Kč|лв|zł|Ft|lei|L|CHF|[A-Z]{3})\)\s*){4,}')
 _COUNTRIES = ('Austria|Österreich|Belgium|Belgi[eëu]|Belgique|Bulgaria|България|Croatia|Hrvatska|Cyprus|Κύπρος|Czech Republic|Czechia|Česko|Česká republika|'
@@ -203,14 +278,16 @@ def ships_near(text: str, span: int = 80) -> re.Match | None:
 # l'inici; la forma jurídica (o identificador), el codi postal i el país o la ciutat han de ser a ≤200 caràcters els uns dels altres
 # (un selector de països o una sigla soltera no ho són), i ha de casar un sol país UE-27.
 def legal_block(text: str, country: str | None = None, window: int = 200) -> tuple[str, re.Match] | None:
-    """C-189-04. Args: text d'una pàgina de la botiga i, si se sap, el país. Returns: (país, coincidència de la forma jurídica) si hi
-    ha un bloc d'identitat legal d'un sol país UE-27; None si cap o més d'un."""
-    text = SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', text)))
+    """C-189-04 i C-190-01. Args: text d'una pàgina de la botiga i, si se sap, el país. Returns: (país, coincidència de la forma
+    jurídica) si hi ha un bloc d'identitat legal d'un sol país UE-27: forma o identificador i, a ≤`window` caràcters, una adreça
+    (`_addr_near`); None si cap o més d'un."""
+    text = _strip_selectors(text)
     hits: dict[str, re.Match] = {}
-    for k in ([country] if country in LEGAL else sorted(LEGAL)):
+    known = country in LEGAL
+    for k in ([country] if known else sorted(LEGAL)):
         for m in re.finditer(LEGAL[k], text):
-            w = text[max(0, m.start() - window):m.end() + window]
-            if re.search(ADDR[k], w) and re.search(COUNTRYWORD[k], w):
+            win = text[max(0, m.start() - window):m.end() + window]
+            if not NON_EU.search(win) and _addr_near(win, k, need_word=not known):
                 hits[k] = m
                 break
     return next(iter(hits.items())) if len(hits) == 1 else None
@@ -361,8 +438,28 @@ def infer_country(imp: str) -> str | None:
     """C-187-01: país d'una botiga amb TLD genèric a partir del seu avís legal. Args: text de l'avís legal. Returns: el país UE-27
     si és l'únic per al qual l'avís té alhora forma jurídica o identificador oficial, codi postal i nom del país o d'una ciutat
     (els mateixos patrons de S01/S02); None si cap o més d'un país hi casa (ambigu ⇒ continua UNKNOWN, mai PASS)."""
-    hits = [k for k in sorted(LEGAL) if re.search(LEGAL[k], imp) and re.search(ADDR[k], imp) and re.search(COUNTRYWORD[k], imp)]
+    lb = legal_block(imp)  # C-190-01: 1) forma, adreça i país dins d'un mateix bloc
+    if lb:
+        return lb[0]
+    hits = [k for k in sorted(LEGAL) if address_block(imp, k, known=False)]  # 2) adreça amb el país al costat (empresari individual)
+    if len(hits) == 1:
+        return hits[0]
+    stripped = _strip_selectors(imp)  # 3) forma i adreça juntes, i el nom del país en un sol país a tota la pàgina
+    hits = [k for k in sorted(LEGAL) if legal_block(stripped, k) and re.search(COUNTRYWORD[k], stripped)]
+    if len(hits) == 1:
+        return hits[0]
+    hits = [k for k in sorted(LEGAL) if _unique_id_block(stripped, k)]  # 4) identificador d'un sol país amb el seu codi postal
     return hits[0] if len(hits) == 1 else None
+
+
+def _unique_id_block(text: str, country: str, window: int = 200) -> re.Match | None:
+    """C-190-01. Args: text sense selectors i país. Returns: un identificador oficial exclusiu del país (`UNIQUE_ID`) amb un codi
+    postal del país a ≤`window` caràcters i cap país de fora de la UE; None si no n'hi ha."""
+    for m in re.finditer(UNIQUE_ID[country], text):
+        win = text[max(0, m.start() - window):m.end() + window]
+        if not NON_EU.search(win) and _addr_near(win, country, need_word=False):
+            return m
+    return None
 
 
 def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dict[str, Any]] | None = None) -> dict[str, Any]:
@@ -403,8 +500,8 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         checks['S01_LEGAL_ID'] = unk(f'patrons d’avís legal no definits per a {country}', [pg['impressum']])
         checks['S02_EU'] = unk(f'patrons d’adreça no definits per a {country}', [pg['impressum']])
     elif imp:
-        legal = re.search(LEGAL[country], imp)
-        addr = re.search(ADDR[country], imp) and re.search(COUNTRYWORD[country], imp)
+        legal = legal_block(imp, country)  # C-190-01 (el país inferit ja ha passat la comprovació de país d'infer_country)
+        addr = address_block(imp, country, known=not inferred) or legal  # el bloc legal ja porta una adreça del país
         checks['S01_LEGAL_ID'] = ev(pg['impressum'], 'PASS', 'avís legal amb forma jurídica/identificador i adreça') if legal and addr else unk('avís legal sense identificador o adreça reconeguda', [pg['impressum']])
         checks['S02_EU'] = ev(pg['impressum'], 'PASS', f'adreça a {country} a l’avís legal') if addr else unk('adreça no reconeguda', [pg['impressum']])
     if (checks.get('S01_LEGAL_ID') or {}).get('status') != 'PASS':

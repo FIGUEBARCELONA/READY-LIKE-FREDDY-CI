@@ -30,7 +30,12 @@ def load(root: str | Path) -> list[dict[str, Any]]:
     if not p.exists():
         return []
     out = []
-    for c in json.loads(p.read_text(encoding='utf-8'))['carriers']:
+    reg = json.loads(p.read_text(encoding='utf-8'))
+    if reg.get('other_carriers'):  # lot 190: un transportista sense entrada també compta (cas pitjor: cap deducció)
+        out.append({'id': 'OTHER_*', 'pattern': reg['other_carriers']['pattern'], 're': re.compile(reg['other_carriers']['pattern']),
+                    'usable': False, 'active': False, 'sources': [], 'days_hi': None, 'business': None,
+                    'unusable_reason': 'transportista sense entrada al registre tancat'})
+    for c in reg['carriers']:
         captured = bool(c['sources']) and all(s.get('sha256') for s in c['sources'])
         out.append({**c, 're': re.compile(c['pattern']), 'active': bool(c.get('usable')) and captured and c.get('days_hi') is not None})
     return out
@@ -49,8 +54,9 @@ def deduce(carriers: list[dict[str, Any]], texts: list[tuple[str, str]], origin:
     for sha, txt in texts:
         for c in carriers:
             m = next((x for x in c['re'].finditer(txt or '') if _shipping_context(txt, x)), None)
-            if m and c['id'].rsplit('_', 1)[0] not in {k.rsplit('_', 1)[0] for k in mentioned}:
-                mentioned[c['id']] = (c, sha, txt[max(0, m.start() - 80):m.end() + 80].strip())
+            cid = f"{re.sub(r'\W+', '_', m.group(0).upper())}_*" if m and c['id'] == 'OTHER_*' else c['id']
+            if m and cid.rsplit('_', 1)[0] not in {k.rsplit('_', 1)[0] for k in mentioned}:
+                mentioned[cid] = (c, sha, txt[max(0, m.start() - 80):m.end() + 80].strip())
     if not mentioned:
         return None
     names = {cid.rsplit('_', 1)[0] for cid in mentioned}
