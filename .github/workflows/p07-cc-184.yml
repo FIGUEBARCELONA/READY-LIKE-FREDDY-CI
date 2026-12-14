@@ -2,7 +2,8 @@ name: "P-07 KB from Common Crawl public copies (lot 184, B09-17, English pages o
 on:
   push:
     branches: [qa/p07-cc-184]
-    paths: ['.github/workflows/p07-cc-149.yml', 'scripts/p07/**']
+    paths: ['.github/workflows/p07-cc-184.yml', 'scripts/p07/**']
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
