@@ -1,0 +1,614 @@
+{
+ "contract": "RLF-PREFILTER/1.0",
+ "hosts": 28,
+ "results": [
+  {
+   "host": "astri.ee",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO"
+   ],
+   "requests": [
+    {
+     "url": "https://astri.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_ABSENT",
+     "http_status": 404
+    },
+    {
+     "url": "https://astri.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 97518
+    }
+   ],
+   "at": "2026-12-14T09:19:24+00:00"
+  },
+  {
+   "host": "co.uk",
+   "verdict": "ACCES_NO_PERMES",
+   "requests": [
+    {
+     "url": "https://co.uk/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_NETWORK_ERROR",
+     "http_status": null
+    }
+   ],
+   "reason": "ROBOTS_NETWORK_ERROR",
+   "at": "2026-12-14T09:19:25+00:00"
+  },
+  {
+   "host": "envir.ee",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO"
+   ],
+   "requests": [
+    {
+     "url": "https://envir.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://envir.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 198090
+    }
+   ],
+   "at": "2026-12-14T09:19:29+00:00"
+  },
+  {
+   "host": "err.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://err.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://err.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 365979
+    }
+   ],
+   "at": "2026-12-14T09:19:32+00:00"
+  },
+  {
+   "host": "europa.eu",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://europa.eu/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://europa.eu/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 18186
+    }
+   ],
+   "at": "2026-12-14T09:19:36+00:00"
+  },
+  {
+   "host": "finn.no",
+   "verdict": "PARCIAL",
+   "missing": [
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://finn.no/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://finn.no/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 177690
+    }
+   ],
+   "at": "2026-12-14T09:19:40+00:00"
+  },
+  {
+   "host": "funrent.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://funrent.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://funrent.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 370804
+    }
+   ],
+   "at": "2026-12-14T09:19:43+00:00"
+  },
+  {
+   "host": "gov.uk",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://gov.uk/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://gov.uk/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 85520
+    }
+   ],
+   "at": "2026-12-14T09:19:44+00:00"
+  },
+  {
+   "host": "hinnavaatlus.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://hinnavaatlus.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://hinnavaatlus.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 160899
+    }
+   ],
+   "at": "2026-12-14T09:19:50+00:00"
+  },
+  {
+   "host": "inforegister.ee",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://inforegister.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://inforegister.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 54584
+    }
+   ],
+   "at": "2026-12-14T09:19:54+00:00"
+  },
+  {
+   "host": "karlerss.com",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://karlerss.com/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://karlerss.com/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 30337
+    }
+   ],
+   "at": "2026-12-14T09:19:55+00:00"
+  },
+  {
+   "host": "kliimaministeerium.ee",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO"
+   ],
+   "requests": [
+    {
+     "url": "https://kliimaministeerium.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://kliimaministeerium.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 198090
+    }
+   ],
+   "at": "2026-12-14T09:19:57+00:00"
+  },
+  {
+   "host": "laikas.lt",
+   "verdict": "ACCES_NO_PERMES",
+   "requests": [
+    {
+     "url": "https://laikas.lt/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_HTTP_403",
+     "http_status": 403
+    }
+   ],
+   "reason": "ROBOTS_HTTP_403",
+   "at": "2026-12-14T09:19:59+00:00"
+  },
+  {
+   "host": "postimees.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://postimees.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://postimees.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 180981
+    }
+   ],
+   "at": "2026-12-14T09:20:03+00:00"
+  },
+  {
+   "host": "regia.ee",
+   "verdict": "ACCES_NO_PERMES",
+   "requests": [
+    {
+     "url": "https://regia.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_HTTP_403",
+     "http_status": 403
+    }
+   ],
+   "reason": "ROBOTS_HTTP_403",
+   "at": "2026-12-14T09:20:04+00:00"
+  },
+  {
+   "host": "regjeringen.no",
+   "verdict": "ACCES_NO_PERMES",
+   "requests": [
+    {
+     "url": "https://regjeringen.no/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_HTTP_403",
+     "http_status": 403
+    }
+   ],
+   "reason": "ROBOTS_HTTP_403",
+   "at": "2026-12-14T09:20:05+00:00"
+  },
+  {
+   "host": "ria.ee",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO"
+   ],
+   "requests": [
+    {
+     "url": "https://ria.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://ria.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 135598
+    }
+   ],
+   "at": "2026-12-14T09:20:07+00:00"
+  },
+  {
+   "host": "riigiteataja.ee",
+   "verdict": "HOLD_CONTINGUT",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA",
+    "TEXT_INSUFICIENT"
+   ],
+   "requests": [
+    {
+     "url": "https://riigiteataja.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://riigiteataja.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 190507
+    }
+   ],
+   "at": "2026-12-14T09:20:12+00:00"
+  },
+  {
+   "host": "rik.ee",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://rik.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://rik.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 36525
+    }
+   ],
+   "at": "2026-12-14T09:20:17+00:00"
+  },
+  {
+   "host": "rmk.ee",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://rmk.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://rmk.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 119326
+    }
+   ],
+   "at": "2026-12-14T09:20:20+00:00"
+  },
+  {
+   "host": "sei.org",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://sei.org/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://sei.org/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 191291
+    }
+   ],
+   "at": "2026-12-14T09:20:22+00:00"
+  },
+  {
+   "host": "taltech.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://taltech.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://taltech.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 172827
+    }
+   ],
+   "at": "2026-12-14T09:20:25+00:00"
+  },
+  {
+   "host": "terredeshommes.nl",
+   "verdict": "PARCIAL",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://terredeshommes.nl/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://terredeshommes.nl/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 261835
+    }
+   ],
+   "at": "2026-12-14T09:20:30+00:00"
+  },
+  {
+   "host": "tradera.com",
+   "verdict": "PASSA",
+   "missing": [],
+   "requests": [
+    {
+     "url": "https://tradera.com/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://tradera.com/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 610436
+    }
+   ],
+   "at": "2026-12-14T09:20:32+00:00"
+  },
+  {
+   "host": "ut.ee",
+   "verdict": "DESCARTAT_PREFILTRE",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://ut.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://ut.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 523805
+    }
+   ],
+   "at": "2026-12-14T09:20:36+00:00"
+  },
+  {
+   "host": "utlib.ee",
+   "verdict": "ACCES_NO_PERMES",
+   "requests": [
+    {
+     "url": "https://utlib.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_NETWORK_ERROR",
+     "http_status": null
+    }
+   ],
+   "reason": "ROBOTS_NETWORK_ERROR",
+   "at": "2026-12-14T09:20:38+00:00"
+  },
+  {
+   "host": "visittallinn.ee",
+   "verdict": "PARCIAL",
+   "missing": [
+    "FITXES_DE_PRODUCTE",
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://visittallinn.ee/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://visittallinn.ee/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 1404025
+    }
+   ],
+   "at": "2026-12-14T09:20:42+00:00"
+  },
+  {
+   "host": "voog.com",
+   "verdict": "PARCIAL",
+   "missing": [
+    "CARRETO",
+    "SENYALS_SEGONA_MA"
+   ],
+   "requests": [
+    {
+     "url": "https://voog.com/robots.txt",
+     "kind": "robots",
+     "reason": "ROBOTS_RULE",
+     "http_status": 200
+    },
+    {
+     "url": "https://voog.com/",
+     "kind": "home",
+     "http_status": 200,
+     "bytes": 130313
+    }
+   ],
+   "at": "2026-12-14T09:20:46+00:00"
+  }
+ ]
+}
