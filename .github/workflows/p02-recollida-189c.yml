@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        chunk: [16, 22, 44, 51]  # C-192-01: relaunch of the chunks that crashed (InvalidURL, LineTooLong)
+        chunk: [16, 22, 44, 51, 63]  # C-192-01: relaunch of the chunks that crashed (InvalidURL, LineTooLong)
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
