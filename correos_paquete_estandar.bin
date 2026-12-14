@@ -1,0 +1,1530 @@
+
+
+
+
+<!DOCTYPE HTML>
+<html lang="es">
+    <head>
+	
+	
+	
+	<meta charset="UTF-8"/>
+	<title>Paquete Estándar de Correos | Envío de paquetes</title>
+	<meta name="template" content="detalle"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+	<script>
+	var id_token_ss = sessionStorage.getItem('cal.CORREOSID.portalcorreos.id_token');
+	var has_cookie = document.cookie.includes("NEOAEMSTAMP");
+	var cookie_stamp = null;
+	if (has_cookie) {
+		var v = document.cookie.match('(^|;) ?' + "NEOAEMSTAMP" + '=([^;]*)(;|$)');
+		cookie_stamp = v ? v[2] : null; 
+	}
+	var ss_stamp = sessionStorage.getItem('cal.CORREOSID.portalcorreos.date_expire');
+	var environmentApiHostAEM = document.querySelector('meta[name="environmentApiHostAEM"]');
+	if (environmentApiHostAEM != null) {
+		environmentApiHostAEM = environmentApiHostAEM.content + "/jcr:content.login.json";
+	} else {
+		environmentApiHostAEM = document.location.pathname.replace(/\.html$/, "") + "/jcr:content.login.json";
+	}
+	if ((id_token_ss == null || cookie_stamp !== ss_stamp) && has_cookie && environmentApiHostAEM != null) {
+		fetch(environmentApiHostAEM).then((response) => {
+			if(response.status == '200') {
+				return response.json();
+			} else {
+				throw new Error;
+			}
+		}).then (response => {
+			sessionStorage.setItem('cal.CORREOSID.portalcorreos.id_token', response.id_token);
+			sessionStorage.setItem('cal.CORREOSID.portalcorreos.refresh_token', response.refresh_token);
+			sessionStorage.setItem('cal.CORREOSID.portalcorreos.date_expire', response.date_expire);
+		})
+		.catch( error => {
+			sessionStorage.removeItem("cal.CORREOSID.portalcorreos.id_token");
+			sessionStorage.removeItem("cal.CORREOSID.portalcorreos.refresh_token");
+			sessionStorage.removeItem("cal.CORREOSID.portalcorreos.date_expire");
+		});
+	}
+	if (id_token_ss != null && !has_cookie) {
+		sessionStorage.removeItem("cal.CORREOSID.portalcorreos.id_token");
+		sessionStorage.removeItem("cal.CORREOSID.portalcorreos.refresh_token");
+		sessionStorage.removeItem("cal.CORREOSID.portalcorreos.date_expire");
+	}
+</script>
+	
+
+	
+
+
+
+
+
+
+
+
+
+<meta name="description" content="Con el Paquete Estándar de Correos realiza tus envíos de paquetes al mejor precio y la misma calidad de siempre. Nuestra mejor solución para tus envíos."/>
+<meta name="robots" content="index,follow"/>
+
+
+<link rel="canonical" href="https://www.correos.es/es/es/particulares/enviar/envios-nacionales/envios-economicos/paquete-estandar"/>
+<link rel="alternate" href="https://www.correos.es/es/es/particulares/enviar/envios-nacionales/envios-economicos/paquete-estandar" hreflang="x-default"/>
+
+  <link rel="alternate" hreflang="ca-ES" href="https://www.correos.es/es/ca/particulars/envia/trameses-nacionals/trameses-economiques/paq-estandar"/>
+
+  <link rel="alternate" hreflang="en-ES" href="https://www.correos.es/es/en/individuals/send/national-deliveries/affordable-deliveries/paq-standard"/>
+
+  <link rel="alternate" hreflang="es-ES" href="https://www.correos.es/es/es/particulares/enviar/envios-nacionales/envios-economicos/paquete-estandar"/>
+
+  <link rel="alternate" hreflang="gl-ES" href="https://www.correos.es/es/gl/particulares/enviar/envios-nacionais/envios-economicos/paq-estandar"/>
+
+  <link rel="alternate" hreflang="va-ES" href="https://www.correos.es/es/va/particulars/envia/enviaments-nacionals/enviaments-economics/paquete-estandar"/>
+
+  <link rel="alternate" hreflang="eu-ES" href="https://www.correos.es/es/eu/partikularrak/bidali/bidalketa-nazionalak/bidalketa-ekonomikoak/paq-estandar"/>
+
+
+
+<meta name="type" content="productos,enviar,particulares"/>
+
+
+<meta property="og:title" content="Paquete Estándar de Correos | Envío de paquetes"/>
+<meta property="og:description" content="Con el Paquete Estándar de Correos realiza tus envíos de paquetes al mejor precio y la misma calidad de siempre. Nuestra mejor solución para tus envíos."/>
+<meta property="og:image" itemprop="image" content="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-1000x1000.png"/>
+<meta property="og:image:secure_url" content="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-1000x1000.png"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1000"/>
+<meta property="og:image:height" content="1000"/>
+<meta property="og:url" content="https://www.correos.es/es/es/particulares/enviar/envios-nacionales/envios-economicos/paquete-estandar"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:title" content="Paquete Estándar de Correos | Envío de paquetes"/>
+<meta name="twitter:description" content="Con el Paquete Estándar de Correos realiza tus envíos de paquetes al mejor precio y la misma calidad de siempre. Nuestra mejor solución para tus envíos."/>
+<meta name="twitter:url" content="https://www.correos.es/es/es/particulares/enviar/envios-nacionales/envios-economicos/paquete-estandar"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:site" content="@correos"/>
+
+
+<meta name="autor" content="Grupo Correos"/>
+<meta name="organization" content="Sociedad Estatal de Correos y Tel&eacute;grafos, S.A."/>
+
+
+
+<meta name="environmentApiHost" content="https://api1.correos.es"/>
+<meta name="environmentApiHostAzure" content="https://apicorp.correos.es"/>
+<meta name="environmentApiHostCorreosId" content="https://apicorreosidservices.correos.es"/>
+<meta name="environmentApplicationOid" content="51058cef-6554-483d-a1ff-ca60b4e2694d"/>
+<meta name="environmentcacheLocation" content="sessionStorage"/>
+<meta name="environmentApiHostAEM" content="/content/correos/es/es"/>
+<meta name="environmentTypeRoute" content="PB"/>
+<meta name="environmentUrlLogOutRedirect" content="https://mioficina.correos.es/es/es/login"/>
+<meta name="environmentLanguage" content="ES"/>
+
+<link rel="stylesheet" href="/etc/clientlibs/correoslibs/correos-ui-kit.css?numero=df268afaa0ba3aaa68908ff2eb70e8cb" id="components-css"/>
+<script nomodule="" src="/etc/clientlibs/correoslibs/correos-ui-kit.js?numero=fbdc499942c587508e144eb40d3ed89c" id="component-js"></script>
+<script type="module" src="/etc/clientlibs/correoslibs/correos-ui-kit.esm.js?numero=f678228f38be33fadc5b3fdaf88f828d" id="component-js-module"></script>
+
+<link rel="stylesheet" href="/etc/clientlibs/comunlibs/arq-ui-kit.css?numero=887f213676f7d19c21d17de74db9c86e" id="components-css"/>
+<script nomodule="" src="/etc/clientlibs/comunlibs/arq-ui-kit.js?numero=cf05f3c7cc371dc8e71d96fdeb0c99a9" id="component-js"></script>
+<script type="module" src="/etc/clientlibs/comunlibs/arq-ui-kit.esm.js?numero=ead9bfe5a91b23234ac3ab98943d2fb0" id="component-js-module"></script>
+
+
+    
+<script src="/etc.clientlibs/correos/clientlibs/clientlib-dependencies.min.d41d8cd98f00b204e9800998ecf8427e.js"></script>
+
+
+
+
+    
+<link rel="stylesheet" href="/etc.clientlibs/correos/clientlibs/clientlib-base.min.7d250654d6a4ba422176cd385b93bb36.css" type="text/css">
+
+
+
+
+
+
+<script src="//assets.adobedtm.com/31e842d3af0a/e239f3676926/launch-22ce7a1a18b2.min.js" async></script>
+
+	
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W5365DTH');</script>
+<!-- End Google Tag Manager -->
+    
+
+
+<script type="text/javascript">
+  var digitalData = {};
+</script>
+
+
+
+
+
+	
+    
+    
+
+    
+
+    
+    
+
+
+
+    
+    
+<link rel="stylesheet" href="/etc.clientlibs/correos/clientlibs/clientlib-dependencies.min.d41d8cd98f00b204e9800998ecf8427e.css" type="text/css">
+<link rel="stylesheet" href="/etc.clientlibs/correos/clientlibs/clientlib-site.min.d41d8cd98f00b204e9800998ecf8427e.css" type="text/css">
+
+
+
+    
+
+	
+
+    <link rel="icon" type="image/ico" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="32x32"/>
+    <link rel="icon" type="image/ico" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="128x128"/>
+    <link rel="icon" type="image/ico" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="152x152"/>
+    <link rel="icon" type="image/ico" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="167x167"/>
+    <link rel="icon" type="image/ico" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="180x180"/>
+    <link rel="icon" type="image/ico" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="192x192"/>
+    <link rel="icon" type="image/ico" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="512x512"/>
+    
+    <!-- Android -->
+    <link rel="shortcut icon" type="image/ico" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="192x192"/>
+    
+    <!-- iOS -->
+    <link rel="apple-touch-icon" type="image/ico" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="128x128"/>
+    <link rel="apple-touch-icon" type="image/ico" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="152x152"/>
+    <link rel="apple-touch-icon" type="image/png" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="167x167"/>
+    <link rel="apple-touch-icon" type="image/ico" href="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico" sizes="180x180"/>   
+    
+    <meta name="msapplication-square310x310logo" content="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico"/>
+    <meta name="msapplication-wide310x150logo" content="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico"/>
+    <meta name="msapplication-square150x150logo" content="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico"/>
+    <meta name="msapplication-square70x70logo" content="https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico"/>
+
+</head>
+    <body class="page basicpage" data-pagename="correosweb:particulares:enviar:envios nacionales:envios economicos:paquete estandar" data-area="correos">
+      
+        
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5365DTH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+    
+      
+        
+        
+            
+    
+<link rel="stylesheet" href="/etc.clientlibs/correos/clientlibs/clientlib-skip-link.min.1cfce4f087ec122a6f0eaabc74834f8d.css" type="text/css">
+<script src="/etc.clientlibs/correos/clientlibs/clientlib-skip-link.min.87ccc3ea287c84af7c71faba3981e8f0.js"></script>
+
+
+
+            <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+            
+
+
+
+            
+<div class="root responsivegrid">
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="headerxf experiencefragment aem-GridColumn aem-GridColumn--default--12"><div class="cmp-experiencefragment cmp-experiencefragment--"><div class="xfpage page basicpage">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="coreheader aem-GridColumn aem-GridColumn--default--12">
+	<correos-cdk-core-header band-select="{&#34;literals&#34;:[]}" logo-src='/content/dam/correos/imagenes/ilustraciones/logos/LogoCornamusa.svg' current-lang='es' fixed logo-href='/es/es/particulares' logo-target='_self' literals='{&#34;txtSecondaryNavDesc&#34;:&#34;Menú de segundo nivel&#34;,&#34;txtMenuButtonDesc&#34;:&#34;Menú&#34;,&#34;txtPrimaryNavDesc&#34;:&#34;Menú de primer nivel&#34;,&#34;txtLangDesc&#34;:&#34;Selección de idiomas&#34;,&#34;txtGoBack&#34;:&#34;Volver&#34;,&#34;txtGoBackDesc&#34;:&#34;Volver al menú principal&#34;}' navigation='[{&#34;children&#34;:[{&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-home&#34;,&#34;name&#34;:&#34;Inicio&#34;,&#34;id&#34;:&#34;inicio&#34;,&#34;href&#34;:&#34;/es/es/particulares&#34;,&#34;titleLink&#34;:&#34;Inicio&#34;},{&#34;children&#34;:[{&#34;children&#34;:[{&#34;name&#34;:&#34;Envíos económicos&#34;,&#34;id&#34;:&#34;envíos-económicos&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales/envios-economicos&#34;},{&#34;name&#34;:&#34;Envíos rápidos&#34;,&#34;id&#34;:&#34;envíos-rápidos&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales/envio-rapido&#34;},{&#34;name&#34;:&#34;Paq Frío&#34;,&#34;id&#34;:&#34;paq-frío&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales/paq-frio&#34;},{&#34;name&#34;:&#34;Burofax y cartas&#34;,&#34;id&#34;:&#34;burofax-y-cartas&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales/burofax-cartas&#34;},{&#34;name&#34;:&#34;Paq Maleta&#34;,&#34;id&#34;:&#34;paq-maleta&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales/paq-maleta&#34;},{&#34;name&#34;:&#34;Envío de bicicletas&#34;,&#34;id&#34;:&#34;envío-de-bicicletas&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales/envio-de-bicicletas&#34;}],&#34;name&#34;:&#34;Envíos nacionales&#34;,&#34;id&#34;:&#34;envíos-nacionales&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Paquetes al extranjero&#34;,&#34;id&#34;:&#34;paquetes-al-extranjero&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/enviar-al-extranjero/paquetes-al-extranjero&#34;},{&#34;name&#34;:&#34;Documentos al extranjero&#34;,&#34;id&#34;:&#34;documentos-al-extranjero&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/enviar-al-extranjero/documentos-al-extranjero&#34;},{&#34;name&#34;:&#34;Zonas internacionales&#34;,&#34;id&#34;:&#34;zonas-internacionales&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/enviar-al-extranjero/zonas-internacionales&#34;},{&#34;name&#34;:&#34;Gestión aduanera de exportación&#34;,&#34;id&#34;:&#34;gestión-aduanera-de-exportación&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/enviar-al-extranjero/gestion-aduanera-de-exportacion&#34;}],&#34;name&#34;:&#34;Enviar al extranjero&#34;,&#34;id&#34;:&#34;enviar-al-extranjero&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/enviar-al-extranjero&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Línea Bosques&#34;,&#34;id&#34;:&#34;línea-bosques&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/sobre-y-embalajes/linea-bosques&#34;},{&#34;name&#34;:&#34;Prefranqueados&#34;,&#34;id&#34;:&#34;prefranqueados&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/sobre-y-embalajes/prefanqueados&#34;},{&#34;name&#34;:&#34;Sobres y embalajes&#34;,&#34;id&#34;:&#34;sobres-y-embalajes-child&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/sobre-y-embalajes/sobres-y-embalajes&#34;}],&#34;name&#34;:&#34;Sobres y embalajes&#34;,&#34;id&#34;:&#34;sobres-y-embalajes&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/sobre-y-embalajes&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Portal de devoluciones&#34;,&#34;id&#34;:&#34;portal-de-devoluciones&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/devolver-un-paquete/portal-de-devoluciones&#34;},{&#34;name&#34;:&#34;Devuelve con Citypaq&#34;,&#34;id&#34;:&#34;devuelve-con-citypaq&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/devolver-un-paquete/devuelve-con-citypaq&#34;}],&#34;name&#34;:&#34;Devolver un paquete&#34;,&#34;id&#34;:&#34;devolver-un-paquete&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-send&#34;,&#34;name&#34;:&#34;Enviar&#34;,&#34;id&#34;:&#34;enviar&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar&#34;,&#34;titleLink&#34;:&#34;Enviar&#34;},{&#34;children&#34;:[{&#34;children&#34;:[],&#34;name&#34;:&#34;Localiza tu envío&#34;,&#34;id&#34;:&#34;localiza-tu-envío&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/localiza-tu-envio&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Buzón de vacaciones&#34;,&#34;id&#34;:&#34;buzón-de-vacaciones&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/planifica-tus-entregas/buzon-de-vacaciones&#34;},{&#34;name&#34;:&#34;Reenvío postal&#34;,&#34;id&#34;:&#34;reenvío-postal&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/planifica-tus-entregas/reenvio-postal&#34;},{&#34;name&#34;:&#34;Apartado postal&#34;,&#34;id&#34;:&#34;apartado-postal&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/planifica-tus-entregas/apartado-postal&#34;},{&#34;name&#34;:&#34;Consigna de Equipaje&#34;,&#34;id&#34;:&#34;consigna-de-equipaje&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/planifica-tus-entregas/consigna&#34;},{&#34;name&#34;:&#34;Buzón Ecommerce&#34;,&#34;id&#34;:&#34;buzón-ecommerce&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/planifica-tus-entregas/buzon-ecommerce&#34;}],&#34;name&#34;:&#34;Planifica tus entregas&#34;,&#34;id&#34;:&#34;planifica-tus-entregas&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Citypaq&#34;,&#34;id&#34;:&#34;citypaq&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/nuestros-puntos-de-entrega-y-recogida/citypaq&#34;},{&#34;name&#34;:&#34;Oficinas de Correos&#34;,&#34;id&#34;:&#34;oficinas-de-correos&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/nuestros-puntos-de-entrega-y-recogida/oficinas-de-correos&#34;}],&#34;name&#34;:&#34;Nuestros puntos de entrega y recogida&#34;,&#34;id&#34;:&#34;nuestros-puntos-de-entrega-y-recogida&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Quiero modificar la entrega&#34;,&#34;id&#34;:&#34;quiero-modificar-la-entrega&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/esperando-la-entrega/quiero-modificar-la-entrega&#34;}],&#34;name&#34;:&#34;Esperando la entrega&#34;,&#34;id&#34;:&#34;esperando-la-entrega&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Importación en Península y Baleares&#34;,&#34;id&#34;:&#34;importación-en-península-y-baleares&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/tramitacion-aduanera-en-la-importacion/importacion-en-peninsula-y-baleares&#34;},{&#34;name&#34;:&#34;Importación en Canarias&#34;,&#34;id&#34;:&#34;importación-en-canarias&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/tramitacion-aduanera-en-la-importacion/importacion-en-canarias&#34;},{&#34;name&#34;:&#34;Importación en Ceuta&#34;,&#34;id&#34;:&#34;importación-en-ceuta&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/tramitacion-aduanera-en-la-importacion/importacion-en-ceuta&#34;},{&#34;name&#34;:&#34;Importación en Melilla&#34;,&#34;id&#34;:&#34;importación-en-melilla&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/tramitacion-aduanera-en-la-importacion/importacion-en-melilla&#34;}],&#34;name&#34;:&#34;Tramitación aduanera en la Importación&#34;,&#34;id&#34;:&#34;tramitación-aduanera-en-la-importación&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir/tramitacion-aduanera-en-la-importacion&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-recieve&#34;,&#34;name&#34;:&#34;Recibir&#34;,&#34;id&#34;:&#34;recibir&#34;,&#34;href&#34;:&#34;/es/es/particulares/recibir&#34;,&#34;titleLink&#34;:&#34;Recibir&#34;},{&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-security&#34;,&#34;name&#34;:&#34;Seguros AXA&#34;,&#34;id&#34;:&#34;seguros-axa&#34;,&#34;href&#34;:&#34;/es/es/particulares/seguros&#34;,&#34;titleLink&#34;:&#34;Seguros AXA&#34;},{&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-phone&#34;,&#34;name&#34;:&#34;Telefonía O2&#34;,&#34;id&#34;:&#34;telefonía-o2&#34;,&#34;href&#34;:&#34;/es/es/particulares/telefonia&#34;,&#34;titleLink&#34;:&#34;Telefonía O2&#34;},{&#34;children&#34;:[{&#34;children&#34;:[{&#34;name&#34;:&#34;Tarjeta Correos Prepago Mastercard&#34;,&#34;id&#34;:&#34;tarjeta-correos-prepago-mastercard&#34;,&#34;href&#34;:&#34;/es/es/particulares/servicios-financieros/lleva-el-control-de-tu-dinero-y-tus-gastos/tarjeta-correos-prepago&#34;},{&#34;name&#34;:&#34;Correos Cash&#34;,&#34;id&#34;:&#34;correos-cash&#34;,&#34;href&#34;:&#34;/es/es/particulares/servicios-financieros/lleva-el-control-de-tu-dinero-y-tus-gastos/correos-cash&#34;},{&#34;name&#34;:&#34;Pago de recibos y facturas&#34;,&#34;id&#34;:&#34;pago-de-recibos-y-facturas&#34;,&#34;href&#34;:&#34;/es/es/particulares/servicios-financieros/lleva-el-control-de-tu-dinero-y-tus-gastos/pago-de-recibos&#34;}],&#34;name&#34;:&#34;Gestiona tu dinero&#34;,&#34;id&#34;:&#34;gestiona-tu-dinero&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Giro Nacional&#34;,&#34;id&#34;:&#34;giro-nacional&#34;,&#34;href&#34;:&#34;/es/es/particulares/servicios-financieros/envio-de-dinero/giro-nacional&#34;},{&#34;name&#34;:&#34;Giro OIC (Orden de Ingreso en Cuenta)&#34;,&#34;id&#34;:&#34;giro-oic-(orden-de-ingreso-en-cuenta)&#34;,&#34;href&#34;:&#34;/es/es/particulares/servicios-financieros/envio-de-dinero/ingreso-de-efectivo-en-cuenta&#34;},{&#34;name&#34;:&#34;Giro Internacional&#34;,&#34;id&#34;:&#34;giro-internacional&#34;,&#34;href&#34;:&#34;/es/es/particulares/servicios-financieros/envio-de-dinero/giro-internacional&#34;},{&#34;name&#34;:&#34;Western Union&#34;,&#34;id&#34;:&#34;western-union&#34;,&#34;href&#34;:&#34;/es/es/particulares/servicios-financieros/envio-de-dinero/western-union&#34;}],&#34;name&#34;:&#34;Envio de dinero&#34;,&#34;id&#34;:&#34;envio-de-dinero&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Educación financiera&#34;,&#34;id&#34;:&#34;educación-financiera&#34;,&#34;href&#34;:&#34;/es/es/particulares/servicios-financieros/actualidad&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-shopping&#34;,&#34;name&#34;:&#34;Servicios Financieros&#34;,&#34;id&#34;:&#34;servicios-financieros&#34;,&#34;href&#34;:&#34;/es/es/particulares/servicios-financieros&#34;,&#34;titleLink&#34;:&#34;Servicios Financieros&#34;},{&#34;children&#34;:[{&#34;children&#34;:[],&#34;name&#34;:&#34;Transporte de mochilas&#34;,&#34;id&#34;:&#34;transporte-de-mochilas&#34;,&#34;href&#34;:&#34;/es/es/particulares/el-camino-con-correos/transporte-de-mochilas&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Envío de maletas&#34;,&#34;id&#34;:&#34;envío-de-maletas&#34;,&#34;href&#34;:&#34;/es/es/particulares/el-camino-con-correos/envio-de-maletas&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Consigna en Santiago&#34;,&#34;id&#34;:&#34;consigna-en-santiago&#34;,&#34;href&#34;:&#34;/es/es/particulares/el-camino-con-correos/consigna-en-santiago&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-citizenship&#34;,&#34;name&#34;:&#34;El Camino con Correos&#34;,&#34;id&#34;:&#34;el-camino-con-correos&#34;,&#34;href&#34;:&#34;/es/es/particulares/el-camino-con-correos&#34;,&#34;titleLink&#34;:&#34;El Camino con Correos&#34;},{&#34;children&#34;:[{&#34;children&#34;:[],&#34;name&#34;:&#34;En Correos Market&#34;,&#34;id&#34;:&#34;en-correos-market&#34;,&#34;href&#34;:&#34;/es/es/particulares/compra-en-correos/compra-en-correos-market&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;En nuestras oficinas&#34;,&#34;id&#34;:&#34;en-nuestras-oficinas&#34;,&#34;href&#34;:&#34;/es/es/particulares/compra-en-correos/compra-en-nuestras-oficinas&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-business&#34;,&#34;name&#34;:&#34;Compra en Correos&#34;,&#34;id&#34;:&#34;compra-en-correos&#34;,&#34;href&#34;:&#34;/es/es/particulares/compra-en-correos&#34;,&#34;titleLink&#34;:&#34;Compra en Correos&#34;},{&#34;children&#34;:[{&#34;children&#34;:[],&#34;name&#34;:&#34;Regularización Extraordinaria para Personas Migrantes&#34;,&#34;id&#34;:&#34;regularización-extraordinaria-para-personas-migrantes&#34;,&#34;href&#34;:&#34;/es/es/particulares/para-el-ciudadano/regularizacion-extraordinaria-personas-migrantes&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Servicios ORVE&#34;,&#34;id&#34;:&#34;servicios-orve&#34;,&#34;href&#34;:&#34;/es/es/particulares/para-el-ciudadano/tramites-con-la-administracion-publica/servicios-orve&#34;},{&#34;name&#34;:&#34;Buzón  Digital &#34;,&#34;id&#34;:&#34;buzón--digital-&#34;,&#34;href&#34;:&#34;/es/es/particulares/para-el-ciudadano/tramites-con-la-administracion-publica/buzon-digital&#34;}],&#34;name&#34;:&#34;Trámites con la Administración Pública&#34;,&#34;id&#34;:&#34;trámites-con-la-administración-pública&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Distintivo Ambiental DGT&#34;,&#34;id&#34;:&#34;distintivo-ambiental-dgt&#34;,&#34;href&#34;:&#34;/es/es/particulares/para-el-ciudadano/servicios-de-la-dgt/distintivo-medioambiental&#34;},{&#34;name&#34;:&#34;Informes de vehículos&#34;,&#34;id&#34;:&#34;informes-de-vehículos&#34;,&#34;href&#34;:&#34;/es/es/particulares/para-el-ciudadano/servicios-de-la-dgt/informes-de-vehiculos&#34;},{&#34;name&#34;:&#34;Duplicado permiso circulación&#34;,&#34;id&#34;:&#34;duplicado-permiso-circulación&#34;,&#34;href&#34;:&#34;/es/es/particulares/para-el-ciudadano/servicios-de-la-dgt/duplicado-permiso-circulacion&#34;},{&#34;name&#34;:&#34;Cambio de Titularidad&#34;,&#34;id&#34;:&#34;cambio-de-titularidad&#34;,&#34;href&#34;:&#34;/es/es/particulares/para-el-ciudadano/servicios-de-la-dgt/cambio-de-titularidad&#34;},{&#34;name&#34;:&#34;Notificación de venta&#34;,&#34;id&#34;:&#34;notificación-de-venta&#34;,&#34;href&#34;:&#34;/es/es/particulares/para-el-ciudadano/servicios-de-la-dgt/notificacion-de-venta-de-un-vehiculo&#34;}],&#34;name&#34;:&#34;Servicios de la DGT&#34;,&#34;id&#34;:&#34;servicios-de-la-dgt&#34;,&#34;href&#34;:&#34;/es/es/particulares/para-el-ciudadano/servicios-de-la-dgt&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Tramites de la Agencia Tributaria&#34;,&#34;id&#34;:&#34;tramites-de-la-agencia-tributaria&#34;,&#34;href&#34;:&#34;/es/es/particulares/para-el-ciudadano/tramites-de-la-agencia-tributaria&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-communications&#34;,&#34;name&#34;:&#34;Para el ciudadano&#34;,&#34;id&#34;:&#34;para-el-ciudadano&#34;,&#34;href&#34;:&#34;/es/es/particulares/para-el-ciudadano&#34;,&#34;titleLink&#34;:&#34;Para el ciudadano&#34;},{&#34;children&#34;:[{&#34;children&#34;:[{&#34;name&#34;:&#34;Emisiones de sellos&#34;,&#34;id&#34;:&#34;emisiones-de-sellos&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/sellos&#34;},{&#34;name&#34;:&#34;Matasellos&#34;,&#34;id&#34;:&#34;matasellos&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/matasellos&#34;},{&#34;name&#34;:&#34;Sobres de Primer Día&#34;,&#34;id&#34;:&#34;sobres-de-primer-día&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/sobres-de-primer-dia&#34;},{&#34;name&#34;:&#34;Etiquetas Franqueadoras ATM&#34;,&#34;id&#34;:&#34;etiquetas-franqueadoras-atm&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/etiquetas-franqueadoras-atm&#34;},{&#34;name&#34;:&#34;Pruebas de artistas &#34;,&#34;id&#34;:&#34;pruebas-de-artistas-&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/pruebas-de-artista&#34;},{&#34;name&#34;:&#34;Tarjetas Prefranqueadas&#34;,&#34;id&#34;:&#34;tarjetas-prefranqueadas&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/tarjetas-prefranqueadas&#34;},{&#34;name&#34;:&#34;Filatelia y Numismática&#34;,&#34;id&#34;:&#34;filatelia-y-numismática&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/filatelia-y-numismatica&#34;},{&#34;name&#34;:&#34;Improntas Publicitarias&#34;,&#34;id&#34;:&#34;improntas-publicitarias&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/improntas-publicitarias&#34;},{&#34;name&#34;:&#34;Libros filatélicos&#34;,&#34;id&#34;:&#34;libros-filatélicos&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/libros-filatelicos&#34;},{&#34;name&#34;:&#34;TUSELLO Correos&#34;,&#34;id&#34;:&#34;tusello-correos&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/tusello&#34;},{&#34;name&#34;:&#34;Criptosellos&#34;,&#34;id&#34;:&#34;criptosellos&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/criptosellos&#34;},{&#34;name&#34;:&#34;Otros productos filatélicos&#34;,&#34;id&#34;:&#34;otros-productos-filatélicos&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos/otros-productos-filatelicos&#34;}],&#34;name&#34;:&#34;Productos filatélicos&#34;,&#34;id&#34;:&#34;productos-filatélicos&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/productos-filatelicos&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Agenda filatélica&#34;,&#34;id&#34;:&#34;agenda-filatélica&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/agenda&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Filatelia Online&#34;,&#34;id&#34;:&#34;filatelia-online&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/filatelia-online&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Sellos personalizados&#34;,&#34;id&#34;:&#34;sellos-personalizados&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/sellos-personalizados&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Actualidad filatélica&#34;,&#34;id&#34;:&#34;actualidad-filatélica&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia/actualidad&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-formatos_filatelia&#34;,&#34;name&#34;:&#34;Filatelia&#34;,&#34;id&#34;:&#34;filatelia&#34;,&#34;href&#34;:&#34;/es/es/particulares/filatelia&#34;,&#34;titleLink&#34;:&#34;Filatelia&#34;}],&#34;name&#34;:&#34;Particulares&#34;,&#34;id&#34;:&#34;particular&#34;},{&#34;children&#34;:[{&#34;children&#34;:[{&#34;children&#34;:[],&#34;name&#34;:&#34;Correos Resuelve&#34;,&#34;id&#34;:&#34;correos-resuelve&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/correos-resuelve&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Cómo preparar el envío&#34;,&#34;id&#34;:&#34;cómo-preparar-el-envío&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/enviar/como-preparar-envio&#34;},{&#34;name&#34;:&#34;Cómo funciona Mi Oficina&#34;,&#34;id&#34;:&#34;cómo-funciona-mi-oficina&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/enviar/como-funciona-mi-oficina&#34;},{&#34;name&#34;:&#34;Dimensiones y pesos&#34;,&#34;id&#34;:&#34;dimensiones-y-pesos&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/enviar/dimensiones-y-pesos&#34;},{&#34;name&#34;:&#34;Sellos y franqueo&#34;,&#34;id&#34;:&#34;sellos-y-franqueo&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/enviar/sellos-y-franqueo&#34;}],&#34;name&#34;:&#34;Enviar&#34;,&#34;id&#34;:&#34;enviar&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Recoger envío&#34;,&#34;id&#34;:&#34;recoger-envío&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/recibir/recoger-envio&#34;},{&#34;name&#34;:&#34;Código de envío&#34;,&#34;id&#34;:&#34;código-de-envío&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/recibir/codigo-de-envio&#34;},{&#34;name&#34;:&#34;Aviso de llegada&#34;,&#34;id&#34;:&#34;aviso-de-llegada&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/recibir/aviso-de-llegada&#34;},{&#34;name&#34;:&#34;Envíos estacionados&#34;,&#34;id&#34;:&#34;envíos-estacionados&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/recibir/envios-estacionados&#34;},{&#34;name&#34;:&#34;Incidencias&#34;,&#34;id&#34;:&#34;incidencias&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/recibir/incidencias&#34;}],&#34;name&#34;:&#34;Recibir&#34;,&#34;id&#34;:&#34;recibir&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Correos ID&#34;,&#34;id&#34;:&#34;correos-id&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/otras-consultas/correos-id&#34;}],&#34;name&#34;:&#34;Otras consultas&#34;,&#34;id&#34;:&#34;otras-consultas&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/otras-consultas&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;DUA Importación&#34;,&#34;id&#34;:&#34;dua-importación&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/dua-importacion&#34;},{&#34;name&#34;:&#34;DUA Exportación&#34;,&#34;id&#34;:&#34;dua-exportación&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/dua-exportacion&#34;},{&#34;name&#34;:&#34;Brexit, importación y exportación con el Reino Unido&#34;,&#34;id&#34;:&#34;brexit,-importación-y-exportación-con-el-reino-unido&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/brexit&#34;},{&#34;name&#34;:&#34;Proceso de Seguridad de Importación&#34;,&#34;id&#34;:&#34;proceso-de-seguridad-de-importación&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/nuevo-proceso-seguridad-importacion&#34;},{&#34;name&#34;:&#34;IVA de importación en el Comercio Electrónico &#34;,&#34;id&#34;:&#34;iva-de-importación-en-el-comercio-electrónico-&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/iva-de-importacion-en-el-comercio-electronico&#34;},{&#34;name&#34;:&#34;Nueva situación aduanera - Exportaciones a EEUU&#34;,&#34;id&#34;:&#34;nueva-situación-aduanera---exportaciones-a-eeuu&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/nueva-situacion-aduanera-eeuu&#34;},{&#34;name&#34;:&#34;ARANCEL y TASAS para envíos de importación a la UE&#34;,&#34;id&#34;:&#34;arancel-y-tasas-para-envíos-de-importación-a-la-ue&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/arancel-para-envios-de-bajo-valor-en-la-ue&#34;},{&#34;name&#34;:&#34;Campos PID obligatorios para envíos de terceros países con destino UE&#34;,&#34;id&#34;:&#34;campos-pid-obligatorios-para-envíos-de-terceros-países-con-destino-ue&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/campos-comerciales-pid-obligatorios-terceros-paises-ue&#34;}],&#34;name&#34;:&#34;Información aduanera&#34;,&#34;id&#34;:&#34;información-aduanera&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Nacionales&#34;,&#34;id&#34;:&#34;nacionales&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/coberturas-y-garantias/nacionales&#34;},{&#34;name&#34;:&#34;Internacionales&#34;,&#34;id&#34;:&#34;internacionales&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/coberturas-y-garantias/internacionales&#34;}],&#34;name&#34;:&#34;Coberturas y garantías&#34;,&#34;id&#34;:&#34;coberturas-y-garantías&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/coberturas-y-garantias&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Tarifas&#34;,&#34;id&#34;:&#34;tarifas&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/tarifas&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Tratamiento de consultas y reclamaciones&#34;,&#34;id&#34;:&#34;tratamiento-de-consultas-y-reclamaciones&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion/tratamiento-consultas-reclamaciones&#34;},{&#34;name&#34;:&#34;Formulario de consultas y reclamaciones&#34;,&#34;id&#34;:&#34;formulario-de-consultas-y-reclamaciones&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion/formulario-consultas-reclamaciones&#34;}],&#34;name&#34;:&#34;Tu consulta, queja, reclamación o incidencia&#34;,&#34;id&#34;:&#34;tu-consulta,-queja,-reclamación-o-incidencia&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Phishing&#34;,&#34;id&#34;:&#34;phishing&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/seguridad-de-la-informacion/phishing&#34;},{&#34;name&#34;:&#34;Qué hace Correos por tu seguridad&#34;,&#34;id&#34;:&#34;qué-hace-correos-por-tu-seguridad&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/seguridad-de-la-informacion/que-hace-correos-por-tu-seguridad&#34;},{&#34;name&#34;:&#34;Decálogo de seguridad&#34;,&#34;id&#34;:&#34;decálogo-de-seguridad&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/seguridad-de-la-informacion/decalogo-de-seguridad&#34;},{&#34;name&#34;:&#34;Verificador de email&#34;,&#34;id&#34;:&#34;verificador-de-email&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/seguridad-de-la-informacion/verificador-de-email&#34;}],&#34;name&#34;:&#34;Ciberseguridad&#34;,&#34;id&#34;:&#34;ciberseguridad&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/seguridad-de-la-informacion&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Situaciones Especiales de Distribución&#34;,&#34;id&#34;:&#34;situaciones-especiales-de-distribución&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/situaciones-especiales-distribucion&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-help&#34;,&#34;name&#34;:&#34;Ayuda&#34;,&#34;id&#34;:&#34;ayuda&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente&#34;,&#34;titleLink&#34;:&#34;Ayuda&#34;},{&#34;children&#34;:[{&#34;children&#34;:[],&#34;name&#34;:&#34;Localizador de envíos&#34;,&#34;id&#34;:&#34;localizador-de-envíos&#34;,&#34;href&#34;:&#34;/es/es/herramientas/localizador&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Oficinas, buzones y Citypaq&#34;,&#34;id&#34;:&#34;oficinas,-buzones-y-citypaq&#34;,&#34;href&#34;:&#34;/es/es/herramientas/oficinas-buzones-citypaq&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Buscador Códigos Postales&#34;,&#34;id&#34;:&#34;buscador-códigos-postales&#34;,&#34;href&#34;:&#34;/es/es/herramientas/codigos-postales&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Formulario online de envíos de oficina&#34;,&#34;id&#34;:&#34;formulario-online-de-envíos-de-oficina&#34;,&#34;href&#34;:&#34;/es/es/herramientas/formulario-online-de-envios-de-oficina&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Gestión de estacionados&#34;,&#34;id&#34;:&#34;gestión-de-estacionados&#34;,&#34;href&#34;:&#34;/es/es/herramientas/gestion-de-estacionados&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Cotejo&#34;,&#34;id&#34;:&#34;cotejo&#34;,&#34;href&#34;:&#34;/es/es/herramientas/cotejo&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Correos Aduanas&#34;,&#34;id&#34;:&#34;correos-aduanas&#34;,&#34;href&#34;:&#34;/es/es/herramientas/correos-aduanas&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;App Correos&#34;,&#34;id&#34;:&#34;app-correos&#34;,&#34;href&#34;:&#34;/es/es/herramientas/correos-app&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-settings&#34;,&#34;name&#34;:&#34;Herramientas&#34;,&#34;id&#34;:&#34;herramientas&#34;,&#34;href&#34;:&#34;/es/es/herramientas&#34;,&#34;titleLink&#34;:&#34;Herramientas&#34;},{&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-pago_card&#34;,&#34;name&#34;:&#34;Tarifas&#34;,&#34;id&#34;:&#34;tarifas&#34;,&#34;href&#34;:&#34;/es/es/tarifas&#34;,&#34;titleLink&#34;:&#34;Tarifas&#34;},{&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-news&#34;,&#34;name&#34;:&#34;El blog de Correos&#34;,&#34;id&#34;:&#34;el-blog-de-correos&#34;,&#34;href&#34;:&#34;/es/es/actualidad&#34;,&#34;titleLink&#34;:&#34;El blog de Correos&#34;},{&#34;relatedModal&#34;:&#34;&#34;,&#34;targetLink&#34;:&#34;_blank&#34;,&#34;icon&#34;:&#34;icon-cart&#34;,&#34;name&#34;:&#34;Tienda&#34;,&#34;id&#34;:&#34;tienda&#34;,&#34;href&#34;:&#34;https://www.market.correos.es/category/correos?utm_source=site_cor_ces&amp;utm_medium=cta&amp;utm_campaign=corr_to_cmk&amp;utm_term=part&amp;utm_content=menu&#34;,&#34;titleLink&#34;:&#34;Tienda&#34;}],&#34;name&#34;:&#34;&#34;,&#34;id&#34;:&#34;adicionalesParticular&#34;},{&#34;children&#34;:[{&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-home&#34;,&#34;name&#34;:&#34;Inicio&#34;,&#34;id&#34;:&#34;inicio&#34;,&#34;href&#34;:&#34;/es/es/empresas&#34;,&#34;titleLink&#34;:&#34;Inicio&#34;},{&#34;children&#34;:[{&#34;children&#34;:[{&#34;name&#34;:&#34;Paquete Premium&#34;,&#34;id&#34;:&#34;paquete-premium&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-nacionales/paquete-premium&#34;},{&#34;name&#34;:&#34;Paquete Estándar&#34;,&#34;id&#34;:&#34;paquete-estándar&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-nacionales/paquete-estandar&#34;},{&#34;name&#34;:&#34;Correos Frío&#34;,&#34;id&#34;:&#34;correos-frío&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-nacionales/correos-frio&#34;},{&#34;name&#34;:&#34;Paq Today&#34;,&#34;id&#34;:&#34;paq-today&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-nacionales/paq-today&#34;},{&#34;name&#34;:&#34;Paq Ligero&#34;,&#34;id&#34;:&#34;paq-ligero&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-nacionales/paq-ligero&#34;},{&#34;name&#34;:&#34;Paletería&#34;,&#34;id&#34;:&#34;paletería&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-nacionales/paleteria&#34;}],&#34;name&#34;:&#34;Envíos nacionales&#34;,&#34;id&#34;:&#34;envíos-nacionales&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-nacionales&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Paquete Internacional Premium&#34;,&#34;id&#34;:&#34;paquete-internacional-premium&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-internacionales/paquete-internacional-premium&#34;},{&#34;name&#34;:&#34;Paquete Internacional Standard&#34;,&#34;id&#34;:&#34;paquete-internacional-standard&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-internacionales/paquete-internacional-standard&#34;},{&#34;name&#34;:&#34;Paquete Internacional Económico&#34;,&#34;id&#34;:&#34;paquete-internacional-económico&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-internacionales/paquete-internacional-economico&#34;},{&#34;name&#34;:&#34;Paquete Internacional Light&#34;,&#34;id&#34;:&#34;paquete-internacional-light&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-internacionales/paquete-internacional-light&#34;},{&#34;name&#34;:&#34;Zonas internacionales&#34;,&#34;id&#34;:&#34;zonas-internacionales&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-internacionales/zonas-internacionales&#34;},{&#34;name&#34;:&#34;Gestión aduanera de exportación&#34;,&#34;id&#34;:&#34;gestión-aduanera-de-exportación&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-internacionales/gestion-aduanera-de-exportacion&#34;}],&#34;name&#34;:&#34;Envíos Internacionales&#34;,&#34;id&#34;:&#34;envíos-internacionales&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/envios-internacionales&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Digitalizacion, Impresión y Ensobrado&#34;,&#34;id&#34;:&#34;digitalizacion,-impresión-y-ensobrado&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/preparamos-tus-comunicaciones-postales/impresion-y-ensobrado&#34;}],&#34;name&#34;:&#34;Preparamos tus comunicaciones postales&#34;,&#34;id&#34;:&#34;preparamos-tus-comunicaciones-postales&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Burofax&#34;,&#34;id&#34;:&#34;burofax&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/comunicaciones-postales-para-empresas/burofax&#34;},{&#34;name&#34;:&#34;Carta&#34;,&#34;id&#34;:&#34;carta&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/comunicaciones-postales-para-empresas/cartas&#34;},{&#34;name&#34;:&#34;Buzón de vacaciones&#34;,&#34;id&#34;:&#34;buzón-de-vacaciones&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/comunicaciones-postales-para-empresas/buzon-de-vacaciones&#34;},{&#34;name&#34;:&#34;Apartado postal&#34;,&#34;id&#34;:&#34;apartado-postal&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/comunicaciones-postales-para-empresas/apartado-postal&#34;},{&#34;name&#34;:&#34;Reenvío postal&#34;,&#34;id&#34;:&#34;reenvío-postal&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/comunicaciones-postales-para-empresas/reenvio-postal&#34;}],&#34;name&#34;:&#34;Comunicaciones postales para empresas&#34;,&#34;id&#34;:&#34;comunicaciones-postales-para-empresas&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/comunicaciones-postales-para-empresas&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Sobre y embalajes&#34;,&#34;id&#34;:&#34;sobre-y-embalajes&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/sobres-y-embalajes/sobre-y-embalajes&#34;},{&#34;name&#34;:&#34;Línea Bosques&#34;,&#34;id&#34;:&#34;línea-bosques&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/sobres-y-embalajes/linea-bosques&#34;},{&#34;name&#34;:&#34;Prefranqueados&#34;,&#34;id&#34;:&#34;prefranqueados&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/sobres-y-embalajes/prefranqueados&#34;}],&#34;name&#34;:&#34;Sobres y embalajes&#34;,&#34;id&#34;:&#34;sobres-y-embalajes&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/sobres-y-embalajes&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Sellos&#34;,&#34;id&#34;:&#34;sellos&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar/sellos&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-send&#34;,&#34;name&#34;:&#34;Enviar&#34;,&#34;id&#34;:&#34;enviar&#34;,&#34;href&#34;:&#34;/es/es/empresas/enviar&#34;,&#34;titleLink&#34;:&#34;Enviar&#34;},{&#34;children&#34;:[{&#34;children&#34;:[{&#34;name&#34;:&#34;Vender en Marketplaces&#34;,&#34;id&#34;:&#34;vender-en-marketplaces&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/encuentra-lugares-para-vender-online/vender-en-marketplaces&#34;}],&#34;name&#34;:&#34;Encuentra lugares para vender online&#34;,&#34;id&#34;:&#34;encuentra-lugares-para-vender-online&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;PrestaShop&#34;,&#34;id&#34;:&#34;prestashop&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/agiliza-la-gestion-de-tus-pedidos/prestashop&#34;},{&#34;name&#34;:&#34;WooCommerce&#34;,&#34;id&#34;:&#34;woocommerce&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/agiliza-la-gestion-de-tus-pedidos/woocommerce&#34;},{&#34;name&#34;:&#34;Shopify&#34;,&#34;id&#34;:&#34;shopify&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/agiliza-la-gestion-de-tus-pedidos/shopify&#34;},{&#34;name&#34;:&#34;Software de gestión ATENEA&#34;,&#34;id&#34;:&#34;software-de-gestión-atenea&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/agiliza-la-gestion-de-tus-pedidos/software-de-gestion-atenea&#34;}],&#34;name&#34;:&#34;Agiliza la gestión de tus pedidos&#34;,&#34;id&#34;:&#34;agiliza-la-gestión-de-tus-pedidos&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/agiliza-la-gestion-de-tus-pedidos&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Citypaq empresas&#34;,&#34;id&#34;:&#34;citypaq-empresas&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/refuerza-la-logistica-de-tu-ecommerce/citypaq-empresas&#34;},{&#34;name&#34;:&#34;Integración API&#34;,&#34;id&#34;:&#34;integración-api&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/refuerza-la-logistica-de-tu-ecommerce/integracion-api&#34;},{&#34;name&#34;:&#34;Integración ficheros&#34;,&#34;id&#34;:&#34;integración-ficheros&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/refuerza-la-logistica-de-tu-ecommerce/integracion-ficheros&#34;},{&#34;name&#34;:&#34;Bases de datos de Puntos de Entrega&#34;,&#34;id&#34;:&#34;bases-de-datos-de-puntos-de-entrega&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/refuerza-la-logistica-de-tu-ecommerce/bases-de-datos-de-puntos-de-entrega&#34;}],&#34;name&#34;:&#34;Refuerza la logística de tu ecommerce&#34;,&#34;id&#34;:&#34;refuerza-la-logística-de-tu-ecommerce&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Logística Inversa&#34;,&#34;id&#34;:&#34;logística-inversa&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/facilita-las-devoluciones-a-tus-clientes/logistica-inversa&#34;},{&#34;name&#34;:&#34;Paq Retorno Premium&#34;,&#34;id&#34;:&#34;paq-retorno-premium&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/facilita-las-devoluciones-a-tus-clientes/paq-retorno-premium&#34;},{&#34;name&#34;:&#34;Franqueo en destino&#34;,&#34;id&#34;:&#34;franqueo-en-destino&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/facilita-las-devoluciones-a-tus-clientes/franqueo-en-destino&#34;},{&#34;name&#34;:&#34;Paq Return internacional&#34;,&#34;id&#34;:&#34;paq-return-internacional&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/facilita-las-devoluciones-a-tus-clientes/paq-return-internacional&#34;},{&#34;name&#34;:&#34;Portal de Devoluciones&#34;,&#34;id&#34;:&#34;portal-de-devoluciones&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/facilita-las-devoluciones-a-tus-clientes/portal-de-devoluciones&#34;}],&#34;name&#34;:&#34;Facilita las devoluciones a tus clientes&#34;,&#34;id&#34;:&#34;facilita-las-devoluciones-a-tus-clientes&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce/facilita-las-devoluciones-a-tus-clientes&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-ecommerce&#34;,&#34;name&#34;:&#34;Ecommerce&#34;,&#34;id&#34;:&#34;ecommerce&#34;,&#34;href&#34;:&#34;/es/es/empresas/ecommerce&#34;,&#34;titleLink&#34;:&#34;Ecommerce&#34;},{&#34;children&#34;:[{&#34;children&#34;:[],&#34;name&#34;:&#34;Importa con Correos&#34;,&#34;id&#34;:&#34;importa-con-correos&#34;,&#34;href&#34;:&#34;/es/es/empresas/internacional/importa-con-correos&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Exporta con Correos&#34;,&#34;id&#34;:&#34;exporta-con-correos&#34;,&#34;href&#34;:&#34;/es/es/empresas/internacional/exporta-con-correos&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-box-send&#34;,&#34;name&#34;:&#34;Internacional&#34;,&#34;id&#34;:&#34;internacional&#34;,&#34;href&#34;:&#34;/es/es/empresas/internacional&#34;,&#34;titleLink&#34;:&#34;Internacional&#34;},{&#34;children&#34;:[{&#34;children&#34;:[{&#34;name&#34;:&#34;Mailing&#34;,&#34;id&#34;:&#34;mailing&#34;,&#34;href&#34;:&#34;/es/es/empresas/marketing/comunicate-con-tus-clientes-de-manera-efectiva/mailing&#34;},{&#34;name&#34;:&#34;Publicidad sin personalizar&#34;,&#34;id&#34;:&#34;publicidad-sin-personalizar&#34;,&#34;href&#34;:&#34;/es/es/empresas/marketing/comunicate-con-tus-clientes-de-manera-efectiva/publicidad-sin-personalizar&#34;}],&#34;name&#34;:&#34;Comunícate con tus clientes de manera efectiva&#34;,&#34;id&#34;:&#34;comunícate-con-tus-clientes-de-manera-efectiva&#34;,&#34;href&#34;:&#34;/es/es/empresas/marketing/comunicate-con-tus-clientes-de-manera-efectiva&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Correos Data&#34;,&#34;id&#34;:&#34;correos-data&#34;,&#34;href&#34;:&#34;/es/es/empresas/marketing/identifica-a-tus-clientes-potenciales/correos-data&#34;},{&#34;name&#34;:&#34;Base de Datos de Códigos Postales&#34;,&#34;id&#34;:&#34;base-de-datos-de-códigos-postales&#34;,&#34;href&#34;:&#34;/es/es/empresas/marketing/identifica-a-tus-clientes-potenciales/base-de-datos-de-codigos-postales&#34;}],&#34;name&#34;:&#34;Identifica a tus clientes potenciales&#34;,&#34;id&#34;:&#34;identifica-a-tus-clientes-potenciales&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Generación y captura dinámica de leads&#34;,&#34;id&#34;:&#34;generación-y-captura-dinámica-de-leads&#34;,&#34;href&#34;:&#34;/es/es/empresas/marketing/optimiza-tus-campanas-de-marketing/generacion-y-captura-dinamica-de-leads&#34;},{&#34;name&#34;:&#34;Información de Devoluciones&#34;,&#34;id&#34;:&#34;información-de-devoluciones&#34;,&#34;href&#34;:&#34;/es/es/empresas/marketing/optimiza-tus-campanas-de-marketing/informacion-de-devoluciones&#34;},{&#34;name&#34;:&#34;Impresión y manipulado&#34;,&#34;id&#34;:&#34;impresión-y-manipulado&#34;,&#34;href&#34;:&#34;/es/es/empresas/marketing/optimiza-tus-campanas-de-marketing/impresion-y-manipulado&#34;},{&#34;name&#34;:&#34;Seguimiento de campañas&#34;,&#34;id&#34;:&#34;seguimiento-de-campañas&#34;,&#34;href&#34;:&#34;/es/es/empresas/marketing/optimiza-tus-campanas-de-marketing/seguimiento-de-campanas&#34;}],&#34;name&#34;:&#34;Optimiza tus campañas de marketing&#34;,&#34;id&#34;:&#34;optimiza-tus-campañas-de-marketing&#34;,&#34;href&#34;:&#34;/es/es/empresas/marketing/optimiza-tus-campanas-de-marketing&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-marketing&#34;,&#34;name&#34;:&#34;Marketing&#34;,&#34;id&#34;:&#34;marketing&#34;,&#34;href&#34;:&#34;/es/es/empresas/marketing&#34;,&#34;titleLink&#34;:&#34;Marketing&#34;},{&#34;children&#34;:[{&#34;children&#34;:[{&#34;name&#34;:&#34;Gestión de albaranes GANES&#34;,&#34;id&#34;:&#34;gestión-de-albaranes-ganes&#34;,&#34;href&#34;:&#34;/es/es/empresas/comunicaciones-fisicas-y-digitales/sistemas-de-gestion-de-albaranes/gestion-de-albaranes-ganes&#34;},{&#34;name&#34;:&#34;Albaranes y Depósitos Online ADO&#34;,&#34;id&#34;:&#34;albaranes-y-depósitos-online-ado&#34;,&#34;href&#34;:&#34;/es/es/empresas/comunicaciones-fisicas-y-digitales/sistemas-de-gestion-de-albaranes/albaranes-y-depositos-online-ado&#34;}],&#34;name&#34;:&#34;Sistemas de gestión de albaranes&#34;,&#34;id&#34;:&#34;sistemas-de-gestión-de-albaranes&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Plataforma multicanal Nexo&#34;,&#34;id&#34;:&#34;plataforma-multicanal-nexo&#34;,&#34;href&#34;:&#34;/es/es/empresas/comunicaciones-fisicas-y-digitales/plataforma-multicanal-nexo&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Notificaciones Administrativas&#34;,&#34;id&#34;:&#34;notificaciones-administrativas&#34;,&#34;href&#34;:&#34;/es/es/empresas/comunicaciones-fisicas-y-digitales/aliados-del-sector-publico/notificaciones-administrativas&#34;}],&#34;name&#34;:&#34;Aliados del Sector Público&#34;,&#34;id&#34;:&#34;aliados-del-sector-público&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-communications&#34;,&#34;name&#34;:&#34;Comunicaciones físicas y digitales&#34;,&#34;id&#34;:&#34;comunicaciones-físicas-y-digitales&#34;,&#34;href&#34;:&#34;/es/es/empresas/comunicaciones-fisicas-y-digitales&#34;,&#34;titleLink&#34;:&#34;Comunicaciones físicas y digitales&#34;},{&#34;children&#34;:[{&#34;children&#34;:[{&#34;name&#34;:&#34;Verifactu Correos&#34;,&#34;id&#34;:&#34;verifactu-correos&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/soluciones-especificas/verifactu-correos&#34;},{&#34;name&#34;:&#34;Agentes comerciales&#34;,&#34;id&#34;:&#34;agentes-comerciales&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/soluciones-especificas/agentes-comerciales&#34;},{&#34;name&#34;:&#34;Agentes turísticos&#34;,&#34;id&#34;:&#34;agentes-turísticos&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/soluciones-especificas/agentes-turisticos&#34;},{&#34;name&#34;:&#34;Desarrolla tu idea de negocio &#34;,&#34;id&#34;:&#34;desarrolla-tu-idea-de-negocio-&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/soluciones-especificas/desarrolla-tu-idea-de-negocio&#34;},{&#34;name&#34;:&#34;Publicaciones Periódicas&#34;,&#34;id&#34;:&#34;publicaciones-periódicas&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/soluciones-especificas/publicaciones-periodicas&#34;},{&#34;name&#34;:&#34;Libros&#34;,&#34;id&#34;:&#34;libros&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/soluciones-especificas/libros&#34;},{&#34;name&#34;:&#34;Correos Market&#34;,&#34;id&#34;:&#34;correos-market&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/soluciones-especificas/correos-market&#34;},{&#34;name&#34;:&#34;Correos Logística&#34;,&#34;id&#34;:&#34;correos-logística&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/soluciones-especificas/correos-logistica&#34;},{&#34;name&#34;:&#34;Promoción en pantallas&#34;,&#34;id&#34;:&#34;promoción-en-pantallas&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/soluciones-especificas/promocion-en-pantallas&#34;}],&#34;name&#34;:&#34;Soluciones específicas &#34;,&#34;id&#34;:&#34;soluciones-específicas-&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/soluciones-especificas&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Buzón Digital&#34;,&#34;id&#34;:&#34;buzón-digital&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/hacia-la-transformacion-digital/buzon-digital&#34;}],&#34;name&#34;:&#34;Hacia la transformación digital&#34;,&#34;id&#34;:&#34;hacia-la-transformación-digital&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/hacia-la-transformacion-digital&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Cobro de recibos&#34;,&#34;id&#34;:&#34;cobro-de-recibos&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/lleva-el-control-financiero-de-tu-negocio/cobro-de-recibos&#34;},{&#34;name&#34;:&#34;Correos Pay&#34;,&#34;id&#34;:&#34;correos-pay&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/lleva-el-control-financiero-de-tu-negocio/correos-pay&#34;}],&#34;name&#34;:&#34;Lleva el control financiero de tu negocio&#34;,&#34;id&#34;:&#34;lleva-el-control-financiero-de-tu-negocio&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/lleva-el-control-financiero-de-tu-negocio&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Tarjeta Más Cerca&#34;,&#34;id&#34;:&#34;tarjeta-más-cerca&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/como-ser-cliente-de-correos/tarjeta-mas-cerca&#34;}],&#34;name&#34;:&#34;Cómo ser cliente de Correos&#34;,&#34;id&#34;:&#34;cómo-ser-cliente-de-correos&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/como-ser-cliente-de-correos&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Distintivo Ambiental DGT&#34;,&#34;id&#34;:&#34;distintivo-ambiental-dgt&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/servicios-de-la-dgt/distintivo-ambiental-dgt&#34;},{&#34;name&#34;:&#34;Duplicado del Permiso de Circulación&#34;,&#34;id&#34;:&#34;duplicado-del-permiso-de-circulación&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/servicios-de-la-dgt/duplicado-del-permiso-de-circulacion&#34;},{&#34;name&#34;:&#34;Cambio de Titularidad&#34;,&#34;id&#34;:&#34;cambio-de-titularidad&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/servicios-de-la-dgt/cambio-de-titularidad&#34;},{&#34;name&#34;:&#34;Notificación de venta de un vehículo&#34;,&#34;id&#34;:&#34;notificación-de-venta-de-un-vehículo&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/servicios-de-la-dgt/notificacion-de-venta-de-un-vehiculo&#34;}],&#34;name&#34;:&#34;Servicios de la DGT&#34;,&#34;id&#34;:&#34;servicios-de-la-dgt&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio/servicios-de-la-dgt&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-business&#34;,&#34;name&#34;:&#34;Para tu negocio&#34;,&#34;id&#34;:&#34;para-tu-negocio&#34;,&#34;href&#34;:&#34;/es/es/empresas/para-tu-negocio&#34;,&#34;titleLink&#34;:&#34;Para tu negocio&#34;}],&#34;name&#34;:&#34;Empresas&#34;,&#34;id&#34;:&#34;empresa&#34;},{&#34;children&#34;:[{&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-settings&#34;,&#34;name&#34;:&#34;Herramientas&#34;,&#34;id&#34;:&#34;herramientas&#34;,&#34;href&#34;:&#34;/es/es/empresas/herramientas&#34;,&#34;titleLink&#34;:&#34;Herramientas&#34;},{&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-news&#34;,&#34;name&#34;:&#34;Actualidad&#34;,&#34;id&#34;:&#34;actualidad&#34;,&#34;href&#34;:&#34;/es/es/actualidad&#34;,&#34;titleLink&#34;:&#34;Actualidad&#34;},{&#34;relatedModal&#34;:&#34;&#34;,&#34;targetLink&#34;:&#34;_blank&#34;,&#34;icon&#34;:&#34;icon-cart&#34;,&#34;name&#34;:&#34;Tienda&#34;,&#34;id&#34;:&#34;tienda&#34;,&#34;href&#34;:&#34;https://www.market.correos.es/category/correos?utm_source=site_cor_ces&amp;utm_medium=cta&amp;utm_campaign=corr_to_cmk&amp;utm_term=emp&amp;utm_content=menu&#34;,&#34;titleLink&#34;:&#34;Tienda&#34;},{&#34;children&#34;:[{&#34;children&#34;:[],&#34;name&#34;:&#34;Correos Resuelve&#34;,&#34;id&#34;:&#34;correos-resuelve&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/correos-resuelve&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Cómo preparar el envío&#34;,&#34;id&#34;:&#34;cómo-preparar-el-envío&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/enviar/como-preparar-envio&#34;},{&#34;name&#34;:&#34;Cómo funciona Mi Oficina&#34;,&#34;id&#34;:&#34;cómo-funciona-mi-oficina&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/enviar/como-funciona-mi-oficina&#34;},{&#34;name&#34;:&#34;Dimensiones y pesos&#34;,&#34;id&#34;:&#34;dimensiones-y-pesos&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/enviar/dimensiones-y-pesos&#34;},{&#34;name&#34;:&#34;Sellos y franqueo&#34;,&#34;id&#34;:&#34;sellos-y-franqueo&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/enviar/sellos-y-franqueo&#34;}],&#34;name&#34;:&#34;Enviar&#34;,&#34;id&#34;:&#34;enviar&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Recoger envío&#34;,&#34;id&#34;:&#34;recoger-envío&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/recibir/recoger-envio&#34;},{&#34;name&#34;:&#34;Código de envío&#34;,&#34;id&#34;:&#34;código-de-envío&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/recibir/codigo-de-envio&#34;},{&#34;name&#34;:&#34;Aviso de llegada&#34;,&#34;id&#34;:&#34;aviso-de-llegada&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/recibir/aviso-de-llegada&#34;},{&#34;name&#34;:&#34;Envíos estacionados&#34;,&#34;id&#34;:&#34;envíos-estacionados&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/recibir/envios-estacionados&#34;},{&#34;name&#34;:&#34;Incidencias&#34;,&#34;id&#34;:&#34;incidencias&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/recibir/incidencias&#34;}],&#34;name&#34;:&#34;Recibir&#34;,&#34;id&#34;:&#34;recibir&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Correos ID&#34;,&#34;id&#34;:&#34;correos-id&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/otras-consultas/correos-id&#34;}],&#34;name&#34;:&#34;Otras consultas&#34;,&#34;id&#34;:&#34;otras-consultas&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/otras-consultas&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;DUA Importación&#34;,&#34;id&#34;:&#34;dua-importación&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/dua-importacion&#34;},{&#34;name&#34;:&#34;DUA Exportación&#34;,&#34;id&#34;:&#34;dua-exportación&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/dua-exportacion&#34;},{&#34;name&#34;:&#34;Brexit, importación y exportación con el Reino Unido&#34;,&#34;id&#34;:&#34;brexit,-importación-y-exportación-con-el-reino-unido&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/brexit&#34;},{&#34;name&#34;:&#34;Proceso de Seguridad de Importación&#34;,&#34;id&#34;:&#34;proceso-de-seguridad-de-importación&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/nuevo-proceso-seguridad-importacion&#34;},{&#34;name&#34;:&#34;IVA de importación en el Comercio Electrónico &#34;,&#34;id&#34;:&#34;iva-de-importación-en-el-comercio-electrónico-&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/iva-de-importacion-en-el-comercio-electronico&#34;},{&#34;name&#34;:&#34;Nueva situación aduanera - Exportaciones a EEUU&#34;,&#34;id&#34;:&#34;nueva-situación-aduanera---exportaciones-a-eeuu&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/nueva-situacion-aduanera-eeuu&#34;},{&#34;name&#34;:&#34;ARANCEL y TASAS para envíos de importación a la UE&#34;,&#34;id&#34;:&#34;arancel-y-tasas-para-envíos-de-importación-a-la-ue&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/arancel-para-envios-de-bajo-valor-en-la-ue&#34;},{&#34;name&#34;:&#34;Campos PID obligatorios para envíos de terceros países con destino UE&#34;,&#34;id&#34;:&#34;campos-pid-obligatorios-para-envíos-de-terceros-países-con-destino-ue&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera/campos-comerciales-pid-obligatorios-terceros-paises-ue&#34;}],&#34;name&#34;:&#34;Información aduanera&#34;,&#34;id&#34;:&#34;información-aduanera&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/informacion-aduanera&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Nacionales&#34;,&#34;id&#34;:&#34;nacionales&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/coberturas-y-garantias/nacionales&#34;},{&#34;name&#34;:&#34;Internacionales&#34;,&#34;id&#34;:&#34;internacionales&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/coberturas-y-garantias/internacionales&#34;}],&#34;name&#34;:&#34;Coberturas y garantías&#34;,&#34;id&#34;:&#34;coberturas-y-garantías&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/coberturas-y-garantias&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Tarifas&#34;,&#34;id&#34;:&#34;tarifas&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/tarifas&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Tratamiento de consultas y reclamaciones&#34;,&#34;id&#34;:&#34;tratamiento-de-consultas-y-reclamaciones&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion/tratamiento-consultas-reclamaciones&#34;},{&#34;name&#34;:&#34;Formulario de consultas y reclamaciones&#34;,&#34;id&#34;:&#34;formulario-de-consultas-y-reclamaciones&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion/formulario-consultas-reclamaciones&#34;}],&#34;name&#34;:&#34;Tu consulta, queja, reclamación o incidencia&#34;,&#34;id&#34;:&#34;tu-consulta,-queja,-reclamación-o-incidencia&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;Phishing&#34;,&#34;id&#34;:&#34;phishing&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/seguridad-de-la-informacion/phishing&#34;},{&#34;name&#34;:&#34;Qué hace Correos por tu seguridad&#34;,&#34;id&#34;:&#34;qué-hace-correos-por-tu-seguridad&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/seguridad-de-la-informacion/que-hace-correos-por-tu-seguridad&#34;},{&#34;name&#34;:&#34;Decálogo de seguridad&#34;,&#34;id&#34;:&#34;decálogo-de-seguridad&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/seguridad-de-la-informacion/decalogo-de-seguridad&#34;},{&#34;name&#34;:&#34;Verificador de email&#34;,&#34;id&#34;:&#34;verificador-de-email&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/seguridad-de-la-informacion/verificador-de-email&#34;}],&#34;name&#34;:&#34;Ciberseguridad&#34;,&#34;id&#34;:&#34;ciberseguridad&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/seguridad-de-la-informacion&#34;},{&#34;children&#34;:[],&#34;name&#34;:&#34;Situaciones Especiales de Distribución&#34;,&#34;id&#34;:&#34;situaciones-especiales-de-distribución&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente/situaciones-especiales-distribucion&#34;}],&#34;targetLink&#34;:&#34;_self&#34;,&#34;icon&#34;:&#34;icon-help&#34;,&#34;name&#34;:&#34;Ayuda&#34;,&#34;id&#34;:&#34;ayuda&#34;,&#34;href&#34;:&#34;/es/es/atencion-al-cliente&#34;,&#34;titleLink&#34;:&#34;Ayuda&#34;}],&#34;name&#34;:&#34;&#34;,&#34;id&#34;:&#34;adicionalesEmpresa&#34;},{&#34;children&#34;:[{&#34;name&#34;:&#34;ES&#34;,&#34;id&#34;:&#34;es&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales/envios-economicos/paquete-estandar&#34;},{&#34;name&#34;:&#34;CA&#34;,&#34;id&#34;:&#34;ca&#34;,&#34;href&#34;:&#34;/es/ca/particulars/envia/trameses-nacionals/trameses-economiques/paq-estandar&#34;},{&#34;name&#34;:&#34;EU&#34;,&#34;id&#34;:&#34;eu&#34;,&#34;href&#34;:&#34;/es/eu/partikularrak/bidali/bidalketa-nazionalak/bidalketa-ekonomikoak/paq-estandar&#34;},{&#34;name&#34;:&#34;GA&#34;,&#34;id&#34;:&#34;gl&#34;,&#34;href&#34;:&#34;/es/gl/particulares/enviar/envios-nacionais/envios-economicos/paq-estandar&#34;},{&#34;name&#34;:&#34;VA&#34;,&#34;id&#34;:&#34;va&#34;,&#34;href&#34;:&#34;/es/va/particulars/envia/enviaments-nacionals/enviaments-economics/paquete-estandar&#34;},{&#34;name&#34;:&#34;EN&#34;,&#34;id&#34;:&#34;en&#34;,&#34;href&#34;:&#34;/es/en/individuals/send/national-deliveries/affordable-deliveries/paq-standard&#34;}],&#34;name&#34;:&#34;Idioma:&#34;,&#34;id&#34;:&#34;idiomas&#34;},{&#34;children&#34;:[{&#34;icon&#34;:&#34;icon-search&#34;,&#34;name&#34;:&#34;Buscar&#34;,&#34;id&#34;:&#34;busqueda&#34;,&#34;href&#34;:&#34;/es/es/buscador/detalle&#34;},{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;icon&#34;:&#34;icon-business&#34;,&#34;name&#34;:&#34;CORREOS MARKET&#34;,&#34;id&#34;:&#34;correos-market&#34;,&#34;href&#34;:&#34;https://www.market.correos.es/?utm_source=site_cor_ces&amp;utm_medium=text_link&amp;utm_campaign=corr_to_cmk&amp;utm_term=header&#34;},{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;icon&#34;:&#34;icon-profile&#34;,&#34;name&#34;:&#34;INICIAR SESIÓN&#34;,&#34;id&#34;:&#34;login&#34;,&#34;href&#34;:&#34;https://mioficina.correos.es/es/es/login&#34;}],&#34;name&#34;:&#34;&#34;,&#34;id&#34;:&#34;accesos&#34;}]' search-input-label="Nº de seguimiento, producto o servicio" search-input-icon-aria-label="Lupa de buscador" menu-lv-zero='particular' locator-search-url="/es/es/herramientas/localizador/envios/detalle" zip-code-url="/es/es/herramientas/codigos-postales/detalle" search-url='/es/es/buscador/detalle' menu-title-particular="Particulares" menu-title-empresa="Empresas" particular-href='/es/es/particulares' particular-target='_self' empresa-href='/es/es/empresas' empresa-target='_self' menu-opened='particular' tab-particular-active='true' tab-empresa-active='false' search-target="false" login-menu-literals='[{&#34;targetLink&#34;:&#34;_self&#34;,&#34;name&#34;:&#34;MI OFICINA&#34;,&#34;id&#34;:&#34;mi-oficina&#34;,&#34;href&#34;:&#34;https://mioficina.correos.es/es/es/home&#34;,&#34;title&#34;:&#34;Ir a Mi Oficina&#34;},{&#34;targetLink&#34;:&#34;_self&#34;,&#34;name&#34;:&#34;MI PERFIL&#34;,&#34;id&#34;:&#34;mi-perfil&#34;,&#34;href&#34;:&#34;https://mioficina.correos.es/es/es/home/mi-perfil/detalle&#34;,&#34;title&#34;:&#34;Ir a Mi Perfil&#34;},{&#34;buttonRef&#34;:&#34;https://mioficina.correos.es/es/es/login&#34;,&#34;targetLink&#34;:&#34;_self&#34;,&#34;name&#34;:&#34;CERRAR SESIÓN&#34;,&#34;id&#34;:&#34;cerrarsesion&#34;,&#34;title&#34;:&#34;Cerrar sesión&#34;}]' modal-title="Acciones" image-profile-default="/content/dam/mioficina/iconos/profile_avatar.svg" url-epostal="https://epostal.correos.es/OV2PREENVWEB/ibm_security_logout?logoutExitPage=/jsp/_rlvid.jsp.faces?_rap=gc_logout.desconexionOV2" background-color="white">
+	</correos-cdk-core-header>
+</div>
+
+    
+</div>
+</div>
+</div>
+
+
+    
+</div>
+<div class="secondaryheaderxf experiencefragment aem-GridColumn aem-GridColumn--default--12"><div class="cmp-experiencefragment cmp-experiencefragment--"><div class="xfpage page basicpage">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="secondaryheader aem-GridColumn aem-GridColumn--default--12">
+    
+    
+
+
+    <correos-ui-secondary-header items="[{&#34;outstanding&#34;:false,&#34;targetLink&#34;:&#34;_self&#34;,&#34;name&#34;:&#34;Enviar&#34;,&#34;styles&#34;:{&#34;hover&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;background&#34;:&#34;var(--theme-color-white-plain)&#34;},&#34;background&#34;:{&#34;background&#34;:&#34;var(--theme-color-white-plain)&#34;},&#34;text&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;fontWeight&#34;:&#34;300&#34;}},&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales/envios-economicos/servicio-especial-de-paqueteria&#34;},{&#34;outstanding&#34;:false,&#34;targetLink&#34;:&#34;_self&#34;,&#34;name&#34;:&#34;Recibir&#34;,&#34;styles&#34;:{&#34;hover&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;background&#34;:&#34;var(--theme-color-white-plain)&#34;},&#34;background&#34;:{&#34;background&#34;:&#34;var(--theme-color-white-plain)&#34;},&#34;text&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;fontWeight&#34;:&#34;300&#34;}},&#34;href&#34;:&#34;/es/es/particulares/recibir&#34;},{&#34;outstanding&#34;:false,&#34;targetLink&#34;:&#34;_self&#34;,&#34;name&#34;:&#34;Burofax&#34;,&#34;styles&#34;:{&#34;hover&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;background&#34;:&#34;var(--theme-color-white-plain)&#34;},&#34;background&#34;:{&#34;background&#34;:&#34;var(--theme-color-white-plain)&#34;},&#34;text&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;fontWeight&#34;:&#34;300&#34;}},&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales/burofax-cartas/burofax&#34;},{&#34;outstanding&#34;:false,&#34;targetLink&#34;:&#34;_self&#34;,&#34;name&#34;:&#34;Servicios Financieros&#34;,&#34;styles&#34;:{&#34;hover&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;background&#34;:&#34;var(--theme-color-white-plain)&#34;},&#34;background&#34;:{&#34;background&#34;:&#34;var(--theme-color-white-plain)&#34;},&#34;text&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;fontWeight&#34;:&#34;300&#34;}},&#34;href&#34;:&#34;/es/es/particulares/servicios-financieros&#34;},{&#34;outstanding&#34;:false,&#34;targetLink&#34;:&#34;_self&#34;,&#34;name&#34;:&#34;Filatelia&#34;,&#34;styles&#34;:{&#34;hover&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;background&#34;:&#34;var(--theme-color-white-plain)&#34;},&#34;background&#34;:{&#34;background&#34;:&#34;var(--theme-color-white-plain)&#34;},&#34;text&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;fontWeight&#34;:&#34;300&#34;}},&#34;href&#34;:&#34;/es/es/particulares/filatelia&#34;},{&#34;outstanding&#34;:true,&#34;targetLink&#34;:&#34;_self&#34;,&#34;name&#34;:&#34;Telefonía O2&#34;,&#34;styles&#34;:{&#34;hover&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;background&#34;:&#34;var(--theme-color-yellow-plain)&#34;},&#34;background&#34;:{&#34;background&#34;:&#34;var(--theme-color-blue)&#34;},&#34;text&#34;:{&#34;color&#34;:&#34;var(--theme-color-white-plain)&#34;,&#34;fontWeight&#34;:&#34;bold&#34;}},&#34;href&#34;:&#34;/es/es/particulares/telefonia&#34;},{&#34;outstanding&#34;:true,&#34;targetLink&#34;:&#34;_self&#34;,&#34;name&#34;:&#34;Seguros AXA&#34;,&#34;styles&#34;:{&#34;hover&#34;:{&#34;color&#34;:&#34;var(--theme-color-white-plain)&#34;,&#34;background&#34;:&#34;var(--theme-color-blue)&#34;},&#34;background&#34;:{&#34;background&#34;:&#34;var(--theme-color-yellow-plain)&#34;},&#34;text&#34;:{&#34;color&#34;:&#34;var(--theme-color-blue)&#34;,&#34;fontWeight&#34;:&#34;bold&#34;}},&#34;href&#34;:&#34;/es/es/particulares/seguros&#34;}]">
+    </correos-ui-secondary-header>
+</div>
+
+    
+</div>
+</div>
+</div>
+
+
+    
+</div>
+<div class="alertxf experiencefragment aem-GridColumn aem-GridColumn--default--12"><div class="cmp-experiencefragment cmp-experiencefragment--"><div class="xfpage page basicpage">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="alert aem-GridColumn aem-GridColumn--default--12">
+	
+    
+
+        
+    
+	   <correos-cdk-alert-type text-alert="Desde el 1 noviembre 2026 se añade una tasa de 2€ al arancel ya existente por cada tipo de producto que contenga un envío de importación de terceros países independientemente del valor que tenga. " icon-alert="icon-event" icon-close="icon-close" literals-popup="[{}]" href-link-info="/es/es/atencion-al-cliente/informacion-aduanera/arancel-para-envios-de-bajo-valor-en-la-ue" target-info="_self" text-button="MÁS INFO  >">
+		</correos-cdk-alert-type>
+	
+	
+</div>
+
+    
+</div>
+</div>
+</div>
+
+
+    
+</div>
+<div class="breadcrumb aem-GridColumn aem-GridColumn--default--12">
+	<correos-ui-breadcrumb target="_self" literals="[{&#34;name&#34;:&#34;Particulares&#34;,&#34;href&#34;:&#34;/es/es/particulares&#34;},{&#34;name&#34;:&#34;Enviar&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar&#34;},{&#34;name&#34;:&#34;Envíos nacionales&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales&#34;},{&#34;name&#34;:&#34;Envíos económicos&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales/envios-economicos&#34;},{&#34;name&#34;:&#34;Paq Estándar&#34;,&#34;href&#34;:&#34;/es/es/particulares/enviar/envios-nacionales/envios-economicos/paquete-estandar&#34;}]" spacing="true" wrapper="true">
+	</correos-ui-breadcrumb>
+</div>
+<div class="subheaderdetail aem-GridColumn aem-GridColumn--default--12">
+  
+    
+
+  
+	
+	<correos-cdk-dual-header background-color-decorator="var(--theme-color-coolGrey)" fill-color-decorator="var(--theme-color-white-plain)" bg-image="/content/dam/correos/imagenes/productos/Pack_standar.jpg">
+		<div slot="cdk-body-containt">
+        <correos-ui-shipping-type-information literals='[{&#34;icon&#34;:&#34;icon-check&#34;,&#34;body&#34;:&#34;Mejor precio: con la misma calidad de siempre. Alta calidad a un precio muy competitivo o ajustado.&#34;},{&#34;icon&#34;:&#34;icon-check&#34;,&#34;body&#34;:&#34;En cualquier lugar: entregas en domicilio, oficinas de Correos y taquillas  Citypaq.&#34;},{&#34;icon&#34;:&#34;icon-check&#34;,&#34;body&#34;:&#34;Tranquilidad: tu envío localizado en todo momento. &#34;},{&#34;icon&#34;:&#34;icon-check&#34;,&#34;body&#34;:&#34;Flexible: envíos de hasta 30 kg con entrega entre 48 y 72 horas, dependiendo del origen y el destino.&#34;},{&#34;icon&#34;:&#34;icon-check&#34;,&#34;body&#34;:&#34;Cerca de ti: para envíos nacionales, Andorra y Portugal peninsular.&#34;}]'>
+            <h1 slot="title">Paq Estándar</h1>
+            <p slot="subtitle">Para aquellos envíos que no son urgentes. </p>
+            <p slot="pricetext">Desde</p>
+            <p slot="pricenumber">13,65 €</p>
+            
+	
+    
+
+	<correos-ui-button slot="linkleft" theme="primary" type="text" href-link="https://epostal.correos.es/OV2PREENVWEB/jsp/_rlvid.jsp.faces?_rap=pe_AccesoCartasPaquetesHandler.irPrepararProducto&amp;_rvip=/jsp/preenv/homeCartasPaquetes.jsp&amp;codProducto=1&amp;nomProducto=Postal%2048/72" target="_blank" component-type="shipping-type" name-event-button-analytics="cta_producto" product-name-analytics="Paq Estándar">
+		<span slot="text">ENVIAR</span>
+		
+	</correos-ui-button>
+
+            
+    	</correos-ui-shipping-type-information>
+        </div>
+	</correos-cdk-dual-header>
+    
+	
+	<correos-ui-sticky-bar variant="only-mobile">
+		<span slot="title-simply">
+			<strong>Paq Estándar</strong>
+		</span>
+		<span slot="subtitle-simply">Desde <strong>13,65 €</strong></span>
+		
+	
+    
+
+	<correos-ui-button slot="link" theme="secondary" type="text" href-link="https://epostal.correos.es/OV2PREENVWEB/jsp/_rlvid.jsp.faces?_rap=pe_AccesoCartasPaquetesHandler.irPrepararProducto&amp;_rvip=/jsp/preenv/homeCartasPaquetes.jsp&amp;codProducto=1&amp;nomProducto=Postal%2048/72" target="_blank" component-type="sticky" name-event-button-analytics="cta_producto" product-name-analytics="Paq Estándar">
+		<span slot="text">ENVIAR</span>
+		
+	</correos-ui-button>
+
+	</correos-ui-sticky-bar>
+	
+	
+		
+		
+	<section id="product-searcher-metadata" class="display-none" aria-hidden="true">
+		<meta name="pageTitle" value="Paq Estándar"/>
+		<meta name="pageSubtitle" value="Para aquellos envíos que no son urgentes. "/>
+		
+			<meta name="characteristic-0" value="Mejor precio: con la misma calidad de siempre. Alta calidad a un precio muy competitivo o ajustado."/>
+		
+			<meta name="characteristic-1" value="En cualquier lugar: entregas en domicilio, oficinas de Correos y taquillas  Citypaq."/>
+		
+			<meta name="characteristic-2" value="Tranquilidad: tu envío localizado en todo momento. "/>
+		
+			<meta name="characteristic-3" value="Flexible: envíos de hasta 30 kg con entrega entre 48 y 72 horas, dependiendo del origen y el destino."/>
+		
+			<meta name="characteristic-4" value="Cerca de ti: para envíos nacionales, Andorra y Portugal peninsular."/>
+		
+		<meta name="headerPrice" value="Desde"/>
+		<meta name="price" value="13,65 €"/>
+		
+			<meta name="buttonUrl" value="https://epostal.correos.es/OV2PREENVWEB/jsp/_rlvid.jsp.faces?_rap=pe_AccesoCartasPaquetesHandler.irPrepararProducto&amp;_rvip=/jsp/preenv/homeCartasPaquetes.jsp&amp;codProducto=1&amp;nomProducto=Postal%2048/72"/>
+			<meta name="buttonText" value="ENVIAR"/>
+			<meta name="buttonTargetLink" value="_blank"/> 
+		
+		
+		
+		
+			<meta name="filter-scope" value="nacional"/>
+		
+			<meta name="page-category" value="particulares,enviar,productos"/>
+		
+	</section>
+
+	
+
+  
+  
+  
+  
+</div>
+<div class="responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="sectionautomaticresponsive aem-GridColumn aem-GridColumn--default--12">
+	
+    
+
+	
+	
+	
+	
+	<correos-cdk-section-box bg-color="var(--theme-color-white-plain)" variant="smpadding">
+		<div slot="block">
+
+	
+		
+		
+	
+	<correos-ui-plain-text margin-active="true" color="var(--theme-color-strongGrey)" text-align="left">
+		<h2 slot="plaintext" class="text-h3 font-weight-300 ">
+			Servicios adicionales
+		</h2>
+	</correos-ui-plain-text>
+	
+
+		
+		<correos-cdk-section-automatic-responsive variant="1-2-4" custom-column="false">
+			<section slot="components">
+				
+
+
+	
+	
+		
+		
+<div id="experiencefragment-368c42071d" class="cmp-experiencefragment cmp-experiencefragment--entrega-exclusiva-al-destinatario">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="textmodule aem-GridColumn aem-GridColumn--default--12">
+	
+    
+
+		
+		
+		
+		
+			<correos-ui-text-module>
+				<i slot="icon-left" class="icon-bullet_plus"></i>
+			
+		
+		
+			<h3 slot="title">
+					Entrega exclusiva al destinatario
+			</h3>
+			
+			
+				
+		
+		
+		
+			<div slot="text-body">
+				El envío solo puede entregarse al destinatario, y siempre tras haber identificado su identidad. No se admite la entrega a entidades o empresas ni a terceras personas, pese a contar con autorización firmada. Existe la opción de incluir a dos destinatarios.
+			</div>	
+		
+		
+		
+						
+	</correos-ui-text-module>
+	</div>
+
+    
+</div>
+</div>
+
+    
+
+	
+		
+		
+<div id="experiencefragment-227d8a4bf0" class="cmp-experiencefragment cmp-experiencefragment--reembolso">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="textmodule aem-GridColumn aem-GridColumn--default--12">
+	
+    
+
+		
+		
+		
+		
+			<correos-ui-text-module>
+				<i slot="icon-left" class="icon-bullet_plus"></i>
+			
+		
+		
+			<h3 slot="title">
+					Reembolso
+			</h3>
+			
+			
+				
+		
+		
+		
+			<div slot="text-body">
+				Recibe el cobro de tus envíos de manera más segura, sencilla y fiable. Desde Correos te reembolsamos la cantidad abonada previamente por el destinatario y que aparece en el envío.
+			</div>	
+		
+		
+		
+						
+	</correos-ui-text-module>
+	</div>
+
+    
+</div>
+</div>
+
+    
+
+	
+		
+		
+<div id="experiencefragment-cbd7006465" class="cmp-experiencefragment cmp-experiencefragment--seguros-para-paqueteria-nacional">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="textmodule aem-GridColumn aem-GridColumn--default--12">
+	
+    
+
+		
+		
+		
+		
+			<correos-ui-text-module>
+				<i slot="icon-left" class="icon-bullet_plus"></i>
+			
+		
+		
+			<h3 slot="title">
+					Seguros
+			</h3>
+			
+			
+				
+		
+		
+		
+			<div slot="text-body">
+				Asegura todavía más los documentos o mercancías más importantes.
+			</div>	
+		
+		
+		
+	
+    
+
+	<correos-ui-button slot="button-text-module" theme="secondary" variant="link" type="text" target="_self" related-modal="VaSeguroPaqNac" element-title="Seguros" component-type="textmodule">
+		<span slot="text">MÁS INFO</span>
+		<i slot="icon-right" class="icon-arrow_R"></i>
+	</correos-ui-button>
+
+						
+	</correos-ui-text-module>
+	</div>
+<div class="popup aem-GridColumn aem-GridColumn--default--12">
+	<correos-cdk-pop-up data-modal="VaSeguroPaqNac" modal-opened="false" not-close="false" with-image="false">
+		<h3 slot="title"> Seguros para paquetería nacional </h3>
+		<div slot="content">
+			
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="plaintext aem-GridColumn aem-GridColumn--default--12">
+    
+    
+
+
+	
+    
+	
+	
+	<correos-cdk-section-box bg-color="var(--theme-color-white-plain)">
+		<div slot="block">
+
+
+		
+
+		<correos-ui-plain-text color="var(--theme-color-strongGrey)" font-weight="300">
+	        <div slot="plaintext" class="text-body"><p>Asegura todavía más los documentos o mercancías más importantes.</p>
+<ul>
+<li><b>Seguro Estándar</b>: cobertura de pérdidas, robos en reparto, mercancía dañada o faltas de contenido.</li>
+<li><b>Seguro LCTTM:</b>&nbsp;si eres Cliente con Contrato y renuncias expresamente a la modalidad de Seguro Estándar por tener ya contratada tu propia póliza de seguros.</li>
+<li><b>Valor Declarado de Paquetería:</b>&nbsp;aplicable a cada envío, se calcula como un porcentaje del valor de la mercancía. Supone una indemnización máxima de 6.000€, según la cantidad asegurada.</li>
+<li><b>Especial:&nbsp;</b>acordamos condiciones específicas con cada cliente, de modo que la indemnización es pactada.</li>
+</ul>
+</div>
+	    </correos-ui-plain-text>
+	    
+	    
+		</div>
+	</correos-cdk-section-box>
+
+
+	
+</div>
+
+    
+</div>
+
+		</div>
+		
+	</correos-cdk-pop-up>
+	
+	
+	</div>
+
+    
+</div>
+</div>
+
+    
+
+	
+		
+		
+<div id="experiencefragment-ad00fd3a55" class="cmp-experiencefragment cmp-experiencefragment--autorizacion-previa-a-la-entrega--ape-">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="textmodule aem-GridColumn aem-GridColumn--default--12">
+	
+    
+
+		
+		
+		
+		
+			<correos-ui-text-module>
+				<i slot="icon-left" class="icon-bullet_plus"></i>
+			
+		
+		
+			<h3 slot="title">
+					Autorización Previa a la Entrega (APE)
+			</h3>
+			
+			
+				
+		
+		
+		
+			<div slot="text-body">
+				Controla tus envíos en todo momento. Bloquea tu envío para que se detenga automáticamente en cuanto llegue a la oficina o unidad de reparto, y desbloquéalo cuando quieras permitir la autorización de su entrega o devolución. 
+			</div>	
+		
+		
+		
+						
+	</correos-ui-text-module>
+	</div>
+
+    
+</div>
+</div>
+
+    
+
+	
+	
+
+			</section>
+		</correos-cdk-section-automatic-responsive>
+	
+	
+		</div>
+	</correos-cdk-section-box>
+
+</div>
+<div class="sectionslider aem-GridColumn aem-GridColumn--default--12">
+
+	
+    
+
+
+	
+
+	
+	
+	<correos-cdk-section-box bg-color="var(--theme-color-white-plain)" center-content="false" variant="smpadding" change-color-childs>
+		<div slot="block">
+
+
+	
+
+	
+	
+	
+	
+	
+
+
+	
+
+	
+	
+	
+	
+	<div class="display-none" aria-hidden="true">
+		<div itemscope itemtype="https://schema.org/HowTo">
+			<span itemprop="name"></span>
+			<span itemprop="description"></span>
+	  		
+	  			<div itemprop="step" itemscope itemtype="https://schema.org/HowToStep">
+					<meta itemprop="position" content='1'/>
+					<div itemprop="name">1</div>
+					<div itemprop="text">&lt;b&gt;Selecciona ENVIAR y&lt;/b&gt; registra previamente tus envíos de manera online para agilizar el proceso o visítanos en alguna de nuestras oficinas donde podrás realizar todo el proceso personalmente.</div>
+				</div>
+	   		
+	  			<div itemprop="step" itemscope itemtype="https://schema.org/HowToStep">
+					<meta itemprop="position" content='2'/>
+					<div itemprop="name">2</div>
+					<div itemprop="text">&lt;b&gt;Indica qué tipo de envío &lt;/b&gt;deseas realizar, completa los datos y si deseas incluir algún servicio añadido.</div>
+				</div>
+	   		
+	  			<div itemprop="step" itemscope itemtype="https://schema.org/HowToStep">
+					<meta itemprop="position" content='3'/>
+					<div itemprop="name">3</div>
+					<div itemprop="text">&lt;b&gt;Realiza el pago&lt;/b&gt; con tarjeta bancaria, PayPal o a través de nuestras oficinas.</div>
+				</div>
+	   		
+	  			<div itemprop="step" itemscope itemtype="https://schema.org/HowToStep">
+					<meta itemprop="position" content='4'/>
+					<div itemprop="name">4</div>
+					<div itemprop="text">&lt;b&gt;Imprime las etiquetas&lt;/b&gt; que identifican los paquetes y llévalos a una de nuestras oficinas de Correos.&lt;b&gt;&lt;/b&gt;</div>
+				</div>
+	   		
+		</div>
+	</div>
+
+
+	
+    <correos-cdk-section-slider variant="how-to" show-nav-slider navigation-controls center-on-mobile-slider loop-slider="false" item-desktop-slider="4" item-tablet-slider="2" item-mobile-slider="1">
+    
+
+        <div slot="slider">
+	
+    
+
+	<correos-ui-card-steps url-image='/content/dam/correos/imagenes/ilustraciones/howto/chico_escritorio_ordenador.svg' alt-image item-number='1'>
+		<div slot="text"><b>Selecciona ENVIAR y</b> registra previamente tus envíos de manera online para agilizar el proceso o visítanos en alguna de nuestras oficinas donde podrás realizar todo el proceso personalmente.</div>
+	</correos-ui-card-steps>
+
+</div>
+
+    
+
+        <div slot="slider">
+	
+    
+
+	<correos-ui-card-steps url-image='/content/dam/correos/imagenes/ilustraciones/howto/ordenador_usuarios.svg' alt-image item-number='2'>
+		<div slot="text"><b>Indica qué tipo de envío </b>deseas realizar, completa los datos y si deseas incluir algún servicio añadido.</div>
+	</correos-ui-card-steps>
+
+</div>
+
+    
+
+        <div slot="slider">
+	
+    
+
+	<correos-ui-card-steps url-image='/content/dam/correos/imagenes/ilustraciones/howto/tarjeta_sobre.svg' alt-image item-number='3'>
+		<div slot="text"><b>Realiza el pago</b> con tarjeta bancaria, PayPal o a través de nuestras oficinas.</div>
+	</correos-ui-card-steps>
+
+</div>
+
+    
+
+        <div slot="slider">
+	
+    
+
+	<correos-ui-card-steps url-image='/content/dam/correos/imagenes/ilustraciones/howto/chica_puerta_correos.svg' alt-image item-number='4'>
+		<div slot="text"><b>Imprime las etiquetas</b> que identifican los paquetes y llévalos a una de nuestras oficinas de Correos.<b></b></div>
+	</correos-ui-card-steps>
+
+</div>
+
+    
+    </correos-cdk-section-slider>
+
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+	
+
+	
+
+	
+		</div>
+	</correos-cdk-section-box>
+
+
+</div>
+<div class="faqs aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--12 aem-GridColumn--offset--default--0">
+	
+    
+
+	
+    
+	
+	
+	<correos-cdk-section-box bg-color="var(--theme-color-white-plain)" center-content="false" variant="smpadding">
+		<div slot="block">
+
+    	<div>
+	    <correos-cdk-faqs close-others="true">
+	    	<h2 slot="title">Información del producto</h2>
+			<section slot="faqs">
+            <div>
+				
+                <div>
+			        <div class="accordion">
+    
+    
+
+    <correos-ui-accordion detail-opened class="mb-3x" analytic-active="true">
+        <h3 slot="title">Descripción</h3>
+        
+            <div slot="bodyContent"><p><b style="">Paq Estándar Correos</b> es la mejor opción para tus envíos no urgentes y con plazos de entrega entre 48 y 72 horas, dependiendo del origen y el destino:</p>
+<ul>
+<li>Este tipo de envío no urgente<b> permite optimizar las rutas de reparto esperando a que el transporte esté completo.</b> Por ello, agradecemos tu compromiso con el uso responsable del servicio de paquetería.</li>
+</ul>
+<ul>
+<li><b>Con garantías</b>: dos intentos de entrega en domicilio con prueba de entrega y en plazo garantizado. También disponible entrega en oficinas de Correos o taquillas <a href="/es/es/particulares/recibir/nuestros-puntos-de-entrega-y-recogida/citypaq">Citypaq</a>. Si no puede realizarse, dejaremos un aviso en el buzón con la oficina indicada para recogerlo durante 15 días. Si no cumplimos los plazos, te devolvemos la tarifa abonada.</li>
+</ul>
+<ul>
+<li>Incluye <b>Modify</b>: modifica fácilmente la entrega de tu envío desde un ordenador o móvil para ajustarla a tus necesidades en tiempo real. Además, elige si el destinatario también puede hacer cambios y qué modificaciones puede realizar. Esta opción está disponible para todos los envíos de paquetería nacional con entrega domiciliaria.</li>
+</ul>
+<ul>
+<li><b>Por tu tranquilidad:</b> tu envío localizado en todo momento, con aviso de llegada vía APP de Correos, email y/o SMS a los destinatarios. </li>
+</ul>
+<ul>
+<li><b>Cerca de ti</b>: para envíos nacionales, Andorra y Portugal (peninsular).</li>
+</ul>
+</div>
+            
+        
+        
+    </correos-ui-accordion>
+	</div>
+
+                </div>
+			    
+                <div>
+			        <div class="accordion">
+    
+    
+
+    <correos-ui-accordion class="mb-3x" analytic-active="true">
+        <h3 slot="title">Detalles de envío</h3>
+        
+            <div slot="bodyContent"><p>Tú eliges el embalaje perfecto. ¡Tenemos muchos productos disponibles en nuestra Tienda Online y en todas las oficinas de Correos!</p>
+<p>Eso sí, necesitamos que el tamaño se ajuste a estas medidas:</p>
+<h3><span class="text-h5">Medidas Paq Estándar Correos</span></h3>
+<p><b>Como máximo:</b></p>
+<ul>
+<li>Caja: Largo + Alto + Ancho = 240 cm, sin que ninguna supere los 120 cm.</li>
+<li>Rollo o tubo: el largo no puede superar los 120 cm y el diámetro 30 cm.</li>
+</ul>
+<p><span>Si quieres enviar algo más grande, no te preocupes, añade un </span><b>Máximo Extra</b><span> por un poco más de coste:</span><br />
+</p>
+<ul>
+<li>Largo + Alto + Ancho = 300 cm por un 35% más. </li>
+<li>Ninguna de las medidas puede superar los 240 cm por un 35% más.</li>
+</ul>
+<p>O añade las dos dimensiones extra por un 70% más.</p>
+<p><b>Como mínimo:</b><br />
+</p>
+<p><b>Caja: 10 x 14,5 cm.</b></p>
+<p><b>Rollo o tubo:</b> las dimensiones que permitan adherir una etiqueta de 10 x 14,5 cm.</p>
+<p><b>¡Y que no supere los 30 kg de peso real! </b><br />
+</p>
+<p>El <b>peso volumétrico</b> ya lo calculamos nosotros.</p>
+<p><span>Ya solo queda que nos digas dónde quieres que lo llevemos:</span><br />
+</p>
+<ul>
+<li><b>Domicilio</b>: dos intentos de entrega con prueba de entrega. En caso de no poder realizarse la entrega, el envío permanecerá en la Oficina postal de referencia durante 15 días naturales. </li>
+</ul>
+<p style="margin-left: 40.0px;">En el caso de los envíos con destino Portugal, la devolución del envío a los 7 días naturales desde el último intento de entrega.</p>
+<ul>
+<li><b>Oficina elegida</b>: envío a la oficina Postal que elijas y que debe tener punto de entrega de paquetería, donde permanecerá disponible durante 15 días naturales desde el día del primer aviso. </li>
+</ul>
+<p style="margin-left: 40.0px;">Comunicaremos al destinatario la llegada del envío mediante la App de Correos, e-mail o SMS.</p>
+<ul>
+<li><b style="">Oficina más cercana:</b> entrega en la Oficina Postal asociada al domicilio del destinatario, donde permanecerá a su disposición durante 15 días naturales desde el día del primer aviso.  </li>
+</ul>
+<p style="margin-left: 40.0px;">En este caso se avisa al destinatario mediante un aviso de llegada en papel que se deposita en su buzón y que se podrá reforzar con un aviso mediante notificación Push, SMS o e-mail.</p>
+<ul>
+<li><b><a href="/es/es/particulares/recibir/nuestros-puntos-de-entrega-y-recogida/citypaq">Citypaq</a>:</b> se entregará en el dispositivo Citypaq de ámbito público o privado (de acceso restringido) designado por el destinatario, avisándose al mismo de su llegada mediante SMS, e-mail o notificación Push. </li>
+</ul>
+<p style="margin-left: 40.0px;">El envío permanecerá en la taquilla durante 5 días desde el día de su aviso y si no lo recogiera pasará a la Oficina de Referencia por un periodo de 15 días naturales. Esta modalidad de entrega no está disponible para envíos con destino Portugal. </p>
+<p>Es importante que tus datos y los del destinatario estén en un lugar visible sobre el embalaje. </p>
+<p>Y recuerda que puedes <a href="https://epostal.correos.es/OV2PREENVWEB/jsp/_rlvid.jsp.faces?_rap=pe_AccesoCartasPaquetesHandler.irPrepararProducto&amp;_rvip=/jsp/preenv/homeCartasPaquetes.jsp&amp;codProducto=1&amp;nomProducto=Postal%2048/72" target="_blank">generar la etiqueta y pagar el envío</a> para agilizar el trámite.</p>
+</div>
+            
+                <footer slot="footer">
+                	
+                	
+                		
+    
+	
+    
+
+	<correos-ui-button theme="secondary" variant="link" type="text" target="_self" related-modal="modalpesovolumetrico">
+		<span slot="text">Qué es el peso volumétrico</span>
+		<i slot="icon-right" class="icon-notification"></i>
+	</correos-ui-button>
+
+
+                	
+                </footer>
+            
+        
+        
+    </correos-ui-accordion>
+	</div>
+
+                </div>
+			    
+                <div>
+			        <div class="accordion">
+    
+    
+
+    <correos-ui-accordion class="mb-3x" analytic-active="true">
+        <h3 slot="title">Garantías y plazos de entrega</h3>
+        
+            <div slot="bodyContent"><p>Si tu envío sufre alguna incidencia al llegar a su destino, serás indemnizado por Correos. Si prefieres que la compensación sea cobrada por el destinatario, deberás presentarnos una autorización firmada.</p>
+<p>Sabemos que confías en nosotros y <b>esta es nuestra manera de agradecértelo</b>:</p>
+</div>
+            
+                <footer slot="footer">
+                	
+                	
+                		
+    
+	
+    
+
+	
+
+
+                	
+                		
+    
+	
+    
+
+	
+
+
+                	
+                </footer>
+            
+        
+        
+            <div slot="bodyContent">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="experiencefragment aem-GridColumn aem-GridColumn--default--12">
+<div id="experiencefragment-e9b0a9978a" class="cmp-experiencefragment cmp-experiencefragment--paq-estandar--paq-premium-y-paq-today-">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="plaintext aem-GridColumn aem-GridColumn--default--12">
+    
+    
+
+
+	
+    
+	
+	
+	<correos-cdk-section-box bg-color="var(--theme-color-white-plain)" center-content="false" variant="smpadding">
+		<div slot="block">
+
+
+		
+
+		<correos-ui-plain-text color="var(--theme-color-strongGrey)" font-weight="300" max-width="false">
+	        <div slot="plaintext" class="text-body"><p><b><u>Garantías Nacionales:</u></b></p>
+<p><span><b>Por demora:</b></span></p>
+<ul>
+<li>Plazos para poder presentar reclamación: El cliente tendrá un máximo de 21 días a contar desde el primer intento de entrega.&nbsp;</li>
+<li>Indemnización: se devuelve la tarifa abonada.</li>
+<li>Condiciones: Los plazos de entrega serán de entre 48-72 horas en todo el territorio nacional, dependiendo de origen y destino y estarán sujetos a&nbsp; la hora de admisión del envío.</li>
+<li>Para envíos con destino u origen a Canarias los plazos se incrementarán en 5 días y en el caso de Ceuta y Melilla serán 6 días adicionales.&nbsp;</li>
+<li>En los envíos con destino u origen a Andorra, Canarias, Ceuta y Melilla, no se contabilizará el tiempo destinado a la tramitación aduanera.</li>
+<li>El plazo de la devolución de los envíos no entregados será de 24 horas más de los plazos para el envío de ida.&nbsp;</li>
+</ul>
+</div>
+	    </correos-ui-plain-text>
+	    
+	    
+		</div>
+	</correos-cdk-section-box>
+
+
+	
+</div>
+
+    
+</div>
+</div>
+
+    
+</div>
+<div class="experiencefragment aem-GridColumn aem-GridColumn--default--12">
+<div id="experiencefragment-f22c380be8" class="cmp-experiencefragment cmp-experiencefragment--por-deterioro">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="plaintext aem-GridColumn aem-GridColumn--default--12">
+    
+    
+
+
+	
+    
+	
+	
+	<correos-cdk-section-box bg-color="var(--theme-color-white-plain)" center-content="false" variant="smpadding">
+		<div slot="block">
+
+
+		
+
+		<correos-ui-plain-text color="var(--theme-color-strongGrey)" font-weight="300" max-width="false">
+	        <div slot="plaintext" class="text-body"><div><b>Por deterioro:</b></div>
+<ul>
+<li>Plazos para que la reclamación pueda dar lugar a indemnización: se deberá poner de manifiesto a Correos en el momento de la entrega o dentro de los siguientes 7 días naturales a la entrega del envío.&nbsp;</li>
+<li>Indemnización: 6,67€ por kg facturado.</li>
+<li>Condiciones: para este tipo de incidencias se realizará un peritaje con el fin de determinar el importe a pagar por el deterioro sufrido.</li>
+<li>Documentos a aportar: solicitaremos fotos del embalaje y el contenido deteriorado para comprobar el daño y si el embalaje es adecuado para garantizar la integridad del mismo. Durante la admisión, nuestro personal puede asesorarte sobre cómo preparar tu envío y ofrecerte el embalaje más adecuado.</li>
+<li>En caso de reclamación de un envío deteriorado o con falta de contenido que cuente con Seguro o Valor Declarado, solicitaremos documento justificativo del valor de la mercancía, factura de reparación o de reposición.</li>
+<li>Los clientes con contrato recibirán las indemnizaciones según las condiciones fijadas en el mismo.&nbsp;</li>
+</ul>
+</div>
+	    </correos-ui-plain-text>
+	    
+	    
+		</div>
+	</correos-cdk-section-box>
+
+
+	
+</div>
+
+    
+</div>
+</div>
+
+    
+</div>
+<div class="experiencefragment aem-GridColumn aem-GridColumn--default--12">
+<div id="experiencefragment-511f9a04ed" class="cmp-experiencefragment cmp-experiencefragment--por-extravio">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="plaintext aem-GridColumn aem-GridColumn--default--12">
+    
+    
+
+
+	
+    
+	
+	
+	<correos-cdk-section-box bg-color="var(--theme-color-white-plain)" center-content="false" variant="smpadding">
+		<div slot="block">
+
+
+		
+
+		<correos-ui-plain-text color="var(--theme-color-strongGrey)" font-weight="300" max-width="false">
+	        <div slot="plaintext" class="text-body"><div><b>Por extravío:</b></div>
+<ul>
+<li>Plazos para que la reclamación pueda dar lugar a indemnización: mínimo 4 días y máximo 1 año, desde la fecha de admisión&nbsp; del envío.</li>
+<li>Indemnización: 6,67€ por kg facturado más la devolución de la tarifa.&nbsp;</li>
+<li>Si el envío lleva Valor Declarado o Seguro a todo riesgo, cuya cobertura máxima son 6.000€, la indemnización consistirá en la devolución de la tarifa más el Valor Declarado o Seguro.&nbsp;<br>
+</li>
+<li>Los envíos regulados por la LCTTM (Ley de Contratación de Transporte Terrestre de Mercancías) llevan seguro asociado por lo que, en caso de siniestro, se abonará la menor de las siguientes cantidades:<ul>
+<li>Por el valor declarado.</li>
+<li>Por reposición del objeto extraviado.</li>
+<li>Por reparación del objeto dañado.</li>
+</ul>
+</li>
+<li>Documentos a aportar: en caso de reclamación de un envío extraviado, deteriorado o con falta de contenido que cuente con Seguro o Valor Declarado, solicitaremos un documento justificativo del valor de la mercancía, factura de reparación o de reposición.</li>
+<li>Los clientes con contrato recibirán las indemnizaciones según las condiciones fijadas en el mismo.</li>
+</ul>
+<p>&nbsp;</p>
+</div>
+	    </correos-ui-plain-text>
+	    
+	    
+		</div>
+	</correos-cdk-section-box>
+
+
+	
+</div>
+
+    
+</div>
+</div>
+
+    
+</div>
+
+    
+</div>
+
+            </div>
+        
+    </correos-ui-accordion>
+	</div>
+
+                </div>
+			    
+                <div>
+			        <div class="accordion">
+    
+    
+
+    <correos-ui-accordion class="mb-3x" analytic-active="true">
+        <h3 slot="title">¿Cuánto tarda Correos en entregar un paquete?</h3>
+        
+            <div slot="bodyContent">Localiza tu oficina de Correos más cercana y tráenos tu envío. Lo entregaremos en 48-72 horas en todo el territorio nacional, dependiendo de origen y destino y de la hora de admisión del mismo.</div>
+            
+        
+        
+            <div slot="bodyContent">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="button aem-GridColumn aem-GridColumn--default--12">
+    
+	
+    
+
+	<correos-ui-button theme="secondary" variant="link" type="text" href-link="/content/dam/correos/documentos/productos/condicionados/Condicionado_Paqueteria_Nacional_202002.pdf" target="_blank" rel="nofollow">
+		<span slot="text">Condiciones de los servicios paquetería nacional</span>
+		
+	</correos-ui-button>
+
+</div>
+
+    
+</div>
+
+            </div>
+        
+    </correos-ui-accordion>
+	</div>
+
+                </div>
+			    
+                <div>
+			        <div class="accordion">
+    
+    
+
+    <correos-ui-accordion class="mb-3x" analytic-active="true">
+        <h3 slot="title">Consejos para tu envío con el servicio de Paq Estándar de Correos </h3>
+        
+            <div slot="bodyContent"><p>El envío de Paq Estándar de Correos es una opción económica y cómoda para enviar tus envíos de forma nacional. Sin embargo, hay algunos consejos que puedes seguir para que tus envíos lleguen a su destino de forma segura y sin problemas.</p>
+<p><br />
+<b>Revisa las dimensiones y el peso de tu envío</b></p>
+<p>El Paq Estándar de Correos tiene un peso máximo de 30 kg y unas dimensiones máximas que puedes consultar más arriba. Si tu envío supera estas dimensiones o peso, tendrás que contratar un servicio de envío diferente.<br />
+<br />
+</p>
+<p><b>Embala tu envío de forma segura</b></p>
+<p>Para evitar daños en el transporte, es importante que embales tu envío de forma segura. Utiliza materiales de embalaje adecuados, como cartón, plástico de burbujas o espuma de poliestireno. Asegúrate de que el contenido de tu envío esté bien protegido y que no pueda moverse dentro del embalaje.</p>
+<p>Sigue estos consejos para que tus envíos de Paq Estándar de Correos lleguen a su destino de forma segura y sin problemas.</p>
+<p><br />
+<b> Incluye la información necesaria en la etiqueta</b></p>
+<p>La etiqueta de tu envío debe incluir la siguiente información:</p>
+<ul>
+<li>Dirección del remitente</li>
+</ul>
+<ul>
+<li>Dirección del destinatario</li>
+</ul>
+<ul>
+<li>Número de teléfono del destinatario (opcional)</li>
+</ul>
+<p> </p>
+<p><b> Realiza el seguimiento de tu envío</b></p>
+<p>Una vez que hayas remitido tu envío, puedes realizar el seguimiento de su estado a través de la web de Correos. Esto te permitirá saber dónde se encuentra tu envío y cuándo llegará a su destino.</p>
+<p>Algunos otros consejos que te van a ser de mucha ayuda son:</p>
+<ul>
+<li>Si estás enviando un paquete de valor, considera contratar uno de nuestros seguros. Esto te protegerá en caso de que el paquete se dañe o se pierda.</li>
+</ul>
+<ul>
+<li>Si estás enviando un paquete internacional, asegúrate de conocer los requisitos de envío del país de destino.</li>
+</ul>
+</div>
+            
+        
+        
+    </correos-ui-accordion>
+	</div>
+
+                </div>
+			    
+                <div>
+			        <div class="accordion">
+    
+    
+
+    <correos-ui-accordion class="mb-3x" analytic-active="true">
+        <h3 slot="title">Precios</h3>
+        
+        
+            <div slot="bodyContent">
+                
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="experiencefragment aem-GridColumn aem-GridColumn--default--12">
+<div id="experiencefragment-6ad1696a16" class="cmp-experiencefragment cmp-experiencefragment--tarifas-enlace">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="plaintext aem-GridColumn aem-GridColumn--default--12">
+    
+    
+
+
+	
+    
+	
+	
+	<correos-cdk-section-box bg-color="var(--theme-color-white-plain)">
+		<div slot="block">
+
+
+		
+
+		<correos-ui-plain-text color="var(--theme-color-strongGrey)" font-weight="300" max-width="false">
+	        <div slot="plaintext" class="text-body">Consulta tu tarifa <a href="/es/es/tarifas">aquí</a> o en las oficinas de Correos.</div>
+	    </correos-ui-plain-text>
+	    
+	    
+		</div>
+	</correos-cdk-section-box>
+
+
+	
+</div>
+
+    
+</div>
+</div>
+
+    
+</div>
+
+    
+</div>
+
+            </div>
+        
+    </correos-ui-accordion>
+	</div>
+
+                </div>
+			    
+            </div>
+			</section>
+		</correos-cdk-faqs>
+        </div>
+	
+		</div>
+	</correos-cdk-section-box>
+
+
+	
+</div>
+<div class="popup aem-GridColumn aem-GridColumn--default--12">
+	<correos-cdk-pop-up data-modal="modalpesovolumetrico" modal-opened="false" not-close="false" with-image="false">
+		<h3 slot="title"> Información sobre el peso volumétrico </h3>
+		<div slot="content">
+			
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="experiencefragment aem-GridColumn aem-GridColumn--default--12">
+<div id="experiencefragment-a27f1b1e9b" class="cmp-experiencefragment cmp-experiencefragment--peso-volumetrico">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="plaintext aem-GridColumn aem-GridColumn--default--12">
+    
+    
+
+
+	
+    
+	
+	
+	<correos-cdk-section-box>
+		<div slot="block">
+
+
+		
+
+		<correos-ui-plain-text color="var(--theme-color-strongGrey)" font-weight="font-weight-300">
+	        <div slot="plaintext" class="text-body"><p>El peso volumétrico es el peso de un paquete, pero teniendo en cuenta sus dimensiones. Para calcular nuestras tarifas, las empresas de transporte solemos utilizar esta medida en vez del peso real, porque no ocupa lo mismo transportar 1 kg de un objeto voluminoso que un 1 kg de un objeto reducido, aunque su peso sea igual.</p>
+<p>En Correos aplicamos el criterio peso/volumen entre 167kg/m3 en el momento de la admisión del paquete, siguiendo la siguiente fórmula: largo x alto x ancho en cm / 6.000.</p>
+</div>
+	    </correos-ui-plain-text>
+	    
+	    
+		</div>
+	</correos-cdk-section-box>
+
+
+	
+</div>
+
+    
+</div>
+</div>
+
+    
+</div>
+
+    
+</div>
+
+		</div>
+		
+	</correos-cdk-pop-up>
+	
+	
+	</div>
+<div class="popup aem-GridColumn aem-GridColumn--default--12">
+	<correos-cdk-pop-up data-modal="paqstandar" modal-opened="false" not-close="false" with-image="false">
+		<h3 slot="title">  </h3>
+		<div slot="content">
+			
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="plaintext aem-GridColumn aem-GridColumn--default--12">
+    
+    
+
+
+	
+    
+	
+	
+	<correos-cdk-section-box bg-color="var(--theme-color-white-plain)" variant="lgpadding">
+		<div slot="block">
+
+
+		
+
+		<correos-ui-plain-text color="var(--theme-color-strongGrey)" font-weight="300" show-more="LEER MÁS" show-less="LEER MENOS" max-width="false">
+	        <div slot="plaintext" class="text-body"><p>Código:&nbsp;<b>PAQ720012022</b></p>
+<ul>
+<li><b>Para envíos de Peninsula y Baleares</b> (se excluyen de la promoción envíos con destino a Ceuta, Melilla y Canarias)</li>
+<li>Precio del producto con promoción <b>desde 8.99 €*</b> (IVA incluido)</li>
+<li>Descuento aplicable de 43.60% sobre el precio de tarifa</li>
+</ul>
+<p>Código:&nbsp;<b>CAN720012022</b></p>
+<ul>
+<li><b>Para envíos Interislas</b> (queda excluido el servicio a Península)</li>
+<li>Precio del producto con promoción desde <b>8.50 €*</b> (IVA incluido)</li>
+<li>Descuento aplicable de 39.75%&nbsp; sobre el precio de tarifa</li>
+</ul>
+</div>
+	    </correos-ui-plain-text>
+	    
+	    
+		</div>
+	</correos-cdk-section-box>
+
+
+	
+</div>
+
+    
+</div>
+
+		</div>
+		
+	</correos-cdk-pop-up>
+	
+	
+	</div>
+
+    
+</div>
+</div>
+<div class="footerxf experiencefragment aem-GridColumn aem-GridColumn--default--12"><div class="cmp-experiencefragment cmp-experiencefragment--"><div class="xfpage page basicpage">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="corefooter aem-GridColumn aem-GridColumn--default--12">
+	<correos-cdk-core-footer text-footer="©Sociedad Estatal Correos y Telegrafos, S.A., S.M.E. Todos los derechos reservados." lite-version="false" rrss-version="false" img-footer="/content/dam/correos/imagenes/iconos/pie/ico-splash.svg" alt-footer="Correos" links-list='[{&#34;relatedModal&#34;:&#34;&#34;,&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Política de cookies&#34;,&#34;titleLink&#34;:&#34;Ir a Política de cookies&#34;,&#34;urlLink&#34;:&#34;/es/es/legales/politica-de-cookies&#34;},{&#34;relatedModal&#34;:&#34;&#34;,&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Aviso legal&#34;,&#34;titleLink&#34;:&#34;Ir a Aviso legal&#34;,&#34;urlLink&#34;:&#34;/es/es/legales/aviso-legal&#34;},{&#34;relatedModal&#34;:&#34;&#34;,&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Privacidad web&#34;,&#34;titleLink&#34;:&#34;Ir a Privacidad web&#34;,&#34;urlLink&#34;:&#34;/es/es/legales/privacidad-web&#34;},{&#34;relatedModal&#34;:&#34;&#34;,&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Alerta seguridad&#34;,&#34;titleLink&#34;:&#34;Ir a Alerta seguridad&#34;,&#34;urlLink&#34;:&#34;/es/es/legales/alerta-de-seguridad&#34;},{&#34;relatedModal&#34;:&#34;&#34;,&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Accesibilidad&#34;,&#34;titleLink&#34;:&#34;Ir a Accesibilidad&#34;,&#34;urlLink&#34;:&#34;/es/es/legales/accesibilidad&#34;},{&#34;relatedModal&#34;:&#34;AvisoCookies&#34;,&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Configurador de cookies&#34;,&#34;titleLink&#34;:&#34;Ir a Configurador de cookies&#34;,&#34;urlLink&#34;:null}]' prepay-section='{&#34;image&#34;:{}}' item-list='[{&#34;textTitle&#34;:&#34;Para ti &#34;,&#34;links&#34;:[{&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Seguimiento de envío&#34;,&#34;titleLink&#34;:&#34;Ir a Seguimiento de envío&#34;,&#34;hrefLink&#34;:&#34;/es/es/herramientas/localizador/envios&#34;},{&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Recibir&#34;,&#34;titleLink&#34;:&#34;Ir a Recibir&#34;,&#34;hrefLink&#34;:&#34;/es/es/particulares/recibir&#34;},{&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Enviar&#34;,&#34;titleLink&#34;:&#34;Ir a Enviar&#34;,&#34;hrefLink&#34;:&#34;/es/es/particulares/enviar&#34;}]},{&#34;textTitle&#34;:&#34;Para tu empresa&#34;,&#34;links&#34;:[{&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Enviar&#34;,&#34;titleLink&#34;:&#34;Ir a Enviar&#34;,&#34;hrefLink&#34;:&#34;/es/es/empresas/enviar&#34;},{&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Ecommerce&#34;,&#34;titleLink&#34;:&#34;Ir a Ecommerce&#34;,&#34;hrefLink&#34;:&#34;/es/es/empresas/ecommerce&#34;},{&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Marketing&#34;,&#34;titleLink&#34;:&#34;Ir a Marketing&#34;,&#34;hrefLink&#34;:&#34;/es/es/empresas/marketing&#34;}]},{&#34;textTitle&#34;:&#34;Para tu interés&#34;,&#34;links&#34;:[{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;textLink&#34;:&#34;Grupo Correos&#34;,&#34;titleLink&#34;:&#34;Ir a Grupo Correos&#34;,&#34;hrefLink&#34;:&#34;https://www.correos.com/?_ga=2.48058663.1272337042.1602486055-1925384938.1602155804&#34;},{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;textLink&#34;:&#34;Filatelia&#34;,&#34;titleLink&#34;:&#34;Ir a Filatelia&#34;,&#34;hrefLink&#34;:&#34;/es/es/particulares/ocio-y-viajes/sellos-y-filatelia&#34;},{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;textLink&#34;:&#34;Correos Market&#34;,&#34;titleLink&#34;:&#34;Ir a Correos Market&#34;,&#34;hrefLink&#34;:&#34;https://www.market.correos.es/&#34;}]}]' special-list='[{&#34;rrssTitle&#34;:&#34;&#34;,&#34;linksIcon&#34;:[{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;icon&#34;:&#34;icon-facebook&#34;,&#34;labelLink&#34;:&#34;Ir a Ir a Facebook&#34;,&#34;hrefLink&#34;:&#34;https://www.facebook.com/correos.es&#34;},{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;icon&#34;:&#34;icon-instagram&#34;,&#34;labelLink&#34;:&#34;Ir a Ir a Instagram&#34;,&#34;hrefLink&#34;:&#34;https://www.instagram.com/correos/&#34;},{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;icon&#34;:&#34;icon-twitter&#34;,&#34;labelLink&#34;:&#34;Ir a Ir a Twitter&#34;,&#34;hrefLink&#34;:&#34;https://twitter.com/correos&#34;},{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;icon&#34;:&#34;icon-linkedin&#34;,&#34;labelLink&#34;:&#34;Ir a Ir a Linkedin&#34;,&#34;hrefLink&#34;:&#34;https://www.linkedin.com/company/correos/&#34;},{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;icon&#34;:&#34;icon-youtube&#34;,&#34;labelLink&#34;:&#34;Ir a Ir a Youtube&#34;,&#34;hrefLink&#34;:&#34;https://www.youtube.com/user/CanalCorreos&#34;}],&#34;icon&#34;:&#34;icon-contact&#34;,&#34;links&#34;:[{&#34;targetLink&#34;:&#34;_self&#34;,&#34;textLink&#34;:&#34;Atención al cliente&#34;,&#34;titleLink&#34;:&#34;Ir a Atención al cliente&#34;,&#34;hrefLink&#34;:&#34;/es/es/atencion-al-cliente&#34;}]}]' app-list='[{&#34;textTitle&#34;:&#34;Descarga la App de Correos&#34;,&#34;buttons&#34;:[{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;imageURL&#34;:&#34;/content/dam/correos/imagenes/iconos/home/apps/apple_store.jpg&#34;,&#34;imageAlt&#34;:&#34;App Store&#34;,&#34;titleLink&#34;:&#34;Ir a Ir a App Store&#34;,&#34;hrefLink&#34;:&#34;https://appcorreos.onelink.me/8xdv/l12vw630&#34;},{&#34;targetLink&#34;:&#34;_blank&#34;,&#34;imageURL&#34;:&#34;/content/dam/correos/imagenes/iconos/home/apps/google_play.jpg&#34;,&#34;imageAlt&#34;:&#34;Google Play&#34;,&#34;titleLink&#34;:&#34;Ir a Ir a Google Play&#34;,&#34;hrefLink&#34;:&#34;https://appcorreos.onelink.me/8xdv/l12vw630&#34;}]}]' pay-list='[{&#34;payImage&#34;:[{&#34;imageURL&#34;:&#34;/content/dam/prepago/imagenes/logos/logo-mastercard.png&#34;,&#34;imageAlt&#34;:&#34;MasterCard&#34;},{&#34;imageURL&#34;:&#34;/content/dam/correos/imagenes/iconos/pie/paypal.svg.svg&#34;,&#34;imageAlt&#34;:&#34;PayPal&#34;},{&#34;imageURL&#34;:&#34;/content/dam/correos/imagenes/iconos/pie/maestro.svg&#34;,&#34;imageAlt&#34;:&#34;Maestro&#34;},{&#34;imageURL&#34;:&#34;/content/dam/correos/imagenes/iconos/pie/visa.svg&#34;,&#34;imageAlt&#34;:&#34;Visa&#34;},{&#34;imageURL&#34;:&#34;/content/dam/correos/imagenes/iconos/pie/log amex.svg&#34;,&#34;imageAlt&#34;:&#34;American Express&#34;}],&#34;textTitle&#34;:&#34;Métodos de pago&#34;}]' certificate-list='[{&#34;textTitle&#34;:&#34;.&#34;,&#34;certificate&#34;:[{&#34;isLink&#34;:false,&#34;imageURL&#34;:&#34;/content/dam/correos/imagenes/iconos/pie/DISTINTIVO RD 713-2024.jpg&#34;,&#34;imageAlt&#34;:&#34;&#34;}]}]' contact-module-literals='[]' newsletter-literals='[]' method-form="POST" action-form="/digital-services/recruimentforms/api/v1/" hostname="https://api1.correos.es" modal-error="modal-error" modal-success="modal-success">
+	</correos-cdk-core-footer>
+</div>
+
+    
+</div>
+</div>
+</div>
+
+
+    
+</div>
+<div class="experiencefragment aem-GridColumn aem-GridColumn--default--12">
+<div id="experiencefragment-08cf160ed4" class="cmp-experiencefragment cmp-experiencefragment--cookies">
+
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="cookiesmodule aem-GridColumn aem-GridColumn--default--12">
+	
+    
+
+	<correos-cdk-cookies-module name-cookie="correosCookies" description='Esta página web, propiedad de Correos, utiliza cookies propias y de terceros con la finalidad de permitir su navegación, elaborar información estadística, analizar sus hábitos de navegación y servir publicidad personalizada. Puedes hacer clic en &lt;b>Aceptar todas&lt;/b> para permitir el uso de todas las cookies. También puedes rechazar todas (salvo las cookies necesarias) en el botón &lt;b>Rechazar todas&lt;/b>, o elegir qué tipo de cookies deseas aceptar o rechazar, mediante la opción &lt;b>Configurar Cookies&lt;/b>. Puedes obtener más información en nuestra&amp;nbsp;&lt;a href=&#34;/content/correos/es/es/legales/politica-de-cookies.html&#34; target=&#34;_self&#34;>POLÍTICA DE COOKIES&lt;/a>.' text-first-button="RECHAZAR TODAS" label-first-button="Rechazar todas las cookies" text-second-button="CONFIGURAR COOKIES" label-second-button="Configurar cookies" text-third-button="ACEPTAR TODAS" label-third-button="Aceptar todas las cookies" title-modal="Configuración de Cookies" modal-id="AvisoCookies" list-cookies='[{&#34;nameDesc&#34;:&#34;tecnicas&#34;,&#34;subtitle&#34;:&#34;(Cookies estrictamente necesarias)&#34;,&#34;disabled&#34;:true,&#34;title&#34;:&#34;Cookies técnicas&#34;,&#34;isActive&#34;:true,&#34;desc&#34;:&#34;Aquellas que permiten al usuario la navegación a través de una página web y la utilización de las diferentes opciones o servicios que en ella existan, incluyendo aquellas que el editor utiliza para permitir la gestión y operativa de la página web y habilitar sus funciones y servicios, como, por ejemplo, identificar la sesión, acceder a partes de acceso restringido, recordar los elementos que integran un pedido, realizar el proceso de compra gestionar el pago, utilizar elementos de seguridad durante la navegación, habilitar contenidos dinámicos (por ejemplo, animación de carga de un texto o imagen) o compartir contenidos a través de redes sociales.&#34;},{&#34;nameDesc&#34;:&#34;personalizacion&#34;,&#34;subtitle&#34;:&#34;&#34;,&#34;disabled&#34;:false,&#34;title&#34;:&#34;Cookies de preferencia o personalización&#34;,&#34;isActive&#34;:false,&#34;desc&#34;:&#34;Aquellas que permiten recordar información para que el usuario acceda al servicio con determinadas características que pueden diferenciar su experiencia de la de otros usuarios, como, por ejemplo, el idioma, el número de resultados a mostrar cuando el usuario realiza una búsqueda, el aspecto o contenido del servicio en función del tipo de navegador a través del cual el usuario accede al servicio o de la región desde la que accede al servicio, etc.&#34;},{&#34;nameDesc&#34;:&#34;analiticas&#34;,&#34;subtitle&#34;:&#34;&#34;,&#34;disabled&#34;:false,&#34;title&#34;:&#34;Cookies analíticas&#34;,&#34;isActive&#34;:false,&#34;desc&#34;:&#34;Aquellas que permiten al responsable de las mismas el seguimiento y análisis del comportamiento de los usuarios de los sitios web a los que están vinculadas, incluida la cuantificación de los impactos de los anuncios. La información recogida mediante este tipo de cookies se utiliza en la medición de la actividad de los sitios web, aplicación o plataforma, con el fin de introducir mejoras en función del análisis de los datos de uso que hacen los usuarios del servicio.&#34;},{&#34;nameDesc&#34;:&#34;publicidad&#34;,&#34;subtitle&#34;:&#34;&#34;,&#34;disabled&#34;:false,&#34;title&#34;:&#34;Cookies de publicidad comportamental&#34;,&#34;isActive&#34;:false,&#34;desc&#34;:&#34;Aquellas que almacenan información del comportamiento de los usuarios obtenida a través de la observación continuada de sus hábitos de navegación, lo que permite desarrollar un perfil específico para mostrar publicidad en función del mismo.&#34;}]' text-modal-footer='Puedes obtener más información en nuestra &lt;a href=&#34;/content/correos/es/es/legales/politica-de-cookies.html&#34; target=&#34;_self&#34;>POLÍTICA DE COOKIES&lt;/a>.' text-first-button-modal="RECHAZAR TODAS" text-second-button-modal="GUARDAR CONFIGURACIÓN" text-third-button-modal="ACEPTAR TODAS" text-switch-active="Activo" text-switch-not-active="Inactivo" text-switch-obligatory="Obligatorio" show-component-contribution="false" show-component-display="true" unblock-page>
+	</correos-cdk-cookies-module>
+</div>
+
+    
+</div>
+</div>
+
+    
+</div>
+
+    
+</div>
+</div>
+
+
+            
+    
+    
+<script src="/etc.clientlibs/correos/clientlibs/clientlib-site.min.d41d8cd98f00b204e9800998ecf8427e.js"></script>
+<script src="/etc.clientlibs/correos/clientlibs/clientlib-provider-correosid.min.ed8e3f9c92c02f27ac1f60e6503eb3e8.js"></script>
+
+
+
+    
+
+    
+    
+<script src="/etc.clientlibs/core/wcm/components/commons/site/clientlibs/container.min.c8339545b501e3db3abc37c9a4cc2d6e.js"></script>
+<script src="/etc.clientlibs/correos/clientlibs/clientlib-base.min.feb344e1e9ce6d28711e600e19366ba4.js"></script>
+
+
+
+
+
+    
+
+    
+
+    
+    
+    
+
+            
+
+        
+        
+        
+    </body>
+</html>
