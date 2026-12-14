@@ -1,4 +1,4 @@
-"""P-07 (RLF, lot 149; fixes C-148-02 and M-148-01): official Fred Perry product pages from Common Crawl public copies (CDX index + WARC records).
+"""P-07 (RLF, lot 149; fixes C-148-02 and M-148-01; lot 184: optional RLF_SKU_FILTER): official Fred Perry product pages from Common Crawl public copies (CDX index + WARC records).
 
 Never contacts fredperry.com: only data.commoncrawl.org (cluster.idx, byte ranges of the CDX shards and of the WARC files). Uses an identical copy of the RLF tree code (scripts/p07/rlfmini, SHA-256 checked). Usage: <CRAWL> out_data
 Output: cdx_<CRAWL>.jsonl.gz (candidate records), products_<CRAWL>.csv.gz (parsed facts + provenance),
@@ -148,6 +148,12 @@ def main() -> int:
     for r in recs:
         if kh.candidate_url(r['url']) and (r['url'] not in latest or r['timestamp'] > latest[r['url']]['timestamp']):
             latest[r['url']] = r
+    skus = [s.strip().lower() for s in os.environ.get('RLF_SKU_FILTER', '').split(',') if s.strip()]
+    if skus:  # lot 184 (B09-17): only the English pages of the listed official SKUs (style-colour in the URL)
+        non_en = {'eu-de', 'eu-es', 'eu-fr', 'eu-it', 'eu-pt', 'ae-ar', 'eg-ar', 'sa-ar'}
+        latest = {u: r for u, r in latest.items() if any(s in u.lower() for s in skus)
+                  and urllib.parse.urlsplit(u).path.strip('/').split('/')[0] not in non_en}
+        LOG.append({'sku_filter': len(skus), 'matching_urls': len(latest)})
     cands = sorted(latest.values(), key=lambda r: r['url'])[:kh.MAX_FETCH_PER_CRAWL]
     rows, members = [], {}
     done = 0

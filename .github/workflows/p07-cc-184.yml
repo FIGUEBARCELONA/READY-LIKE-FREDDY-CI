@@ -1,28 +1,31 @@
-name: P-07 KB from Common Crawl public copies (lot 149)
+name: P-07 KB from Common Crawl public copies (lot 184, B09-17: English pages of 25 SKUs)
 on:
   push:
-    branches: [qa/p07-cc-149]
+    branches: [qa/p07-cc-184]
     paths: ['.github/workflows/p07-cc-149.yml', 'scripts/p07/**']
 permissions:
   contents: write
 concurrency:
-  group: p07-cc-149-shards
+  group: p07-cc-184-shards
   cancel-in-progress: false
 jobs:
   screen:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
-        queue: ["CC-MAIN-2025-18", "CC-MAIN-2024-33", "CC-MAIN-2022-49", "CC-MAIN-2021-49", "CC-MAIN-2020-50"]
+        queue: ["CC-MAIN-2025-18", "CC-MAIN-2024-33", "CC-MAIN-2023-50", "CC-MAIN-2022-49", "CC-MAIN-2021-49", "CC-MAIN-2020-50", "CC-MAIN-2019-51", "CC-MAIN-2018-51"]
     steps:
       - uses: actions/checkout@v4
       - name: Common Crawl CDX index and WARC records (public data, never fredperry.com)
         shell: bash
-        timeout-minutes: 300
+        timeout-minutes: 100
         continue-on-error: true
+        env:
+          RLF_SKU_FILTER: "SY3660-102,SY3660-T60,K3309-105,SK6517-608,K6534-102,K8118-143,SJ6000-129,SG1110-297,SD4104-102,M6177-145,M7303-612,K3320-395,SK6518-M26,M3600-U98,M2-157,L7220-J89,ST9010-F36,J7322-102,J7109-385,M3574-102,T5510-102,J7318-608,M12-16C,SE6013-102,M3574-608"
+          RLF_BUDGET_S: "5400"
         run: python3 scripts/p07/p07_cc_runner.py "${{ matrix.queue }}" out_data
       - name: Encrypt and persist custody
         if: always()
@@ -71,7 +74,10 @@ jobs:
             split -b 90m -d -a 3 "$n.tar.cms" "out/$n.tar.cms.part-"
             rm "$n.tar" "$n.tar.cms"
           done
-          (cd out && sha256sum *.part-* > SHA256SUMS.txt)
+          # lot 184 (approved by the owner 2026-12-14): the filtered output is small and holds only public Common Crawl data
+          # (structured facts and the raw WARC members of official product pages), so a plain copy goes next to the encrypted custody.
+          mkdir -p out/plain && cp rows_data/* pages_data/* out/plain/ 2>/dev/null || true
+          (cd out && sha256sum *.part-* > SHA256SUMS.txt && (cd plain && sha256sum * > ../PLAIN_SHA256SUMS.txt || true))
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "P-07 Common Crawl custody $Q (lot 149), run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p07-cc-149-r${{ github.run_number }}-$Q
+          git add -A && git commit -q -m "P-07 Common Crawl custody $Q (lot 184, B09-17: English pages of 25 SKUs), run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/p07-cc-184-r${{ github.run_number }}-$Q
