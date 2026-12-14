@@ -1,0 +1,62 @@
+{
+ "rule": "C-189-01",
+ "source": "out_data/collect_188_c7.tar",
+ "dropped": [
+  {
+   "member": "pages/106e57f51003a342b5c855cfcd405a258d24816f4721dd3e669a26ac0755127c",
+   "sha256": "106e57f51003a342b5c855cfcd405a258d24816f4721dd3e669a26ac0755127c",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/110ffcad9f2e4d7ea28263d156e41b69f5ab9d21db40f9199ae85fc55a9b86fd",
+   "sha256": "110ffcad9f2e4d7ea28263d156e41b69f5ab9d21db40f9199ae85fc55a9b86fd",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/3ce7f8436a5b0e68014d4e184c3273ad27f167a36351f8912a5f438e231fe520",
+   "sha256": "3ce7f8436a5b0e68014d4e184c3273ad27f167a36351f8912a5f438e231fe520",
+   "patterns": [
+    "mapbox_token"
+   ]
+  },
+  {
+   "member": "pages/ab56ebe3518e329fbe6d8ac87cfb0b80deed14d63749bc8863b72b1d2135b5ff",
+   "sha256": "ab56ebe3518e329fbe6d8ac87cfb0b80deed14d63749bc8863b72b1d2135b5ff",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/ce9ff1582ca1ff8e2815abafd3f73198465687bbc0067538287cf73dc22d9e0e",
+   "sha256": "ce9ff1582ca1ff8e2815abafd3f73198465687bbc0067538287cf73dc22d9e0e",
+   "patterns": [
+    "mapbox_token"
+   ]
+  },
+  {
+   "member": "pages/d96988f57f928e9805d379abf024c57886ae26eaa82354f1f19a3fa5472381e6",
+   "sha256": "d96988f57f928e9805d379abf024c57886ae26eaa82354f1f19a3fa5472381e6",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/ef846dc8adca82f8b870ebcfba784988f23390ea1e492b4921848d94dba6db83",
+   "sha256": "ef846dc8adca82f8b870ebcfba784988f23390ea1e492b4921848d94dba6db83",
+   "patterns": [
+    "mapbox_token"
+   ]
+  },
+  {
+   "member": "pages/fd4201f795dcb6ef14923f366649dbc24403c44654cf34608648a5e5e6ad2c1f",
+   "sha256": "fd4201f795dcb6ef14923f366649dbc24403c44654cf34608648a5e5e6ad2c1f",
+   "patterns": [
+    "slack_token"
+   ]
+  }
+ ]
+}
