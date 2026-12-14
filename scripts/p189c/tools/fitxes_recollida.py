@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import hashlib
+import http.client
 import io
 import json
 import random
@@ -92,6 +93,11 @@ class Policy:
     allow_loopback_http: bool = False
     timeout_s: float = 25.0
     jitter_s: float = 1.0
+
+
+# C-192-01 (lot 192): errors de xarxa o de protocol d'una sola petició. http.client.InvalidURL (Sitemap de robots.txt amb espais)
+# i LineTooLong (capçalera > 64 KiB) no són OSError ni ValueError: abans tombaven el tram sencer sense desar cap custòdia.
+NET_ERRORS: tuple[type[BaseException], ...] = (OSError, ValueError, http.client.HTTPException)
 
 
 def now() -> str:
@@ -255,7 +261,7 @@ def diagnose(netloc: str, pacer: Pacer, policy: Policy, getter: Callable[..., tu
     try:
         st, final, _, body = getter(url, policy)
         d['robots'] = {'http': st, 'final_url': final, 'sha256': hashlib.sha256(body).hexdigest() if body else None, 'bytes': len(body)}
-    except (OSError, ValueError) as e:
+    except NET_ERRORS as e:
         d['robots_error'] = err(e)
     pacer.done()
     return d
@@ -294,7 +300,7 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
         pacer.wait()
         try:
             st, fu, ct, body = getter(url, policy)
-        except (OSError, ValueError) as e:
+        except NET_ERRORS as e:
             pacer.done()
             rec['requests'].append({'url': url, 'kind': kind, 'error': type(e).__name__, 'detail': err(e)})
             return None
@@ -529,7 +535,16 @@ def run(hosts: list[dict[str, Any]], out_tar: str | Path, *, policy: Policy = Po
     def lane(group: list[dict[str, Any]]) -> list[dict[str, Any]]:
         """Returns: els registres dels hosts del carril, recollits en sèrie amb una sola separació compartida."""
         p = Pacer(policy, sleep)
-        return [work(h, pages, policy, sleep=sleep, getter=getter, edge_pacer=p) for h in group]
+        return [safe_work(h, p) for h in group]
+
+    def safe_work(h: dict[str, Any], p: Pacer) -> dict[str, Any]:
+        """C-192-01: un error inesperat d'un host queda al seu registre (COLLECTOR_ERROR) i no atura el carril ni el tram.
+        Returns: el registre del host."""
+        try:
+            return work(h, pages, policy, sleep=sleep, getter=getter, edge_pacer=p)
+        except Exception as e:  # noqa: BLE001 - aïllament per host, l'error queda registrat
+            return {'host': h['host'], 'osm': h.get('osm'), 'name': h.get('name'), 'unit': h.get('unit'), 'requests': [], 'pages': {},
+                    'attempts': [], 'host_used': None, 'mode': CONTRACT, 'robots': 'COLLECTOR_ERROR', 'error': err(e), 'finished': now()}
     with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
         done = {r['host']: r for g in ex.map(lane, groups) for r in g}
     res = [done[h['host']] for h in hosts]
@@ -542,7 +557,8 @@ def run(hosts: list[dict[str, Any]], out_tar: str | Path, *, policy: Policy = Po
                'robots': {k: sum(1 for r in res if r.get('robots') == k) for k in sorted({str(r.get('robots')) for r in res})},
                'with_product': sum(1 for r in res if r.get('products')), 'parked': sum(1 for r in res if r.get('parked')),
                'requests': sum(1 for r in res for q in r['requests'] if 'http' in q), 'refused_e08': len(forbidden),
-               'lanes': len(groups), 'largest_lane': max(len(g) for g in groups)}
+               'lanes': len(groups), 'largest_lane': max(len(g) for g in groups),
+               'collector_errors': sum(1 for r in res if r.get('robots') == 'COLLECTOR_ERROR')}
     return make_result('SUCCESS', data=summary)
 
 
