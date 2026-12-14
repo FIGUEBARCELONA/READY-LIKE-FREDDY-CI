@@ -70,6 +70,17 @@ DOMESTIC = re.compile(r'\binland|innerhalb\s+(?:deutschlands|österreichs)|\bdom
 AFTER_DEST = re.compile(r'^\s*(?:\(\w+\)\s*)?(?:to|for|within|in|into|across|nach|innerhalb|vers|pour|en|dans|a|al|para|hacia|naar|binnen|'
                         r'per|in\s+tutta|verso|para\s+o|do|till|til|inom)\s+(?:the\s+|die\s+|la\s+|le\s+|l[’\']|el\s+|het\s+|de\s+)?'
                         r'(?P<dest>[^.;,()]{2,40})', re.I)
+# C-192-02: un altre país (no Espanya) just després del termini; una paraula qualsevol («nach Vertragsschluss») no és un destí
+OTHER_COUNTRY = re.compile(r'(?:France|Frankreich|Francia|Frankrijk|Germany|Deutschland|Alemania|Allemagne|Germania|Duitsland|Italy|Italien|Italia|'
+                           r'Italie|Itali[eë]|Portugal|Portogallo|Belgium|Belgien|B[ée]lgica|Belgique|Belgio|Belgi[eë]|Netherlands|Niederlande|'
+                           r'Pa[íi]ses\s+Bajos|Pays-Bas|Paesi\s+Bassi|Nederland|Austria|[ÖO]sterreich|Autriche|Oostenrijk|Luxemb\w+|Ireland|'
+                           r'Irland|Irlanda|Irlande|Ierland|Denmark|D[äa]nemark|Dinamarca|Danimarca|Denemarken|Danmark|Sweden|Schweden|Suecia|Su[èe]de|'
+                           r'Svezia|Zweden|Sverige|Finland|Finnland|Finlandia|Finlande|Poland|Polen|Polonia|Pologne|Polska|Greece|Griechenland|Grecia|'
+                           r'Gr[èe]ce|Griekenland|Switzerland|Schweiz|Suiza|Suisse|Svizzera|Zwitserland|United\s+Kingdom|UK|Gro(?:ß|ss)britannien|'
+                           r'Reino\s+Unido|Royaume-Uni|Regno\s+Unito|Verenigd\s+Koninkrijk|United\s+States|USA|Czech\w*|Tschechien|Hungary|Ungarn|'
+                           r'Romania|Rum[äa]nien|Bulgaria|Bulgarien|Croatia|Kroatien|Slovenia|Slowenien|Slovakia|Slowakei|Estonia|Estland|Latvia|'
+                           r'Lettland|Lithuania|Litauen|Cyprus|Zypern|Malta|Norway|Norwegen|Noruega|Norv[èe]ge|Norvegia|Noorwegen|Norge|Corsica|Corse|'
+                           r'Mainland|Fastland|Festland)\b')
 EXPRESS = re.compile(r'express|exprés|expres|ekspres|urgent|\beil|premium|priority|prioritair|prioridad|prioritari|spoedlevering|kurier|'
                      r'pikatoimitus|експрес|εξπρές|επείγ', re.I)
 
@@ -114,8 +125,13 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
                      if pat.search(post)]
             if kinds:
                 dest = 'NON_EU' if kinds[0] in ('EU', 'WORLD') and OUTSIDE.search(text[m.end():m.end() + a.start('dest')]) else kinds[0]
-            elif re.match(r'[A-ZÀ-Þ]', post.strip()):
+            elif OTHER_COUNTRY.match(post.strip()):
                 dest = 'OTHER_COUNTRY'
+        # C-192-02: «para España y Europa», «Spain and the EU»: Espanya coordinada amb la UE és un termini per a Espanya
+        sp = [h for h in SPAIN.finditer(before)]
+        if dest in ('EU', 'WORLD') and sp and re.fullmatch(r'\s*(?:y|and|und|et|e|en|og|och|i|&|,|/)\s*(?:the\s+|die\s+|la\s+|l[’\']|el\s+)?\w*\s*',
+                                                           before[sp[-1].end():max(marks)[0]] if marks else ''):
+            dest = 'SPAIN'
         out.append({'days_max': days, 'declared': m.group(0), 'business': business, 'n_hi': hi if m.group('day') else None,
                     'destination': dest, 'express': bool(EXPRESS.search(re.split(r'[,(]', before)[-1])),
                     'handling': is_handling,
