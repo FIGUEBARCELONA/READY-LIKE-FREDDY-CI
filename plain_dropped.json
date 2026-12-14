@@ -1,0 +1,132 @@
+{
+ "rule": "C-189-01",
+ "source": "out_data/collect_189c_c9.tar",
+ "dropped": [
+  {
+   "member": "pages/058a36bad7983122bae24e133852c208e703eded673d4ce84fe848e257c6ed49",
+   "sha256": "058a36bad7983122bae24e133852c208e703eded673d4ce84fe848e257c6ed49",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/14794fb5889e70ad40f8ed2ae46256599960dcb949d67c7a6d9714cadaa2e01c",
+   "sha256": "14794fb5889e70ad40f8ed2ae46256599960dcb949d67c7a6d9714cadaa2e01c",
+   "patterns": [
+    "shopify_token"
+   ]
+  },
+  {
+   "member": "pages/186cd1d22fa2747ffa1f653e2b6b98935fa300139d01002e92fa9dc00b06a952",
+   "sha256": "186cd1d22fa2747ffa1f653e2b6b98935fa300139d01002e92fa9dc00b06a952",
+   "patterns": [
+    "shopify_token"
+   ]
+  },
+  {
+   "member": "pages/45d1ba6de1fe384db68ec41d4cd1af2ef38435c61295c89035825e55c458986c",
+   "sha256": "45d1ba6de1fe384db68ec41d4cd1af2ef38435c61295c89035825e55c458986c",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/46a36c817a1929eb08e7ab7fed39bd8aea6ec5fe68f1915368112e314827102d",
+   "sha256": "46a36c817a1929eb08e7ab7fed39bd8aea6ec5fe68f1915368112e314827102d",
+   "patterns": [
+    "shopify_token"
+   ]
+  },
+  {
+   "member": "pages/497d7579a42b4bbe7b54f4d6ebfaf8365f6ea09755067cf1fa2f722015008526",
+   "sha256": "497d7579a42b4bbe7b54f4d6ebfaf8365f6ea09755067cf1fa2f722015008526",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/5212e36fe2a4e0a8cbe1ec6d8b58b0949420c5409b0309782d8619d379e6e1d7",
+   "sha256": "5212e36fe2a4e0a8cbe1ec6d8b58b0949420c5409b0309782d8619d379e6e1d7",
+   "patterns": [
+    "shopify_token"
+   ]
+  },
+  {
+   "member": "pages/587d5bebf6d08f20118794a9ec0e4aab1fcef293af65a0acdd13148fbfd92678",
+   "sha256": "587d5bebf6d08f20118794a9ec0e4aab1fcef293af65a0acdd13148fbfd92678",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/58c38a4b1e005aed41825d1c4896675c6cfa206d169b876fc7e126426425ea6c",
+   "sha256": "58c38a4b1e005aed41825d1c4896675c6cfa206d169b876fc7e126426425ea6c",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/5f71001671e31169d70876ce1d02d2ad38da69bfdbabb8550a723bf0cf14d179",
+   "sha256": "5f71001671e31169d70876ce1d02d2ad38da69bfdbabb8550a723bf0cf14d179",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/6801ec88d01d9e74d4420a6c686e5fdd698fe5c3f688e9ee5f711ea2c618856e",
+   "sha256": "6801ec88d01d9e74d4420a6c686e5fdd698fe5c3f688e9ee5f711ea2c618856e",
+   "patterns": [
+    "shopify_token"
+   ]
+  },
+  {
+   "member": "pages/689c63cfb48f31836d23b60c2b3ebf89d17239ec3ed5ef65c43aa7cb3693deca",
+   "sha256": "689c63cfb48f31836d23b60c2b3ebf89d17239ec3ed5ef65c43aa7cb3693deca",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/7a3cca97eaa67db725034f539a3cdcbcf7936ec9d01e1c304957a3b3c463bae6",
+   "sha256": "7a3cca97eaa67db725034f539a3cdcbcf7936ec9d01e1c304957a3b3c463bae6",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/8ecf9c69b27e6601a1eaaa2db364f8fe2d660b6f8db503322a9a7f07930d67a5",
+   "sha256": "8ecf9c69b27e6601a1eaaa2db364f8fe2d660b6f8db503322a9a7f07930d67a5",
+   "patterns": [
+    "shopify_token"
+   ]
+  },
+  {
+   "member": "pages/936f74e9a80d5dbdc08da1daf62bd82d4c6659c4d83738d57837c23dc6cd4d2e",
+   "sha256": "936f74e9a80d5dbdc08da1daf62bd82d4c6659c4d83738d57837c23dc6cd4d2e",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/dfa03889a06a670788ea078df1abfd657023577697a2ed8a523422bf6ade8a5c",
+   "sha256": "dfa03889a06a670788ea078df1abfd657023577697a2ed8a523422bf6ade8a5c",
+   "patterns": [
+    "shopify_token"
+   ]
+  },
+  {
+   "member": "pages/e9ed4745807e2b035c3a60853132dc9c9ff9b02ce406f91eacd10e90be70885d",
+   "sha256": "e9ed4745807e2b035c3a60853132dc9c9ff9b02ce406f91eacd10e90be70885d",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/f53be4309bb747666bdadd30edb24c1087a08b70932dae8d5a77521deafc08ed",
+   "sha256": "f53be4309bb747666bdadd30edb24c1087a08b70932dae8d5a77521deafc08ed",
+   "patterns": [
+    "google_api_key"
+   ]
+  }
+ ]
+}
