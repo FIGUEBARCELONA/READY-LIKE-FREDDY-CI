@@ -1,0 +1,61 @@
+{
+ "task": "P-07",
+ "crawl": "CC-MAIN-2020-50",
+ "user_agent": "rlf-ci/1.0 (+https://github.com/FIGUEBARCELONA/ready-like-freddy-ci; P-07 Common Crawl public data, read-only)",
+ "started_at": "2026-12-14T07:51:32+00:00",
+ "finished_at": "2026-12-14T07:54:02+00:00",
+ "cdx_records": 5910,
+ "candidates": 13,
+ "fetched": 13,
+ "processed": 13,
+ "complete": true,
+ "products": 13,
+ "digest_ok": 13,
+ "log": [
+  {
+   "url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-50/indexes/cdx-00070.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "cluster_blocks": 5
+  },
+  {
+   "sku_filter": 25,
+   "matching_urls": 13
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2020-50/segments/1606141746320.91/warc/CC-MAIN-20201205044004-20201205074004-00409.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2020-50/segments/1606141737946.86/warc/CC-MAIN-20201204131750-20201204161750-00132.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2020-50/segments/1606141737946.86/warc/CC-MAIN-20201204131750-20201204161750-00132.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2020-50/segments/1606141746320.91/warc/CC-MAIN-20201205044004-20201205074004-00409.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2020-50/segments/1606141737946.86/warc/CC-MAIN-20201204131750-20201204161750-00132.warc.gz",
+   "status": 503,
+   "try": 2
+  }
+ ],
+ "rlfmini_sha256": {
+  "./tools/kb_cc_harvest.py": "fe4f80518aad727cbde803f2e0deaadef5130e54f5b222ac39ae9f4bfd3c4c88"
+ },
+ "files": {
+  "products_CC-MAIN-2020-50.csv.gz": "2cf8daa09eef822cbd904e3269fef79a2632495adec393d59ff5cd23126fe692",
+  "cdx_CC-MAIN-2020-50.jsonl.gz": "832b089a36e03da1a95b1e9b1773fedea8af590a54bfe470fec89decae069008",
+  "records_CC-MAIN-2020-50.tar": "cafd506b2bdce909958368efd74f88d16b9e96b586b6eae8632f39cbd14f4870"
+ }
+}
