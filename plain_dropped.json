@@ -1,0 +1,41 @@
+{
+ "rule": "C-189-01",
+ "source": "out_data/collect_188_c7.tar",
+ "dropped": [
+  {
+   "member": "pages/46fa44674373881113eb9358467b4615e71ca97f4f1854eefa280284ecf3d7cd",
+   "sha256": "46fa44674373881113eb9358467b4615e71ca97f4f1854eefa280284ecf3d7cd",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/8e640cab0c2597932d85237ce23d1ba6876b08493ad60b5c02436ea1236b9b76",
+   "sha256": "8e640cab0c2597932d85237ce23d1ba6876b08493ad60b5c02436ea1236b9b76",
+   "patterns": [
+    "slack_token"
+   ]
+  },
+  {
+   "member": "pages/c3a1099c0be0697cac13c5737552dc376d1a34d2c7a95d7a0ee0a473566f80ac",
+   "sha256": "c3a1099c0be0697cac13c5737552dc376d1a34d2c7a95d7a0ee0a473566f80ac",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/f0da72077cfebbd2df996618782b8e2afc31ab4a1eda890f3d6441ee5f749377",
+   "sha256": "f0da72077cfebbd2df996618782b8e2afc31ab4a1eda890f3d6441ee5f749377",
+   "patterns": [
+    "google_api_key"
+   ]
+  },
+  {
+   "member": "pages/fb9a015f90ac0eb4d1b24b56996549e25bf0cd1254ac689b16640fccbca6a4f9",
+   "sha256": "fb9a015f90ac0eb4d1b24b56996549e25bf0cd1254ac689b16640fccbca6a4f9",
+   "patterns": [
+    "google_api_key"
+   ]
+  }
+ ]
+}
