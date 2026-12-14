@@ -1,0 +1,148 @@
+"""S11 amb termini d'entrega a L'Hospitalet ≤6 dies naturals (tasca N-10 del pla mestre, D-111-01, lot 128).
+
+Objectiu: llegir de la política d'enviament d'una botiga el termini d'entrega declarat per a Espanya (o per a tota la UE, l'estranger
+o el món) en qualsevol de les llengües de la UE, i decidir S11 sense cap estimació optimista (§3.14.5, §4.1).
+
+Regles:
+1. **Termini declarat.** Un nombre o un interval de dies o setmanes a prop d'una paraula d'entrega o d'enviament de la llengua de
+   la pàgina; els terminis de devolució o desistiment no compten.
+2. **Destí.** Cada termini s'assigna al destí més proper que el precedeix dins la mateixa frase: Espanya, UE/Europa,
+   estranger/món, el país de la botiga o «nacional» (domèstic) o cap (genèric). Decideix el nivell més específic per a Espanya que
+   la botiga declari (Espanya > UE > món); un termini domèstic o genèric no prova res per a Espanya (R14) i el criteri queda
+   UNKNOWN amb el camp exacte que falta.
+3. **Dies naturals, cas pitjor.** Els dies laborables es converteixen al màxim de dies naturals que poden ocupar
+   (n + 2·⌈n/5⌉); les setmanes, ×7. Un temps de preparació declarat (p. ex. «Bearbeitungszeit», «dispatch within») se suma.
+4. **Decisió.** Termini aplicable màxim ≤6 dies naturals ⇒ PASS; >6 ⇒ FAIL, excepte si hi ha una opció exprés aplicable ≤6, que
+   dona PASS amb `express_required` (el cost entra a P07, D-111-01). Sense termini aplicable ⇒ UNKNOWN.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from typing import Any
+
+LIMIT_DAYS = 6
+NUM = r'(\d{1,2})(?:\s*(?:-|–|—|/|bis|à|a|to|tot|do|až|till|til|–|ar|iki|és|până la|la|до|έως|ως)\s*(\d{1,2}))?'
+UNIT_DAY = (r'(?:werktag\w*|arbeitstag\w*|geschäftstag\w*|tag\w*|business\s+days?|working\s+days?|days?|jours?\s+ouvr\w+|jours?|'
+            r'd[ií]as?\s+(?:h[aá]biles|laborables|[uú]teis)|d[ií]as?|giorni\s+lavorativi|giorno\s+lavorativo|giorni|giorno|werkdag\w*|dag\w*|dni\s+robocz\w*|dni|'
+            r'dzień|pracovn[íi]ch\s+dn[íiů]|pracovn[íé]\s+dn[iy]|dn[íiůy]|dní|arbetsdag\w*|hverdag\w*|arbejdsdag\w*|arkip[äa]iv\w*|'
+            r'p[äa]iv\w*|t[öo][öo]p[äa]ev\w*|p[äa]ev\w*|darba\s+dien\w*|dien\w*|darbo\s+dien\w*|d\.\s?d\.|munkanap\w*|nap\w*|'
+            r'zile\s+lucr[ăa]toare|zile|radnih\s+dana|radna\s+dana|dana|delovnih\s+dni|delovni\s+dnevi|dni|работни\s+дни|дни|ден|'
+            r'εργάσιμες\s+ημέρες|εργάσιμων\s+ημερών|ημέρες|ημερών)')
+UNIT_HOUR = (r'(?:stunden|std\.?|hours?|heures|horas|ore|uur|godzin\w*|hodin\w*|timmar|timer|tuntia|tundi\w*|stund\w*|valand\w*|'
+             r'órá\w*|óra|sati|ur|часа|ώρες|ωρών)')
+UNIT_WEEK = r'(?:wochen?|weeks?|semaines?|semanas?|settimane|settimana|weken|week|tygodni\w*|týdn\w*|veckor|uger|viikko\w*|nädal\w*)'
+BUSINESS = re.compile(r'werktag|arbeitstag|geschäftstag|business|working|ouvr|h[aá]bil|laborable|[uú]tei|lavorativ|werkdag|robocz|pracovn|'
+                      r'arbetsdag|hverdag|arbejdsdag|arkip|t[öo][öo]p|darba|darbo|d\.\s?d\.|munkanap|lucr|radn|delovn|работни|εργάσιμ', re.I)
+TERM = re.compile(NUM + r'\s*(?:(?P<week>' + UNIT_WEEK + r')|(?P<hour>' + UNIT_HOUR + r')|(?P<day>' + UNIT_DAY + r'))\b', re.I)
+DELIVERY = re.compile(r'liefer|zustell|versand|geliefert|laufzeit|deliver|shipping|transit|arriv|livraison|livr[ée]|acheminement|exp[ée]di|'
+                      r'entrega|env[ií]o|plazo|consegna|spedizion|recapit|levertijd|levering|bezorg|verzend|prazo|dostaw|doręcz|wysyłk|'
+                      r'doručen|dodán|dodan|doprav|leverans|leverera|leveringstid|levere|forsendelse|toimitus|toimitet|tarne|kohale|'
+                      r'piegād|pristat|siunt|szállít|kézbesít|livrare|livrar|dostav|isporu|достав|παράδοσ|αποστολ', re.I)
+STANDARD = re.compile(r'standard|normal|regular|klassisch|economy|économique|est[aá]ndar|ordinari', re.I)
+RETURN = re.compile(r'widerruf|rückgabe|rücksend|retour|return|devoluci|desistim|reso\b|recesso|herroep|zwrot|odstąp|vrácen|odstoup|'
+                    r'returrätt|ånger|fortryd|palautu|peruuttam|tagastam|atteik|grąžin|elállás|retur|odustan|odstop|отказ|επιστροφ', re.I)
+HANDLING = re.compile(r'bearbeitung|versandbereit|verschickt\s+innerhalb|versand\s+innerhalb|dispatch|processing|handling|ships?\s+within|'
+                      r'préparation|exp[ée]di\w*\s+sous|traitement|preparaci|se\s+env[ií]a\s+en|spedit\w*\s+entro|elaborazion|'
+                      r'ready\s+(?:for\s+shipment|to\s+ship)|versandfertig|verwerk|verzonden\s+binnen|realizacj|wysyłk\w*\s+w\s+ciągu|expedic|expedier|afsend|käsittely|käsitell', re.I)
+SPAIN = re.compile(r'spanien|spain|españa|espagne|spagna|spanje|espanha|hiszpani|španěls|španiels|espanja|hispaania|spānij|ispanij|'
+                   r'spanyolorsz|spania|španjolsk|španij|испания|ισπανί', re.I)
+EUROPE = re.compile(r'(?-i:(?:\bEU\b|\bUE\b))|europ|eu-länder|eu-ausland', re.I)
+WORLD = re.compile(r'international|internacional|internazional|internationa|weltweit|worldwide|ausland|étranger|estero|buitenland|'
+                   r'zagranic|zahrani|utland|udland|ulkomail|välismaa|ārzem|užsien|külföld|străinătate|inozem|tujin|чужбин|εξωτερικ|'
+                   r'abroad|mundial|rest\s+of\s+the\s+world', re.I)
+APPLICABLE = ('SPAIN', 'EU', 'WORLD')
+# C-189-05: «buiten EU», «outside the EU», «außerhalb der EU»: el destí és fora de la UE, no la UE
+OUTSIDE = re.compile(r'(?:buiten|outside|au(?:ß|ss)erhalb|hors|fuera|fuori)(?:\s+(?:de|der|the|del|dell[’\']|l[’\']|of|van|die))?\s*$', re.I)
+# C-189-05: el termini va seguit del verb d'expedició («binnen 1-2 werkdagen te verzenden», «within 2 days dispatched»)
+HANDLING_AFTER = re.compile(r'^\s*(?:\w+\s+){0,2}?(?:te\s+)?(?:verzenden|verzonden|verstuurd|versendet|versandt|verschickt|exp[ée]di\w*|enviad\w*|'
+                            r'dispatched|shipped\s+out|spedit\w*)', re.I)
+# C-189-05: expedició el dia laborable següent (un dia laborable de preparació)
+HANDLING_NEXT = re.compile(r'(?:dispatch|ship)\w*\s+(?:all\s+)?(?:orders\s+)?(?:on\s+|by\s+)?the\s+next\s+(?:working|business)\s+day|'
+                           r'same\s+or\s+next\s+(?:working\s+|business\s+)?day\s+dispatch|volgende\s+werkdag\s+(?:verzonden|verstuurd)|'
+                           r'am\s+n[äa]chsten\s+Werktag\s+(?:versendet|verschickt|versandt)', re.I)
+DOMESTIC = re.compile(r'\binland|innerhalb\s+(?:deutschlands|österreichs)|\bdomestic|\bnational\b|\bnacional|\bnazionale|binnenland|'
+                      r'krajow|tuzem|inrikes|indenland|kotimaa|eesti\s+sees|belföld|vnitrostát|na\s+území', re.I)
+EXPRESS = re.compile(r'express|exprés|expres|ekspres|urgent|\beil|premium|priority|prioritair|prioridad|prioritari|spoedlevering|kurier|'
+                     r'pikatoimitus|експрес|εξπρές|επείγ', re.I)
+
+
+def calendar_days(n: int, business: bool) -> int:
+    """Args: dies i si són laborables. Returns: màxim de dies naturals que poden ocupar (cas pitjor, §4.1)."""
+    return n + 2 * math.ceil(n / 5) if business else n
+
+
+def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[str, Any]]:
+    """Args: text de la política d'enviament i, opcionalment, patró del país de la botiga. Returns: terminis declarats amb el màxim en
+    dies naturals, el destí (APPLICABLE, DOMESTIC o GENERIC), si és exprés o temps de preparació, i l'extracte."""
+    out = []
+    for m in TERM.finditer(text):
+        lo, hi = int(m.group(1)), int(m.group(2) or m.group(1))
+        if hi < lo or hi == 0 or hi > 90:
+            continue
+        # la frase on és el termini: el destí, la paraula d'entrega i qualsevol esment de devolució s'han de trobar dins seu
+        window = text[max(0, m.start() - 150):m.start()]
+        cut = max(window.rfind(c) for c in '.;!?')
+        before = window[cut + 1:] if cut >= 0 else window
+        near = before[-60:]
+        if not (DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near)):
+            continue
+        if RETURN.search(before + text[m.start():m.end() + 12]):
+            continue
+        unit = m.group('week') or m.group('hour') or m.group('day')
+        business = bool(m.group('day')) and bool(BUSINESS.search(unit))
+        days = hi * 7 if m.group('week') else math.ceil(hi / 24) if m.group('hour') else calendar_days(hi, business)
+        hd, dl = [x.start() for x in HANDLING.finditer(near)], [x.start() for x in DELIVERY.finditer(near)]
+        is_handling = (bool(hd) and max(hd) >= max(dl, default=-1)) or bool(HANDLING_AFTER.search(text[m.end():m.end() + 40]))
+        marks = []
+        for kind, pat in (('SPAIN', SPAIN), ('EU', EUROPE), ('WORLD', WORLD), ('DOMESTIC', DOMESTIC)) + ((('DOMESTIC', home),) if home else ()):
+            for h in pat.finditer(before):
+                outside = kind in ('EU', 'WORLD') and OUTSIDE.search(before[:h.start()][-30:])
+                marks.append((h.end(), 'NON_EU' if outside else kind))
+        dest = max(marks)[1] if marks else 'GENERIC'
+        out.append({'days_max': days, 'declared': m.group(0), 'business': business, 'n_hi': hi if m.group('day') else None,
+                    'destination': dest, 'express': bool(EXPRESS.search(re.split(r'[,(]', before)[-1])),
+                    'handling': is_handling,
+                    'excerpt': text[max(0, m.start() - 80):m.end() + 20].strip()})
+    return out
+
+
+def evaluate(text: str, home: re.Pattern[str] | None = None, domestic_is_spain: bool = False) -> dict[str, Any]:
+    """Args: text de la política d'enviament (Espanya ja confirmada com a destí), patró del país de la botiga i si la botiga és
+    espanyola (C-189-05: per a una botiga establerta a Espanya, el termini domèstic o genèric és el termini a Espanya). Returns:
+    veredicte S11 del termini (PASS, FAIL o UNKNOWN), motiu, dies naturals màxims, si cal exprés (cost a P07) i terminis trobats."""
+    terms = extract_terms(text, home)
+    if domestic_is_spain:
+        terms = [{**t, 'destination': 'SPAIN'} if t['destination'] in ('DOMESTIC', 'GENERIC') else t for t in terms]
+    hand = [t for t in terms if t['handling'] and t['destination'] not in ('DOMESTIC', 'NON_EU')]
+    nxt = HANDLING_NEXT.search(text)
+    if nxt:
+        hand.append({'days_max': calendar_days(1, True), 'business': True, 'n_hi': 1, 'declared': nxt.group(0)})
+    h = max(hand, key=lambda t: t['days_max'], default=None)
+    handling = h['days_max'] if h else 0
+
+    def total(t: dict[str, Any]) -> int:
+        """C-189-05: preparació i trànsit en dies laborables es converteixen junts (cas pitjor sense comptar dues vegades el cap de setmana)."""
+        if h and h['business'] and t['business'] and h.get('n_hi') and t.get('n_hi'):
+            return calendar_days(h['n_hi'] + t['n_hi'], True)
+        return t['days_max'] + handling
+    # el destí més específic per a Espanya que la botiga declara: Espanya, si no la UE/Europa, si no l'estranger/món
+    level = next((lv for lv in APPLICABLE if any(t['destination'] == lv and not t['handling'] for t in terms)), None)
+    transit = [t for t in terms if not t['handling'] and t['destination'] == level]
+    standard = [total(t) for t in transit if not t['express']]
+    express = [total(t) for t in transit if t['express']]
+    base = {'terms': terms, 'limit_days': LIMIT_DAYS, 'handling_days': handling, 'destination_level': level}
+    if standard and max(standard) <= LIMIT_DAYS:
+        return {**base, 'status': 'PASS', 'days_max': max(standard), 'express_required': False,
+                'reason': f'D-111-01: termini a Espanya ≤{LIMIT_DAYS} dies naturals (cas pitjor {max(standard)})'}
+    if express and min(express) <= LIMIT_DAYS:
+        return {**base, 'status': 'PASS', 'days_max': min(express), 'express_required': True,
+                'reason': f'D-111-01: només amb enviament exprés ≤{LIMIT_DAYS} dies naturals (cas pitjor {min(express)}); el cost entra a P07'}
+    if standard or express:
+        worst = max(standard or express)
+        return {**base, 'status': 'FAIL', 'days_max': worst, 'express_required': False,
+                'reason': f'D-111-01: termini a Espanya de fins a {worst} dies naturals, més de {LIMIT_DAYS}'}
+    found = sorted({t['destination'] for t in terms})
+    return {**base, 'status': 'UNKNOWN', 'days_max': None, 'express_required': False, 'missing_field': 'S11.termini_entrega_espanya',
+            'reason': 'termini d’entrega a Espanya no declarat' + (f' (només terminis {", ".join(found)})' if found else '')}

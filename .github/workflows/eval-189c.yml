@@ -1,0 +1,49 @@
+name: "Avaluació S01-S12 al runner de la repesca 189c (codi del lot 190, pla d'optimització 1.2)"
+on:
+  push:
+    branches: [qa/eval-189c]
+    paths: ['.github/workflows/eval-189c.yml', 'scripts/eval/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the plain custody of the chunk and check its hashes
+        id: fetch
+        shell: bash
+        run: |
+          set -euo pipefail
+          B=$(git ls-remote --heads "https://github.com/${{ github.repository }}" "custody/p02-recollida-189c-r*-c${{ matrix.chunk }}" | awk '{print $2}' | sed 's#refs/heads/##' | sort | tail -1)
+          mkdir -p res
+          if [ -z "$B" ]; then echo NOT_READY > res/STATUS.txt; echo "status=NOT_READY" >> $GITHUB_OUTPUT; exit 0; fi
+          echo "$B" > res/SOURCE_BRANCH.txt
+          git clone -q --depth 1 -b "$B" "https://github.com/${{ github.repository }}" cust
+          if [ -f cust/PLAIN_STATUS.txt ]; then cp cust/PLAIN_STATUS.txt res/STATUS.txt; echo "status=PLAIN_REFUSED" >> $GITHUB_OUTPUT; exit 0; fi
+          (cd cust/plain && sha256sum -c ../PLAIN_SHA256SUMS.txt)
+          T=collect_189c_c${{ matrix.chunk }}.tar
+          cat cust/plain/$T.part-* > $T 2>/dev/null || cp cust/plain/$T $T
+          W=$(grep " $T\$" cust/PLAIN_WHOLE_SHA256.txt | cut -d' ' -f1); G=$(sha256sum $T | cut -d' ' -f1)
+          [ "$W" = "$G" ] || { echo "whole tar hash mismatch"; exit 1; }
+          [ -f cust/plain_dropped.json ] && cp cust/plain_dropped.json res/ || true
+          echo "status=OK" >> $GITHUB_OUTPUT
+      - name: Evaluate with the governed evaluator
+        if: steps.fetch.outputs.status == 'OK'
+        run: cd scripts/eval && python3 -I evaluate.py ../../collect_189c_c${{ matrix.chunk }}.tar ../p189c/hosts_${{ matrix.chunk }}.json "eval-189c-${{ github.run_id }}-c${{ matrix.chunk }}" ../../res/resultat.json
+      - name: Persist the result
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd res && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "S01-S12 evaluation of 189c chunk ${{ matrix.chunk }}, run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/eval-189c-r${{ github.run_number }}-c${{ matrix.chunk }}
