@@ -1,0 +1,24 @@
+{
+ "status": "SUCCESS",
+ "reason": null,
+ "data": {
+  "run": "p02-recollida-194b-49461450291-c2",
+  "hosts": 150,
+  "custody": "../../out_data/collect_194b_c2.tar",
+  "custody_sha256": "5b2bd2e7df4ae86698c205f0545bdc7b41909ed6b6e877a7f14d1862e2d90b31",
+  "pages": 64,
+  "robots": {
+   "ROBOTS_ABSENT": 17,
+   "ROBOTS_RULE": 11,
+   "ROBOTS_UNREADABLE_AFTER_RETRY": 122
+  },
+  "with_product": 1,
+  "parked": 3,
+  "requests": 240,
+  "refused_e08": 0,
+  "lanes": 93,
+  "largest_lane": 17,
+  "collector_errors": 0
+ },
+ "meta": null
+}
