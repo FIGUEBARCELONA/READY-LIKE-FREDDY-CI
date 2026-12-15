@@ -46,6 +46,7 @@ UA = 'RLF-CI/1.0 (READY LIKE FREDDY supplier verification; read-only; github.com
 MAXB = 4 * 1024 * 1024
 LOOPBACK = ('127.0.0.1', '::1', 'localhost')
 PRODUCT_HINT = re.compile(r'/(products?|produkt|artikel|item|p|shop|vintage)/[^/?#]+', re.I)
+GIFT_HINT = re.compile(r'gift[\s_-]?card|gift[\s_-]?voucher|voucher|gutschein|geschenk|cadeau|carte[\s_-]?cadeau|tarjeta[\s_-]?regalo|lahjakortti|presentkort|gavekort', re.I)  # C-194-07
 # E-08 (§3.3.12 esmenat, D-075-01, D-111-02): la prova de compra pública és a la fitxa; cap ruta de cistella, compte ni pagament.
 FORBIDDEN_PATH = re.compile(r'/(?:cart|basket|warenkorb|panier|carrito|carrello|winkelwagen|kosz\w*|ko[sš]ik|checkout|kasse|caisse|'
                             r'account|konto|login|log-in|signin|sign-in|register|anmelden|registrier\w*|mon-compte|mi-cuenta|'
@@ -90,6 +91,7 @@ class Policy:
     min_gap_s: float = 6.0
     attempt_offsets_s: tuple[float, ...] = (0.0, 60.0, 180.0)
     max_products: int = 6
+    max_home_products: int = 6
     allow_loopback_http: bool = False
     timeout_s: float = 25.0
     jitter_s: float = 1.0
@@ -288,7 +290,7 @@ class _Stop(Exception):
 
 def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], pages: dict[str, bytes], policy: Policy,
             getter: Callable[..., tuple[int, str, str | None, bytes]] = http_get) -> None:
-    """Recull robots, inici, les pàgines de política i les preguntes freqüents (C-189-03) i fins a `max_products` fitxes d'un host que ha passat la diagnosi.
+    """Recull robots, inici, les pàgines de política i les preguntes freqüents (C-189-03) i fins a `max_products` fitxes del sitemap (més `max_home_products` de l'inici si cap no és InStock, C-194-07) d'un host que ha passat la diagnosi.
     Escriu a `rec` (registre de peticions, pàgines, productes, senyals) i a `pages` (sha256 → bytes)."""
     scheme = scheme_for(netloc, policy)
     rp = urllib.robotparser.RobotFileParser()
@@ -368,14 +370,32 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
         prods = _sitemap_products(rp, scheme, netloc, get) or [u for u, _ in links if PRODUCT_HINT.search(urllib.parse.urlsplit(u).path)]
         prods = list(dict.fromkeys(prods))
         rec['product_candidates'] = len(prods)
-        for u in prods[:policy.max_products]:
-            g = get(u, 'product')
-            if not g or g[0]['http'] != 200:
-                continue
-            info = product_info(u, g[0]['sha256'], g[1])
-            rec.setdefault('products', []).append(info)
-            if 'InStock' in str(info.get('availability')):
-                break
+        # C-194-07 (lot 194): en una botiga de segona mà les fitxes modificades més recentment al sitemap són sovint les que
+        # s'acaben de vendre (esgotades). Si la mostra del sitemap no troba cap peça InStock, es proven les fitxes que l'inici
+        # enllaça (novetats a l'aparador), sense repetir les ja vistes ni els vals regal, fins a `max_home_products`.
+        home_prods = [u for u, t in links if PRODUCT_HINT.search(urllib.parse.urlsplit(u).path) and not GIFT_HINT.search(f'{u} {t}')]
+        seen: set[str] = set()
+
+        def fetch(urls: list[str], limit: int) -> bool:
+            """Baixa fins a `limit` fitxes noves de `urls`. Returns: True si alguna és InStock."""
+            for u in urls:
+                key = urllib.parse.urlsplit(u)._replace(query='', fragment='').geturl().rstrip('/')
+                if key in seen:
+                    continue
+                if limit <= 0:
+                    return False
+                seen.add(key)
+                limit -= 1
+                g = get(u, 'product')
+                if not g or g[0]['http'] != 200:
+                    continue
+                info = product_info(u, g[0]['sha256'], g[1])
+                rec.setdefault('products', []).append(info)
+                if 'InStock' in str(info.get('availability')):
+                    return True
+            return False
+        if not fetch(prods, policy.max_products):
+            fetch(home_prods, policy.max_home_products)
         hometxt = ' '.join(p.text).lower()
         rec['home_signals'] = {k: (k in hometxt) for k in HOME_SIGNALS}
     except _Stop:
