@@ -1,0 +1,32 @@
+{
+ "task": "P-07",
+ "crawl": "CC-MAIN-2015-22",
+ "user_agent": "rlf-ci/1.0 (+https://github.com/FIGUEBARCELONA/ready-like-freddy-ci; P-07 Common Crawl public data, read-only)",
+ "started_at": "2026-12-15T10:26:24+00:00",
+ "finished_at": "2026-12-15T10:26:27+00:00",
+ "cdx_records": 429,
+ "candidates": 4,
+ "fetched": 4,
+ "processed": 4,
+ "complete": true,
+ "products": 0,
+ "digest_ok": 4,
+ "log": [
+  {
+   "cluster_blocks": 2
+  },
+  {
+   "english_only": 4
+  }
+ ],
+ "rlfmini_sha256": {
+  "./shared/rlf_core/exit_contract.py": "1cbd16daff883801357bdfce854d13bcf6886e96ec3e5049186aee2ea369d78f",
+  "./tools/kb_cc_harvest.py": "fe4f80518aad727cbde803f2e0deaadef5130e54f5b222ac39ae9f4bfd3c4c88",
+  "./tools/kb_fitxa_oficial.py": "9fbc9441da1f81f834033b562e2cf46878e07915caf36c86001379d662e6e5f8"
+ },
+ "files": {
+  "products_CC-MAIN-2015-22.csv.gz": "61d31a7419491189653ff46b7296467986dd41e01a43eaea4b0e375ba2f49604",
+  "cdx_CC-MAIN-2015-22.jsonl.gz": "938bff5975a35270c90c07567bf57e4635872b58528b92ff2234263edcb17c55",
+  "records_CC-MAIN-2015-22.tar": "84ff92691f909a05b224e1c56abb4864f01b4f8e3c854e4bb4c7baf1d3f6d652"
+ }
+}
