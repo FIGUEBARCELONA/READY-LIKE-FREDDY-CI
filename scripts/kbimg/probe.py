@@ -34,12 +34,17 @@ for p in json.load(open(sys.argv[1])):
     own = [u for u in found if sku.replace('-', '').lower() in re.sub(r'[^0-9a-z]', '', u.lower()) or sku.lower() in u.lower()]
     out['pages'].append({'url': p['url'], 'sku': sku, 'images': len(found), 'sku_images': own[:20]})
     imgs.update(own)
+print(json.dumps(out['pages'])[:3000], flush=True)
 prefixes = sorted({re.match(r'(https?://[^/]+/(?:[^/]+/){0,3})', u).group(1) for u in imgs})
 hosts = sorted({urllib.parse.urlsplit(u).netloc for u in imgs})
 for h in hosts:
     for c in CRAWLS:
-        q = f'https://index.commoncrawl.org/{c}-index?' + urllib.parse.urlencode({'url': h + '/*', 'output': 'json', 'filter': 'mime-detected:image/.*', 'limit': '2000'})
-        rows = [json.loads(x) for x in get(q).decode().splitlines() if x.strip()]
+        q = f'https://index.commoncrawl.org/{c}-index?' + urllib.parse.urlencode({'url': h + '/*', 'output': 'json', 'filter': '~mime:image/', 'limit': '2000'})
+        try:
+            rows = [json.loads(x) for x in get(q).decode().splitlines() if x.strip()]
+        except Exception as e:  # noqa: BLE001
+            out['prefixes'].setdefault(h, {})[c] = {'image_captures_first2000': None, 'error': repr(e)[:200], 'sample': []}
+            continue
         out['prefixes'].setdefault(h, {})[c] = {'image_captures_first2000': len(rows),
                                                'sample': [r['url'] for r in rows[:40]]}
         time.sleep(3)
