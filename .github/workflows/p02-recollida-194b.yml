@@ -1,5 +1,8 @@
 name: "P-02 recollida S01-S12 lot 194b (dominis del pool sense avaluar del lot 145 que resolen DNS: 13701 hosts, 92 trams)"
 on:
+  push:
+    branches: [qa/p02-recollida-194b]
+    paths: ['.github/workflows/p02-recollida-194b.yml']
   workflow_dispatch:
 permissions:
   contents: write
