@@ -36,7 +36,9 @@ UNIT_HOUR = (r'(?:stunden|std\.?|hours?|heures|horas|ore|uur|godzin\w*|hodin\w*|
 UNIT_WEEK = r'(?:wochen?|weeks?|semaines?|semanas?|settimane|settimana|weken|week|tygodni\w*|týdn\w*|veckor|uger|viikko\w*|nädal\w*)'
 BUSINESS = re.compile(r'werktag|arbeitstag|geschäftstag|business|working|ouvr|h[aá]bil|laborable|[uú]tei|lavorativ|werkdag|robocz|pracovn|'
                       r'arbetsdag|hverdag|arbejdsdag|arkip|t[öo][öo]p|darba|darbo|d\.\s?d\.|munkanap|lucr|radn|delovn|работни|εργάσιμ', re.I)
-TERM = re.compile(NUM + r'\s*(?:(?P<week>' + UNIT_WEEK + r')|(?P<hour>' + UNIT_HOUR + r')|(?P<day>' + UNIT_DAY + r'))\b', re.I)
+# C-195-01: «48 working hours», «24 business hours», «48 heures ouvrées»: hores laborables (= dies laborables de 24 h)
+HOUR_BUSINESS = r'(?:(?:working|business)\s+)?'
+TERM = re.compile(NUM + r'\s*(?:(?P<week>' + UNIT_WEEK + r')|(?P<hour>' + HOUR_BUSINESS + UNIT_HOUR + r'(?:\s+ouvr\w+)?)|(?P<day>' + UNIT_DAY + r'))\b', re.I)
 DELIVERY = re.compile(r'liefer|zustell|versand|geliefert|laufzeit|deliver|shipping|transit|arriv|livraison|livr[ée]|acheminement|exp[ée]di|'
                       r'entrega|env[ií]o|plazo|consegna|spedizion|recapit|levertijd|levering|bezorg|verzend|prazo|dostaw|doręcz|wysyłk|'
                       r'doručen|dodán|dodan|doprav|leverans|leverera|leveringstid|levere|forsendelse|toimitus|toimitet|tarne|kohale|'
@@ -120,8 +122,9 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
         if RETURN.search(before + text[m.start():m.end() + 12]):
             continue
         unit = m.group('week') or m.group('hour') or m.group('day')
-        business = bool(m.group('day')) and bool(BUSINESS.search(unit))
-        days = hi * 7 if m.group('week') else math.ceil(hi / 24) if m.group('hour') else calendar_days(hi, business)
+        business = bool(m.group('day') or m.group('hour')) and bool(BUSINESS.search(unit))
+        n_days = math.ceil(hi / 24) if m.group('hour') else hi
+        days = hi * 7 if m.group('week') else calendar_days(n_days, business) if m.group('hour') and business else n_days if m.group('hour') else calendar_days(hi, business)
         hd, dl = [x.start() for x in HANDLING.finditer(near)], [x.start() for x in DELIVERY.finditer(near)]
         is_handling = (bool(hd) and max(hd) >= max(dl, default=-1)) or bool(HANDLING_AFTER.search(text[m.end():m.end() + 40]))
         marks = []
@@ -148,7 +151,7 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
         zref = list(ZONE_REF.finditer(before[-60:]))
         if zref and zones:
             dest = 'SPAIN' if zref[-1].group(1) in zones else 'OTHER_COUNTRY'
-        out.append({'days_max': days, 'declared': m.group(0), 'business': business, 'n_hi': hi if m.group('day') else None,
+        out.append({'days_max': days, 'declared': m.group(0), 'business': business, 'n_hi': hi if m.group('day') else n_days if m.group('hour') and business else None,
                     'destination': dest, 'express': bool(EXPRESS.search(re.split(r'[,(]', before)[-1])),
                     'handling': is_handling,
                     'excerpt': text[max(0, m.start() - 80):m.end() + 20].strip()})
