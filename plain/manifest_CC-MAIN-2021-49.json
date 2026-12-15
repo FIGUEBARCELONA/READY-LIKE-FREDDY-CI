@@ -1,0 +1,1026 @@
+{
+ "task": "P-07",
+ "crawl": "CC-MAIN-2021-49",
+ "user_agent": "rlf-ci/1.0 (+https://github.com/FIGUEBARCELONA/ready-like-freddy-ci; P-07 Common Crawl public data, read-only)",
+ "started_at": "2026-12-15T05:07:18+00:00",
+ "finished_at": "2026-12-15T06:30:19+00:00",
+ "cdx_records": 3912,
+ "candidates": 1694,
+ "fetched": 1694,
+ "processed": 1694,
+ "complete": true,
+ "products": 1694,
+ "digest_ok": 1694,
+ "log": [
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363301.3/warc/CC-MAIN-20211206133552-20211206163552-00204.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363301.3/warc/CC-MAIN-20211206133552-20211206163552-00105.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359976.94/warc/CC-MAIN-20211201083001-20211201113001-00573.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363301.3/warc/CC-MAIN-20211206133552-20211206163552-00105.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358560.75/warc/CC-MAIN-20211128134516-20211128164516-00484.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359976.94/warc/CC-MAIN-20211201083001-20211201113001-00587.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362891.54/warc/CC-MAIN-20211203151849-20211203181849-00090.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363301.3/warc/CC-MAIN-20211206133552-20211206163552-00525.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362879.45/warc/CC-MAIN-20211203121459-20211203151459-00140.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358443.87/warc/CC-MAIN-20211128013650-20211128043650-00058.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363312.79/warc/CC-MAIN-20211206194128-20211206224128-00146.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358443.87/warc/CC-MAIN-20211128013650-20211128043650-00264.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358443.87/warc/CC-MAIN-20211128013650-20211128043650-00354.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358443.87/warc/CC-MAIN-20211128013650-20211128043650-00542.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362879.45/warc/CC-MAIN-20211203121459-20211203151459-00444.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362605.52/warc/CC-MAIN-20211203060849-20211203090849-00099.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362605.52/warc/CC-MAIN-20211203060849-20211203090849-00078.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362891.54/warc/CC-MAIN-20211203151849-20211203181849-00272.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362605.52/warc/CC-MAIN-20211203060849-20211203090849-00405.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362605.52/warc/CC-MAIN-20211203060849-20211203090849-00623.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362605.52/warc/CC-MAIN-20211203060849-20211203090849-00437.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363465.47/warc/CC-MAIN-20211208083545-20211208113545-00545.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363405.77/warc/CC-MAIN-20211207170825-20211207200825-00212.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362605.52/warc/CC-MAIN-20211203060849-20211203090849-00127.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362605.52/warc/CC-MAIN-20211203060849-20211203090849-00426.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358903.73/warc/CC-MAIN-20211130015517-20211130045517-00513.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358903.73/warc/CC-MAIN-20211130015517-20211130045517-00233.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358903.73/warc/CC-MAIN-20211130015517-20211130045517-00233.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358903.73/warc/CC-MAIN-20211130015517-20211130045517-00513.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358903.73/warc/CC-MAIN-20211130015517-20211130045517-00513.warc.gz",
+   "status": 503,
+   "try": 2
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362879.45/warc/CC-MAIN-20211203121459-20211203151459-00019.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362930.53/warc/CC-MAIN-20211204033320-20211204063320-00013.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358774.44/warc/CC-MAIN-20211129134323-20211129164323-00282.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363135.71/warc/CC-MAIN-20211205035505-20211205065505-00309.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358074.14/warc/CC-MAIN-20211126224056-20211127014056-00350.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363400.19/warc/CC-MAIN-20211207140255-20211207170255-00553.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363301.3/warc/CC-MAIN-20211206133552-20211206163552-00384.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358685.55/warc/CC-MAIN-20211129014336-20211129044336-00404.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362930.53/warc/CC-MAIN-20211204033320-20211204063320-00329.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362879.45/warc/CC-MAIN-20211203121459-20211203151459-00405.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362930.53/warc/CC-MAIN-20211204033320-20211204063320-00329.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362879.45/warc/CC-MAIN-20211203121459-20211203151459-00405.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362287.26/warc/CC-MAIN-20211202175510-20211202205510-00394.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362287.26/warc/CC-MAIN-20211202175510-20211202205510-00400.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362287.26/warc/CC-MAIN-20211202175510-20211202205510-00394.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358443.87/warc/CC-MAIN-20211128013650-20211128043650-00337.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358323.91/warc/CC-MAIN-20211127223710-20211128013710-00239.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363465.47/warc/CC-MAIN-20211208083545-20211208113545-00252.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362879.45/warc/CC-MAIN-20211203121459-20211203151459-00490.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362891.54/warc/CC-MAIN-20211203151849-20211203181849-00027.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362930.53/warc/CC-MAIN-20211204033320-20211204063320-00003.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362891.54/warc/CC-MAIN-20211203151849-20211203181849-00027.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362619.23/warc/CC-MAIN-20211203091120-20211203121120-00566.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362619.23/warc/CC-MAIN-20211203091120-20211203121120-00558.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362619.23/warc/CC-MAIN-20211203091120-20211203121120-00165.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363216.90/warc/CC-MAIN-20211205191620-20211205221620-00587.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00362.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00162.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00037.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358774.44/warc/CC-MAIN-20211129134323-20211129164323-00395.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00037.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363135.71/warc/CC-MAIN-20211205035505-20211205065505-00506.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00046.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00464.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00092.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00082.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00624.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00492.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00624.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00482.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00482.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00624.warc.gz",
+   "status": 503,
+   "try": 2
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00250.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00403.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00472.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00403.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00618.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00638.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358685.55/warc/CC-MAIN-20211129014336-20211129044336-00074.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00570.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358685.55/warc/CC-MAIN-20211129014336-20211129044336-00074.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00617.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00240.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00482.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00593.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363216.90/warc/CC-MAIN-20211205191620-20211205221620-00031.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00483.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00550.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00062.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00040.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00062.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00374.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00570.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00034.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00331.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00034.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00097.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00204.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00218.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00073.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00204.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00073.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00204.warc.gz",
+   "status": 503,
+   "try": 2
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00204.warc.gz",
+   "status": 503,
+   "try": 3
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00204.warc.gz",
+   "status": 503,
+   "try": 4
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00204.warc.gz",
+   "status": 503,
+   "try": 5
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00204.warc.gz",
+   "status": 503,
+   "try": 6
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00360.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00374.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00589.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00111.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00591.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00343.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00591.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363405.77/warc/CC-MAIN-20211207170825-20211207200825-00427.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363135.71/warc/CC-MAIN-20211205035505-20211205065505-00216.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363405.77/warc/CC-MAIN-20211207170825-20211207200825-00613.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362879.45/warc/CC-MAIN-20211203121459-20211203151459-00596.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00104.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00196.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00406.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363135.71/warc/CC-MAIN-20211205035505-20211205065505-00103.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363376.49/warc/CC-MAIN-20211207105847-20211207135847-00406.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363405.77/warc/CC-MAIN-20211207170825-20211207200825-00064.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363292.82/warc/CC-MAIN-20211206103243-20211206133243-00158.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362571.17/warc/CC-MAIN-20211203000401-20211203030401-00611.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363327.64/warc/CC-MAIN-20211206224536-20211207014536-00026.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363292.82/warc/CC-MAIN-20211206103243-20211206133243-00158.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363327.64/warc/CC-MAIN-20211206224536-20211207014536-00376.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362930.53/warc/CC-MAIN-20211204033320-20211204063320-00395.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363229.84/warc/CC-MAIN-20211206012231-20211206042231-00338.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358685.55/warc/CC-MAIN-20211129014336-20211129044336-00397.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362891.54/warc/CC-MAIN-20211203151849-20211203181849-00188.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363312.79/warc/CC-MAIN-20211206194128-20211206224128-00021.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363312.79/warc/CC-MAIN-20211206194128-20211206224128-00547.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363465.47/warc/CC-MAIN-20211208083545-20211208113545-00104.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363226.68/warc/CC-MAIN-20211205221915-20211206011915-00499.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363301.3/warc/CC-MAIN-20211206133552-20211206163552-00189.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363135.71/warc/CC-MAIN-20211205035505-20211205065505-00599.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358685.55/warc/CC-MAIN-20211129014336-20211129044336-00529.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00529.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363135.71/warc/CC-MAIN-20211205035505-20211205065505-00304.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362891.54/warc/CC-MAIN-20211203151849-20211203181849-00019.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363135.71/warc/CC-MAIN-20211205035505-20211205065505-00272.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363135.71/warc/CC-MAIN-20211205035505-20211205065505-00237.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363226.68/warc/CC-MAIN-20211205221915-20211206011915-00100.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362879.45/warc/CC-MAIN-20211203121459-20211203151459-00023.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363226.68/warc/CC-MAIN-20211205221915-20211206011915-00622.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363292.82/warc/CC-MAIN-20211206103243-20211206133243-00543.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363292.82/warc/CC-MAIN-20211206103243-20211206133243-00543.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363135.71/warc/CC-MAIN-20211205035505-20211205065505-00463.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00398.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358560.75/warc/CC-MAIN-20211128134516-20211128164516-00343.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363465.47/warc/CC-MAIN-20211208083545-20211208113545-00175.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363465.47/warc/CC-MAIN-20211208083545-20211208113545-00175.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362571.17/warc/CC-MAIN-20211203000401-20211203030401-00011.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362571.17/warc/CC-MAIN-20211203000401-20211203030401-00408.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00412.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362571.17/warc/CC-MAIN-20211203000401-20211203030401-00395.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00412.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362571.17/warc/CC-MAIN-20211203000401-20211203030401-00414.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358074.14/warc/CC-MAIN-20211126224056-20211127014056-00290.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362969.51/warc/CC-MAIN-20211204094103-20211204124103-00412.warc.gz",
+   "status": 503,
+   "try": 2
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363405.77/warc/CC-MAIN-20211207170825-20211207200825-00413.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362619.23/warc/CC-MAIN-20211203091120-20211203121120-00602.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363312.79/warc/CC-MAIN-20211206194128-20211206224128-00203.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363312.79/warc/CC-MAIN-20211206194128-20211206224128-00237.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363515.28/warc/CC-MAIN-20211208144647-20211208174647-00473.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363515.28/warc/CC-MAIN-20211208144647-20211208174647-00512.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363515.28/warc/CC-MAIN-20211208144647-20211208174647-00088.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362619.23/warc/CC-MAIN-20211203091120-20211203121120-00434.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363226.68/warc/CC-MAIN-20211205221915-20211206011915-00410.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363515.28/warc/CC-MAIN-20211208144647-20211208174647-00344.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363226.68/warc/CC-MAIN-20211205221915-20211206011915-00526.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363226.68/warc/CC-MAIN-20211205221915-20211206011915-00137.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362619.23/warc/CC-MAIN-20211203091120-20211203121120-00503.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362891.54/warc/CC-MAIN-20211203151849-20211203181849-00034.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363515.28/warc/CC-MAIN-20211208144647-20211208174647-00110.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363405.77/warc/CC-MAIN-20211207170825-20211207200825-00216.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362879.45/warc/CC-MAIN-20211203121459-20211203151459-00055.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362891.54/warc/CC-MAIN-20211203151849-20211203181849-00286.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363405.77/warc/CC-MAIN-20211207170825-20211207200825-00329.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358443.87/warc/CC-MAIN-20211128013650-20211128043650-00440.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358443.87/warc/CC-MAIN-20211128013650-20211128043650-00440.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363405.77/warc/CC-MAIN-20211207170825-20211207200825-00329.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358323.91/warc/CC-MAIN-20211127223710-20211128013710-00311.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358443.87/warc/CC-MAIN-20211128013650-20211128043650-00330.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358323.91/warc/CC-MAIN-20211127223710-20211128013710-00311.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358443.87/warc/CC-MAIN-20211128013650-20211128043650-00603.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363400.19/warc/CC-MAIN-20211207140255-20211207170255-00459.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00459.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964359082.78/warc/CC-MAIN-20211201022332-20211201052332-00426.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00524.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964358685.55/warc/CC-MAIN-20211129014336-20211129044336-00464.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00356.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00510.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00428.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00074.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964363418.83/warc/CC-MAIN-20211207201422-20211207231422-00002.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/segments/1637964362930.53/warc/CC-MAIN-20211204033320-20211204063320-00635.warc.gz",
+   "status": 503,
+   "try": 0
+  }
+ ],
+ "rlfmini_sha256": {
+  "./shared/rlf_core/exit_contract.py": "1cbd16daff883801357bdfce854d13bcf6886e96ec3e5049186aee2ea369d78f",
+  "./tools/kb_cc_harvest.py": "fe4f80518aad727cbde803f2e0deaadef5130e54f5b222ac39ae9f4bfd3c4c88",
+  "./tools/kb_fitxa_oficial.py": "9fbc9441da1f81f834033b562e2cf46878e07915caf36c86001379d662e6e5f8"
+ },
+ "files": {
+  "products_CC-MAIN-2021-49.csv.gz": "4109147bb13aba2e9462083d78388aef6bd245fb549d98bc6960c2b75d93d709",
+  "cdx_CC-MAIN-2021-49.jsonl.gz": "ba0e4e93e657b6e6100b8d33bf0d9066681caf21199fafe23da4b6f95f2575fa",
+  "records_CC-MAIN-2021-49.tar": "4882537b57b917356a21fce3d0b22c6ef49f712e0bb480371da6f5e2f86c80d2"
+ }
+}
