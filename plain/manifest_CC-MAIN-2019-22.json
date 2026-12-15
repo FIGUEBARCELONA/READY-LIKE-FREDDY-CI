@@ -1,0 +1,82 @@
+{
+ "task": "P-07",
+ "crawl": "CC-MAIN-2019-22",
+ "user_agent": "rlf-ci/1.0 (+https://github.com/FIGUEBARCELONA/ready-like-freddy-ci; P-07 Common Crawl public data, read-only)",
+ "started_at": "2026-12-15T10:18:01+00:00",
+ "finished_at": "2026-12-15T10:21:02+00:00",
+ "cdx_records": 5631,
+ "candidates": 1102,
+ "fetched": 1102,
+ "processed": 1102,
+ "complete": true,
+ "products": 1102,
+ "digest_ok": 1102,
+ "log": [
+  {
+   "url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2019-22/indexes/cdx-00070.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "cluster_blocks": 4
+  },
+  {
+   "english_only": 1102
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-22/segments/1558232256426.13/warc/CC-MAIN-20190521142548-20190521164548-00517.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-22/segments/1558232255837.21/warc/CC-MAIN-20190520081942-20190520103942-00438.warc.gz",
+   "error": "IncompleteRead",
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-22/segments/1558232256314.52/warc/CC-MAIN-20190521102417-20190521124417-00486.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-22/segments/1558232255092.55/warc/CC-MAIN-20190519181530-20190519203530-00487.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-22/segments/1558232256858.44/warc/CC-MAIN-20190522143218-20190522165218-00137.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-22/segments/1558232260358.69/warc/CC-MAIN-20190527005538-20190527031538-00467.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-22/segments/1558232257847.56/warc/CC-MAIN-20190525024710-20190525050710-00277.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-22/segments/1558232258058.61/warc/CC-MAIN-20190525124751-20190525150751-00362.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-22/segments/1558232257156.50/warc/CC-MAIN-20190523063645-20190523085645-00142.warc.gz",
+   "status": 503,
+   "try": 0
+  }
+ ],
+ "rlfmini_sha256": {
+  "./shared/rlf_core/exit_contract.py": "1cbd16daff883801357bdfce854d13bcf6886e96ec3e5049186aee2ea369d78f",
+  "./tools/kb_cc_harvest.py": "fe4f80518aad727cbde803f2e0deaadef5130e54f5b222ac39ae9f4bfd3c4c88",
+  "./tools/kb_fitxa_oficial.py": "9fbc9441da1f81f834033b562e2cf46878e07915caf36c86001379d662e6e5f8"
+ },
+ "files": {
+  "products_CC-MAIN-2019-22.csv.gz": "1c025294f545881cf8598bf8e734d1da803f8350e8e12a0eef776da0163e7741",
+  "cdx_CC-MAIN-2019-22.jsonl.gz": "ad2ca6ca7b09cb1e7452226af9b511b1d2425463a23a49d37b65ee6ea35a410e",
+  "records_CC-MAIN-2019-22.tar": "89b38ce9204da75859258039eac8c14458c82994850f9185dd5d93d705337098"
+ }
+}
