@@ -269,12 +269,29 @@ SECTION_HEAD = {
 NEXT_HEAD = re.compile(r'(?:\bARTICLE|\bArticle|\bArt\.|\bArtikel|\bArt[íi]culo|\bArticolo|§)\s*\d{1,2}\b|\b\d{1,2}[.)]\s+[A-ZÀ-ÝÄÖÜ][a-zà-ÿäöüß]')
 
 
+# C-194-04 (lot 194): condicions amb capçaleres en majúscules i sense número («LIVRAISON a) …», «DROIT DE RETRACTATION - …»).
+# Sense i: la capçalera ha d'anar en majúscules i seguida d'un separador o d'un apartat; «RETURNS» sol no compta (menú).
+CAPS_HEAD = {
+    'versand': re.compile(r'(?<![A-ZÀ-Ý])(?:LIVRAISONS?|EXP[ÉE]DITIONS?|LIEFERUNG(?:EN)?|VERSAND|SHIPPING|DELIVERY|ENV[ÍI]OS?|ENTREGAS?|'
+                          r'SPEDIZION[EI]|CONSEGNA|VERZENDING|LEVERING|BEZORGING|WYSY[ŁL]KA|DOSTAWA)(?:\s+[A-ZÀ-Ý\'’]{2,}){0,3}'
+                          r'\s*(?:[-–—:]\s|\s[a-z1-9]\)\s)'),
+    'widerruf': re.compile(r'(?<![A-ZÀ-Ý])(?:DROIT\s+DE\s+)?(?:R[ÉE]TRACTATION|WIDERRUF\w*|DESISTIMIENTO|RECESSO|WITHDRAWAL|'
+                           r'HERROEPING\w*|ODST[ĄA]PIENI\w*)\s*(?:[-–—:]\s|\s[a-z1-9]\)\s)'),
+}
+CAPS_NEXT = re.compile(r'(?<![A-ZÀ-Ý])[A-ZÀ-Ý]{4,}(?:\s+[A-ZÀ-Ý\'’]{2,}){0,5}\s*[-–—:]\s')
+
+
 def terms_section(text: str, kind: str, limit: int = 4000) -> str:
     """C-189-02. Args: text de les condicions i tipus ('versand' o 'widerruf'). Returns: l'article amb capçalera d'aquest tipus fins a
-    la capçalera següent (com a molt `limit` caràcters), o '' si les condicions no en tenen."""
+    la capçalera següent (com a molt `limit` caràcters), o '' si les condicions no en tenen. C-194-04: si no hi ha cap article
+    numerat, la capçalera en majúscules fins a la capçalera en majúscules següent."""
     m = SECTION_HEAD[kind].search(text)
     if not m:
-        return ''
+        c = CAPS_HEAD[kind].search(text)
+        if not c:
+            return ''
+        nxt = CAPS_NEXT.search(text, c.end())
+        return text[c.start():min(nxt.start() if nxt else len(text), c.start() + limit)]
     nxt = NEXT_HEAD.search(text, m.end() + 1)
     end = min(nxt.start() if nxt else len(text), m.start() + limit)
     return text[m.start():end]
@@ -626,16 +643,29 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         else:
             checks['S11_TERMS_LOGISTICS'] = unk(f'enviament a Espanya no confirmat a la {ver_from}', [ver_sha, pg.get('agb')])
     s11 = checks.get('S11_TERMS_LOGISTICS')
-    if pg.get('agb') and has_withdrawal and (s11 is None or (s11['status'] == 'UNKNOWN' and 'rule' not in s11 and 'contradicció' not in s11['reason'])):
+    spain_ok = bool(s11 and s11['status'] == 'UNKNOWN' and s11.get('missing_field') == 'S11.termini_entrega_espanya')
+    if pg.get('agb') and has_withdrawal and (s11 is None or spain_ok or (s11['status'] == 'UNKNOWN' and 'rule' not in s11 and 'contradicció' not in s11['reason'])):
         # C-189-03: sense declaració a la política, les preguntes freqüents, l'inici i les fitxes de la mateixa botiga (en aquest ordre)
         others = [pg.get('faq'), pg.get('home')] + [p.get('sha256') for p in r.get('products', [])]
         for sha in [x for x in dict.fromkeys(others) if x and col.page(x) is not None]:
             txt = SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', col.text(sha))))
             m = ships_near(txt)
+            home = re.compile(COUNTRYWORD[country], re.I) if country in COUNTRYWORD else None
+            if not m and spain_ok:
+                # C-194-04: Espanya ja confirmada a les condicions sense termini: el termini d'una taula d'una altra pàgina
+                # (p. ex. «EUROPE ZONE 1 … 2 à 3 jours» amb Espagne a la definició de la zona 1) també compta
+                term = s11t.evaluate(txt, home)
+                if term['status'] in ('PASS', 'FAIL') and term['destination_level'] in ('SPAIN', 'EU'):
+                    best = next((x for x in term['terms'] if x['destination'] == term['destination_level'] and not x['handling']), None)
+                    c = ev(sha, term['status'], f"{term['reason']}; termini en una altra pàgina de la botiga (C-194-04): «{best['excerpt'] if best else ''}»; {s11['reason']}")
+                    if c['status'] == term['status']:
+                        c.update({'term_days_max': term['days_max'], 'express_required': term['express_required'], 'rule': 'D-111-01'})
+                        checks['S11_TERMS_LOGISTICS'] = c
+                        break
+                continue
             if not m:
                 continue
             win = txt[max(0, m.start() - 600):m.end() + 600]
-            home = re.compile(COUNTRYWORD[country], re.I) if country in COUNTRYWORD else None
             term = s11t.evaluate(win, home)
             where = f"enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «{_excerpt(txt, m)}»"
             if term['status'] in ('PASS', 'FAIL'):

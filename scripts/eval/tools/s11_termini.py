@@ -6,7 +6,8 @@ o el món) en qualsevol de les llengües de la UE, i decidir S11 sense cap estim
 Regles:
 1. **Termini declarat.** Un nombre o un interval de dies o setmanes a prop d'una paraula d'entrega o d'enviament de la llengua de
    la pàgina; els terminis de devolució o desistiment no compten.
-2. **Destí.** Cada termini s'assigna al destí més proper que el precedeix dins la mateixa frase: Espanya, UE/Europa,
+2. **Destí.** Cada termini s'assigna al destí que el segueix just després («… to the rest of the EU», C-192-02) o, si no
+   n'hi ha, al destí més proper que el precedeix dins la mateixa frase: Espanya, UE/Europa,
    estranger/món, el país de la botiga o «nacional» (domèstic) o cap (genèric). Decideix el nivell més específic per a Espanya que
    la botiga declari (Espanya > UE > món); un termini domèstic o genèric no prova res per a Espanya (R14) i el criteri queda
    UNKNOWN amb el camp exacte que falta.
@@ -45,6 +46,7 @@ RETURN = re.compile(r'widerruf|rückgabe|rücksend|retour|return|devoluci|desist
                     r'returrätt|ånger|fortryd|palautu|peruuttam|tagastam|atteik|grąžin|elállás|retur|odustan|odstop|отказ|επιστροφ', re.I)
 HANDLING = re.compile(r'bearbeitung|versandbereit|verschickt\s+innerhalb|versand\s+innerhalb|dispatch|processing|handling|ships?\s+within|'
                       r'préparation|exp[ée]di\w*\s+sous|traitement|preparaci|se\s+env[ií]a\s+en|spedit\w*\s+entro|elaborazion|'
+                      r'leaves?\s+(?:us|our\s+(?:warehouse|workshop|studio|shop))\s+within|sent\s+out\s+within|'
                       r'ready\s+(?:for\s+shipment|to\s+ship)|versandfertig|verwerk|verzonden\s+binnen|realizacj|wysyłk\w*\s+w\s+ciągu|expedic|expedier|afsend|käsittely|käsitell', re.I)
 SPAIN = re.compile(r'spanien|spain|españa|espagne|spagna|spanje|espanha|hiszpani|španěls|španiels|espanja|hispaania|spānij|ispanij|'
                    r'spanyolorsz|spania|španjolsk|španij|испания|ισπανί', re.I)
@@ -64,8 +66,34 @@ HANDLING_NEXT = re.compile(r'(?:dispatch|ship)\w*\s+(?:all\s+)?(?:orders\s+)?(?:
                            r'am\s+n[äa]chsten\s+Werktag\s+(?:versendet|verschickt|versandt)', re.I)
 DOMESTIC = re.compile(r'\binland|innerhalb\s+(?:deutschlands|österreichs)|\bdomestic|\bnational\b|\bnacional|\bnazionale|binnenland|'
                       r'krajow|tuzem|inrikes|indenland|kotimaa|eesti\s+sees|belföld|vnitrostát|na\s+území', re.I)
+# C-192-02: el destí que segueix el termini («3 to 7 working days to the rest of the EU», «2 working days within France»)
+AFTER_DEST = re.compile(r'^\s*(?:\(\w+\)\s*)?(?:to|for|within|in|into|across|nach|innerhalb|vers|pour|en|dans|a|al|para|hacia|naar|binnen|'
+                        r'per|in\s+tutta|verso|para\s+o|do|till|til|inom)\s+(?:the\s+|die\s+|la\s+|le\s+|l[’\']|el\s+|het\s+|de\s+)?'
+                        r'(?P<dest>[^.;,()]{2,40})', re.I)
+# C-192-02: un altre país (no Espanya) just després del termini; una paraula qualsevol («nach Vertragsschluss») no és un destí
+OTHER_COUNTRY = re.compile(r'(?:France|Frankreich|Francia|Frankrijk|Germany|Deutschland|Alemania|Allemagne|Germania|Duitsland|Italy|Italien|Italia|'
+                           r'Italie|Itali[eë]|Portugal|Portogallo|Belgium|Belgien|B[ée]lgica|Belgique|Belgio|Belgi[eë]|Netherlands|Niederlande|'
+                           r'Pa[íi]ses\s+Bajos|Pays-Bas|Paesi\s+Bassi|Nederland|Austria|[ÖO]sterreich|Autriche|Oostenrijk|Luxemb\w+|Ireland|'
+                           r'Irland|Irlanda|Irlande|Ierland|Denmark|D[äa]nemark|Dinamarca|Danimarca|Denemarken|Danmark|Sweden|Schweden|Suecia|Su[èe]de|'
+                           r'Svezia|Zweden|Sverige|Finland|Finnland|Finlandia|Finlande|Poland|Polen|Polonia|Pologne|Polska|Greece|Griechenland|Grecia|'
+                           r'Gr[èe]ce|Griekenland|Switzerland|Schweiz|Suiza|Suisse|Svizzera|Zwitserland|United\s+Kingdom|UK|Gro(?:ß|ss)britannien|'
+                           r'Reino\s+Unido|Royaume-Uni|Regno\s+Unito|Verenigd\s+Koninkrijk|United\s+States|USA|Czech\w*|Tschechien|Hungary|Ungarn|'
+                           r'Romania|Rum[äa]nien|Bulgaria|Bulgarien|Croatia|Kroatien|Slovenia|Slowenien|Slovakia|Slowakei|Estonia|Estland|Latvia|'
+                           r'Lettland|Lithuania|Litauen|Cyprus|Zypern|Malta|Norway|Norwegen|Noruega|Norv[èe]ge|Norvegia|Noorwegen|Norge|Corsica|Corse|'
+                           r'Mainland|Fastland|Festland)\b')
 EXPRESS = re.compile(r'express|exprés|expres|ekspres|urgent|\beil|premium|priority|prioritair|prioridad|prioritari|spoedlevering|kurier|'
                      r'pikatoimitus|експрес|εξπρές|επείγ', re.I)
+
+
+# C-194-04: taules per zones («EUROPE ZONE 1 … 2 à 3 jours» i, més avall, «EUROPE ZONE 1 : Allemagne, …, Espagne, …»)
+ZONE = r'(?:zone|zona|zóna|strefa|zón)'
+ZONE_DEF = re.compile(ZONE + r'\s*(\d{1,2})\s*[:=]\s*([^.:]{1,600})', re.I)
+ZONE_REF = re.compile(ZONE + r'\s*(\d{1,2})\b', re.I)
+
+
+def spain_zones(text: str) -> set[str]:
+    """Args: text de la política. Returns: números de zona la llista de països dels quals inclou Espanya («ZONE 1 : …, Espagne, …»)."""
+    return {m.group(1) for m in ZONE_DEF.finditer(text) if SPAIN.search(m.group(2))}
 
 
 def calendar_days(n: int, business: bool) -> int:
@@ -77,6 +105,7 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
     """Args: text de la política d'enviament i, opcionalment, patró del país de la botiga. Returns: terminis declarats amb el màxim en
     dies naturals, el destí (APPLICABLE, DOMESTIC o GENERIC), si és exprés o temps de preparació, i l'extracte."""
     out = []
+    zones = spain_zones(text)
     for m in TERM.finditer(text):
         lo, hi = int(m.group(1)), int(m.group(2) or m.group(1))
         if hi < lo or hi == 0 or hi > 90:
@@ -101,6 +130,24 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
                 outside = kind in ('EU', 'WORLD') and OUTSIDE.search(before[:h.start()][-30:])
                 marks.append((h.end(), 'NON_EU' if outside else kind))
         dest = max(marks)[1] if marks else 'GENERIC'
+        a = AFTER_DEST.match(re.split(r'\s+(?:and|und|et|y|e|en|og|och|ja|i)\s+', text[m.end():m.end() + 60])[0])
+        if a:
+            post = a.group('dest')
+            kinds = [k for k, pat in (('SPAIN', SPAIN), ('EU', EUROPE), ('WORLD', WORLD), ('DOMESTIC', DOMESTIC)) + ((('DOMESTIC', home),) if home else ())
+                     if pat.search(post)]
+            if kinds:
+                dest = 'NON_EU' if kinds[0] in ('EU', 'WORLD') and OUTSIDE.search(text[m.end():m.end() + a.start('dest')]) else kinds[0]
+            elif OTHER_COUNTRY.match(post.strip()):
+                dest = 'OTHER_COUNTRY'
+        # C-192-02: «para España y Europa», «Spain and the EU»: Espanya coordinada amb la UE és un termini per a Espanya
+        sp = [h for h in SPAIN.finditer(before)]
+        if dest in ('EU', 'WORLD') and sp and re.fullmatch(r'\s*(?:y|and|und|et|e|en|og|och|i|&|,|/)\s*(?:the\s+|die\s+|la\s+|l[’\']|el\s+)?\w*\s*',
+                                                           before[sp[-1].end():max(marks)[0]] if marks else ''):
+            dest = 'SPAIN'
+        # C-194-04: si el termini és d'una fila de zona («ZONE 1 FEDEX … 2 à 3 jours»), el destí el diu la definició de la zona
+        zref = list(ZONE_REF.finditer(before[-60:]))
+        if zref and zones:
+            dest = 'SPAIN' if zref[-1].group(1) in zones else 'OTHER_COUNTRY'
         out.append({'days_max': days, 'declared': m.group(0), 'business': business, 'n_hi': hi if m.group('day') else None,
                     'destination': dest, 'express': bool(EXPRESS.search(re.split(r'[,(]', before)[-1])),
                     'handling': is_handling,
@@ -115,7 +162,7 @@ def evaluate(text: str, home: re.Pattern[str] | None = None, domestic_is_spain: 
     terms = extract_terms(text, home)
     if domestic_is_spain:
         terms = [{**t, 'destination': 'SPAIN'} if t['destination'] in ('DOMESTIC', 'GENERIC') else t for t in terms]
-    hand = [t for t in terms if t['handling'] and t['destination'] not in ('DOMESTIC', 'NON_EU')]
+    hand = [t for t in terms if t['handling'] and t['destination'] not in ('DOMESTIC', 'NON_EU', 'OTHER_COUNTRY')]
     nxt = HANDLING_NEXT.search(text)
     if nxt:
         hand.append({'days_max': calendar_days(1, True), 'business': True, 'n_hi': 1, 'declared': nxt.group(0)})
