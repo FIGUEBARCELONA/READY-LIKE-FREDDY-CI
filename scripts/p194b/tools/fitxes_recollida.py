@@ -379,19 +379,27 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
 
 def _sitemap_products(rp: urllib.robotparser.RobotFileParser, scheme: str, netloc: str,
                       get: Callable[[str, str], tuple[dict[str, Any], bytes] | None]) -> list[str]:
-    """Returns: URL de fitxa trobades al sitemap (o al sub-sitemap de productes), en ordre; [] si no n'hi ha."""
+    """Returns: URL de fitxa trobades al sitemap (o al sub-sitemap de productes): les més recents primer si hi ha <lastmod>,
+    si no en l'ordre del sitemap; [] si no n'hi ha."""
     for s in (list(rp.site_maps() or []) or [f'{scheme}://{netloc}/sitemap.xml'])[:2]:
         g = get(s, 'sitemap')
         if not g or g[0]['http'] != 200:
             continue
-        locs = _locs(g[1])
+        body = g[1]
+        locs = _locs(body)
         subs = [x for x in locs if x.endswith('.xml') or 'sitemap' in x.lower()]
         if subs and len(subs) == len(locs):
             psub = [x for x in subs if re.search(r'product', x, re.I)] or subs
             g2 = get(psub[0], 'sitemap')
-            locs = _locs(g2[1]) if g2 and g2[0]['http'] == 200 else []
+            body = g2[1] if g2 and g2[0]['http'] == 200 else b''
+            locs = _locs(body)
         prods = [x for x in locs if PRODUCT_HINT.search(urllib.parse.urlsplit(x).path) and not x.endswith('.xml')]
         if prods:
+            # C-194-03: el sitemap de Shopify llista primer les fitxes més antigues (sovint esgotades) i la mostra de
+            # max_products no veia mai l'estoc actiu (S06 UNKNOWN). Amb <lastmod>, primer les modificades més recentment.
+            dated = dict(_lastmods(body))
+            if any(dated.get(x) for x in prods):
+                prods = sorted(prods, key=lambda x: dated.get(x) or '', reverse=True)
             return prods
     return []
 
@@ -413,6 +421,23 @@ def _sitemap_pages(rp: urllib.robotparser.RobotFileParser, scheme: str, netloc: 
             locs = _locs(g2[1]) if g2 and g2[0]['http'] == 200 else []
         return [x for x in locs if not x.endswith('.xml')]
     return []
+
+def _lastmods(body: bytes) -> list[tuple[str, str]]:
+    """Returns: parells (<loc>, <lastmod>) de cada <url> d'un sitemap XML (lastmod '' si no n'hi ha); [] si no és XML vàlid."""
+    try:
+        root = ET.fromstring(body)
+    except ET.ParseError:
+        return []
+    out = []
+    for u in root.iter():
+        if not u.tag.endswith('url'):
+            continue
+        loc = next((e.text.strip() for e in u if e.tag.endswith('loc') and e.text), '')
+        mod = next((e.text.strip() for e in u if e.tag.endswith('lastmod') and e.text), '')
+        if loc:
+            out.append((loc, mod))
+    return out
+
 
 def _locs(body: bytes) -> list[str]:
     """Returns: valors <loc> d'un sitemap XML; [] si no és XML vàlid."""
