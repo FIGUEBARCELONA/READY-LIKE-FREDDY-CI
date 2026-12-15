@@ -1,0 +1,25 @@
+name: "P-02: DNS screen of the never-assessed hosts (lot 194)"
+on:
+  push:
+    branches: [qa/dns-194]
+    paths: ['.github/workflows/dns-194.yml', 'scripts/dns194/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve (DNS only, no HTTP)
+        run: mkdir -p out && python3 scripts/dns194/resolve.py scripts/dns194/hosts.json out/resolve.json
+      - name: Persist custody
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "P-02 DNS screen, run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/dns-194-r${{ github.run_number }}
