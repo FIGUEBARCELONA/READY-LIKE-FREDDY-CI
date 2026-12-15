@@ -105,6 +105,9 @@ def now() -> str:
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 
+# C-194-06 (lot 194): errors de getaddrinfo que són una resposta definitiva (nom inexistent o sense adreça).
+NXDOMAIN_ERRNOS = tuple(x for x in (getattr(socket, 'EAI_NONAME', None), getattr(socket, 'EAI_NODATA', None)) if x is not None)
+
 def err(e: BaseException) -> dict[str, str]:
     """Returns: tipus i motiu més concret d'una excepció de xarxa (inclosa la verificació del certificat)."""
     reason: Any = getattr(e, 'reason', None)
@@ -241,6 +244,8 @@ def diagnose(netloc: str, pacer: Pacer, policy: Policy, getter: Callable[..., tu
             d['dns'] = sorted({ai[4][0] for ai in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)})
         except OSError as e:
             d['dns_error'] = err(e)
+            # C-194-06: resposta definitiva del DNS (el nom no existeix o no té adreça), no una fallada transitòria (EAI_AGAIN)
+            d['dns_definitive'] = isinstance(e, socket.gaierror) and e.errno in NXDOMAIN_ERRNOS
             return d
         pacer.wait()
         try:
@@ -489,6 +494,8 @@ def work(h: dict[str, Any], pages: dict[str, bytes], policy: Policy, *, sleep: C
         if not robots_ok(a['primary']) and not is_loopback(netloc):
             a['alias'] = diagnose(alias_of(netloc), pacers[alias_of(netloc)], policy, getter)
         rec['attempts'].append(a)
+        if a['primary'].get('dns_definitive') and (a.get('alias') or {}).get('dns_definitive'):
+            break  # C-194-06: el host i el seu àlies no existeixen al DNS; repetir l'intent no canvia res
         if robots_ok(a['primary']):
             rec['host_used'] = netloc
             break
@@ -496,7 +503,9 @@ def work(h: dict[str, Any], pages: dict[str, bytes], policy: Policy, *, sleep: C
             rec['host_used'], rec['alias_of'] = alias_of(netloc), netloc
             break
     if rec['host_used'] is None:
-        rec['robots'] = 'ROBOTS_UNREADABLE_AFTER_RETRY'
+        last = rec['attempts'][-1] if rec['attempts'] else {}
+        rec['robots'] = ('DNS_NXDOMAIN' if last.get('primary', {}).get('dns_definitive') and (last.get('alias') or {}).get('dns_definitive')
+                         else 'ROBOTS_UNREADABLE_AFTER_RETRY')
     else:
         collect(h, rec['host_used'], pacers[rec['host_used']], rec, pages, policy, getter)
     rec['finished'] = now()
