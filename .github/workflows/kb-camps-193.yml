@@ -85,5 +85,5 @@ jobs:
           rm -f out/plain/products_$Q.csv.gz
           (cd out && sha256sum *.part-* > SHA256SUMS.txt && (cd plain && sha256sum * > ../PLAIN_SHA256SUMS.txt || true))
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "P-07 Level A fields custody $Q (lot 193, B09-17), run ${{ github.run_id }}"
+          git add -A && git commit -q -m "P-07 Level A fields custody $Q (lot 194, B09-17, contract 1.1 with category), run ${{ github.run_id }}"
           git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-camps-193-r${{ github.run_number }}-$Q

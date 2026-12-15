@@ -28,7 +28,7 @@ from urllib.parse import urlsplit
 from shared.rlf_core.exit_contract import make_result
 from tools import kb_cc_harvest as kh
 
-CONTRACT = 'RLF-KB-FITXA-OFICIAL/1.0'
+CONTRACT = 'RLF-KB-FITXA-OFICIAL/1.1'
 MAX_VALUE = 120
 _TABLE = re.compile(r'(?is)id\s*=\s*["\']additional["\'].*?<table[^>]*>(.*?)</table>')
 _ROW = re.compile(r'(?is)<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>')
@@ -36,6 +36,9 @@ _H1 = re.compile(r'(?is)<h1[^>]*class\s*=\s*["\'][^"\']*page-title[^"\']*["\'][^
 _TAG = re.compile(r'<[^>]+>')
 # el títol porta el nom de la col·lecció en un span propi («Made In England», «The Fred Perry Shirt»): no és el nom del producte
 _COLLECTION = re.compile(r'(?is)<span[^>]*class\s*=\s*["\'][^"\']*collection-name[^"\']*["\'][^>]*>.*?</span>')
+# categoria comercial de la fitxa a la capa de dades (esdeveniment view_item del mateix SKU)
+_VIEW_ITEM = re.compile(r'"event"\s*:\s*"view_item"\s*,\s*"ecommerce"\s*:\s*\{.*?"items"\s*:\s*\[\s*\{\s*"item_id"\s*:\s*"([^"]{1,40})"'
+                        r'[^{}]*?"item_category"\s*:\s*"([^"]{1,120})"', re.S)
 PLACEHOLDER = re.compile(r'^--\s*please select\s*--$|^(?:yes|no)$', re.I)
 # etiqueta de la taula → camp de l'esquema §3.5.2
 LABEL_FIELD = {'colour description': 'colour_normalized', 'fabric composition': 'material_normalized',
@@ -76,6 +79,14 @@ def title(body: str) -> str:
     if not m:
         return ''
     return _clean(_COLLECTION.sub(' ', m.group(1)))
+
+
+def category(body: str) -> tuple[str, str]:
+    """Args: HTML de la fitxa. Returns: (item_id, item_category) de l'esdeveniment `view_item` de la capa de dades, o ('', '')."""
+    m = _VIEW_ITEM.search(body)
+    if not m:
+        return '', ''
+    return _clean(m.group(1)), _clean(m.group(2))
 
 
 def facts(pairs: list[tuple[str, str]], name: str = '') -> list[dict[str, str]]:
@@ -120,7 +131,13 @@ def from_record(member: bytes, row: dict[str, str]) -> dict[str, Any]:
         return make_result('REJECT', reason='NO_ATTRIBUTE_TABLE', meta={'url': row.get('url')})
     prov = {k: row.get(k, '') for k in ('crawl', 'url', 'timestamp', 'filename', 'offset', 'digest')}
     prov['locale'] = locale(row.get('url', ''))
-    return make_result('SUCCESS', data={'contract': CONTRACT, 'provenance': prov, 'facts': facts(pairs, title(body))})
+    out = facts(pairs, title(body))
+    sku = next((f['value'] for f in out if f['field'] == 'style_code_or_not_applicable'), '')
+    item, cat = category(body)
+    # només si la capa de dades parla del mateix SKU que la taula (si no, és d'un altre producte de la pàgina)
+    if sku and item == sku and cat and not PLACEHOLDER.match(cat):
+        out.append({'field': 'category', 'value': cat, 'label': 'item_category', 'rule': 'DATALAYER'})
+    return make_result('SUCCESS', data={'contract': CONTRACT, 'provenance': prov, 'facts': out})
 
 
 def _payload(member: bytes) -> str:
