@@ -1,0 +1,26 @@
+name: "KB image probe: official product images in Common Crawl (lot 194, B09-17)"
+on:
+  push:
+    branches: [qa/kb-img-194]
+    paths: ['.github/workflows/kb-img-194.yml', 'scripts/kbimg/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe (public Common Crawl data only)
+        run: mkdir -p out && python3 -I scripts/kbimg/probe.py scripts/kbimg/pages.json out/probe.json
+      - name: Persist (facts only: image URLs and counts)
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "KB image probe, run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-img-194-r${{ github.run_number }}
