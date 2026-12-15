@@ -1,0 +1,517 @@
+{
+ "task": "P-07",
+ "crawl": "CC-MAIN-2023-06",
+ "user_agent": "rlf-ci/1.0 (+https://github.com/FIGUEBARCELONA/ready-like-freddy-ci; P-07 Common Crawl public data, read-only)",
+ "started_at": "2026-12-15T09:02:38+00:00",
+ "finished_at": "2026-12-15T09:18:01+00:00",
+ "cdx_records": 3171,
+ "candidates": 1124,
+ "fetched": 1124,
+ "processed": 1124,
+ "complete": true,
+ "products": 1124,
+ "digest_ok": 1124,
+ "log": [
+  {
+   "cluster_blocks": 4
+  },
+  {
+   "english_only": 1124
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499768.15/warc/CC-MAIN-20230129211612-20230130001612-00536.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500392.45/warc/CC-MAIN-20230207071302-20230207101302-00288.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500294.64/warc/CC-MAIN-20230205224620-20230206014620-00867.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500334.35/warc/CC-MAIN-20230206082428-20230206112428-00498.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499801.40/warc/CC-MAIN-20230130034805-20230130064805-00373.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500334.35/warc/CC-MAIN-20230206082428-20230206112428-00498.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500671.13/warc/CC-MAIN-20230208024856-20230208054856-00021.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499541.63/warc/CC-MAIN-20230128090359-20230128120359-00200.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499801.40/warc/CC-MAIN-20230130034805-20230130064805-00435.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500334.35/warc/CC-MAIN-20230206082428-20230206112428-00498.warc.gz",
+   "error": "IncompleteRead",
+   "try": 2
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499801.40/warc/CC-MAIN-20230130034805-20230130064805-00435.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499801.40/warc/CC-MAIN-20230130034805-20230130064805-00685.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499801.40/warc/CC-MAIN-20230130034805-20230130064805-00606.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499804.60/warc/CC-MAIN-20230130070411-20230130100411-00450.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499541.63/warc/CC-MAIN-20230128090359-20230128120359-00495.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500392.45/warc/CC-MAIN-20230207071302-20230207101302-00762.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500671.13/warc/CC-MAIN-20230208024856-20230208054856-00361.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500334.35/warc/CC-MAIN-20230206082428-20230206112428-00249.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499934.48/warc/CC-MAIN-20230201112816-20230201142816-00069.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499804.60/warc/CC-MAIN-20230130070411-20230130100411-00381.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500334.35/warc/CC-MAIN-20230206082428-20230206112428-00344.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500392.45/warc/CC-MAIN-20230207071302-20230207101302-00432.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500392.45/warc/CC-MAIN-20230207071302-20230207101302-00432.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500294.64/warc/CC-MAIN-20230205224620-20230206014620-00440.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500368.7/warc/CC-MAIN-20230207004322-20230207034322-00481.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500334.35/warc/CC-MAIN-20230206082428-20230206112428-00030.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500628.77/warc/CC-MAIN-20230207170138-20230207200138-00021.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500456.61/warc/CC-MAIN-20230207102930-20230207132930-00167.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500368.7/warc/CC-MAIN-20230207004322-20230207034322-00395.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499768.15/warc/CC-MAIN-20230129211612-20230130001612-00109.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500456.61/warc/CC-MAIN-20230207102930-20230207132930-00089.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500456.61/warc/CC-MAIN-20230207102930-20230207132930-00088.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500304.90/warc/CC-MAIN-20230206051215-20230206081215-00432.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500304.90/warc/CC-MAIN-20230206051215-20230206081215-00678.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500304.90/warc/CC-MAIN-20230206051215-20230206081215-00339.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500304.90/warc/CC-MAIN-20230206051215-20230206081215-00569.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500304.90/warc/CC-MAIN-20230206051215-20230206081215-00680.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499801.40/warc/CC-MAIN-20230130034805-20230130064805-00096.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500304.90/warc/CC-MAIN-20230206051215-20230206081215-00085.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500304.90/warc/CC-MAIN-20230206051215-20230206081215-00016.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500017.27/warc/CC-MAIN-20230202101933-20230202131933-00301.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500294.64/warc/CC-MAIN-20230205224620-20230206014620-00153.warc.gz",
+   "error": "IncompleteRead",
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500304.90/warc/CC-MAIN-20230206051215-20230206081215-00230.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500456.61/warc/CC-MAIN-20230207102930-20230207132930-00292.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500365.52/warc/CC-MAIN-20230206212647-20230207002647-00824.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499768.15/warc/CC-MAIN-20230129211612-20230130001612-00714.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500628.77/warc/CC-MAIN-20230207170138-20230207200138-00802.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499804.60/warc/CC-MAIN-20230130070411-20230130100411-00869.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500628.77/warc/CC-MAIN-20230207170138-20230207200138-00802.warc.gz",
+   "error": "IncompleteRead",
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500044.16/warc/CC-MAIN-20230203055519-20230203085519-00077.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764494986.94/warc/CC-MAIN-20230127132641-20230127162641-00207.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764494986.94/warc/CC-MAIN-20230127132641-20230127162641-00121.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764494986.94/warc/CC-MAIN-20230127132641-20230127162641-00433.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499744.74/warc/CC-MAIN-20230129144110-20230129174110-00648.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764494986.94/warc/CC-MAIN-20230127132641-20230127162641-00526.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499744.74/warc/CC-MAIN-20230129144110-20230129174110-00407.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500304.90/warc/CC-MAIN-20230206051215-20230206081215-00644.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764494986.94/warc/CC-MAIN-20230127132641-20230127162641-00235.warc.gz",
+   "error": "IncompleteRead",
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500304.90/warc/CC-MAIN-20230206051215-20230206081215-00644.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500304.90/warc/CC-MAIN-20230206051215-20230206081215-00171.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500017.27/warc/CC-MAIN-20230202101933-20230202131933-00725.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500671.13/warc/CC-MAIN-20230208024856-20230208054856-00795.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764494986.94/warc/CC-MAIN-20230127132641-20230127162641-00228.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499768.15/warc/CC-MAIN-20230129211612-20230130001612-00760.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500080.82/warc/CC-MAIN-20230204012622-20230204042622-00029.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499826.71/warc/CC-MAIN-20230130165437-20230130195437-00424.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500255.78/warc/CC-MAIN-20230205130241-20230205160241-00356.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500628.77/warc/CC-MAIN-20230207170138-20230207200138-00278.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500628.77/warc/CC-MAIN-20230207170138-20230207200138-00423.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499801.40/warc/CC-MAIN-20230130034805-20230130064805-00013.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499816.79/warc/CC-MAIN-20230130101912-20230130131912-00142.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499744.74/warc/CC-MAIN-20230129144110-20230129174110-00515.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499744.74/warc/CC-MAIN-20230129144110-20230129174110-00423.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499826.71/warc/CC-MAIN-20230130165437-20230130195437-00313.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499857.57/warc/CC-MAIN-20230131091122-20230131121122-00182.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499826.71/warc/CC-MAIN-20230130165437-20230130195437-00689.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499857.57/warc/CC-MAIN-20230131091122-20230131121122-00698.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499857.57/warc/CC-MAIN-20230131091122-20230131121122-00876.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499857.57/warc/CC-MAIN-20230131091122-20230131121122-00698.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499857.57/warc/CC-MAIN-20230131091122-20230131121122-00876.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764499816.79/warc/CC-MAIN-20230130101912-20230130131912-00706.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500080.82/warc/CC-MAIN-20230204012622-20230204042622-00831.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500255.78/warc/CC-MAIN-20230205130241-20230205160241-00595.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500080.82/warc/CC-MAIN-20230204012622-20230204042622-00831.warc.gz",
+   "status": 503,
+   "try": 1
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764494986.94/warc/CC-MAIN-20230127132641-20230127162641-00209.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764494986.94/warc/CC-MAIN-20230127132641-20230127162641-00241.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500368.7/warc/CC-MAIN-20230207004322-20230207034322-00154.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500456.61/warc/CC-MAIN-20230207102930-20230207132930-00589.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500251.38/warc/CC-MAIN-20230205094841-20230205124841-00348.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500303.56/warc/CC-MAIN-20230206015710-20230206045710-00233.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500017.27/warc/CC-MAIN-20230202101933-20230202131933-00379.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500017.27/warc/CC-MAIN-20230202101933-20230202131933-00138.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500365.52/warc/CC-MAIN-20230206212647-20230207002647-00547.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500641.25/warc/CC-MAIN-20230207201702-20230207231702-00468.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764500671.13/warc/CC-MAIN-20230208024856-20230208054856-00029.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764494986.94/warc/CC-MAIN-20230127132641-20230127162641-00303.warc.gz",
+   "status": 503,
+   "try": 0
+  },
+  {
+   "url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2023-06/segments/1674764494986.94/warc/CC-MAIN-20230127132641-20230127162641-00062.warc.gz",
+   "status": 503,
+   "try": 0
+  }
+ ],
+ "rlfmini_sha256": {
+  "./shared/rlf_core/exit_contract.py": "1cbd16daff883801357bdfce854d13bcf6886e96ec3e5049186aee2ea369d78f",
+  "./tools/kb_cc_harvest.py": "fe4f80518aad727cbde803f2e0deaadef5130e54f5b222ac39ae9f4bfd3c4c88",
+  "./tools/kb_fitxa_oficial.py": "9fbc9441da1f81f834033b562e2cf46878e07915caf36c86001379d662e6e5f8"
+ },
+ "files": {
+  "products_CC-MAIN-2023-06.csv.gz": "20f1f353265a1a1cfb269e63221e13505f5373c7370feb3e74b71dab3434963e",
+  "cdx_CC-MAIN-2023-06.jsonl.gz": "02012773f618138cb7e3315f237c24bc338e2d7cc8e55971ef1b05187cfb340d",
+  "records_CC-MAIN-2023-06.tar": "7e465341e3113bbcc6a54dbb236561a5cda537682cb02b973651315272f3194f"
+ }
+}
