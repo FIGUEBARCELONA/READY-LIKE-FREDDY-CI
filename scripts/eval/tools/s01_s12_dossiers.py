@@ -339,6 +339,34 @@ SECOND_SHOP = re.compile(r'second[\s-]?hand|pre[\s-]?owned|pre[\s-]?loved|second
                          r'genbrug|brugt\w*\s+t[øo]j|käytet\w*|z\s+drugiej\s+ręki|second[ăa]\s+m[âa]n[ăa]|di\s+seconda\s+mano|'
                          r'segunda\s+m[ãa]o|použit[ée]\s+(?:oblečení|zboží)|használt\s+ruh', re.I)
 
+# C-194-05 (lot 194): S03 és «activitat real de roba/complements usats» (§3.3.20) dins l'abast de D-111-05 (botigues que
+# potencialment puguin tenir Fred Perry). Una botiga de segona mà sense cap paraula de roba, calçat o complements de moda a
+# l'inici ni a les fitxes (p. ex. revenda de joies d'or d'una sola marca) queda S03 UNKNOWN, mai PASS. Termes amb límit de
+# paraula; els curts i ambigus («haut», «ing», «rok», «pet», «mala», «mode»: «le mode de retour») no hi són. Només rebaixa un PASS; mai crea un PASS.
+FASHION = re.compile(r'\b(?:cloth(?:es|ing)|apparel|fashion|\w*wear|jackets?|coats?|\w*shirts?|tees?|polos?|sweaters?|jumpers?|hoodies?|'
+                     r'cardigans?|knitwear|dress(?:es)?|skirts?|jeans|denim|trousers|pants|shorts|blazers?|suits?|parkas?|sneakers?|'
+                     r'trainers|shoes|boots|handbags?|bags?|caps?|hats?|scarf|scarves|belts?|outfits?|garments?|'
+                     r'v[êe]tements?|vestes?|manteaux?|manteau|chemises?|pulls?|sweats?|robes?|jupes?|jeans?|pantalons?|blousons?|'
+                     r'chaussures?|baskets|sacs?|casquettes?|[ée]charpes?|ceintures?|friperie|(?:damen|herren|kinder|vintage)mode|tenues?|'
+                     r'\w*(?:kleidung|jacken?|m[äa]ntel|hemd(?:en)?|pullover|pullis?|kleid(?:er)?|hosen?|schuhe|taschen?|m[üu]tzen?)|'
+                     r'schals?|g[üu]rtel|oberteile?|strick\w*|'
+                     r'\w*(?:kleding|kleren|jas(?:sen|je)?|overhemden?|truien?|trui|jurken?|broeken?|schoenen|tassen?|sjaals?)|riemen?|vesten?|'
+                     r'ropa|moda|chaquetas?|abrigos?|camisas?|camisetas?|jerseys?|sudaderas?|vestidos?|faldas?|pantal[oó]n(?:es)?|'
+                     r'vaqueros|zapatos|zapatillas|bolsos?|gorras?|bufandas?|cintur[oó]n(?:es)?|prendas?|'
+                     r'abbigliamento|giacc(?:a|he)|cappott[oi]|camici[ae]|magli(?:a|e|one|oni)|felp[ae]|vestit[oi]|gonn[ae]|'
+                     r'pantaloni|scarpe|bors[ae]|cappell[oi]|sciarp[ae]|cintur[ae]|'
+                     r'roupas?|casacos?|camisolas?|saias?|cal[çc]as|sapatos|t[ée]nis|bon[ée]s?|'
+                     r'odzie[żz]\w*|ubra[nń]\w*|kurtk\w*|koszul\w*|swetr\w*|sweter|bluz\w*|sukien\w*|sp[óo]dnic\w*|spodni\w*|buty|torb\w*|czap\w*|'
+                     r'oble[čc]en[íi]\w*|bund[ay]|ko[šs]il[ey]|ko[šs]e[ľl]\w*|svetr\w*|mikin\w*|[šs]aty|sukn[ěe]|kalhot\w*|nohavic\w*|boty|top[áa]nk\w*|kabel\w*|m[óo]d[ay]|'
+                     r'\w*(?:kl[äa]der|jack(?:a|or)|skjort\w*|tr[öo]j\w*|kl[äa]nning\w*|kjol\w*|byxor|skor|v[äa]sk\w*|m[öo]ss\w*)|'
+                     r'\w*(?:t[øo]j|jakke\w*|tr[øo]je\w*|kjole\w*|nederdel\w*|bukser|sko|taske\w*)|'
+                     r'\w*(?:vaatte\w*|vaate\w*|takk\w*|paita\w*|mekko\w*|hame\w*|housu\w*|keng[äa]\w*|laukku\w*|muoti\w*)|'
+                     r'ruh[aá]\w*|kab[áa]t\w*|pul[óo]ver\w*|szokny\w*|nadr[áa]g\w*|cip[őo]\w*|t[áa]sk[aá]\w*|divat\w*|'
+                     r'haine|[îi]mbr[ăa]c[ăa]minte|geac[ăa]|c[ăa]ma[șs][ăa]|pulover\w*|rochi[ie]\w*|fust[ăae]\w*|pantofi|geant[ăa]|mod[ăa]|'
+                     r'odje[ćc]\w*|obla[čc]il\w*|jakn\w*|ko[šs]ulj\w*|srajc\w*|haljin\w*|obleke?|hla[čc]e|cipel\w*|[čc]evlj\w*|torb\w*|'
+                     r'drabu[žz]\w*|r[ūu]bai|striuk\w*|marškin\w*|suknel\w*|ap[ģg][ēe]rb\w*|dr[ēe]bes|krekl\w*|kleit\w*|riided|jope|s[äa]rk\w*|'
+                     r'дрехи|облекло|яке|ризи?|рокл\w*|ρούχα|μπουφάν|πουκάμισ\w*|φόρεμ\w*|παπούτσι\w*)\b', re.I)
+
 # C-189-04: mitjà de pagament declarat fora de la fitxa. Una icona del peu (alt/title/aria-label) compta tal qual; en el text cal
 # una paraula de pagament a prop (una clàusula genèrica que esmenta «credit card» no és cap mitjà acceptat) i sense negació.
 PAY_WORD = re.compile(r'pa(?:y|iement|go|gamento|gament)\w*|zahl\w*|betal\w*|p[łl]atno\w*|platb\w*|maks\w*|accept\w*|akzept\w*|acceptons|'
@@ -567,6 +595,13 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
                 if m3:
                     checks['S03_SECOND_HAND'] = ev(pg[kind], 'PASS', f'C-189-04: la botiga declara segona mà: «{_excerpt(t3, m3)}»')
                     break
+        if checks['S03_SECOND_HAND']['status'] == 'PASS':
+            # C-194-05: la segona mà ha de ser de roba, calçat o complements de moda (inici, fitxes i noms de les fitxes)
+            pool = ' '.join([col.text(pg.get('home')) if pg.get('home') else '', ptxt]
+                            + [f"{p.get('name') or ''} {p.get('url') or ''}" for p in r.get('products', [])])
+            if not FASHION.search(re.sub(r'[-_/]', ' ', pool)):
+                checks['S03_SECOND_HAND'] = unk('C-194-05: segona mà sense cap senyal de roba, calçat o complements de moda a l’inici '
+                                                'ni a les fitxes (§3.3.20 S03, abast D-111-05)', [s for s in (pg.get('home'), prod['sha256']) if s])
         if not any(p in host for p in EXCLUDED_PLATFORMS) and prod.get('cart_signals'):
             checks['S04_OWN_WEBSITE'] = ev(prod['sha256'], 'PASS', 'fitxa i enllaç de compra al domini propi')
         checks['S05_INDIVIDUAL_PRODUCT_URL'] = ev(prod['sha256'], 'PASS', 'JSON-LD Product a URL pròpia')
