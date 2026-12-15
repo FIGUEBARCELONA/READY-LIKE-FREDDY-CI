@@ -12,21 +12,20 @@ concurrency:
 jobs:
   screen:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 3
       matrix:
-        queue: ["CC-MAIN-2025-18", "CC-MAIN-2024-33", "CC-MAIN-2023-50", "CC-MAIN-2022-49", "CC-MAIN-2021-49", "CC-MAIN-2020-50", "CC-MAIN-2019-51", "CC-MAIN-2018-51"]
+        queue: ["CC-MAIN-2025-18", "CC-MAIN-2024-33", "CC-MAIN-2023-50", "CC-MAIN-2022-49", "CC-MAIN-2021-49", "CC-MAIN-2020-50"]
     steps:
       - uses: actions/checkout@v4
       - name: Common Crawl CDX index and WARC records (public data, never fredperry.com)
         shell: bash
-        timeout-minutes: 100
+        timeout-minutes: 290
         continue-on-error: true
         env:
           RLF_ENGLISH_ONLY: "1"
-          RLF_BUDGET_S: "5400"
         run: python3 scripts/p07/p07_cc_runner.py "${{ matrix.queue }}" out_data
       - name: Level A fields from the official attribute table (facts and provenance only)
         if: always()
