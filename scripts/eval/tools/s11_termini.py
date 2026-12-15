@@ -85,6 +85,17 @@ EXPRESS = re.compile(r'express|exprés|expres|ekspres|urgent|\beil|premium|prior
                      r'pikatoimitus|експрес|εξπρές|επείγ', re.I)
 
 
+# C-194-04: taules per zones («EUROPE ZONE 1 … 2 à 3 jours» i, més avall, «EUROPE ZONE 1 : Allemagne, …, Espagne, …»)
+ZONE = r'(?:zone|zona|zóna|strefa|zón)'
+ZONE_DEF = re.compile(ZONE + r'\s*(\d{1,2})\s*[:=]\s*([^.:]{1,600})', re.I)
+ZONE_REF = re.compile(ZONE + r'\s*(\d{1,2})\b', re.I)
+
+
+def spain_zones(text: str) -> set[str]:
+    """Args: text de la política. Returns: números de zona la llista de països dels quals inclou Espanya («ZONE 1 : …, Espagne, …»)."""
+    return {m.group(1) for m in ZONE_DEF.finditer(text) if SPAIN.search(m.group(2))}
+
+
 def calendar_days(n: int, business: bool) -> int:
     """Args: dies i si són laborables. Returns: màxim de dies naturals que poden ocupar (cas pitjor, §4.1)."""
     return n + 2 * math.ceil(n / 5) if business else n
@@ -94,6 +105,7 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
     """Args: text de la política d'enviament i, opcionalment, patró del país de la botiga. Returns: terminis declarats amb el màxim en
     dies naturals, el destí (APPLICABLE, DOMESTIC o GENERIC), si és exprés o temps de preparació, i l'extracte."""
     out = []
+    zones = spain_zones(text)
     for m in TERM.finditer(text):
         lo, hi = int(m.group(1)), int(m.group(2) or m.group(1))
         if hi < lo or hi == 0 or hi > 90:
@@ -132,6 +144,10 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
         if dest in ('EU', 'WORLD') and sp and re.fullmatch(r'\s*(?:y|and|und|et|e|en|og|och|i|&|,|/)\s*(?:the\s+|die\s+|la\s+|l[’\']|el\s+)?\w*\s*',
                                                            before[sp[-1].end():max(marks)[0]] if marks else ''):
             dest = 'SPAIN'
+        # C-194-04: si el termini és d'una fila de zona («ZONE 1 FEDEX … 2 à 3 jours»), el destí el diu la definició de la zona
+        zref = list(ZONE_REF.finditer(before[-60:]))
+        if zref and zones:
+            dest = 'SPAIN' if zref[-1].group(1) in zones else 'OTHER_COUNTRY'
         out.append({'days_max': days, 'declared': m.group(0), 'business': business, 'n_hi': hi if m.group('day') else None,
                     'destination': dest, 'express': bool(EXPRESS.search(re.split(r'[,(]', before)[-1])),
                     'handling': is_handling,
