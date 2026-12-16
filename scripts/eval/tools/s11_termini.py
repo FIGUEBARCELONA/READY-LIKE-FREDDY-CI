@@ -60,8 +60,12 @@ APPLICABLE = ('SPAIN', 'EU', 'WORLD')
 # C-189-05: «buiten EU», «outside the EU», «außerhalb der EU»: el destí és fora de la UE, no la UE
 OUTSIDE = re.compile(r'(?:buiten|outside|au(?:ß|ss)erhalb|hors|fuera|fuori)(?:\s+(?:de|der|the|del|dell[’\']|l[’\']|of|van|die))?\s*$', re.I)
 # C-189-05: el termini va seguit del verb d'expedició («binnen 1-2 werkdagen te verzenden», «within 2 days dispatched»)
-HANDLING_AFTER = re.compile(r'^\s*(?:\w+\s+){0,2}?(?:te\s+)?(?:verzenden|verzonden|verstuurd|versendet|versandt|verschickt|exp[ée]di\w*|enviad\w*|'
+HANDLING_AFTER = re.compile(r'^\s*[)\]]?\s*(?:\w+\s+){0,2}?(?:te\s+)?(?:verzenden|verzonden|verstuurd|versendet|versandt|verschickt|exp[ée]di\w*|enviad\w*|'
                             r'dispatched|shipped\s+out|spedit\w*)', re.I)
+# C-197-02: el punt d'una abreviatura («max.», «ca.», «z. B.», «approx.») no tanca la frase del termini
+ABBR = re.compile(r'\b(?:max|min|ca|approx|aprox|env|bzw|inkl|zzgl|evtl|ggf|z\.\s?B|u\.\s?a|d\.\s?h|resp|vgl|max\s+ca)\.', re.I)
+
+
 # C-189-05: expedició el dia laborable següent (un dia laborable de preparació)
 HANDLING_NEXT = re.compile(r'(?:dispatch|ship)\w*\s+(?:all\s+)?(?:orders\s+)?(?:on\s+|by\s+)?the\s+next\s+(?:working|business)\s+day|'
                            r'same\s+or\s+next\s+(?:working\s+|business\s+)?day\s+dispatch|volgende\s+werkdag\s+(?:verzonden|verstuurd)|'
@@ -114,10 +118,13 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
             continue
         # la frase on és el termini: el destí, la paraula d'entrega i qualsevol esment de devolució s'han de trobar dins seu
         window = text[max(0, m.start() - 150):m.start()]
-        cut = max(window.rfind(c) for c in '.;!?')
+        masked = ABBR.sub(lambda a: a.group(0).replace('.', ' '), window)
+        cut = max(masked.rfind(c) for c in '.;!?')
         before = window[cut + 1:] if cut >= 0 else window
         near = before[-60:]
-        if not (DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near)):
+        # C-197-02: «(innerhalb von max. 48 Stunden) verschickt»: el verb d'expedició després del termini també el fa termini de preparació
+        after_handling = bool(HANDLING_AFTER.search(text[m.end():m.end() + 40]))
+        if not (DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near) or after_handling):
             continue
         if RETURN.search(before + text[m.start():m.end() + 12]):
             continue
@@ -126,7 +133,7 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
         n_days = math.ceil(hi / 24) if m.group('hour') else hi
         days = hi * 7 if m.group('week') else calendar_days(n_days, business) if m.group('hour') and business else n_days if m.group('hour') else calendar_days(hi, business)
         hd, dl = [x.start() for x in HANDLING.finditer(near)], [x.start() for x in DELIVERY.finditer(near)]
-        is_handling = (bool(hd) and max(hd) >= max(dl, default=-1)) or bool(HANDLING_AFTER.search(text[m.end():m.end() + 40]))
+        is_handling = (bool(hd) and max(hd) >= max(dl, default=-1)) or after_handling
         marks = []
         for kind, pat in (('SPAIN', SPAIN), ('EU', EUROPE), ('WORLD', WORLD), ('DOMESTIC', DOMESTIC)) + ((('DOMESTIC', home),) if home else ()):
             for h in pat.finditer(before):
