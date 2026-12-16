@@ -39,7 +39,7 @@ BUSINESS = re.compile(r'werktag|arbeitstag|geschäftstag|business|working|ouvr|h
 # C-195-01: «48 working hours», «24 business hours», «48 heures ouvrées»: hores laborables (= dies laborables de 24 h)
 HOUR_BUSINESS = r'(?:(?:working|business)\s+)?'
 TERM = re.compile(NUM + r'\s*(?:(?P<week>' + UNIT_WEEK + r')|(?P<hour>' + HOUR_BUSINESS + UNIT_HOUR + r'(?:\s+ouvr\w+)?)|(?P<day>' + UNIT_DAY + r'))\b', re.I)
-DELIVERY = re.compile(r'liefer|zustell|versand|geliefert|laufzeit|deliver|shipping|transit|arriv|livraison|livr[ée]|acheminement|exp[ée]di|'
+DELIVERY = re.compile(r'liefer|zustell|versand|geliefert|laufzeit|sendung|ankomm|ankunft|deliver|shipping|transit|arriv|livraison|livr[ée]|acheminement|exp[ée]di|'
                       r'entrega|env[ií]o|plazo|consegna|spedizion|recapit|levertijd|levering|bezorg|verzend|prazo|dostaw|doręcz|wysyłk|'
                       r'doručen|dodán|dodan|doprav|leverans|leverera|leveringstid|levere|forsendelse|toimitus|toimitet|tarne|kohale|'
                       r'piegād|pristat|siunt|szállít|kézbesít|livrare|livrar|dostav|isporu|достав|παράδοσ|αποστολ', re.I)
@@ -121,6 +121,14 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
         masked = ABBR.sub(lambda a: a.group(0).replace('.', ' '), window)
         cut = max(masked.rfind(c) for c in '.;!?')
         before = window[cut + 1:] if cut >= 0 else window
+        # C-198-02: la resposta d'una pregunta freqüent («Wie lange dauert es, bis meine Sendung ankommt? … 5-7 Tage»): la paraula
+        # d'entrega pot ser a la pregunta (l'última frase acabada en «?» dins la finestra, sense cap altre «?» fins al termini)
+        qpos = masked.rfind('?')
+        if qpos >= 0 and not DELIVERY.search(before):
+            qcut = max(masked[:qpos].rfind(c) for c in '.;!?')
+            question = window[qcut + 1:qpos]
+            if DELIVERY.search(question):
+                before = question + ' ' + window[qpos + 1:]
         near = before[-60:]
         # C-197-02: «(innerhalb von max. 48 Stunden) verschickt»: el verb d'expedició després del termini també el fa termini de preparació
         after_handling = bool(HANDLING_AFTER.search(text[m.end():m.end() + 40]))

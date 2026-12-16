@@ -380,7 +380,7 @@ FASHION = re.compile(r'\b(?:cloth(?:es|ing)|apparel|fashion|\w*wear|jackets?|coa
                      r'pantaloni|scarpe|bors[ae]|cappell[oi]|sciarp[ae]|cintur[ae]|'
                      r'roupas?|casacos?|camisolas?|saias?|cal[çc]as|sapatos|t[ée]nis|bon[ée]s?|'
                      r'odzie[żz]\w*|ubra[nń]\w*|kurtk\w*|koszul\w*|swetr\w*|sweter|bluz\w*|sukien\w*|sp[óo]dnic\w*|spodni\w*|buty|torb\w*|czap\w*|'
-                     r'oble[čc]en[íi]\w*|bund[ay]|ko[šs]il[ey]|ko[šs]e[ľl]\w*|svetr\w*|mikin\w*|[šs]aty|sukn[ěe]|kalhot\w*|nohavic\w*|boty|top[áa]nk\w*|kabel\w*|m[óo]d[ay]|'
+                     r'oble[čc]en[íi]\w*|bund[ay]|ko[šs]il[ey]|ko[šs]e[ľl]\w*|svetr\w*|mikin\w*|[šs]aty|sukn[ěe]|kalhot\w*|nohavic\w*|boty|top[áa]nk\w*|kabelk\w*|m[óo]d[ay]|'
                      r'\w*(?:kl[äa]der|jack(?:a|or)|skjort\w*|tr[öo]j\w*|kl[äa]nning\w*|kjol\w*|byxor|skor|v[äa]sk\w*|m[öo]ss\w*)|'
                      r'\w*(?:t[øo]j|jakke\w*|tr[øo]je\w*|kjole\w*|nederdel\w*|bukser|sko|taske\w*)|'
                      r'\w*(?:vaatte\w*|vaate\w*|takk\w*|paita\w*|mekko\w*|hame\w*|housu\w*|keng[äa]\w*|laukku\w*|muoti\w*)|'
@@ -389,11 +389,47 @@ FASHION = re.compile(r'\b(?:cloth(?:es|ing)|apparel|fashion|\w*wear|jackets?|coa
                      r'odje[ćc]\w*|obla[čc]il\w*|jakn\w*|ko[šs]ulj\w*|srajc\w*|haljin\w*|obleke?|hla[čc]e|cipel\w*|[čc]evlj\w*|torb\w*|'
                      r'drabu[žz]\w*|r[ūu]bai|striuk\w*|marškin\w*|suknel\w*|ap[ģg][ēe]rb\w*|dr[ēe]bes|krekl\w*|kleit\w*|riided|jope|s[äa]rk\w*|'
                      r'дрехи|облекло|яке|ризи?|рокл\w*|ρούχα|μπουφάν|πουκάμισ\w*|φόρεμ\w*|παπούτσι\w*)\b', re.I)
+# C-198-01: un nom genèric de bossa («Sac de rangement» d'un portàtil, «Laptoptasche», «torba») no és per si sol senyal de moda:
+# cal algun altre terme de roba, calçat o complements (les bosses de mà sí que compten).
+BAG_GENERIC = re.compile(r'(?:bags?|sacs?|\w*taschen?|\w*tassen?|bolsos?|bors[ae]|torb\w*|kabelk\w*|\w*v[äa]sk\w*|\w*taske\w*|\w*laukku\w*)', re.I)
+
+
+def fashion_signal(text: str) -> bool:
+    """Args: text de l'inici, la fitxa i els noms de les fitxes. Returns: si hi ha algun terme de moda que no sigui només un nom genèric de bossa (C-198-01)."""
+    return any(not BAG_GENERIC.fullmatch(m.group(0)) or m.group(0).lower().startswith('hand') for m in FASHION.finditer(text))
 
 # C-189-04: mitjà de pagament declarat fora de la fitxa. Una icona del peu (alt/title/aria-label) compta tal qual; en el text cal
 # una paraula de pagament a prop (una clàusula genèrica que esmenta «credit card» no és cap mitjà acceptat) i sense negació.
 PAY_WORD = re.compile(r'pa(?:y|iement|go|gamento|gament)\w*|zahl\w*|betal\w*|p[łl]atno\w*|platb\w*|maks\w*|accept\w*|akzept\w*|acceptons|'
                       r'aceptamos|accettiamo|accepteren|wir\s+nehmen|regl\w*|r[èe]glement', re.I)
+
+
+# C-198-04: una fitxa de Shopify sense «image» al JSON-LD però amb og:image d'un fitxer del producte de la mateixa botiga té foto
+OG_IMAGE = re.compile(r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\'](?:https?:)?//[^/"\']+(/[^"\'?]*/(?:products|files)/[^"\'?]+)', re.I)
+
+
+def og_photo(page: str) -> str | None:
+    """C-198-04: Args: HTML de la fitxa. Returns: el camí de l'og:image si és un fitxer de producte de la botiga que la fitxa
+    també mostra fora de les metadades (galeria o imatge principal), o None (una imatge general de compartir no compta)."""
+    m = OG_IMAGE.search(page)
+    if not m:
+        return None
+    name = m.group(1).rsplit('/', 1)[-1]
+    body = re.sub(r'<meta[^>]*>', ' ', page)
+    return m.group(1) if name and name in body else None
+
+
+def domestic_over_six(texts: list[tuple[str, str]], home: re.Pattern[str] | None) -> dict[str, Any] | None:
+    """C-198-03: Args: pàgines (sha, text) de la botiga i patró del seu país. Returns: el primer termini declarat per al propi
+    país (no exprés, no de preparació) de més de 6 dies naturals, o None. Si el lliurament dins del país ja supera 6 dies, el
+    termini estàndard del transportista cap a Espanya (D-189-02) no és el cas pitjor de la botiga."""
+    if home is None:
+        return None
+    for sha, txt in texts:
+        for t in s11t.extract_terms(txt, home):
+            if t['destination'] == 'DOMESTIC' and not t['express'] and not t['handling'] and t['days_max'] > s11t.LIMIT_DAYS:
+                return {**t, 'sha256': sha}
+    return None
 
 
 def shop_payment(text: str, labels: str) -> re.Match | None:
@@ -622,13 +658,16 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             # C-194-05: la segona mà ha de ser de roba, calçat o complements de moda (inici, fitxes i noms de les fitxes)
             pool = ' '.join([col.text(pg.get('home')) if pg.get('home') else '', ptxt]
                             + [f"{p.get('name') or ''} {p.get('url') or ''}" for p in r.get('products', [])])
-            if not FASHION.search(re.sub(r'[-_/]', ' ', pool)):
+            if not fashion_signal(re.sub(r'[-_/]', ' ', pool)):
                 checks['S03_SECOND_HAND'] = unk('C-194-05: segona mà sense cap senyal de roba, calçat o complements de moda a l’inici '
                                                 'ni a les fitxes (§3.3.20 S03, abast D-111-05)', [s for s in (pg.get('home'), prod['sha256']) if s])
         if not any(p in host for p in EXCLUDED_PLATFORMS) and prod.get('cart_signals'):
             checks['S04_OWN_WEBSITE'] = ev(prod['sha256'], 'PASS', 'fitxa i enllaç de compra al domini propi')
         checks['S05_INDIVIDUAL_PRODUCT_URL'] = ev(prod['sha256'], 'PASS', 'JSON-LD Product a URL pròpia')
-        checks['S07_REAL_THIRD_PARTY_PHOTO'] = ev(prod['sha256'], 'PASS', 'D-075-01: fotos de l’article a la fitxa pròpia') if prod.get('image') else unk('fitxa sense fotografia', [prod['sha256']])
+        og = None if prod.get('image') else og_photo((col.page(prod['sha256']) or b'').decode('utf-8', 'replace'))
+        checks['S07_REAL_THIRD_PARTY_PHOTO'] = (ev(prod['sha256'], 'PASS', 'D-075-01: fotos de l’article a la fitxa pròpia') if prod.get('image') else
+                                                ev(prod['sha256'], 'PASS', 'D-075-01 (C-198-04): foto de l’article a la fitxa pròpia (og:image, sense imatge al JSON-LD)')
+                                                if og else unk('fitxa sense fotografia', [prod['sha256']]))
         checks['S08_TEXT_AND_ATTRIBUTES'] = (ev(prod['sha256'], 'PASS', 'D-075-01: nom, preu, moneda i descripció a la fitxa')
                                              if prod.get('price') and prod.get('currency') and prod.get('description_len', 0) > 0 else unk('falta informació a la fitxa', [prod['sha256']]))
         has_cart = any(CART.search(s) for s in prod.get('cart_signals', []))
@@ -741,7 +780,14 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         # D-189-02 (titular, 2026-12-14): Espanya confirmada sense termini declarat ⇒ termini públic del transportista declarat
         texts = [(pg[k], SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', col.text(pg[k])))))
                  for k in ('versand', 'agb', 'faq', 'home', 'zahlung') if pg.get(k) and col.page(pg[k]) is not None]
-        dd = s11c.deduce(carriers, texts, country, s11.get('handling_days') or 0)
+        home = re.compile(COUNTRYWORD[country], re.I) if country in COUNTRYWORD else None
+        slow = domestic_over_six(texts + [(p['sha256'], col.text(p['sha256'])) for p in r.get('products', [])
+                                          if p.get('sha256') and col.page(p['sha256']) is not None], home)
+        dd = None if slow else s11c.deduce(carriers, texts, country, s11.get('handling_days') or 0)
+        if slow:
+            checks['S11_TERMS_LOGISTICS'] = {**s11, 'reason': f"{s11['reason']}; C-198-03: la botiga declara per al seu país fins a "
+                                             f"{slow['days_max']} dies naturals («{slow['excerpt']}»), més de 6: no s'aplica D-189-02",
+                                             'domestic_term_sha256': slow['sha256']}
         if dd and dd['status'] == 'PASS':
             c = ev(dd['evidence_sha256'], 'PASS', f"{dd['reason']}; {s11['reason']}")
             if c['status'] == 'PASS':
