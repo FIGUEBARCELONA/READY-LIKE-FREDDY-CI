@@ -1,4 +1,5 @@
-"""S11 deduït del transportista declarat (decisió de Nivell 6 D-189-02, lot 189).
+"""S11 deduït del transportista declarat (decisió de Nivell 6 D-189-02, lot 189;
+`docs/source-register/RLF_DECISIO_NIVELL6_D-189-02.md`).
 
 Quan una botiga confirma l'enviament a Espanya però no declara cap termini, el titular va decidir (2026-12-14) que es pot acceptar
 el termini públic estàndard del transportista que la botiga declara, des del país d'origen de la botiga cap a Espanya, si és ≤6

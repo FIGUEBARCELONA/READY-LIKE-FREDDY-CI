@@ -187,13 +187,36 @@ def _in_selector(text: str, m: re.Match) -> bool:
     return len(_CUR.findall(win)) >= 4 or len(re.findall(_COUNTRIES, win, re.I)) >= 5
 
 
+# C-196-03: «Every customer with a bank account within the European Union is able to pay» és una frase de pagament, no d'enviament.
+PAYMENT_CTX = re.compile(r'bank\s*acc?ount|bankrekening|bankkonto|compte\s+bancaire|cuenta\s+bancaria|conto\s+bancario|\bpay(?:ment)?s?\b|\bbetal\w*|'
+                         r'\bzahl\w*|paiement|\bpago\w*|pagament\w*|płat\w*|platb\w*|\bmaksu\w*|\bIBAN\b|\bSEPA\b', re.I)
+
+
+def _payment_context(text: str, m: re.Match) -> bool:
+    """C-196-03: la menció de la UE és dins d'una frase de pagament (paraula de pagament als 100 caràcters anteriors i cap paraula
+    d'enviament als 100 caràcters del voltant). Returns: True si s'ha d'ignorar com a prova d'enviament a Espanya."""
+    before = text[max(0, m.start() - 100):m.start()]
+    around = text[max(0, m.start() - 100):m.end() + 100]
+    return bool(PAYMENT_CTX.search(before)) and not s11t.DELIVERY.search(around)
+
+
 def ships_to_spain(text: str) -> re.Match | None:
-    """Returns: la primera menció explícita d'Espanya o de tota la UE sense negació en els 60 caràcters anteriors i fora d'un
-    selector de país/moneda; si no, None."""
+    """Returns: la primera menció explícita d'Espanya o de tota la UE sense negació en els 60 caràcters anteriors, fora d'un
+    selector de país/moneda i fora d'una frase de pagament (C-196-03); si no, None."""
     for m in SPAIN_EXPLICIT.finditer(text):
-        if not NEGATION.search(text[max(0, m.start() - 60):m.start()]) and not _in_selector(text, m):
+        if not NEGATION.search(text[max(0, m.start() - 60):m.start()]) and not _in_selector(text, m) and not _payment_context(text, m):
             return m
     return None
+
+
+# C-196-04: l'enviament fora del país només «a petició» o amb pressupost previ per correu no permet comprar a l'instant cap a
+# Espanya sense contactar ningú (canon: cap contacte extern; D-111-01): S11 FAIL quan la política no nomena Espanya.
+ON_REQUEST = re.compile(r'(?:andere\s+landen|buitenland\w*|other\s+countries|international\w*|abroad|outside\s+(?:of\s+)?(?:the\s+)?[A-Z]\w+|'
+                        r'andere(?:n)?\s+L[äa]nder\w*|Ausland\w*|autres\s+pays|[ée]tranger|otros\s+pa[ií]ses|extranjero|altri\s+paesi|estero|'
+                        r'\w*ulkopuoli\w*|ulkomaille|kansainv[äa]li\w*|andra\s+l[äa]nder|utlandet|andre\s+lande|udlandet|inne\s+kraje|zagranic\w*)'
+                        r'[^.!?]{0,160}?(?:op\s+aanvraag|(?:on|upon)\s+request|request\s+a\s+(?:shipping\s+|delivery\s+)?quot\w*|auf\s+Anfrage|'
+                        r'sur\s+demande|sur\s+devis|bajo\s+(?:petici[oó]n|consulta|presupuesto)|a\s+consultar|su\s+richiesta|'
+                        r'pyydet[äa][äa]n\s+(?:toimitus)?tarjou\w*|p[åa]\s+f[öo]rfr[åa]gan|p[åa]\s+foresp[øo]rgsel|na\s+zapytanie)', re.I)
 SECOND = re.compile(r'second[\s-]?hand|gebraucht|pre[\s-]?loved|pre[\s-]?owned|getragen|seconde main|d[\'’]occasion|segunda mano|usado|usata|usato|di seconda mano|'
                     r'tweedehands|gebruikt|używan\w*|z drugiej ręki|použit\w*|z druhé ruky|z druhej ruky|begagnad\w*|brugt\w*|genbrug|käytet\w*|'
                     r'kasutatud|lietot\w*|naudot\w*|dėvėt\w*|segunda m[ãa]o|second[ăa] m[âa]n[ăa]|purtat\w*|használt|rabljen\w*|polovn\w*|rabljen|'
@@ -727,6 +750,17 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             checks['S11_TERMS_LOGISTICS'] = c
         elif dd:
             checks['S11_TERMS_LOGISTICS'] = {**s11, 'reason': f"{s11['reason']}; {dd['reason']}", 'carrier_deduction': dd}
+    s11 = checks.get('S11_TERMS_LOGISTICS')
+    if country != 'ES' and pg.get('agb') and (s11 is None or (s11['status'] == 'UNKNOWN' and 'contradicció' not in s11['reason']
+                                                               and s11.get('missing_field') != 'S11.termini_entrega_espanya')):
+        for k in ('versand', 'agb', 'faq'):  # C-196-04: fora del país només a petició o amb pressupost previ
+            if not pg.get(k) or col.page(pg[k]) is None:
+                continue
+            tq = SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', col.text(pg[k]))))
+            mq = ON_REQUEST.search(tq)
+            if mq and not ships_to_spain(tq):
+                checks['S11_TERMS_LOGISTICS'] = ev(pg[k], 'FAIL', f'C-196-04: l’enviament fora del país només es fa a petició o amb pressupost previ, sense compra immediata cap a Espanya: «{_excerpt(tq, mq)}»')
+                break
     if 'S11_TERMS_LOGISTICS' not in checks and pg.get('agb'):  # C-191-01: sense secció d'enviament, «només dins del país» a les condicions
         at = col.text(pg['agb']) or ''
         dm = DOMESTIC.search(at) or DOMESTIC_EU.search(at)
