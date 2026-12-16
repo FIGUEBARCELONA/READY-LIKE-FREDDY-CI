@@ -10,6 +10,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tools import p05_dedup as pd, s01_s12_dossiers as sd  # noqa: E402
 
+KIT = Path(__file__).resolve().parent
+_load = sd.s11c.load
+# D-189-02: the closed carrier registry and its captures live in this kit (data/governance, data/sources), not next to the tar;
+# build() loads them from the tar's folder, which left the carrier deduction inactive in runs r2-r6.
+sd.s11c.load = lambda _root: _load(KIT)
+
 
 def main(tar: str, hosts: str, run_id: str, out: str) -> None:
     """Build the dossiers of every host in TAR and write a compact, hash-stamped result."""
