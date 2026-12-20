@@ -1,0 +1,81 @@
+"""S11 deduït del transportista declarat (decisió de Nivell 6 D-189-02, lot 189;
+`docs/source-register/RLF_DECISIO_NIVELL6_D-189-02.md`).
+
+Quan una botiga confirma l'enviament a Espanya però no declara cap termini, el titular va decidir (2026-12-14) que es pot acceptar
+el termini públic estàndard del transportista que la botiga declara, des del país d'origen de la botiga cap a Espanya, si és ≤6
+dies naturals (D-111-01). Regles:
+
+1. **Llista tancada.** Només compten les entrades de `data/governance/s11_transportistes.json` marcades `usable` i amb cada font
+   capturada amb SHA-256 (R14: sense captura, cap PASS).
+2. **Origen.** El país de la botiga ha d'estar acreditat (S02 PASS) i ha de ser el de l'entrada.
+3. **Cas pitjor.** Si la botiga esmenta diversos transportistes, compta el més lent; si algun no té entrada utilitzable per a
+   aquell país, no hi ha deducció. Els dies laborables es converteixen amb `s11_termini.calendar_days` i s'hi suma el temps de
+   preparació que la botiga declari.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from tools import s11_termini as s11t
+
+REGISTRY = Path('data/governance/s11_transportistes.json')
+
+
+def load(root: str | Path) -> list[dict[str, Any]]:
+    """Args: arrel de l'arbre. Returns: entrades de transportista amb el patró compilat i si són actives (utilitzables i capturades)."""
+    p = Path(root) / REGISTRY
+    if not p.exists():
+        return []
+    out = []
+    reg = json.loads(p.read_text(encoding='utf-8'))
+    if reg.get('other_carriers'):  # lot 190: un transportista sense entrada també compta (cas pitjor: cap deducció)
+        out.append({'id': 'OTHER_*', 'pattern': reg['other_carriers']['pattern'], 're': re.compile(reg['other_carriers']['pattern']),
+                    'usable': False, 'active': False, 'sources': [], 'days_hi': None, 'business': None,
+                    'unusable_reason': 'transportista sense entrada al registre tancat'})
+    for c in reg['carriers']:
+        captured = bool(c['sources']) and all(s.get('sha256') for s in c['sources'])
+        out.append({**c, 're': re.compile(c['pattern']), 'active': bool(c.get('usable')) and captured and c.get('days_hi') is not None})
+    return out
+
+
+def _shipping_context(text: str, m: re.Match[str]) -> bool:
+    """Args: text i esment del transportista. Returns: si l'esment és d'enviament (paraula d'entrega a ±80 caràcters, cap de devolució)."""
+    win = text[max(0, m.start() - 80):m.end() + 80]
+    return bool(s11t.DELIVERY.search(win)) and not s11t.RETURN.search(win)
+
+
+def deduce(carriers: list[dict[str, Any]], texts: list[tuple[str, str]], origin: str, handling_days: int = 0) -> dict[str, Any] | None:
+    """Args: entrades de `load`, parelles (sha de la pàgina, text) de la botiga, país d'origen acreditat i dies de preparació
+    declarats. Returns: veredicte deduït (PASS o UNKNOWN amb motiu) o None si la botiga no esmenta cap transportista conegut."""
+    mentioned: dict[str, tuple[dict[str, Any], str, str]] = {}
+    for sha, txt in texts:
+        for c in carriers:
+            m = next((x for x in c['re'].finditer(txt or '') if _shipping_context(txt, x)), None)
+            cid = f"{re.sub(r'\W+', '_', m.group(0).upper())}_*" if m and c['id'] == 'OTHER_*' else c['id']
+            if m and cid.rsplit('_', 1)[0] not in {k.rsplit('_', 1)[0] for k in mentioned}:
+                mentioned[cid] = (c, sha, txt[max(0, m.start() - 80):m.end() + 80].strip())
+    if not mentioned:
+        return None
+    names = {cid.rsplit('_', 1)[0] for cid in mentioned}
+    chosen = []
+    for name in sorted(names):
+        entry = next((c for c in carriers if c['id'] == f'{name}_{origin}'), None)
+        hit = next(v for k, v in mentioned.items() if k.rsplit('_', 1)[0] == name)
+        if entry is None or not entry['active']:
+            why = ('sense entrada per a aquest origen' if entry is None else entry.get('unusable_reason') or 'font sense captura')
+            return {'status': 'UNKNOWN', 'rule': 'D-189-02', 'carrier': name, 'evidence_sha256': hit[1],
+                    'reason': f'D-189-02: transportista {name} declarat però no deduïble des de {origin} ({why})'}
+        chosen.append((s11t.calendar_days(entry['days_hi'], bool(entry['business'])) + handling_days, entry, hit))
+    days, entry, hit = max(chosen, key=lambda x: x[0])
+    base = {'rule': 'D-189-02', 'carrier': entry['id'], 'term_days_max': days, 'handling_days': handling_days,
+            'carrier_declared': entry['declared'], 'carrier_sources': [{k: s.get(k) for k in ('url', 'sha256', 'quote')} for s in entry['sources']],
+            'evidence_sha256': hit[1], 'carrier_excerpt': hit[2]}
+    if days <= s11t.LIMIT_DAYS:
+        return {**base, 'status': 'PASS',
+                'reason': f"D-189-02: transportista declarat {entry['id']} ({entry['declared']}) des de {origin}: cas pitjor {days} dies naturals ≤{s11t.LIMIT_DAYS}"}
+    return {**base, 'status': 'UNKNOWN',
+            'reason': f"D-189-02: transportista declarat {entry['id']} ({entry['declared']}) des de {origin}: cas pitjor {days} dies naturals, més de {s11t.LIMIT_DAYS}"}

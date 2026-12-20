@@ -1,13 +1,13 @@
-name: "P-06 segona passada D-111-11 (lot 201): recollida nova S01-S12 de vintage-allstars.com i VIES DE337295207"
+name: "P-06 lot 206: captura nova S01-S12 (--min-gap 20) i VIES dels hosts nous a 12/12 (passades D-111-11)"
 on:
   push:
-    branches: [qa/p06-segona-201]
-    paths: ['.github/workflows/p06-segona-201.yml']
+    branches: [qa/p06-206]
+    paths: ['scripts/p06_206_go.txt']
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: p06-segona-201
+  group: p06-206
   cancel-in-progress: false
 jobs:
   run:
@@ -26,7 +26,12 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p out_data
-          cd scripts/p06s && python3 -m tools.fitxes_recollida hosts_${{ matrix.chunk }}.json --out ../../out_data/collect_p06s_c${{ matrix.chunk }}.tar --run-id "p06-segona-201-${{ github.run_id }}-c${{ matrix.chunk }}" --workers 1 --min-gap 20 | tee ../../out_data/summary.json
+          cd scripts/p06s && python3 -m tools.fitxes_recollida hosts_${{ matrix.chunk }}.json --out ../../out_data/collect_p06s_c${{ matrix.chunk }}.tar --run-id "p06-206-${{ github.run_id }}-c${{ matrix.chunk }}" --workers 1 --min-gap 20 | tee ../../out_data/summary.json
+      - name: Evaluate with the governed evaluator (tree code of lot 206)
+        shell: bash
+        continue-on-error: true
+        run: |
+          [ -f out_data/collect_p06s_c${{ matrix.chunk }}.tar ] && cd scripts/p06s && python3 -I evaluate.py ../../out_data/collect_p06s_c${{ matrix.chunk }}.tar hosts_${{ matrix.chunk }}.json "eval-p06-206-${{ github.run_id }}-c${{ matrix.chunk }}" ../../out_data/resultat.json | tee ../../out_data/eval_summary.json
       - name: VIES (official EC REST, GET only)
         shell: bash
         continue-on-error: true
@@ -80,8 +85,8 @@ jobs:
           [ -d out_data/vies ] && cp -r out_data/vies out/plain/vies
           (cd out && sha256sum *.part-* > SHA256SUMS.txt && (cd plain && find . -type f -exec sha256sum {} + > ../PLAIN_SHA256SUMS.txt))
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "P-02 S01-S12 collection custody (P-06 segona passada lot 201, D-187-01 plain copy, C-189-01), run ${{ github.run_id }}"
-          B=refs/heads/custody/p06-segona-201-r${{ github.run_number }}-c${{ matrix.chunk }}
+          git add -A && git commit -q -m "P-02 S01-S12 collection custody (P-06 lot 206, D-187-01 plain copy, C-189-01), run ${{ github.run_id }}"
+          B=refs/heads/custody/p06-206-r${{ github.run_number }}-c${{ matrix.chunk }}
           U="https://x-access-token:${TOKEN}@github.com/${{ github.repository }}"
           if ! git push -q "$U" HEAD:$B; then
             # C-189-01: GitHub push protection refused the plain copy. Rebuild it without the pages that carry a
@@ -95,11 +100,11 @@ jobs:
             [ -d out_data/vies ] && cp -r out_data/vies out/plain/vies
             (cd out/plain && find . -type f -exec sha256sum {} + > ../PLAIN_SHA256SUMS.txt)
             cd out && rm -rf .git && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-            git add -A && git commit -q -m "P-02 S01-S12 collection custody (P-06 segona passada lot 201, plain copy filtered C-189-01), run ${{ github.run_id }}"
+            git add -A && git commit -q -m "P-02 S01-S12 collection custody (P-06 lot 206, plain copy filtered C-189-01), run ${{ github.run_id }}"
             if ! git push -q "$U" HEAD:$B; then
               echo "filtered plain copy refused too: pushing the encrypted custody only"
               git rm -rq --cached plain PLAIN_SHA256SUMS.txt PLAIN_WHOLE_SHA256.txt; echo PLAIN_REFUSED > PLAIN_STATUS.txt; git add PLAIN_STATUS.txt
-              git commit -q --amend -m "P-02 S01-S12 collection custody (P-06 segona passada lot 201, CMS only: plain copy refused), run ${{ github.run_id }}"
+              git commit -q --amend -m "P-02 S01-S12 collection custody (P-06 lot 206, CMS only: plain copy refused), run ${{ github.run_id }}"
               git push -q "$U" HEAD:$B
             fi
           fi
