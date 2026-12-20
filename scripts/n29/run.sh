@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # N-29 daily cycle: fresh S01-S12 collection (GET only, robots fail-closed, 20 s per request, no cart, checkout or account) of the
-# VALIDATED suppliers in hosts.json, persisted as encrypted custody plus a plain copy (D-187-01) on custody/n29-diari-<date>-r<run>.
+# VALIDATED suppliers in hosts.json, persisted as encrypted custody plus a plain copy (D-187-01) on custody/n29-diari-<date>-<run id>.
 # The RLF tree reads the product sitemap of each capture with tools/n29_ofertes.py (Fred Perry listings -> DISCOVERY/HOLD).
 set -uo pipefail
 KIT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -19,7 +19,7 @@ rm run.tar run.tar.cms
 (cd out_data && find . -type f -exec sha256sum {} +) > out/PLAIN_WHOLE_SHA256.txt
 for f in out_data/*; do [ -f "$f" ] || continue; n=$(basename "$f"); if [ "$(stat -c%s "$f")" -gt 94371840 ]; then split -b 90m -d -a 3 "$f" "out/plain/$n.part-"; else cp "$f" out/plain/; fi; done
 (cd out && sha256sum *.part-* > SHA256SUMS.txt && (cd plain && find . -type f -exec sha256sum {} + > ../PLAIN_SHA256SUMS.txt))
-B="refs/heads/custody/n29-diari-$(date -u +%Y%m%d)-r${GITHUB_RUN_NUMBER}"
+B="refs/heads/custody/n29-diari-$(date -u +%Y%m%d)-${GITHUB_RUN_ID}"
 U="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
 cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
 git add -A && git commit -q -m "N-29 daily collection custody (VALIDATED suppliers), run ${GITHUB_RUN_ID}"
