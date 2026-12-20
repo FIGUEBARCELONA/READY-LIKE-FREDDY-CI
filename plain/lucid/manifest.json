@@ -1,0 +1,149 @@
+{
+ "number": "DE2085927984049",
+ "start": "https://oeffentliche-register.verpackungsregister.org/Producer",
+ "started_at": "2026-12-20T09:58:28+00:00",
+ "robots": "ROBOTS_RULE",
+ "answers": [
+  {
+   "file": "00_register.html",
+   "url": "https://oeffentliche-register.verpackungsregister.org/Producer",
+   "final_url": "https://oeffentliche-register.verpackungsregister.org/Producer",
+   "method": "GET",
+   "status": 200,
+   "bytes": 64051,
+   "sha256": "4095917f036c2736d8c253735749141a96a88b06a5b4465f66aa47c69b2f396b",
+   "at": "2026-12-20T09:58:31+00:00"
+  },
+  {
+   "file": "01_manufacturer_read.json",
+   "url": "https://oeffentliche-register.verpackungsregister.org/Producer/ManufacturerRead",
+   "final_url": "https://oeffentliche-register.verpackungsregister.org/Producer/ManufacturerRead",
+   "method": "POST",
+   "status": 200,
+   "bytes": 541,
+   "sha256": "e72a33f06945c0d04b69d2fa9daec38dbb52a8eeb12504d8e4c17b1970fb6ed3",
+   "at": "2026-12-20T09:58:40+00:00"
+  },
+  {
+   "file": "02_brand_read.json",
+   "url": "https://oeffentliche-register.verpackungsregister.org/Producer/BrandRead?manufacturerId=6779d7b0-f896-f111-8324-005056b8dfd2",
+   "final_url": "https://oeffentliche-register.verpackungsregister.org/Producer/BrandRead?manufacturerId=6779d7b0-f896-f111-8324-005056b8dfd2",
+   "method": "POST",
+   "status": 200,
+   "bytes": 353,
+   "sha256": "d2036e08a23e8e61946226d8a1e0de1b84375e0ce546e5a38d8871b4688ea8e1",
+   "at": "2026-12-20T09:58:44+00:00"
+  }
+ ],
+ "forms": [
+  {
+   "method": "post",
+   "action": "/Language/ChangeCulture?selectCulture=en-US",
+   "inputs": [
+    {
+     "tag": "input",
+     "type": "hidden",
+     "name": "__RequestVerificationToken",
+     "id": null,
+     "value": "CfDJ8KJP_QUhYw1FseyHuXmtowKF4Uv8BbAlJNY39apZESk6o52n1Y6ewvETifk7YGDR9VJpSSDMxywm0vclpVCk59rpPHcPhoRZhSz1dXJmRSIVn4zlisg4tfDGqHwJjrvvsTYwJEF_HmX_QLcDArwzSoM",
+     "placeholder": null
+    }
+   ]
+  },
+  {
+   "method": "post",
+   "action": "/Language/ChangeCulture?selectCulture=de-DE",
+   "inputs": [
+    {
+     "tag": "input",
+     "type": "hidden",
+     "name": "__RequestVerificationToken",
+     "id": null,
+     "value": "CfDJ8KJP_QUhYw1FseyHuXmtowKF4Uv8BbAlJNY39apZESk6o52n1Y6ewvETifk7YGDR9VJpSSDMxywm0vclpVCk59rpPHcPhoRZhSz1dXJmRSIVn4zlisg4tfDGqHwJjrvvsTYwJEF_HmX_QLcDArwzSoM",
+     "placeholder": null
+    }
+   ]
+  },
+  {
+   "method": "post",
+   "action": "/Producer/ManufacturerRead",
+   "inputs": [
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "CompanyName",
+     "id": "CompanyName",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "RegisterNumber",
+     "id": "RegisterNumber",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "ZipCode",
+     "id": "ZipCode",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "Location",
+     "id": "Location",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "Country",
+     "id": "Country",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "Brand",
+     "id": "Brand",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "TaxNumber",
+     "id": "TaxNumber",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "hidden",
+     "name": "__RequestVerificationToken",
+     "id": null,
+     "value": "CfDJ8KJP_QUhYw1FseyHuXmtowKF4Uv8BbAlJNY39apZESk6o52n1Y6ewvETifk7YGDR9VJpSSDMxywm0vclpVCk59rpPHcPhoRZhSz1dXJmRSIVn4zlisg4tfDGqHwJjrvvsTYwJEF_HmX_QLcDArwzSoM",
+     "placeholder": null
+    }
+   ]
+  }
+ ],
+ "submitted": {
+  "field": "RegisterNumber",
+  "kendo": {
+   "sort": "",
+   "page": "1",
+   "pageSize": "10",
+   "group": "",
+   "filter": "RegisterNumber~contains~'DE2085927984049'"
+  }
+ },
+ "ended_at": "2026-12-20T09:58:44+00:00"
+}
