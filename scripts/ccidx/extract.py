@@ -37,13 +37,30 @@ def main(crawl, out):
     con.execute('INSTALL httpfs; LOAD httpfs; SET http_retries=8; SET http_retry_wait_ms=5000;')
     tl = ','.join(f"'{t}'" for t in TLDS)
     hosts, done, t0 = {}, [], time.time()
+    def q(sql):  # Common Crawl answers 403/503 when throttling: back off and retry, never hammer
+        for k in range(9):
+            try:
+                return con.execute(sql).fetchall()
+            except Exception as e:
+                w = min(600, 30 * 2 ** k)
+                print('throttled', k, str(e)[:160], 'wait', w, flush=True)
+                time.sleep(w)
+        return None
+    failed = []
     for i, p in enumerate(paths):
-        rng = con.execute(f"SELECT min(stats_min_value), max(stats_max_value) FROM parquet_metadata('{BASE + p}') WHERE path_in_schema='url_host_tld'").fetchone()
+        r = q(f"SELECT min(stats_min_value), max(stats_max_value) FROM parquet_metadata('{BASE + p}') WHERE path_in_schema='url_host_tld'")
+        if r is None:
+            failed.append(p)
+            continue
+        rng = r[0]
         if rng[0] is not None and not any(rng[0] <= t <= rng[1] for t in TLDS):
             done.append({'path': p, 'skipped': True, 'tld_range': rng})
             continue
-        rows = con.execute(f"SELECT url_host_tld, url_host_name, lower(url_path) FROM read_parquet('{BASE + p}') WHERE url_host_tld IN ({tl}) "
-                           f"AND regexp_matches(lower(url_path), '{PATH_RE}') AND regexp_matches(lower(url_path), '{WORD_RE}')").fetchall()
+        rows = q(f"SELECT url_host_tld, url_host_name, lower(url_path) FROM read_parquet('{BASE + p}') WHERE url_host_tld IN ({tl}) "
+                 f"AND regexp_matches(lower(url_path), '{PATH_RE}') AND regexp_matches(lower(url_path), '{WORD_RE}')")
+        if rows is None:
+            failed.append(p)
+            continue
         for tld, h, path in rows:
             e = hosts.setdefault(h, {'tld': tld, 'n': 0, 'words': {}, 'sample': []})
             e['n'] += 1
@@ -54,9 +71,10 @@ def main(crawl, out):
                 e['sample'].append(path[:200])
         done.append({'path': p, 'matches': len(rows), 'tld_range': rng})
         print(i, p.rsplit('/', 1)[1][:10], rng, len(rows), len(hosts), round(time.time() - t0), flush=True)
-    json.dump({'contract': 'RLF-CCIDX-EXTRACT/1.0', 'crawl': crawl, 'files': done, 'tlds': TLDS, 'path_re': PATH_RE, 'words': WORDS,
+        time.sleep(3)
+    json.dump({'contract': 'RLF-CCIDX-EXTRACT/1.0', 'crawl': crawl, 'files': done, 'failed': failed, 'tlds': TLDS, 'path_re': PATH_RE, 'words': WORDS,
                'hosts': hosts}, open(out, 'w'))
-    print(json.dumps({'crawl': crawl, 'hosts': len(hosts), 'files': len(paths), 'seconds': round(time.time() - t0)}))
+    print(json.dumps({'crawl': crawl, 'hosts': len(hosts), 'files': len(paths), 'failed': len(failed), 'seconds': round(time.time() - t0)}))
 
 
 if __name__ == '__main__':
