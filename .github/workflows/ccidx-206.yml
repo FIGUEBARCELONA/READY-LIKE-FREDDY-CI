@@ -1,0 +1,26 @@
+name: "Lot 206: sonda de l'índex en columnes de Common Crawl (canal nou de botigues)"
+on:
+  push:
+    branches: [qa/ccidx-206]
+    paths: ['.github/workflows/ccidx-206.yml', 'scripts/ccidx/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install duckdb==1.1.3
+      - name: Probe
+        run: python3 scripts/ccidx/probe.py CC-MAIN-2025-18 4 probe.json
+      - name: Persist facts
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir out && cp probe.json out/ 2>/dev/null || echo none > out/NONE
+          cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "ccidx probe run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/ccidx-206-r${{ github.run_number }}
