@@ -30,8 +30,8 @@ def get(url, tries=6):
 
 
 def main(crawl, out):
-    if crawl == 'latest':
-        crawl = json.loads(get('https://index.commoncrawl.org/collinfo.json'))[0]['id']
+    if crawl == 'latest' or crawl.startswith('nth:'):  # nth:K = the K-th most recent crawl (0 = latest)
+        crawl = json.loads(get('https://index.commoncrawl.org/collinfo.json'))[0 if crawl == 'latest' else int(crawl[4:])]['id']
     paths = [p for p in gzip.decompress(get(f'{BASE}crawl-data/{crawl}/cc-index-table.paths.gz')).decode().split() if '/subset=warc/' in p]
     con = duckdb.connect()
     con.execute('INSTALL httpfs; LOAD httpfs; SET http_retries=8; SET http_retry_wait_ms=5000;')
