@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Herstellerregister</title>
+
+    <script src="https://assets.verpackungsregister.org/assets/jquery.min.js?v=2026.12.16.217951"></script>
+
+    <script>
+        jQuery.parseJSON ??= JSON.parse;
+    </script>
+
+    <script src="https://assets.verpackungsregister.org/assets/jquery.validate.min.js?v=2026.12.16.217951"></script>
+    <script src="https://assets.verpackungsregister.org/assets/jquery.validate.unobtrusive.min.js?v=2026.12.16.217951"></script>
+    <script src="https://assets.verpackungsregister.org/assets/kendo.all.min.js?v=2026.12.16.217951"></script>
+    <script src="https://assets.verpackungsregister.org/assets/kendo.aspnetmvc.min.js?v=2026.12.16.217951"></script>
+    <script src="https://assets.verpackungsregister.org/assets/kendo.extensions.min.js?v=2026.12.16.217951"></script>
+
+    <link rel="stylesheet" href="https://assets.verpackungsregister.org/assets/asset-DO--deb4.css?v=2026.12.16.217951" />
+<link rel="stylesheet" href="https://assets.verpackungsregister.org/assets/asset-B-Znri7X.css?v=2026.12.16.217951" />
+<link rel="modulepreload" href="https://assets.verpackungsregister.org/assets/chunk-BeBRpDBZ.js?v=2026.12.16.217951" />
+<link rel="modulepreload" href="https://assets.verpackungsregister.org/assets/chunk-BNNRdYrd.js?v=2026.12.16.217951" />
+<link rel="modulepreload" href="https://assets.verpackungsregister.org/assets/chunk-KMJFQ9ax.js?v=2026.12.16.217951" />
+<link rel="modulepreload" href="https://assets.verpackungsregister.org/assets/chunk-C08R1fc_.js?v=2026.12.16.217951" />
+<script type="module" src="https://assets.verpackungsregister.org/assets/bundle-DfPAP8FQ.js?v=2026.12.16.217951&culture=de-DE"></script>
+
+
+    
+</head>
+
+<body class="text-dark">
+    <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow">
+        <div class="container-fluid justify-content-between">
+            <a class="navbar-brand d-inline-flex flex-nowrap align-items-center my-2" href="/">
+                <img src="https://assets.verpackungsregister.org/shared/img/BrandLogo_257x60.png?v=2026.12.16.217951" class="d-inline-block align-bottom" alt="Logo von Zentrale Stelle Verpackungsregister" />
+                <span class="vr mx-4"></span>
+                <img src="https://assets.verpackungsregister.org/shared/img/LucidLogo_45x149.png?v=2026.12.16.217951" class="d-inline-block align-bottom" alt="LUCID - Gemeinsam Transparenz schaffen" />
+            </a>
+
+            
+<!-- Toggle button -->
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- Navigation Items right -->
+<div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+    <div class="ms-auto">
+        <ul class="navbar-nav nav justify-content-end mb-3">
+            <li class="nav-item dropdown text-end">
+                <a class="nav-link text-body dropdown-toggle active" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    <span>Deutsch</span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+                    <form method="post" action="/Language/ChangeCulture?selectCulture=en-US">
+                        <button type="submit" class="dropdown-item" style="cursor: pointer;">
+                            Englisch
+                        </button>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8KJP_QUhYw1FseyHuXmtowKpHYqrB0BtJbE04dcsuz59LPObXtIGjQ01TY6mYOPhG8cCpQnAY40yH40mHbTI8S1SZW8PylbYUuac1f6NJx7P2F81HkIbMXZZeKpv6Xi7nJRzCwJv-hLoklduKVRuYog" /></form>
+                    <form method="post" action="/Language/ChangeCulture?selectCulture=de-DE">
+                        <button type="submit" class="dropdown-item" style="cursor: pointer;">
+                            Deutsch
+                        </button>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8KJP_QUhYw1FseyHuXmtowKpHYqrB0BtJbE04dcsuz59LPObXtIGjQ01TY6mYOPhG8cCpQnAY40yH40mHbTI8S1SZW8PylbYUuac1f6NJx7P2F81HkIbMXZZeKpv6Xi7nJRzCwJv-hLoklduKVRuYog" /></form>
+                </div>
+            </li>
+        </ul>
+        <ul class="navbar-nav nav nav-pills justify-content-end align-items-baseline">
+                <li class="nav-item px-4">
+                    <a class="nav-link" href="https://www.verpackungsregister.org/" target="_blank">Startseite Zentrale Stelle</a>
+                </li>
+                <li class="nav-item px-4">
+                    <a class="nav-link" href="https://oeffentliche-register.verpackungsregister.org/" target="_blank">Öffentliche Register</a>
+                </li>
+                <li class="nav-item px-4">
+                    <a class="nav-link" href="https://www.verpackungsregister.org/erste-schritte/abgrenzung-erzeuger-hersteller" target="_blank">Bin ich betroffen?</a>
+                </li>
+                <li class="nav-item px-4">
+                    <a class="nav-link" href="https://www.verpackungsregister.org/hilfe">FAQ</a>
+                </li>
+                <li class="nav-item px-4">
+                    <a class="nav-link" href="https://www.verpackungsregister.org/systembeteiligung-und-datenmeldung/uebersicht-systembetreiber" target="_blank">Übersicht Systeme</a>
+                </li>
+                <li class="nav-item px-4">
+                    <a class="nav-link" href="https://www.verpackungsregister.org/hilfe" target="_blank">Support</a>
+                </li>
+
+            <li class="nav-item">
+                <a class="nav-link active text-white py-1 px-4 mt-1" href="https://lucid.verpackungsregister.org/Login/de-DE" target="_blank">
+                    Login
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+        </div>
+    </nav>
+</header>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        checkBrowserLanguage = function () {
+            $.get("/Language/GetUserPreferredLocale", function (response) {
+                if (!response.cookieSet && response.preferredLocale !== "de-DE") {
+                    var afToken = $('input[name="__RequestVerificationToken"]').val();
+                    $.post("/Language/ChangeCulture?selectCulture=" + response.preferredLocale, { __RequestVerificationToken: afToken }, function (result) {
+                        location.reload();
+                    });
+                }
+                else {
+                    if ($("#login-modal").data("force-show")) {
+                        $("#login-modal").modal('show');
+                    }
+                }
+            });
+        }
+        checkBrowserLanguage();
+    });
+</script>
+    <main>
+        <!-- Blurred image top spacer / hero -->
+    <div>
+        <img src="https://assets.verpackungsregister.org/shared/img/lucid-hero-1.jpeg?v=2026.12.16.217951" alt="" class="img-fluid full-width" />
+    </div>
+
+
+        <div class="container-fluid my-lg-5 my-sm-3 mt-3">
+            <div class="row">
+                <div class="col-12">
+                    
+<input name="__RequestVerificationToken" type="hidden" value="CfDJ8KJP_QUhYw1FseyHuXmtowKpHYqrB0BtJbE04dcsuz59LPObXtIGjQ01TY6mYOPhG8cCpQnAY40yH40mHbTI8S1SZW8PylbYUuac1f6NJx7P2F81HkIbMXZZeKpv6Xi7nJRzCwJv-hLoklduKVRuYog" />
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-xl-8 offset-xl-2">
+            <h1>Herstellerregister</h1>
+            <p>Im öffentlichen Register werden die registrierten Hersteller mit Markennamen, Angaben zu ihren Verpackungen, Registrierungsnummer und weiteren Registrierungsdaten veröffentlicht. Die Suche gibt alle Treffer aus, in denen der Suchbegriff vorkommt. Auch wenn Sie nicht die vollständige Bezeichnung eingeben, werden alle Treffer angezeigt, die die gesuchte Bezeichnung beinhalten. Groß- und Kleinschreibung muss nicht beachtet werden. </p><p>Sie erhalten eine Übersicht über alle Ergebnisse und können dann über das farblich gekennzeichnete Dreieck links am Unternehmensnamen Details aufrufen. Die Detaildarstellung gliedert sich weiter in die Auflistung der Herstellerdaten, der Angaben zu den Verpackungen und den Markennamen. Die geöffnete Detailansicht ist jeweils farblich unterstrichen. </p><p>Eine Sortierung in der Übersicht und in der Detailansicht ist durch Klicken in die Überschriftenzeile möglich. Dort erscheinen dann kleine Pfeile, mit denen Sie aufwärts bzw. abwärts sortieren können. Das Erstregistrierungsdatum des Herstellers bezieht sich auf das Datum, zu dem der Hersteller bei der Zentralen Stelle Verpackungsregister erstmalig registriert wurde. Das Beendigungsdatum ist das Datum des Marktaustritts. Die Datumsangaben der Marken können von dem Erstregistrierungsdatum des Herstellers abweichen, wenn ein Markenname zu einem späteren Zeitpunkt registriert bzw. beendet wurde. </p><p>Informationen zum Wiedererlangen des Zugriffs auf eine Registrierung finden Sie auf der <a href="https://lucid.verpackungsregister.org/">Startseite des Verpackungsregisters LUCID</a>.</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-xl-8 offset-xl-2">
+            <p><strong>Das Register wird einmal t&#xE4;glich aktualisiert. Letzte Aktualisierung: 20.12.2026 01:10 Uhr.</strong></p>
+        </div>
+    </div>
+
+    <div class="row mb-4" id="reloadPageHint" style="display: none">
+        <div class="col-xl-8 offset-xl-2">
+            <div class="alert alert-danger mb-0" role="alert">
+                Ergebnisse konnten nicht abgefragt werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut.
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-8 offset-xl-2">
+            <div class="card">
+                <div class="card-header header-shadow pt-4 pb-4 ps-4">
+                    <h2>Registerabfrage Hersteller</h2>
+                </div>
+                <div class="card-body">
+                    <form action="/Producer/ManufacturerRead" id="publicRegisterManufacturerSearch" method="post">    <div class="row">
+        <div class="form-group col-md-4">
+            <label for="CompanyName">Unternehmensname</label>
+            <input autofocus="autofocus" class="form-control" data-val="true" data-val-isocharactercheck="Ihre Eingabe enth&#xE4;lt nicht unterst&#xFC;tzte Zeichen." data-val-isocharactercheck-regex="^[\u0000-\u00FF\u0102-\u0111\u0118-\u0121\u0158-\u0165\u016C-\u0171\u0179-\u017E&#x124;&#x125;&#x126;&#x127;&#x130;&#x131;&#x134;&#x135;&#x139;&#x13A;&#x13D;&#x13E;&#x141;&#x142;&#x143;&#x144;&#x147;&#x148;&#x150;&#x151;&#x154;&#x155;&#x2D8;&#x2DD;&#x2DB;&#x2C7;&#x2D9;&#x2D8;&#x2D9;]*$" data-val-length="Die maximal zul&#xE4;ssige L&#xE4;nge betr&#xE4;gt 255 Zeichen." data-val-length-max="255" id="CompanyName" maxlength="255" name="CompanyName" type="text" value="" />
+            <span class="field-validation-valid" data-valmsg-for="CompanyName" data-valmsg-replace="true"></span>
+        </div>
+        <div class="form-group col-md-4">
+            <label for="RegisterNumber">Registrierungsnummer</label>
+            <input autofocus="autofocus" class="form-control" data-val="true" data-val-isocharactercheck="Ihre Eingabe enth&#xE4;lt nicht unterst&#xFC;tzte Zeichen." data-val-isocharactercheck-regex="^[\u0000-\u00FF\u0102-\u0111\u0118-\u0121\u0158-\u0165\u016C-\u0171\u0179-\u017E&#x124;&#x125;&#x126;&#x127;&#x130;&#x131;&#x134;&#x135;&#x139;&#x13A;&#x13D;&#x13E;&#x141;&#x142;&#x143;&#x144;&#x147;&#x148;&#x150;&#x151;&#x154;&#x155;&#x2D8;&#x2DD;&#x2DB;&#x2C7;&#x2D9;&#x2D8;&#x2D9;]*$" data-val-length="Die maximal zul&#xE4;ssige L&#xE4;nge betr&#xE4;gt 255 Zeichen." data-val-length-max="255" id="RegisterNumber" maxlength="255" name="RegisterNumber" type="text" value="" />
+            <span class="field-validation-valid" data-valmsg-for="RegisterNumber" data-valmsg-replace="true"></span>
+        </div>
+        <div class="form-group col-md-4">
+            <label for="ZipCode">Postleitzahl</label>
+            <input autofocus="autofocus" class="form-control" data-val="true" data-val-isocharactercheck="Ihre Eingabe enth&#xE4;lt nicht unterst&#xFC;tzte Zeichen." data-val-isocharactercheck-regex="^[\u0000-\u00FF\u0102-\u0111\u0118-\u0121\u0158-\u0165\u016C-\u0171\u0179-\u017E&#x124;&#x125;&#x126;&#x127;&#x130;&#x131;&#x134;&#x135;&#x139;&#x13A;&#x13D;&#x13E;&#x141;&#x142;&#x143;&#x144;&#x147;&#x148;&#x150;&#x151;&#x154;&#x155;&#x2D8;&#x2DD;&#x2DB;&#x2C7;&#x2D9;&#x2D8;&#x2D9;]*$" data-val-length="Die maximal zul&#xE4;ssige L&#xE4;nge betr&#xE4;gt 255 Zeichen." data-val-length-max="255" id="ZipCode" maxlength="255" name="ZipCode" type="text" value="" />
+            <span class="field-validation-valid" data-valmsg-for="ZipCode" data-valmsg-replace="true"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group col-md-4">
+            <label for="Location">Ort</label>
+            <input autofocus="autofocus" class="form-control" data-val="true" data-val-isocharactercheck="Ihre Eingabe enth&#xE4;lt nicht unterst&#xFC;tzte Zeichen." data-val-isocharactercheck-regex="^[\u0000-\u00FF\u0102-\u0111\u0118-\u0121\u0158-\u0165\u016C-\u0171\u0179-\u017E&#x124;&#x125;&#x126;&#x127;&#x130;&#x131;&#x134;&#x135;&#x139;&#x13A;&#x13D;&#x13E;&#x141;&#x142;&#x143;&#x144;&#x147;&#x148;&#x150;&#x151;&#x154;&#x155;&#x2D8;&#x2DD;&#x2DB;&#x2C7;&#x2D9;&#x2D8;&#x2D9;]*$" data-val-length="Die maximal zul&#xE4;ssige L&#xE4;nge betr&#xE4;gt 255 Zeichen." data-val-length-max="255" id="Location" maxlength="255" name="Location" type="text" value="" />
+            <span class="field-validation-valid" data-valmsg-for="Location" data-valmsg-replace="true"></span>
+        </div>
+        <div class="form-group col-md-4">
+            <label for="Country">Land</label>
+            <input data-val="true" data-val-isocharactercheck="Ihre Eingabe enth&#xE4;lt nicht unterst&#xFC;tzte Zeichen." data-val-isocharactercheck-regex="^[\u0000-\u00FF\u0102-\u0111\u0118-\u0121\u0158-\u0165\u016C-\u0171\u0179-\u017E&#x124;&#x125;&#x126;&#x127;&#x130;&#x131;&#x134;&#x135;&#x139;&#x13A;&#x13D;&#x13E;&#x141;&#x142;&#x143;&#x144;&#x147;&#x148;&#x150;&#x151;&#x154;&#x155;&#x2D8;&#x2DD;&#x2DB;&#x2C7;&#x2D9;&#x2D8;&#x2D9;]*$" data-val-length="Die maximal zul&#xE4;ssige L&#xE4;nge betr&#xE4;gt 255 Zeichen." data-val-length-max="255" id="Country" maxlength="255" name="Country" type="text" value="" /><script>(typeof KendoLicensing === 'object' && KendoLicensing.setScriptKey('141j041f611f063e0837023e133i0i490g310c3a18445h425d3861375b3758365735594a60135g104i034a03250f233f613c5i3d251824034i404g405g3e241325022g0e514858125b0h57371i10580j1d11593h5j486048573h0b1k3d2b61125c283i2e5e1940073j1j4d3h195e2k3e04512e0d55234g3j165e1g3a21532g341d5c064d2b59195b245g3d2c53305k2h4b284a2b562e0d4j2j551f182942254h0f544b0d4d1j3323350i3821502i0d3g0b4b551f4e21332b482e571752274e2118402g5f0k5e14472d3k163e1g38043e2k5e153d5f1648263a0g391551082g0e4j1j3307295j1j4d1342223c295k2f4c0j462a4e1333153h1531033b5j2b4410541e4j1h103d2c61053a193c28612h5h0e31073b5f2c3g613c05330j1c542g4c0a3h0733571k5k2d480556201531033b2f57184h103d601j492k0c460g3b09315d303j0b3059135a043a193k4e245g2a3d115i2c330c3c0660264550480i5f27370a4913224e3h015f2d5a0k1g5j1158063a153h50381e0i5a3b2k4d22500f512h3c5k2k5d1b440k3k27572j482e514b12411c4g1i511e3b0g3202284i401h5j25414e3k4c2g4f082j570h442k08380k4g214f425i421e5a225i3f611523532j580648501e53492k494k093e0e33015b214b193a2k5j0h450k49294b2c434j264356033i2a3f2k542k3520474f0j3501405421541852046008581d5d1i56424c083b593124600h342g5f300a360f4f0d5j2b5e1g4j1g105i023g1i311f0g481a5f0k4i0g4b2a325920173i013j4d0k3d1920074f225a1g3f0b3d1i360f432k510d5i1e3310312c5j06330k5c0129610d381a224820454d0g412a14541g591f4f2c4b1727025017360h31253b004k2454204e0i3i285c02492b61274804591e4619322d3g2b38264h03295c26330j1i3k174b1h3a4g1k4g2j083c0c5d1h4g2k49235j1j4b0a52134k02501i550d4j41541g4e0d5i125h3a185c03285f1j054j0i5k1j3559062c38194g0c411d004900'));window._wrappersMetadata = Object.freeze({"name":"@progress/kendo-ui","productCode":"UIASPCORE","productName":"Telerik UI for ASP.NET Core","version":"2026.3.1015","licensingDocsUrl":"https://www.telerik.com/aspnet-core-ui/documentation/installation/activating-your-license/setting-up-your-license"});kendo.syncReady(function(){jQuery("#Country").kendoDropDownList({"filtering":window.ProducerPage.trimCountryValue,"dataTextField":"Text","dataValueField":"Value","optionLabel":" ","filter":"startswith","dataSource":[{"Text":"Afghanistan","Value":"1_AF","Selected":false},{"Text":"\u00C4gypten","Value":"2_EG","Selected":false},{"Text":"Albanien","Value":"3_AL","Selected":false},{"Text":"Algerien","Value":"4_DZ","Selected":false},{"Text":"Andorra","Value":"5_AD","Selected":false},{"Text":"Angola","Value":"6_AO","Selected":false},{"Text":"Anguilla","Value":"7_AI","Selected":false},{"Text":"Antigua und Barbuda","Value":"8_AG","Selected":false},{"Text":"\u00C4quatorialguinea","Value":"9_GQ","Selected":false},{"Text":"Argentinien","Value":"10_AR","Selected":false},{"Text":"Armenien","Value":"11_AM","Selected":false},{"Text":"Aserbaidschan","Value":"12_AZ","Selected":false},{"Text":"\u00C4thiopien","Value":"13_ET","Selected":false},{"Text":"Australien","Value":"14_AU","Selected":false},{"Text":"Bahrain","Value":"15_BH","Selected":false},{"Text":"Bangladesch","Value":"16_BD","Selected":false},{"Text":"Barbados","Value":"17_BB","Selected":false},{"Text":"Belgien","Value":"18_BE","Selected":false},{"Text":"Belize","Value":"19_BZ","Selected":false},{"Text":"Benin","Value":"20_BJ","Selected":false},{"Text":"Bermuda","Value":"21_BM","Selected":false},{"Text":"Bhutan","Value":"22_BT","Selected":false},{"Text":"Bolivien","Value":"23_BO","Selected":false},{"Text":"Bosnien und Herzegowina","Value":"24_BA","Selected":false},{"Text":"Botsuana","Value":"25_BW","Selected":false},{"Text":"Brasilien","Value":"26_BR","Selected":false},{"Text":"Britische Jungferninseln","Value":"27_VG","Selected":false},{"Text":"Britisches Territorium im Indischen Ozean","Value":"28_IO","Selected":false},{"Text":"Brunei","Value":"29_BN","Selected":false},{"Text":"Bulgarien","Value":"30_BG","Selected":false},{"Text":"Burkina Faso","Value":"31_BF","Selected":false},{"Text":"Burundi","Value":"32_BI","Selected":false},{"Text":"Chile","Value":"33_CL","Selected":false},{"Text":"China","Value":"34_CN","Selected":false},{"Text":"Cookinseln","Value":"35_CK","Selected":false},{"Text":"Costa Rica","Value":"36_CR","Selected":false},{"Text":"D\u00E4nemark","Value":"37_DK","Selected":false},{"Text":"Demokratische Republik Kongo","Value":"38_CD","Selected":false},{"Text":"Deutschland","Value":"39_DE","Selected":false},{"Text":"Die Bahamas","Value":"40_BS","Selected":false},{"Text":"Dominica","Value":"41_DM","Selected":false},{"Text":"Dominikanische Republik","Value":"42_DO","Selected":false},{"Text":"Dschibuti","Value":"43_DJ","Selected":false},{"Text":"Ecuador","Value":"44_EC","Selected":false},{"Text":"El Salvador","Value":"45_SV","Selected":false},{"Text":"Elfenbeink\u00FCste","Value":"46_CI","Selected":false},{"Text":"Eritrea","Value":"47_ER","Selected":false},{"Text":"Estland","Value":"48_EE","Selected":false},{"Text":"Falklandinseln","Value":"49_FK","Selected":false},{"Text":"F\u00E4r\u00F6er","Value":"50_FO","Selected":false},{"Text":"Fidschi","Value":"51_FJ","Selected":false},{"Text":"Finnland","Value":"52_FI","Selected":false},{"Text":"F\u00F6derierte Staaten von Mikronesien","Value":"53_FM","Selected":false},{"Text":"Frankreich","Value":"54_FR","Selected":false},{"Text":"Gabun","Value":"55_GA","Selected":false},{"Text":"Gambia","Value":"56_GM","Selected":false},{"Text":"Georgien","Value":"57_GE","Selected":false},{"Text":"Ghana","Value":"58_GH","Selected":false},{"Text":"Gibraltar","Value":"59_GI","Selected":false},{"Text":"Grenada","Value":"60_GD","Selected":false},{"Text":"Griechenland","Value":"61_GR","Selected":false},{"Text":"Gr\u00F6nland","Value":"62_GL","Selected":false},{"Text":"Guatemala","Value":"63_GT","Selected":false},{"Text":"Guernsey","Value":"64_GG","Selected":false},{"Text":"Guinea","Value":"65_GN","Selected":false},{"Text":"Guinea-Bissau","Value":"66_GW","Selected":false},{"Text":"Guyana","Value":"67_GY","Selected":false},{"Text":"Haiti","Value":"68_HT","Selected":false},{"Text":"Honduras","Value":"69_HN","Selected":false},{"Text":"Indien","Value":"70_IN","Selected":false},{"Text":"Indonesien","Value":"71_ID","Selected":false},{"Text":"Insel Man","Value":"72_IM","Selected":false},{"Text":"Irak","Value":"73_IQ","Selected":false},{"Text":"Iran","Value":"74_IR","Selected":false},{"Text":"Irland","Value":"75_IE","Selected":false},{"Text":"Island","Value":"76_IS","Selected":false},{"Text":"Israel","Value":"77_IL","Selected":false},{"Text":"Italien","Value":"78_IT","Selected":false},{"Text":"Jamaika","Value":"79_JM","Selected":false},{"Text":"Japan","Value":"80_JP","Selected":false},{"Text":"Jemen","Value":"81_YE","Selected":false},{"Text":"Jersey","Value":"82_JE","Selected":false},{"Text":"Jordanien","Value":"83_JO","Selected":false},{"Text":"Kaimaninseln","Value":"84_KY","Selected":false},{"Text":"Kambodscha","Value":"85_KH","Selected":false},{"Text":"Kamerun","Value":"86_CM","Selected":false},{"Text":"Kanada","Value":"87_CA","Selected":false},{"Text":"Cabo Verde","Value":"88_CV","Selected":false},{"Text":"Kasachstan","Value":"89_KZ","Selected":false},{"Text":"Katar","Value":"90_QA","Selected":false},{"Text":"Kenia","Value":"91_KE","Selected":false},{"Text":"Kirgisistan","Value":"92_KG","Selected":false},{"Text":"Kiribati","Value":"93_KI","Selected":false},{"Text":"Kolumbien","Value":"94_CO","Selected":false},{"Text":"Komoren","Value":"95_KM","Selected":false},{"Text":"Kosovo","Value":"96_XK","Selected":false},{"Text":"Kroatien","Value":"97_HR","Selected":false},{"Text":"Kuba","Value":"98_CU","Selected":false},{"Text":"Kuwait","Value":"99_KW","Selected":false},{"Text":"Laos","Value":"100_LA","Selected":false},{"Text":"Lesotho","Value":"101_LS","Selected":false},{"Text":"Lettland","Value":"102_LV","Selected":false},{"Text":"Libanon","Value":"103_LB","Selected":false},{"Text":"Libyen","Value":"104_LY","Selected":false},{"Text":"Liechtenstein","Value":"105_LI","Selected":false},{"Text":"Litauen","Value":"106_LT","Selected":false},{"Text":"Luxemburg","Value":"107_LU","Selected":false},{"Text":"Madagaskar","Value":"108_MG","Selected":false},{"Text":"Malawi","Value":"109_MW","Selected":false},{"Text":"Malaysia","Value":"110_MY","Selected":false},{"Text":"Malediven","Value":"111_MV","Selected":false},{"Text":"Mali","Value":"112_ML","Selected":false},{"Text":"Malta","Value":"113_MT","Selected":false},{"Text":"Marokko","Value":"114_MA","Selected":false},{"Text":"Marshallinseln","Value":"115_MH","Selected":false},{"Text":"Mauretanien","Value":"116_MR","Selected":false},{"Text":"Mauritius","Value":"117_MU","Selected":false},{"Text":"Nordmazedonien","Value":"118_MK","Selected":false},{"Text":"Mexiko","Value":"119_MX","Selected":false},{"Text":"Moldawien","Value":"120_MD","Selected":false},{"Text":"Monaco","Value":"121_MC","Selected":false},{"Text":"Mongolei","Value":"122_MN","Selected":false},{"Text":"Montenegro","Value":"123_ME","Selected":false},{"Text":"Montserrat","Value":"124_MS","Selected":false},{"Text":"Mosambik","Value":"125_MZ","Selected":false},{"Text":"Myanmar","Value":"126_MM","Selected":false},{"Text":"Namibia","Value":"127_NA","Selected":false},{"Text":"Nauru","Value":"128_NR","Selected":false},{"Text":"Nepal","Value":"129_NP","Selected":false},{"Text":"Neuseeland","Value":"130_NZ","Selected":false},{"Text":"Nicaragua","Value":"131_NI","Selected":false},{"Text":"Niederlande","Value":"132_NL","Selected":false},{"Text":"Niger","Value":"133_NE","Selected":false},{"Text":"Nigeria","Value":"134_NG","Selected":false},{"Text":"Niue","Value":"135_NU","Selected":false},{"Text":"Nordkorea","Value":"136_KP","Selected":false},{"Text":"Norwegen","Value":"137_NO","Selected":false},{"Text":"Oman","Value":"138_OM","Selected":false},{"Text":"\u00D6sterreich","Value":"139_AT","Selected":false},{"Text":"Osttimor","Value":"140_TL","Selected":false},{"Text":"Pakistan","Value":"141_PK","Selected":false},{"Text":"Pal\u00E4stinensische Autonomiegebiete","Value":"142_PS","Selected":false},{"Text":"Palau","Value":"143_PW","Selected":false},{"Text":"Panama","Value":"144_PA","Selected":false},{"Text":"Papua-Neuguinea","Value":"145_PG","Selected":false},{"Text":"Paraguay","Value":"146_PY","Selected":false},{"Text":"Peru","Value":"147_PE","Selected":false},{"Text":"Philippinen","Value":"148_PH","Selected":false},{"Text":"Pitcairninseln","Value":"149_PN","Selected":false},{"Text":"Polen","Value":"150_PL","Selected":false},{"Text":"Portugal","Value":"151_PT","Selected":false},{"Text":"Republik Kongo","Value":"152_CG","Selected":false},{"Text":"Republik Liberia","Value":"153_LR","Selected":false},{"Text":"Ruanda","Value":"154_RW","Selected":false},{"Text":"Rum\u00E4nien","Value":"155_RO","Selected":false},{"Text":"Russland","Value":"156_RU","Selected":false},{"Text":"Salomonen","Value":"157_SB","Selected":false},{"Text":"Sambia","Value":"158_ZM","Selected":false},{"Text":"Samoa","Value":"159_WS","Selected":false},{"Text":"San Marino","Value":"160_SM","Selected":false},{"Text":"S\u00E3o Tom\u00E9 und Pr\u00EDncipe","Value":"161_ST","Selected":false},{"Text":"Saudi-Arabien","Value":"162_SA","Selected":false},{"Text":"Schweden","Value":"163_SE","Selected":false},{"Text":"Schweiz","Value":"164_CH","Selected":false},{"Text":"Senegal","Value":"165_SN","Selected":false},{"Text":"Serbien","Value":"166_RS","Selected":false},{"Text":"Seychellen","Value":"167_SC","Selected":false},{"Text":"Sierra Leone","Value":"168_SL","Selected":false},{"Text":"Simbabwe","Value":"169_ZW","Selected":false},{"Text":"Singapur","Value":"170_SG","Selected":false},{"Text":"Slowakei","Value":"171_SK","Selected":false},{"Text":"Slowenien","Value":"172_SI","Selected":false},{"Text":"Somalia","Value":"173_SO","Selected":false},{"Text":"Spanien","Value":"174_ES","Selected":false},{"Text":"Sri Lanka","Value":"175_LK","Selected":false},{"Text":"St. Helena, Ascension und Tristan da Cunha","Value":"176_SH","Selected":false},{"Text":"St. Kitts und Nevis","Value":"177_KN","Selected":false},{"Text":"St. Lucia","Value":"178_LC","Selected":false},{"Text":"St. Vincent und die Grenadinen","Value":"179_VC","Selected":false},{"Text":"Staat Vatikanstadt","Value":"180_VA","Selected":false},{"Text":"S\u00FCdafrika","Value":"181_ZA","Selected":false},{"Text":"Sudan","Value":"182_SD","Selected":false},{"Text":"S\u00FCdgeorgien und die S\u00FCdlichen Sandwichinseln","Value":"183_GS","Selected":false},{"Text":"S\u00FCdkorea","Value":"184_KR","Selected":false},{"Text":"S\u00FCdsudan","Value":"185_SS","Selected":false},{"Text":"Suriname","Value":"186_SR","Selected":false},{"Text":"Eswatini","Value":"187_SZ","Selected":false},{"Text":"Syrien","Value":"188_SY","Selected":false},{"Text":"Tadschikistan","Value":"189_TJ","Selected":false},{"Text":"Taiwan","Value":"190_TW","Selected":false},{"Text":"Thailand","Value":"191_TH","Selected":false},{"Text":"Togo","Value":"192_TG","Selected":false},{"Text":"Tokelau","Value":"193_TK","Selected":false},{"Text":"Tonga","Value":"194_TO","Selected":false},{"Text":"Trinidad und Tobago","Value":"195_TT","Selected":false},{"Text":"Tschad","Value":"196_TD","Selected":false},{"Text":"Tschechien","Value":"197_CZ","Selected":false},{"Text":"Tunesien","Value":"198_TN","Selected":false},{"Text":"T\u00FCrkei","Value":"199_TR","Selected":false},{"Text":"Turkmenistan","Value":"200_TM","Selected":false},{"Text":"Turks- und Caicosinseln","Value":"201_TC","Selected":false},{"Text":"Tuvalu","Value":"202_TV","Selected":false},{"Text":"Uganda","Value":"203_UG","Selected":false},{"Text":"Ukraine","Value":"204_UA","Selected":false},{"Text":"Ungarn","Value":"205_HU","Selected":false},{"Text":"Uruguay","Value":"206_UY","Selected":false},{"Text":"Usbekistan","Value":"207_UZ","Selected":false},{"Text":"Vanuatu","Value":"208_VU","Selected":false},{"Text":"Venezuela","Value":"209_VE","Selected":false},{"Text":"Vereinigte Arabische Emirate","Value":"210_AE","Selected":false},{"Text":"Vereinigte Staaten von Amerika","Value":"211_US","Selected":false},{"Text":"Vereinigtes K\u00F6nigreich","Value":"212_GB","Selected":false},{"Text":"Vietnam","Value":"213_VN","Selected":false},{"Text":"Belarus","Value":"214_BY","Selected":false},{"Text":"Westsahara","Value":"215_EH","Selected":false},{"Text":"Zentralafrikanische Republik","Value":"216_CF","Selected":false},{"Text":"Zypern","Value":"217_CY","Selected":false},{"Text":"Tansania","Value":"218_TZ","Selected":false}]});});</script>
+        <span class="field-validation-valid" data-valmsg-for="Country" data-valmsg-replace="true"></span>
+    </div>
+    <div class="form-group col-md-4">
+        <label for="Brand">Markenname</label>
+        <input autofocus="autofocus" class="form-control" data-val="true" data-val-isocharactercheck="Ihre Eingabe enth&#xE4;lt nicht unterst&#xFC;tzte Zeichen." data-val-isocharactercheck-regex="^[\u0000-\u00FF\u0102-\u0111\u0118-\u0121\u0158-\u0165\u016C-\u0171\u0179-\u017E&#x124;&#x125;&#x126;&#x127;&#x130;&#x131;&#x134;&#x135;&#x139;&#x13A;&#x13D;&#x13E;&#x141;&#x142;&#x143;&#x144;&#x147;&#x148;&#x150;&#x151;&#x154;&#x155;&#x2D8;&#x2DD;&#x2DB;&#x2C7;&#x2D9;&#x2D8;&#x2D9;]*$" data-val-length="Die maximal zul&#xE4;ssige L&#xE4;nge betr&#xE4;gt 255 Zeichen." data-val-length-max="255" id="Brand" maxlength="255" name="Brand" type="text" value="" />
+        <span class="field-validation-valid" data-valmsg-for="Brand" data-valmsg-replace="true"></span>
+    </div>
+    <div class="form-group col-md-4">
+        <label for="TaxNumber">Umsatzsteuer-Identifikationsnummer oder Steuernummer</label>
+        <input autofocus="autofocus" class="form-control" data-val="true" data-val-isocharactercheck="Ihre Eingabe enth&#xE4;lt nicht unterst&#xFC;tzte Zeichen." data-val-isocharactercheck-regex="^[\u0000-\u00FF\u0102-\u0111\u0118-\u0121\u0158-\u0165\u016C-\u0171\u0179-\u017E&#x124;&#x125;&#x126;&#x127;&#x130;&#x131;&#x134;&#x135;&#x139;&#x13A;&#x13D;&#x13E;&#x141;&#x142;&#x143;&#x144;&#x147;&#x148;&#x150;&#x151;&#x154;&#x155;&#x2D8;&#x2DD;&#x2DB;&#x2C7;&#x2D9;&#x2D8;&#x2D9;]*$" data-val-length="Die maximal zul&#xE4;ssige L&#xE4;nge betr&#xE4;gt 255 Zeichen." data-val-length-max="255" id="TaxNumber" maxlength="255" name="TaxNumber" type="text" value="" />
+        <span class="field-validation-valid" data-valmsg-for="TaxNumber" data-valmsg-replace="true"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="form-group col-md-4 mt-4">
+        <button type="button" id="btnSearchManufacturer" class="btn btn-primary btn-sm btn-block">
+            Abfrage starten
+            <i class="fa-solid fa-filter corn"></i>
+        </button>
+    </div>
+</div>
+<input name="__RequestVerificationToken" type="hidden" value="CfDJ8KJP_QUhYw1FseyHuXmtowKpHYqrB0BtJbE04dcsuz59LPObXtIGjQ01TY6mYOPhG8cCpQnAY40yH40mHbTI8S1SZW8PylbYUuac1f6NJx7P2F81HkIbMXZZeKpv6Xi7nJRzCwJv-hLoklduKVRuYog" /></form>
+
+                    <div class="form-loading"></div>
+                </div>
+            </div>
+            <div>
+                
+<div class="lucid-kendo-grid" id="manufacturerGrid" name="manufacturerGrid"></div><script>kendo.syncReady(function(){jQuery("#manufacturerGrid").kendoGrid({"dataBound":window.onManufacturerGridDataBound,"detailExpand":window.ProducerPage.detailExpand,"navigatable":true,"sortable":true,"columns":[{"title":"Manufacturer Id","hidden":true,"field":"ManufacturerId","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true},{"title":"Unternehmensname","attributes":{"style":"word-wrap: break-word; word-break: break-all"},"field":"CompanyName","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true},{"title":"Registrierungsnummer","width":"110px","field":"RegisterNumber","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true},{"title":"Postleitzahl","attributes":{"style":"word-wrap: break-word; word-break: break-all"},"width":"100px","field":"ZipCode","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true},{"title":"Ort","attributes":{"style":"word-wrap: break-word; word-break: break-all"},"field":"Location","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true},{"title":"Land","field":"Country","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true}],"pageable":{"pageSizes":[5,10,20,100],"buttonCount":10,"messages":{"display":"Einträge {0} - {1} von {2}","empty":"keine Daten","page":"Seite","of":"von {0}","itemsPerPage":"Elemente pro Seite","first":"Zur ersten Seite","previous":"Zur vorherigen Seite","next":"Zur nächsten Seite","last":"Zur letzten Seite","refresh":"Aktualisieren","morePages":"Weitere Seiten"}},"selectable":{"mode":"single, row"},"scrollable":{"height":"auto"},"dataSource":{"type":(function(){if(kendo.data.transports['aspnetmvc-ajax']){return 'aspnetmvc-ajax';} else{throw new Error('The kendo.aspnetmvc.min.js script is not included.');}})(),"transport":{"read":{"url":"/Producer/ManufacturerRead","data":window.ProducerPage.sendAntiForgery},"prefix":""},"pageSize":10,"page":1,"groupPaging":false,"total":0,"serverPaging":true,"serverSorting":true,"serverFiltering":true,"serverGrouping":true,"serverAggregates":true,"filter":[],"error":window.ProducerPage.onError,"schema":{"data":"Data","total":"Total","errors":"Errors","model":{"id":"ManufacturerId","fields":{"ManufacturerId":{"type":"string"},"CompanyName":{"type":"string"},"RegisterNumber":{"type":"string"},"ZipCode":{"type":"string"},"Location":{"type":"string"},"Country":{"type":"string"},"RegisterDate":{"type":"string"},"RegistrationEndDate":{"type":"string"},"Street":{"type":"string"},"StreetNumber":{"type":"string"},"TelephoneNumber":{"type":"string"},"TaxNumber":{"type":"string"},"EuropeanIdentificationNumber":{"type":"string"},"AddressAddition":{"type":"string"},"IsForeignProducer":{"type":"boolean"},"AuthorizedRepresentative":{"type":"object"}}}}},"detailTemplate":kendo.template(jQuery('#client-template-producerDetails').html())});});</script>
+
+
+            </div>
+        </div>
+        <div class="col-xl-2 d-none d-xl-block">
+            <div class="card">
+                <div class="card-body card-infotext">
+                    <h1 class="infoTextHeadline2" data-info-title="Information"></h1>
+                    <p class="infoTextBody2 font-weight-light" data-info-text="Hersteller sind verpflichtet, sich im Falle des Artikels 3 Absatz 1 Nummer 15 Buchstabe a bis d der Verordnung (EU) 2025/40 vor dem erstmaligen Bereitstellen oder im Falle des Artikels 3 Absatz 1 Nummer 15 Buchstabe e der Verordnung (EU) 2025/40 vor dem Auspacken bei der Zentralen Stelle Verpackungsregister registrieren zu lassen. Die Veröffentlichung der registrierten Hersteller soll es jedermann ermöglichen, nach bestimmten Herstellern und Markennamen zu suchen und somit zu überprüfen, ob die Hersteller ihrer Registrierungspflicht nachgekommen sind."></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="client-template-producerDetails" type="text/x-kendo-template">
+    <div class="k-tabstrip" id="tabStrip_#=ManufacturerId#"><ul class="k-reset k-tabstrip-items"><li class="k-tabstrip-item k-active" data-encoded="true"><span class="k-link" unselectable="on"><span class="k-link-text">Hersteller</span></span></li><li class="k-tabstrip-item" data-encoded="true" data-tab="onlyForForeignProducer"><span class="k-link" unselectable="on"><span class="k-link-text">Beauftragter Bevollmächtigter</span></span></li><li class="k-tabstrip-item" data-encoded="true"><span class="k-link" unselectable="on"><span class="k-link-text">Angaben zu den Verpackungen</span></span></li><li class="k-tabstrip-item" data-encoded="true"><span class="k-link" unselectable="on"><span class="k-link-text">Markennamen</span></span></li></ul><div class="k-tabstrip-content k-active" id="tabStrip_#=ManufacturerId#-1">
+<div class='container-fluid detailContainer'>
+    <div class='row'>
+        <div class='col-xl-4'>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Unternehmensname</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= CompanyName #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Postleitzahl</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= ZipCode #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Telefonnummer</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= TelephoneNumber #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Registrierungsnummer </strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= RegisterNumber #
+            </div>
+        </div>
+        <div class='col-xl-4'>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Straße und Hausnummer</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= Street # #= StreetNumber #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Ort</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= Location #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Umsatzsteuer-Identifikationsnummer</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= EuropeanIdentificationNumber #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Datum der Registrierung</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= RegisterDate #
+            </div>
+        </div>
+        <div class='col-xl-4'>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Adresszusatz</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= AddressAddition #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong>Land</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= Country #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Steuernummer</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= TaxNumber #
+            </div>
+            # if (RegistrationEndDate !== "") { #
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Beendigungsdatum</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= RegistrationEndDate #
+            </div>
+            # } #
+        </div>
+    </div>
+</div>
+</div><div class="k-tabstrip-content" id="tabStrip_#=ManufacturerId#-2">
+                    # if(IsForeignProducer) { #
+                        
+<div class='container-fluid detailContainer'>
+    #if(AuthorizedRepresentative === undefined || AuthorizedRepresentative === null) {#
+    <div class="row">
+        <div class='col-md-12 mt-2'>
+            <p>Aktuell liegt keine bestätigte Benennung eines Bevollmächtigten für die erweiterte Herstellerverantwortung vor.</p>
+        </div>
+    </div>
+    #} else {#
+    <div class='row'>
+        <div class='col-xl-4'>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Unternehmensname</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= AuthorizedRepresentative.CompanyName #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Postleitzahl</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= AuthorizedRepresentative.PostalCode #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Telefonnummer</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= AuthorizedRepresentative.Phone #
+            </div>
+        </div>
+        <div class='col-xl-4'>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Straße und Hausnummer</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= AuthorizedRepresentative.Street #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Ort</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= AuthorizedRepresentative.City #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Umsatzsteuer-Identifikationsnummer</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= AuthorizedRepresentative.EuropeanIdentificationNumber #
+            </div>
+        </div>
+        <div class='col-xl-4'>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Adresszusatz</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= AuthorizedRepresentative.Address #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Land</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= AuthorizedRepresentative.Country #
+            </div>
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Steuernummer</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= AuthorizedRepresentative.TaxNumber #
+            </div>
+            # if (AuthorizedRepresentative.TerminationDate !== "") { #
+            <div class='pt-3 detailHeader textWrapping'>
+                <strong> Beendigungsdatum</strong>
+            </div>
+            <div class='pt-1 lineMinHeight textWrapping'>
+                #= auhtorizedRepresentativeLocals.TerminationDate #
+            </div>
+            #}#
+        </div>
+    </div>
+    #}#
+</div>
+
+                    # } #
+                </div><div class="k-tabstrip-content" id="tabStrip_#=ManufacturerId#-3"></div><div class="k-tabstrip-content" id="tabStrip_#=ManufacturerId#-4">
+
+<div class='container-fluid detailContainer'>
+    
+    <div class='row' id='gridsystemWrapper_#=ManufacturerId#'>
+        <div class='col-md-12 mt-2 mb-2'>
+            <strong>Verpackungen mit Systembeteiligungspflicht</strong>
+        </div>
+        <div class='col-md-12'>
+            <div class="detailGrid" data-registrationEndDate="#= RegistrationEndDate #" id="gridsystem_#=ManufacturerId#" name="gridsystem_#=ManufacturerId#"></div><script>kendo.syncReady(function(){jQuery("\#gridsystem_#=ManufacturerId#").kendoGrid({"dataBound":window.KendoExtensions.autoFitGridColumns,"sortable":true,"columns":[{"title":"Markenname","attributes":{"style":"word-wrap: break-word; word-break: break-all"},"field":"Name","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true},{"title":"Datum der Registrierung","width":"200px","field":"RegistrationDateSystemParticipation","format":"{0:dd.MM.yyyy}","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true},{"title":"Beendigungsdatum","hidden":true,"width":"200px","field":"ValidUntil","format":"{0:dd.MM.yyyy}","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true}],"pageable":{"buttonCount":10,"messages":{"display":"Einträge {0} - {1} von {2}","empty":"keine Daten","page":"Seite","of":"von {0}","itemsPerPage":"Elemente pro Seite","first":"Zur ersten Seite","previous":"Zur vorherigen Seite","next":"Zur nächsten Seite","last":"Zur letzten Seite","refresh":"Aktualisieren","morePages":"Weitere Seiten"}},"scrollable":{"height":"auto"},"dataSource":{"type":(function(){if(kendo.data.transports['aspnetmvc-ajax']){return 'aspnetmvc-ajax';} else{throw new Error('The kendo.aspnetmvc.min.js script is not included.');}})(),"transport":{"read":{"url":"/Producer/BrandRead?manufacturerId=#=ManufacturerId#","data":ProducerPage.sendAntiForgery},"prefix":""},"pageSize":10,"page":1,"groupPaging":false,"total":0,"serverPaging":true,"serverSorting":true,"serverFiltering":true,"serverGrouping":true,"serverAggregates":true,"filter":[{"logic":"and","filters":[{"field":"SystemParticipation","operator":"eq","value":true}]}],"error":window.ProducerPage.onError,"schema":{"data":"Data","total":"Total","errors":"Errors","model":{"fields":{"Id":{"type":"number"},"Name":{"type":"string"},"SystemParticipation":{"type":"boolean"},"ReturnAndDepositRequirements":{"type":"boolean"},"RegistrationDateSystemParticipation":{"type":"date","defaultValue":null},"RegistrationDateReturnAndDepositRequirements":{"type":"date","defaultValue":null},"ProducerId":{"type":"string","defaultValue":null},"ValidUntil":{"type":"date","defaultValue":null}}}}}});});<\/script>
+        </div>
+    </div>
+    
+    <div class='row' id='gridreturnWrapper_#=ManufacturerId#'>
+        <div class='col-md-12 mt-2 mb-2'>
+            <strong>Verpackungen ohne Systembeteiligungspflicht</strong>
+        </div>
+        <div class='col-md-12'>
+            <div class="detailGrid" data-registrationEndDate="#= RegistrationEndDate #" id="gridreturn_#=ManufacturerId#" name="gridreturn_#=ManufacturerId#"></div><script>kendo.syncReady(function(){jQuery("\#gridreturn_#=ManufacturerId#").kendoGrid({"dataBound":window.KendoExtensions.autoFitGridColumns,"sortable":true,"columns":[{"title":"Markenname","attributes":{"style":"word-wrap: break-word; word-break: break-all"},"field":"Name","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true},{"title":"Datum der Registrierung","width":"200px","field":"RegistrationDateReturnAndDepositRequirements","format":"{0:dd.MM.yyyy}","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true},{"title":"Beendigungsdatum","hidden":true,"width":"200px","field":"ValidUntil","format":"{0:dd.MM.yyyy}","filterable":{"messages":{"info":"Zeilen mit Wert anzeigen, der","title":"Zeilen mit Wert anzeigen, der","isTrue":"richtig","isFalse":"falsch","filter":"Filtern","clear":"Löschen","and":"und","or":"oder","selectValue":"-Wählen Sie-","value":"Wert","search":"Suchen"},"operators":{"string":{"eq":"Ist gleich","neq":"Ist nicht gleich","startswith":"Beginnt mit","endswith":"Endet mit","contains":"Beinhaltet","doesnotcontain":"Beinhaltet nicht","isnull":"Null ist","isnotnull":"Ist angegeben","isempty":"Ist leer","isnotempty":"Ist nicht leer","isnullorempty":"Besitzt keinen Wert","isnotnullorempty":"Besitzt einen Wert"},"number":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist größer als oder gleich","gt":"Ist größer als","lte":"Ist kleiner als oder gleich","lt":"Ist kleiner","isnull":"Null ist","isnotnull":"nicht Null ist"},"date":{"eq":"Ist gleich","neq":"Ist nicht gleich","gte":"Ist nach oder gleich","gt":"Ist nach","lte":"Ist vor oder gleich","lt":"Ist vor","isnull":"Null ist","isnotnull":"nicht Null ist"},"enums":{"eq":"Ist gleich","neq":"Ist nicht gleich","isnull":"Null ist","isnotnull":"nicht Null ist"}},"checkAll":false},"encoded":true}],"pageable":{"buttonCount":10,"messages":{"display":"Einträge {0} - {1} von {2}","empty":"keine Daten","page":"Seite","of":"von {0}","itemsPerPage":"Elemente pro Seite","first":"Zur ersten Seite","previous":"Zur vorherigen Seite","next":"Zur nächsten Seite","last":"Zur letzten Seite","refresh":"Aktualisieren","morePages":"Weitere Seiten"}},"scrollable":{"height":"auto"},"dataSource":{"type":(function(){if(kendo.data.transports['aspnetmvc-ajax']){return 'aspnetmvc-ajax';} else{throw new Error('The kendo.aspnetmvc.min.js script is not included.');}})(),"transport":{"read":{"url":"/Producer/BrandRead?manufacturerId=#=ManufacturerId#","data":window.ProducerPage.sendAntiForgery},"prefix":""},"pageSize":10,"page":1,"groupPaging":false,"total":0,"serverPaging":true,"serverSorting":true,"serverFiltering":true,"serverGrouping":true,"serverAggregates":true,"filter":[{"logic":"and","filters":[{"field":"ReturnAndDepositRequirements","operator":"eq","value":true}]}],"error":window.ProducerPage.onError,"schema":{"data":"Data","total":"Total","errors":"Errors","model":{"fields":{"Id":{"type":"number"},"Name":{"type":"string"},"SystemParticipation":{"type":"boolean"},"ReturnAndDepositRequirements":{"type":"boolean"},"RegistrationDateSystemParticipation":{"type":"date","defaultValue":null},"RegistrationDateReturnAndDepositRequirements":{"type":"date","defaultValue":null},"ProducerId":{"type":"string","defaultValue":null},"ValidUntil":{"type":"date","defaultValue":null}}}}}});});<\/script>
+        </div>
+    </div>
+</div></div></div><script>kendo.syncReady(function(){jQuery("\#tabStrip_#=ManufacturerId#").kendoTabStrip({"contentUrls":[null,null,{"url":"/PackagingInfo?producerId=#=ManufacturerId#"},null]});});<\/script>
+</script>
+
+<script type="module" src="https://assets.verpackungsregister.org/assets/bundle-ClD6t442.js?v=2026.12.16.217951"></script>
+
+
+<script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", () => {
+        window.ProducerPage.init();
+
+        window.onManufacturerGridDataBound = (e) => {
+            window.KendoExtensions.autoFitGridColumns(e);
+            window.ProducerPage.expandRowWhenOnlyOneItemInDataSource(e);
+        }
+    });
+</script>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+<footer class="bg-secondary footer mt-auto">
+    <hr />
+    <div class="col-lg-8 offset-lg-2 py-5">
+        <div class="row">
+            <div class="col-md-3">
+                <p>
+                    <a href=" https://www.verpackungsregister.org/" target="_blank">
+                        <img src="https://assets.verpackungsregister.org/shared/img/BrandLogo_257x60.png?v=2026.12.16.217951" class="img-fluid" alt="Logo von Zentrale Stelle Verpackungsregister" />
+                    </a>
+                </p>
+            </div>
+        </div>
+        <div class="row pt-3">
+            <div class="col-md-4 pt-2">
+                &copy; Zentrale Stelle Verpackungsregister
+            </div>
+            <div class="col-md-8 pt2">
+                <ul class="nav justify-content-end">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.verpackungsregister.org/anfahrt" target="_blank">Anfahrt</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.verpackungsregister.org/impressum" target="_blank">Impressum</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.verpackungsregister.org/datenschutz/" target="_blank">Datenschutz</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.verpackungsregister.org/erste-schritte/abgrenzung-erzeuger-hersteller" target="_blank">Wer ist Hersteller?</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+    
+</body>
+</html>
