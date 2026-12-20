@@ -107,3 +107,4 @@ jobs:
 # r2: passada d'auditoria del lot 203 amb P-05 LUCID (captura nova, 2026-12-20)
 # r3: r2 va rebre HTTP 429 a la fitxa de producte; es repeteix
 # r4: C-203-01 (un sol reintent després d'un HTTP 429)
+# r5: nou intent (r2-r4: HTTP 429 a la fitxa)
