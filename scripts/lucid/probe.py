@@ -89,7 +89,7 @@ def main(number: str, out: str) -> int:
         except Exception as e:
             st, body, final = 0, repr(e).encode(), url
         last[0] = time.time()
-        fn = f'{len(manifest["answers"]):02d}_{name}.' + ('js' if name == 'script' else 'html')
+        fn = f'{len(manifest["answers"]):02d}_{name}.' + ('json' if name.endswith('_read') else 'html')
         with open(os.path.join(out, fn), 'wb') as f:
             f.write(body)
         manifest['answers'].append({'file': fn, 'url': url, 'final_url': final, 'method': 'POST' if data else 'GET',
@@ -117,14 +117,26 @@ def main(number: str, out: str) -> int:
             manifest['submitted'] = {'field': key, 'fields': sorted(fields)}
             action = urllib.parse.urljoin(final, f['action'] or final)
             enc = urllib.parse.urlencode(fields)
-            # r2: the register page reads its grid through Kendo aspnetmvc-ajax, which also sends the paging
-            # fields; without them the server answers 'Error while getting all manufacturer data'. The page's
-            # own scripts are kept too (they define ProducerPage.sendAntiForgery).
-            for src in re.findall(r'<script[^>]+src="([^"]*bundle[^"]*)"', body.decode('utf-8', 'replace')):
-                get(urllib.parse.urljoin(final, src), name='script')
-            grid = dict(fields, sort='', page='1', pageSize='10', group='', filter='')
-            for n, extra in (('search_grid', {}), ('search_grid_hdr', {'RequestVerificationToken': fields.get('__RequestVerificationToken', '')})):
-                get(action, data=urllib.parse.urlencode(grid).encode(), name=n, headers=dict(extra, **{'X-Requested-With': 'XMLHttpRequest'}))
+            # r3: the page's grid (ProducerPage.setKendoGridFilter) sends only the Kendo aspnetmvc-ajax fields:
+            # sort, page, pageSize, group and filter "<field>~contains~'<value>'", plus the antiforgery token.
+            tok = fields.get('__RequestVerificationToken', '')
+            grid = {'sort': '', 'page': '1', 'pageSize': '10', 'group': '', 'filter': f"RegisterNumber~contains~'{number}'",
+                    '__RequestVerificationToken': tok}
+            manifest['submitted'] = {'field': 'RegisterNumber', 'kendo': {k: v for k, v in grid.items() if k != '__RequestVerificationToken'}}
+            st, res, _ = get(action, data=urllib.parse.urlencode(grid).encode(), name='manufacturer_read',
+                             headers={'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json, text/javascript, */*; q=0.01'})
+            try:
+                rows = json.loads(res).get('Data') or []
+            except ValueError:
+                rows = []
+            for row in rows[:3]:
+                mid = row.get('ManufacturerId')
+                if not mid:
+                    continue
+                brand = {'sort': '', 'page': '1', 'pageSize': '10', 'group': '', 'filter': '', '__RequestVerificationToken': tok}
+                get(urllib.parse.urljoin(final, '/Producer/BrandRead?manufacturerId=' + urllib.parse.quote(str(mid))),
+                    data=urllib.parse.urlencode(brand).encode(), name='brand_read',
+                    headers={'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json, text/javascript, */*; q=0.01'})
         else:
             manifest['submitted'] = 'NO_SEARCH_FORM'
     manifest['ended_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
