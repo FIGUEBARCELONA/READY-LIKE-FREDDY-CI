@@ -15,7 +15,7 @@ jobs:
       - run: pip install duckdb
       - name: Extract candidate hosts (whole crawl, EU ccTLDs + generic TLDs)
         timeout-minutes: 320
-        run: for k in 3 6; do python3 scripts/ccidx/extract.py nth:$k hosts_nth$k.json && gzip -k hosts_nth$k.json; done
+        run: for k in 2 4 5; do python3 scripts/ccidx/extract.py nth:$k hosts_nth$k.json && gzip -k hosts_nth$k.json; done
       - name: Persist facts
         if: always()
         env:
