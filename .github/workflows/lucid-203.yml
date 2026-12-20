@@ -66,3 +66,4 @@ jobs:
           git add -A && git commit -q -m "P-05 LUCID public register custody (lot 203, D-187-01 plain copy), run ${{ github.run_id }}"
           git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/lucid-203-r${{ github.run_number }}
 # r1: owner approved 2026-12-20 09:53Z (decision card)
+# r2: Kendo grid paging fields + page scripts

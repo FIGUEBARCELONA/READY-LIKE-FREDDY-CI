@@ -9,6 +9,7 @@ import hashlib
 import html.parser
 import http.cookiejar
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -70,12 +71,13 @@ def main(number: str, out: str) -> int:
                 'robots': robots(START), 'answers': []}
     last = [0.0]
 
-    def get(url: str, data: bytes | None = None, name: str = '') -> tuple[int, bytes, str]:
+    def get(url: str, data: bytes | None = None, name: str = '', headers: dict | None = None) -> tuple[int, bytes, str]:
         """Fetch url (POST when data) respecting the gap; store the body and its hash."""
         wait = GAP_S - (time.time() - last[0])
         if wait > 0:
             time.sleep(wait)
         hdr = {'User-Agent': UA, 'Accept': 'text/html,application/json'}
+        hdr.update(headers or {})
         if data is not None:
             hdr['Content-Type'] = 'application/x-www-form-urlencoded'
         req = urllib.request.Request(url, data=data, headers=hdr)
@@ -87,7 +89,7 @@ def main(number: str, out: str) -> int:
         except Exception as e:
             st, body, final = 0, repr(e).encode(), url
         last[0] = time.time()
-        fn = f'{len(manifest["answers"]):02d}_{name}.html'
+        fn = f'{len(manifest["answers"]):02d}_{name}.' + ('js' if name == 'script' else 'html')
         with open(os.path.join(out, fn), 'wb') as f:
             f.write(body)
         manifest['answers'].append({'file': fn, 'url': url, 'final_url': final, 'method': 'POST' if data else 'GET',
@@ -115,10 +117,14 @@ def main(number: str, out: str) -> int:
             manifest['submitted'] = {'field': key, 'fields': sorted(fields)}
             action = urllib.parse.urljoin(final, f['action'] or final)
             enc = urllib.parse.urlencode(fields)
-            if f['method'] == 'post':
-                get(action, data=enc.encode(), name='search')
-            else:
-                get(action + ('&' if '?' in action else '?') + enc, name='search')
+            # r2: the register page reads its grid through Kendo aspnetmvc-ajax, which also sends the paging
+            # fields; without them the server answers 'Error while getting all manufacturer data'. The page's
+            # own scripts are kept too (they define ProducerPage.sendAntiForgery).
+            for src in re.findall(r'<script[^>]+src="([^"]*bundle[^"]*)"', body.decode('utf-8', 'replace')):
+                get(urllib.parse.urljoin(final, src), name='script')
+            grid = dict(fields, sort='', page='1', pageSize='10', group='', filter='')
+            for n, extra in (('search_grid', {}), ('search_grid_hdr', {'RequestVerificationToken': fields.get('__RequestVerificationToken', '')})):
+                get(action, data=urllib.parse.urlencode(grid).encode(), name=n, headers=dict(extra, **{'X-Requested-With': 'XMLHttpRequest'}))
         else:
             manifest['submitted'] = 'NO_SEARCH_FORM'
     manifest['ended_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
