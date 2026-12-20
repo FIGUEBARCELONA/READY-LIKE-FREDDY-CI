@@ -16,6 +16,7 @@ Sortida: un tar de custòdia amb `collect_report.json` i `pages/<sha256>` (adre�
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import datetime
 import hashlib
 import http.client
@@ -633,8 +634,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument('--out', required=True, help='tar de custòdia de sortida')
     ap.add_argument('--run-id', default='')
     ap.add_argument('--workers', type=int, default=12)
+    ap.add_argument('--min-gap', type=float, default=Policy.min_gap_s, help='C-203-02: separació mínima entre peticions al mateix domini (s)')
     a = ap.parse_args(argv)
-    r = run(json.loads(Path(a.hosts).read_text(encoding='utf-8')), a.out, run_id=a.run_id, workers=a.workers)
+    r = run(json.loads(Path(a.hosts).read_text(encoding='utf-8')), a.out, run_id=a.run_id, workers=a.workers,
+            policy=dataclasses.replace(Policy(), min_gap_s=a.min_gap))
     print(json.dumps(r, ensure_ascii=False, indent=1))
     return 0 if r['status'] == 'SUCCESS' else 1
 

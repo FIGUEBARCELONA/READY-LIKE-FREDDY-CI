@@ -26,7 +26,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p out_data
-          cd scripts/p06s && python3 -m tools.fitxes_recollida hosts_${{ matrix.chunk }}.json --out ../../out_data/collect_p06s_c${{ matrix.chunk }}.tar --run-id "p06-segona-201-${{ github.run_id }}-c${{ matrix.chunk }}" --workers 1 | tee ../../out_data/summary.json
+          cd scripts/p06s && python3 -m tools.fitxes_recollida hosts_${{ matrix.chunk }}.json --out ../../out_data/collect_p06s_c${{ matrix.chunk }}.tar --run-id "p06-segona-201-${{ github.run_id }}-c${{ matrix.chunk }}" --workers 1 --min-gap 20 | tee ../../out_data/summary.json
       - name: VIES (official EC REST, GET only)
         shell: bash
         continue-on-error: true
@@ -108,3 +108,4 @@ jobs:
 # r3: r2 va rebre HTTP 429 a la fitxa de producte; es repeteix
 # r4: C-203-01 (un sol reintent després d'un HTTP 429)
 # r5: nou intent (r2-r4: HTTP 429 a la fitxa)
+# r6: C-203-02 --min-gap 20 (diagnosi: amb 15 s Shopify respon 200)
