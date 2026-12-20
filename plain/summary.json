@@ -1,0 +1,42 @@
+{
+ "number": "DE2085927984049",
+ "start": "https://oeffentliche-register.verpackungsregister.org/Producer",
+ "started_at": "2026-12-20T09:55:58+00:00",
+ "robots": "ROBOTS_RULE",
+ "answers": [
+  {
+   "file": "00_register.html",
+   "url": "https://oeffentliche-register.verpackungsregister.org/Producer",
+   "final_url": "https://oeffentliche-register.verpackungsregister.org/Producer",
+   "method": "GET",
+   "status": 200,
+   "bytes": 64051,
+   "sha256": "a2979b53df6e8725651c7ecdc3e15b58ff75419bc3569ab6da2f1b1bcefe2eb8",
+   "at": "2026-12-20T09:56:02+00:00"
+  },
+  {
+   "file": "01_search.html",
+   "url": "https://oeffentliche-register.verpackungsregister.org/Producer/ManufacturerRead",
+   "final_url": "https://oeffentliche-register.verpackungsregister.org/Producer/ManufacturerRead",
+   "method": "POST",
+   "status": 200,
+   "bytes": 101,
+   "sha256": "988634f5f3a647f81f65e56bb3322368d7cbe9eba2faf454cedcafb1e2e36f81",
+   "at": "2026-12-20T09:56:06+00:00"
+  }
+ ],
+ "submitted": {
+  "field": "RegisterNumber",
+  "fields": [
+   "Brand",
+   "CompanyName",
+   "Country",
+   "Location",
+   "RegisterNumber",
+   "TaxNumber",
+   "ZipCode",
+   "__RequestVerificationToken"
+  ]
+ },
+ "ended_at": "2026-12-20T09:56:06+00:00"
+}

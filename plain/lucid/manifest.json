@@ -1,0 +1,142 @@
+{
+ "number": "DE2085927984049",
+ "start": "https://oeffentliche-register.verpackungsregister.org/Producer",
+ "started_at": "2026-12-20T09:55:58+00:00",
+ "robots": "ROBOTS_RULE",
+ "answers": [
+  {
+   "file": "00_register.html",
+   "url": "https://oeffentliche-register.verpackungsregister.org/Producer",
+   "final_url": "https://oeffentliche-register.verpackungsregister.org/Producer",
+   "method": "GET",
+   "status": 200,
+   "bytes": 64051,
+   "sha256": "a2979b53df6e8725651c7ecdc3e15b58ff75419bc3569ab6da2f1b1bcefe2eb8",
+   "at": "2026-12-20T09:56:02+00:00"
+  },
+  {
+   "file": "01_search.html",
+   "url": "https://oeffentliche-register.verpackungsregister.org/Producer/ManufacturerRead",
+   "final_url": "https://oeffentliche-register.verpackungsregister.org/Producer/ManufacturerRead",
+   "method": "POST",
+   "status": 200,
+   "bytes": 101,
+   "sha256": "988634f5f3a647f81f65e56bb3322368d7cbe9eba2faf454cedcafb1e2e36f81",
+   "at": "2026-12-20T09:56:06+00:00"
+  }
+ ],
+ "forms": [
+  {
+   "method": "post",
+   "action": "/Language/ChangeCulture?selectCulture=en-US",
+   "inputs": [
+    {
+     "tag": "input",
+     "type": "hidden",
+     "name": "__RequestVerificationToken",
+     "id": null,
+     "value": "CfDJ8KJP_QUhYw1FseyHuXmtowKri5FMXOIMhlytXWOayIK48Xw3qGfaG89HmZiKzhSyHw2Tf9Otzuu70BWNkLQ_74CC-45Xe7dyNC9XXpTm888I6NfgQfLWWIA7QBpMIxdEO3-BOTWpY1YaPzMe3ui81hU",
+     "placeholder": null
+    }
+   ]
+  },
+  {
+   "method": "post",
+   "action": "/Language/ChangeCulture?selectCulture=de-DE",
+   "inputs": [
+    {
+     "tag": "input",
+     "type": "hidden",
+     "name": "__RequestVerificationToken",
+     "id": null,
+     "value": "CfDJ8KJP_QUhYw1FseyHuXmtowKri5FMXOIMhlytXWOayIK48Xw3qGfaG89HmZiKzhSyHw2Tf9Otzuu70BWNkLQ_74CC-45Xe7dyNC9XXpTm888I6NfgQfLWWIA7QBpMIxdEO3-BOTWpY1YaPzMe3ui81hU",
+     "placeholder": null
+    }
+   ]
+  },
+  {
+   "method": "post",
+   "action": "/Producer/ManufacturerRead",
+   "inputs": [
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "CompanyName",
+     "id": "CompanyName",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "RegisterNumber",
+     "id": "RegisterNumber",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "ZipCode",
+     "id": "ZipCode",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "Location",
+     "id": "Location",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "Country",
+     "id": "Country",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "Brand",
+     "id": "Brand",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "TaxNumber",
+     "id": "TaxNumber",
+     "value": "",
+     "placeholder": null
+    },
+    {
+     "tag": "input",
+     "type": "hidden",
+     "name": "__RequestVerificationToken",
+     "id": null,
+     "value": "CfDJ8KJP_QUhYw1FseyHuXmtowKri5FMXOIMhlytXWOayIK48Xw3qGfaG89HmZiKzhSyHw2Tf9Otzuu70BWNkLQ_74CC-45Xe7dyNC9XXpTm888I6NfgQfLWWIA7QBpMIxdEO3-BOTWpY1YaPzMe3ui81hU",
+     "placeholder": null
+    }
+   ]
+  }
+ ],
+ "submitted": {
+  "field": "RegisterNumber",
+  "fields": [
+   "Brand",
+   "CompanyName",
+   "Country",
+   "Location",
+   "RegisterNumber",
+   "TaxNumber",
+   "ZipCode",
+   "__RequestVerificationToken"
+  ]
+ },
+ "ended_at": "2026-12-20T09:56:06+00:00"
+}
