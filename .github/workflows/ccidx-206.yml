@@ -9,18 +9,19 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - run: pip install duckdb
-      - name: Probe
-        run: python3 scripts/ccidx/probe.py CC-MAIN-2025-18 2 probe.json
+      - name: Extract candidate hosts (whole crawl, EU ccTLDs + generic TLDs)
+        timeout-minutes: 300
+        run: python3 scripts/ccidx/extract.py latest hosts.json && gzip -k hosts.json
       - name: Persist facts
         if: always()
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir out && cp probe.json out/ 2>/dev/null || echo none > out/NONE
+          mkdir out && cp hosts.json.gz out/ 2>/dev/null || echo none > out/NONE
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
           git add -A && git commit -q -m "ccidx probe run ${{ github.run_id }}"
           git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/ccidx-206-r${{ github.run_number }}
