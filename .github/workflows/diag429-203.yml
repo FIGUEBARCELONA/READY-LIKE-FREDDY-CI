@@ -1,0 +1,16 @@
+name: "Lot 203: diagnosi del HTTP 429 de vintage-allstars.com a les fitxes (nomes lectura)"
+on:
+  push:
+    branches: [qa/diag429-203]
+    paths: ['.github/workflows/diag429-203.yml']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe (read only, 15 s between requests)
+        run: python3 scripts/diag429/probe.py https://vintage-allstars.com diag.json / /products/adidas /products/nike-dallas-cowboys-romo-witten-t-shirt-dark-blue-xl /collections/all /products/adidas
+# r1
