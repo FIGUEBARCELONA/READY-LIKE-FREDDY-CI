@@ -1,0 +1,22 @@
+name: "N-29 cicle diari: recollida dels proveïdors VALIDATS (llançament manual o per push)"
+on:
+  push:
+    branches: [qa/n29-diari]
+    paths: ['.github/workflows/n29-diari.yml', 'scripts/n29/hosts.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: n29-diari
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect and persist custody
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/n29/run.sh
+# r1: primera passada del lot 205 (vintage-allstars.com, primer VALIDAT)
