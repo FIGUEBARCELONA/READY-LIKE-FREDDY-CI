@@ -284,6 +284,9 @@ def alias_of(netloc: str) -> str:
     return netloc[4:] if netloc.startswith('www.') else 'www.' + netloc
 
 
+
+RETRY_429_WAIT_S = 60  # C-203-01: espera abans de l'únic reintent després d'un HTTP 429
+
 class _Stop(Exception):
     """El host ha respost 401/403/429: s'atura tota la feina sobre aquest host."""
 
@@ -304,14 +307,21 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
         if kind != 'robots' and not rp.can_fetch('RLF-CI', url):
             rec['requests'].append({'url': url, 'kind': kind, 'skipped': 'ROBOTS_DISALLOW'})
             return None
-        pacer.wait()
-        try:
-            st, fu, ct, body = getter(url, policy)
-        except NET_ERRORS as e:
+        for attempt in (1, 2):
+            pacer.wait()
+            try:
+                st, fu, ct, body = getter(url, policy)
+            except NET_ERRORS as e:
+                pacer.done()
+                rec['requests'].append({'url': url, 'kind': kind, 'error': type(e).__name__, 'detail': err(e)})
+                return None
             pacer.done()
-            rec['requests'].append({'url': url, 'kind': kind, 'error': type(e).__name__, 'detail': err(e)})
-            return None
-        pacer.done()
+            if st != 429 or attempt == 2:
+                break
+            # C-203-01: un sol HTTP 429 a una botiga Shopify era transitori (lot 203); s'espera RETRY_429_WAIT_S i es
+            # torna a provar una sola vegada; un segon 429 atura el host com sempre.
+            rec['requests'].append({'url': url, 'kind': kind, 'throttled': 429, 'retry_after_s': RETRY_429_WAIT_S, 'at': now()})
+            time.sleep(RETRY_429_WAIT_S)
         sha = hashlib.sha256(body).hexdigest() if body else None
         if body and sha:
             pages[sha] = body
