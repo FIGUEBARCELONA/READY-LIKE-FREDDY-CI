@@ -1,0 +1,218 @@
+{
+"run": "eval-p06-206-50830378621-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "a5c5ea69ce793720a180abcf409809744a3af75c800fcdc381341633909ab1b3",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "98c7d6b12b347a3e8a3bec4be6027333d9bbf84cecb02b82ac666ae640b41912",
+"tools/s11_termini.py": "9818798a06b02506b708c8e664fa196e945b6fd5e78d8dd5bea1fd1308f9f03b",
+"tools/s11_transportista.py": "98c2e25e3ca5ed9e5c275bf91ed54e742602467c077e364ab7f179f915069c47",
+"tools/p05_dedup.py": "00c7023d6485963a25ecc9f6c2216712cf10e4d14667d458ee166c18040c532e",
+"data/governance/s11_transportistes.json": "8abd609585de35995787c094ad8bed78135d50db341a5366c8032b4da0ac2977"
+},
+"hosts": 1,
+"decisions": {
+"HOLD": 1
+},
+"pass_checks_distribution": {
+"3": 1
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"PASS": 1
+},
+"dossiers": [
+{
+"host": "www.lendthelabel.es",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 3,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/pages/aviso-legal",
+"evidence_sha256": "d1fddd55965b08106c8706a82bda7a59ea97e28b093879b043219e9f9db2a873",
+"observed_at_utc": "2026-12-21T15:10:52.216643+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/pages/aviso-legal",
+"evidence_sha256": "d1fddd55965b08106c8706a82bda7a59ea97e28b093879b043219e9f9db2a873",
+"observed_at_utc": "2026-12-21T15:10:52.216643+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/policies/shipping-policy",
+"evidence_sha256": "77d3cfdffa629ca2cb895118e360ba2a52eae8f8e63946ed9a09358832aae96d",
+"observed_at_utc": "2026-12-21T15:12:13.867502+00:00",
+"reason": "D-189-02: transportista declarat CORREOS_ES (48-72 horas) des de ES: cas pitjor 3 dies naturals ≤6; botiga establerta a Espanya, enviament domèstic (C-189-05): «Política de envío – Lend the Label Ir directamente al contenido WELCOME LENDER Alquila Compra Pre»; termini d’entrega a Espanya no declarat",
+"rule": "D-189-02",
+"carrier": "CORREOS_ES",
+"term_days_max": 3
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"d76d1aac9e8931ba6ebc8a30aa06a567e3b450a42fa320f66e081d95dfad75aa",
+"651cf00872693f4bf78e11d9431d5171520dfcffb02168a4aebef01d6577a846"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"44fc1628ff453e145635a0b890ecd8f6fd3c5e420c533644f51bf1b88f0a6ee3",
+"651cf00872693f4bf78e11d9431d5171520dfcffb02168a4aebef01d6577a846",
+"6553c868889118a7bb2608a159be528b477f5d6441a48b6cdc05dd5be7f5409f",
+"77d3cfdffa629ca2cb895118e360ba2a52eae8f8e63946ed9a09358832aae96d",
+"7f37a62598dd22bf651ed92c362fe6a9e582dad099f5a342c42ec2e4dcbac6e3",
+"ae6a07a3678eaef2aeebfcec7571af4f85f2ac91061039cc1b22a9f98f0e39ca",
+"d1fddd55965b08106c8706a82bda7a59ea97e28b093879b043219e9f9db2a873",
+"d76d1aac9e8931ba6ebc8a30aa06a567e3b450a42fa320f66e081d95dfad75aa",
+"f3237f40c6c4e33022371423bc66c8322cd8881c771a70acdcd177cc0e4ea5a9",
+"fca490c4902aea38faccafe9bbfc37dd2bcb6523b8e6ba01fd5c43aaef34365f"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"44fc1628ff453e145635a0b890ecd8f6fd3c5e420c533644f51bf1b88f0a6ee3",
+"651cf00872693f4bf78e11d9431d5171520dfcffb02168a4aebef01d6577a846",
+"6553c868889118a7bb2608a159be528b477f5d6441a48b6cdc05dd5be7f5409f",
+"77d3cfdffa629ca2cb895118e360ba2a52eae8f8e63946ed9a09358832aae96d",
+"7f37a62598dd22bf651ed92c362fe6a9e582dad099f5a342c42ec2e4dcbac6e3",
+"ae6a07a3678eaef2aeebfcec7571af4f85f2ac91061039cc1b22a9f98f0e39ca",
+"d1fddd55965b08106c8706a82bda7a59ea97e28b093879b043219e9f9db2a873",
+"d76d1aac9e8931ba6ebc8a30aa06a567e3b450a42fa320f66e081d95dfad75aa",
+"f3237f40c6c4e33022371423bc66c8322cd8881c771a70acdcd177cc0e4ea5a9",
+"fca490c4902aea38faccafe9bbfc37dd2bcb6523b8e6ba01fd5c43aaef34365f"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"44fc1628ff453e145635a0b890ecd8f6fd3c5e420c533644f51bf1b88f0a6ee3",
+"651cf00872693f4bf78e11d9431d5171520dfcffb02168a4aebef01d6577a846",
+"6553c868889118a7bb2608a159be528b477f5d6441a48b6cdc05dd5be7f5409f",
+"77d3cfdffa629ca2cb895118e360ba2a52eae8f8e63946ed9a09358832aae96d",
+"7f37a62598dd22bf651ed92c362fe6a9e582dad099f5a342c42ec2e4dcbac6e3",
+"ae6a07a3678eaef2aeebfcec7571af4f85f2ac91061039cc1b22a9f98f0e39ca",
+"d1fddd55965b08106c8706a82bda7a59ea97e28b093879b043219e9f9db2a873",
+"d76d1aac9e8931ba6ebc8a30aa06a567e3b450a42fa320f66e081d95dfad75aa",
+"f3237f40c6c4e33022371423bc66c8322cd8881c771a70acdcd177cc0e4ea5a9",
+"fca490c4902aea38faccafe9bbfc37dd2bcb6523b8e6ba01fd5c43aaef34365f"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"44fc1628ff453e145635a0b890ecd8f6fd3c5e420c533644f51bf1b88f0a6ee3",
+"651cf00872693f4bf78e11d9431d5171520dfcffb02168a4aebef01d6577a846",
+"6553c868889118a7bb2608a159be528b477f5d6441a48b6cdc05dd5be7f5409f",
+"77d3cfdffa629ca2cb895118e360ba2a52eae8f8e63946ed9a09358832aae96d",
+"7f37a62598dd22bf651ed92c362fe6a9e582dad099f5a342c42ec2e4dcbac6e3",
+"ae6a07a3678eaef2aeebfcec7571af4f85f2ac91061039cc1b22a9f98f0e39ca",
+"d1fddd55965b08106c8706a82bda7a59ea97e28b093879b043219e9f9db2a873",
+"d76d1aac9e8931ba6ebc8a30aa06a567e3b450a42fa320f66e081d95dfad75aa",
+"f3237f40c6c4e33022371423bc66c8322cd8881c771a70acdcd177cc0e4ea5a9",
+"fca490c4902aea38faccafe9bbfc37dd2bcb6523b8e6ba01fd5c43aaef34365f"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"44fc1628ff453e145635a0b890ecd8f6fd3c5e420c533644f51bf1b88f0a6ee3",
+"651cf00872693f4bf78e11d9431d5171520dfcffb02168a4aebef01d6577a846",
+"6553c868889118a7bb2608a159be528b477f5d6441a48b6cdc05dd5be7f5409f",
+"77d3cfdffa629ca2cb895118e360ba2a52eae8f8e63946ed9a09358832aae96d",
+"7f37a62598dd22bf651ed92c362fe6a9e582dad099f5a342c42ec2e4dcbac6e3",
+"ae6a07a3678eaef2aeebfcec7571af4f85f2ac91061039cc1b22a9f98f0e39ca",
+"d1fddd55965b08106c8706a82bda7a59ea97e28b093879b043219e9f9db2a873",
+"d76d1aac9e8931ba6ebc8a30aa06a567e3b450a42fa320f66e081d95dfad75aa",
+"f3237f40c6c4e33022371423bc66c8322cd8881c771a70acdcd177cc0e4ea5a9",
+"fca490c4902aea38faccafe9bbfc37dd2bcb6523b8e6ba01fd5c43aaef34365f"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"44fc1628ff453e145635a0b890ecd8f6fd3c5e420c533644f51bf1b88f0a6ee3",
+"651cf00872693f4bf78e11d9431d5171520dfcffb02168a4aebef01d6577a846",
+"6553c868889118a7bb2608a159be528b477f5d6441a48b6cdc05dd5be7f5409f",
+"77d3cfdffa629ca2cb895118e360ba2a52eae8f8e63946ed9a09358832aae96d",
+"7f37a62598dd22bf651ed92c362fe6a9e582dad099f5a342c42ec2e4dcbac6e3",
+"ae6a07a3678eaef2aeebfcec7571af4f85f2ac91061039cc1b22a9f98f0e39ca",
+"d1fddd55965b08106c8706a82bda7a59ea97e28b093879b043219e9f9db2a873",
+"d76d1aac9e8931ba6ebc8a30aa06a567e3b450a42fa320f66e081d95dfad75aa",
+"f3237f40c6c4e33022371423bc66c8322cd8881c771a70acdcd177cc0e4ea5a9",
+"fca490c4902aea38faccafe9bbfc37dd2bcb6523b8e6ba01fd5c43aaef34365f"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"44fc1628ff453e145635a0b890ecd8f6fd3c5e420c533644f51bf1b88f0a6ee3",
+"651cf00872693f4bf78e11d9431d5171520dfcffb02168a4aebef01d6577a846",
+"6553c868889118a7bb2608a159be528b477f5d6441a48b6cdc05dd5be7f5409f",
+"77d3cfdffa629ca2cb895118e360ba2a52eae8f8e63946ed9a09358832aae96d",
+"7f37a62598dd22bf651ed92c362fe6a9e582dad099f5a342c42ec2e4dcbac6e3",
+"ae6a07a3678eaef2aeebfcec7571af4f85f2ac91061039cc1b22a9f98f0e39ca",
+"d1fddd55965b08106c8706a82bda7a59ea97e28b093879b043219e9f9db2a873",
+"d76d1aac9e8931ba6ebc8a30aa06a567e3b450a42fa320f66e081d95dfad75aa",
+"f3237f40c6c4e33022371423bc66c8322cd8881c771a70acdcd177cc0e4ea5a9",
+"fca490c4902aea38faccafe9bbfc37dd2bcb6523b8e6ba01fd5c43aaef34365f"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"44fc1628ff453e145635a0b890ecd8f6fd3c5e420c533644f51bf1b88f0a6ee3",
+"651cf00872693f4bf78e11d9431d5171520dfcffb02168a4aebef01d6577a846",
+"6553c868889118a7bb2608a159be528b477f5d6441a48b6cdc05dd5be7f5409f",
+"77d3cfdffa629ca2cb895118e360ba2a52eae8f8e63946ed9a09358832aae96d",
+"7f37a62598dd22bf651ed92c362fe6a9e582dad099f5a342c42ec2e4dcbac6e3",
+"ae6a07a3678eaef2aeebfcec7571af4f85f2ac91061039cc1b22a9f98f0e39ca",
+"d1fddd55965b08106c8706a82bda7a59ea97e28b093879b043219e9f9db2a873",
+"d76d1aac9e8931ba6ebc8a30aa06a567e3b450a42fa320f66e081d95dfad75aa",
+"f3237f40c6c4e33022371423bc66c8322cd8881c771a70acdcd177cc0e4ea5a9",
+"fca490c4902aea38faccafe9bbfc37dd2bcb6523b8e6ba01fd5c43aaef34365f"
+]
+}
+},
+"ids": {
+"ES:B05393582": {
+"literal": "NIF: B05393582",
+"pages": [
+"651cf00872693f4bf78e11d9431d5171520dfcffb02168a4aebef01d6577a846"
+],
+"context": "usive Accesorios Bolsos Capas Tocados Total looks Packs Búsqueda Iniciar sesión Carrito Artículo agregado a tu carrito Ver carrito Pagar pedido Seguir comprando Términos y Condiciones Datos de Identificación Titular: Lend the Label, S.L. Domicilio social: C/Maudes, 46. – 28003 – Madrid (Madrid) CIF/NIF: B05393582 Registro Público: Inscrita en el Registro Mercantil de Madrid Tomo 41833, Folio 30, Hoja M-740943, Inscripción 1ª. Teléfono: 644540485 E-mail: pedidos@lendthelabel.es 1. Objetivo y exposición Las presentes Condiciones Generales de Contratación regulan el acceso, navegación y uso del sitio web www.l"
+}
+}
+}
+]
+}
