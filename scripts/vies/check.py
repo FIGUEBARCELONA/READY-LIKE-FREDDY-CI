@@ -85,13 +85,19 @@ def main(src: str, out: str) -> None:
             if arec['robots'] in ('ROBOTS_RULE', 'ROBOTS_ABSENT'):
                 req = urllib.request.Request(APPROX, data=json.dumps(payload).encode(), method='POST',
                                              headers={'User-Agent': UA, 'Accept': 'application/json', 'Content-Type': 'application/json'})
-                try:
-                    with urllib.request.urlopen(req, timeout=60) as r:
-                        arec['status'], body = r.status, r.read()
-                except urllib.error.HTTPError as e:
-                    arec['status'], body = e.code, e.read()
-                except Exception as e:
-                    arec['error'], body = f'{type(e).__name__}: {e}', b''
+                for attempt in range(4):
+                    try:
+                        with urllib.request.urlopen(req, timeout=60) as r:
+                            arec['status'], body = r.status, r.read()
+                    except urllib.error.HTTPError as e:
+                        arec['status'], body = e.code, e.read()
+                    except Exception as e:
+                        arec['error'], body = f'{type(e).__name__}: {e}', b''
+                    arec['attempts'] = attempt + 1
+                    if any(w.get('error') in RETRY for w in (json.loads(body or b'{}').get('errorWrappers') or [])) and attempt < 3:
+                        time.sleep(30 * (attempt + 1))
+                        continue
+                    break
                 if body:
                     arec["file"] = f"{it['ms']}_{it['number']}_approx{i}.json"
                     arec['sha256'] = hashlib.sha256(body).hexdigest()
