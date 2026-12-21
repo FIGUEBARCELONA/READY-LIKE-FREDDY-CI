@@ -187,11 +187,15 @@ jobs:
           CERT
           mkdir -p out_data out/plain
           tar -C out_data -cf run.tar .
-          openssl cms -encrypt -binary -aes-256-gcm -in run.tar -outform DER -out run.tar.cms "$RUNNER_TEMP/recipient.crt"
+          # C-209-05: the CMS custody holds the whole run tar compressed (gzip -n, ~6x smaller); gunzip after decrypting gives back
+          # the same run.tar (hash in plain_sha256.txt).
+          gzip -6 -n -c run.tar > run.tar.gz
+          openssl cms -encrypt -binary -aes-256-gcm -in run.tar.gz -outform DER -out run.tar.gz.cms "$RUNNER_TEMP/recipient.crt"
           sha256sum run.tar | tee out/plain_sha256.txt
-          sha256sum run.tar.cms | tee out/cms_sha256.txt
-          split -b 90m -d -a 3 run.tar.cms out/run.tar.cms.part-
-          rm run.tar run.tar.cms
+          sha256sum run.tar.gz | tee -a out/plain_sha256.txt
+          sha256sum run.tar.gz.cms | tee out/cms_sha256.txt
+          split -b 90m -d -a 3 run.tar.gz.cms out/run.tar.gz.cms.part-
+          rm run.tar run.tar.gz run.tar.gz.cms
           # D-187-01 (owner, 2026-12-14): public shop pages also as a plain copy next to the encrypted custody.
           # GitHub refuses files over 100 MB: split big plain files into 90 MB parts; whole-file hashes kept apart.
           (cd out_data && sha256sum *) > out/PLAIN_WHOLE_SHA256.txt
