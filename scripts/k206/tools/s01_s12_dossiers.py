@@ -400,9 +400,9 @@ def shop_clause(text: str, m: re.Match) -> bool:
 # potencialment puguin tenir Fred Perry). Una botiga de segona mà sense cap paraula de roba, calçat o complements de moda a
 # l'inici ni a les fitxes (p. ex. revenda de joies d'or d'una sola marca) queda S03 UNKNOWN, mai PASS. Termes amb límit de
 # paraula; els curts i ambigus («haut», «ing», «rok», «pet», «mala», «mode»: «le mode de retour») no hi són. Només rebaixa un PASS; mai crea un PASS.
-FASHION = re.compile(r'\b(?:cloth(?:es|ing)|apparel|fashion|\w*wear|jackets?|coats?|\w*shirts?|tees?|polos?|sweaters?|jumpers?|hoodies?|'
+FASHION = re.compile(r'\b(?:cloth(?:es|ing)|apparel|fashion|\w*wear|jackets?|coats?|\w*shirts?|tees|polos?|sweaters?|jumpers?|hoodies?|'
                      r'cardigans?|knitwear|dress(?:es)?|skirts?|jeans|denim|trousers|pants|shorts|blazers?|suits?|parkas?|sneakers?|'
-                     r'trainers|shoes|boots|handbags?|bags?|caps?|hats?|scarf|scarves|belts?|outfits?|garments?|'
+                     r'trainers|shoes|boots|handbags?|bags?|caps?|hats|scarf|scarves|belts?|outfits?|garments?|'
                      r'v[êe]tements?|vestes?|manteaux?|manteau|chemises?|pulls?|sweats?|robes?|jupes?|jeans?|pantalons?|blousons?|'
                      r'chaussures?|baskets|sacs?|casquettes?|[ée]charpes?|ceintures?|friperie|(?:damen|herren|kinder|vintage)mode|tenues?|'
                      r'\w*(?:kleidung|jacken?|m[äa]ntel|hemd(?:en)?|pullover|pullis?|kleid(?:er)?|hosen?|schuhe|taschen?|m[üu]tzen?)|'
@@ -435,7 +435,8 @@ NONFASHION_OBJ = re.compile(r'\s*(?:[\w-]*bikes?|fahrr[äa]d\w*|r[äa]der|bicicl
                             r'meubles?|muebles?|mobili|meubels?|teile|ersatzteile|parts|pi[eè]ces|recambios|ricambi|onderdelen|ger[äa]te|'
                             r'devices|appareils|i?phones?|ipads?|macs?|apple|smartphones?|handys?|telefon\w*|laptops?|notebooks?|computer\w*|'
                             r'b[üu]cher|books?|livres?|libros?|libri|boeken|maschinen|machines|werkzeug\w*|instrument\w*|kameras?|cameras?|'
-                            r'objektive?|spielzeug\w*|toys?|jouets?|juguetes?|giocattoli|speelgoed|kinderw[äa]gen|reifen|felgen)\b', re.I)
+                            r'objektive?|spielzeug\w*|toys?|jouets?|juguetes?|giocattoli|speelgoed|kinderw[äa]gen|reifen|felgen|'
+                            r'\w*ausstattung\w*|\w*einrichtung\w*|ladenbau|gastro\w*|k[üu]chen\w*|sp[üu]lmaschinen?)\b', re.I)
 
 
 # C-208-05 (lot 208): el participi com a verb no és estat de segona mà: «Kleidung, die direkt auf der Haut getragen wird» (es porta),
@@ -455,9 +456,10 @@ def _verbal(text: str, m: re.Match) -> bool:
 
 
 def second_hand_fashion_term(text: str) -> bool:
-    """C-208-04 i C-208-05. Returns: si la fitxa té algun terme de segona mà (SECOND) que no vagi seguit d'un objecte que no és moda
-    i que no sigui un participi usat com a verb."""
-    return any(not NONFASHION_OBJ.match(text, re.match(r'\w*', text[m.end():]).end() + m.end()) and not _verbal(text, m)
+    """C-208-04, C-208-05 i C-209-03. Returns: si la fitxa té algun terme de segona mà (SECOND) que no vagi seguit d'un objecte que no
+    és moda, ni en paraula pròpia ni com a segon element d'un compost («Gebrauchtgeräte»), i que no sigui un participi usat com a verb."""
+    return any(not NONFASHION_OBJ.match(text, re.match(r'\w*', text[m.end():]).end() + m.end())
+               and not NONFASHION_OBJ.match(text, m.end()) and not _verbal(text, m)
                for m in SECOND.finditer(text))
 
 
