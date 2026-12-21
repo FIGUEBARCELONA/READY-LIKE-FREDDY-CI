@@ -93,7 +93,7 @@ def main(src: str, out: str) -> None:
                 except Exception as e:
                     arec['error'], body = f'{type(e).__name__}: {e}', b''
                 if body:
-                    arec['file'] = f"{it['ms']}_{it['number']}_approx.json"
+                    arec["file"] = f"{it['ms']}_{it['number']}_approx{i}.json"
                     arec['sha256'] = hashlib.sha256(body).hexdigest()
                     open(f"{out}/{arec['file']}", 'wb').write(body)
             manifest.append(arec)
