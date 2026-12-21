@@ -218,7 +218,7 @@ ON_REQUEST = re.compile(r'(?:andere\s+landen|buitenland\w*|other\s+countries|int
                         r'sur\s+demande|sur\s+devis|bajo\s+(?:petici[oó]n|consulta|presupuesto)|a\s+consultar|su\s+richiesta|'
                         r'pyydet[äa][äa]n\s+(?:toimitus)?tarjou\w*|p[åa]\s+f[öo]rfr[åa]gan|p[åa]\s+foresp[øo]rgsel|na\s+zapytanie)', re.I)
 SECOND = re.compile(r'second[\s-]?hand|gebraucht|pre[\s-]?loved|pre[\s-]?owned|getragen|seconde main|d[\'’]occasion|segunda mano|usado|usata|usato|di seconda mano|'
-                    r'tweedehands|gebruikt|używan\w*|z drugiej ręki|použit\w*|z druhé ruky|z druhej ruky|begagnad\w*|brugt\w*|genbrug|käytet\w*|'
+                    r'tweedehands|gebruikt|używan\w*|z drugiej ręki|použit\w*|z druhé ruky|z druhej ruky|begagnad\w*|brugt\w*|genbrug(?:t|s(?:butik\w*|t[øo]j\w*|mode\w*|vare\w*))?\b|käytet(?:y|ty)\w*|'
                     r'kasutatud|lietot\w*|naudot\w*|dėvėt\w*|segunda m[ãa]o|second[ăa] m[âa]n[ăa]|purtat\w*|használt|rabljen\w*|polovn\w*|rabljen|'
                     r'употребяван\w*|втора употреба|μεταχειρισμέν\w*|second-hand|vintage pre-owned', re.I)
 # C-190-01: també les monedes de fora de la UE dels selectors (Bosnia & Herzegovina BAM КМ…), que tallaven la cadena.
@@ -342,6 +342,14 @@ def ships_near(text: str, span: int = 80) -> re.Match | None:
 # C-189-04 (lot 189, repesca): quan l'avís legal no hi és o no identifica, el bloc d'identitat legal de les condicions o del peu de
 # l'inici; la forma jurídica (o identificador), el codi postal i el país o la ciutat han de ser a ≤200 caràcters els uns dels altres
 # (un selector de països o una sigla soltera no ho són), i ha de casar un sol país UE-27.
+# C-208-03 (lot 208): la forma jurídica d'un organisme de resolució de conflictes, mediació o arbitratge citat a les condicions
+# («Universalschlichtungsstelle des Bundes am Zentrum für Schlichtung e.V., Straßburger Straße 8, 77694 Kehl») no és la identitat
+# de la botiga: una forma jurídica amb un d'aquests noms a ≤60 caràcters al davant no compta.
+DISPUTE_BODY = re.compile(r'schlichtung\w*|streitbeilegung\w*|streitschlichtung\w*|ombuds\w*|m[ée]diat(?:eur|ion|rice)\w*|'
+                          r'mediador\w*|mediaci[oó]n|arbitra\w*|geschillencommissie|geschillen|tvisteløsning\w*|reklamationsnævn\w*|'
+                          r'allmänna reklamationsnämnden|kuluttajariitalautakunta', re.I)
+
+
 def legal_block(text: str, country: str | None = None, window: int = 200) -> tuple[str, re.Match] | None:
     """C-189-04 i C-190-01. Args: text d'una pàgina de la botiga i, si se sap, el país. Returns: (país, coincidència de la forma
     jurídica) si hi ha un bloc d'identitat legal d'un sol país UE-27: forma o identificador i, a ≤`window` caràcters, una adreça
@@ -352,6 +360,8 @@ def legal_block(text: str, country: str | None = None, window: int = 200) -> tup
     for k in ([country] if known else sorted(LEGAL)):
         for m in re.finditer(LEGAL[k], text):
             win = text[max(0, m.start() - window):m.end() + window]
+            if DISPUTE_BODY.search(text[max(0, m.start() - 60):m.end()]):  # C-208-03: el nom de l'organisme just davant de la forma
+                continue
             if not NON_EU.search(win) and _addr_near(win, k, need_word=not known):
                 hits[k] = m
                 break
@@ -362,16 +372,37 @@ def legal_block(text: str, country: str | None = None, window: int = 200) -> tup
 # «used/usato/usado/gebruikt» (també són verbs: «kan worden gebruikt») ni «vintage» sol.
 SECOND_SHOP = re.compile(r'second[\s-]?hand|pre[\s-]?owned|pre[\s-]?loved|seconde[\s-]main|d[\'’]occasion\b|de\s+segunda\s+mano|'
                          r'gebrauchte?[nrs]?\s+(?:Ware|Waren|Sachen|Artikel|Kleidung|Mode)|Gebrauchtwaren|tweedehands|begagnad\w*|'
-                         r'genbrug|brugt\w*\s+t[øo]j|käytet\w*|z\s+drugiej\s+ręki|second[ăa]\s+m[âa]n[ăa]|di\s+seconda\s+mano|'
+                         r'genbrug(?:t|s(?:butik\w*|t[øo]j\w*|mode\w*|vare\w*))?\b|brugt\w*\s+t[øo]j|käytet(?:y|ty)\w*|z\s+drugiej\s+ręki|second[ăa]\s+m[âa]n[ăa]|di\s+seconda\s+mano|'
                          r'segunda\s+m[ãa]o|použit[ée]\s+(?:oblečení|zboží)|használt\s+ruh', re.I)
+
+# C-208-01 (lot 208): una clàusula legal genèrica sobre articles usats («für gebrauchte Sachen wird die Gewährleistung
+# ausgeschlossen», «bei gebrauchten Waren die Mängelrechte…», «1 año para productos de segunda mano», «Retur av begagnade varor»)
+# no és una declaració de la botiga que ven segona mà: el terme ve just després d'una preposició o d'un verb condicional i hi ha
+# una paraula de garantia, defectes o devolució a prop. «nunca/never/jamais… » també neguen. Els compostos «genbrugsspand»
+# (cubell de reciclatge) i el verb «käytetään» (s'utilitza) no són segona mà.
+SHOP_NEVER = re.compile(r'\b(?:nunca|jam[aá]s|jamais|never|niemals|nooit|aldrig|koskaan|mai)\b', re.I)
+SHOP_CONDITIONAL = re.compile(r'\b(?:für|fuer|bei|beim|soweit|sofern|wenn|falls|von|Verkauf|Lieferung|para|por|pour|for|per|av|of|voor|op)'
+                              r'\W+(?:\w+\W+){0,2}$', re.I)
+SHOP_LEGAL = re.compile(r'gew[äa]hrleist\w*|m[äa]ngel\w*|verj[äa]hr\w*|haftung|garant\w*|warrant\w*|retur\w*|reklamation\w*|'
+                        r'conformit\w*|defect\w*|d[ée]faut\w*|defekt\w*', re.I)
+
+
+def shop_clause(text: str, m: re.Match) -> bool:
+    """C-208-01. Args: text de la pàgina i coincidència de SECOND_SHOP. Returns: si és una clàusula legal genèrica (condicional amb garantia o
+    devolució a prop) o una negació («nunca vendemos…»), i per tant no declara que la botiga ven segona mà."""
+    before = text[max(0, m.start() - 40):m.start()]
+    if SHOP_NEVER.search(before):
+        return True
+    return bool(SHOP_CONDITIONAL.search(before)) and bool(SHOP_LEGAL.search(text[max(0, m.start() - 200):m.end() + 200]))
+
 
 # C-194-05 (lot 194): S03 és «activitat real de roba/complements usats» (§3.3.20) dins l'abast de D-111-05 (botigues que
 # potencialment puguin tenir Fred Perry). Una botiga de segona mà sense cap paraula de roba, calçat o complements de moda a
 # l'inici ni a les fitxes (p. ex. revenda de joies d'or d'una sola marca) queda S03 UNKNOWN, mai PASS. Termes amb límit de
 # paraula; els curts i ambigus («haut», «ing», «rok», «pet», «mala», «mode»: «le mode de retour») no hi són. Només rebaixa un PASS; mai crea un PASS.
-FASHION = re.compile(r'\b(?:cloth(?:es|ing)|apparel|fashion|\w*wear|jackets?|coats?|\w*shirts?|tees?|polos?|sweaters?|jumpers?|hoodies?|'
+FASHION = re.compile(r'\b(?:cloth(?:es|ing)|apparel|fashion|\w*wear|jackets?|coats?|\w*shirts?|tees|polos?|sweaters?|jumpers?|hoodies?|'
                      r'cardigans?|knitwear|dress(?:es)?|skirts?|jeans|denim|trousers|pants|shorts|blazers?|suits?|parkas?|sneakers?|'
-                     r'trainers|shoes|boots|handbags?|bags?|caps?|hats?|scarf|scarves|belts?|outfits?|garments?|'
+                     r'trainers|shoes|boots|handbags?|bags?|caps?|hats|scarf|scarves|belts?|outfits?|garments?|'
                      r'v[êe]tements?|vestes?|manteaux?|manteau|chemises?|pulls?|sweats?|robes?|jupes?|jeans?|pantalons?|blousons?|'
                      r'chaussures?|baskets|sacs?|casquettes?|[ée]charpes?|ceintures?|friperie|(?:damen|herren|kinder|vintage)mode|tenues?|'
                      r'\w*(?:kleidung|jacken?|m[äa]ntel|hemd(?:en)?|pullover|pullis?|kleid(?:er)?|hosen?|schuhe|taschen?|m[üu]tzen?)|'
@@ -395,6 +426,41 @@ FASHION = re.compile(r'\b(?:cloth(?:es|ing)|apparel|fashion|\w*wear|jackets?|coa
 # C-198-01: un nom genèric de bossa («Sac de rangement» d'un portàtil, «Laptoptasche», «torba») no és per si sol senyal de moda:
 # cal algun altre terme de roba, calçat o complements (les bosses de mà sí que compten).
 BAG_GENERIC = re.compile(r'(?:bags?|sacs?|\w*taschen?|\w*tassen?|bolsos?|bors[ae]|torb\w*|kabelk\w*|\w*v[äa]sk\w*|\w*taske\w*|\w*laukku\w*)', re.I)
+
+
+# C-208-04 (lot 208): un terme de segona mà de la fitxa seguit d'un objecte que no és moda («Gebrauchte Bikes», «Begagnad iPad»,
+# «Gebrauchte E-Bikes», «muebles de segunda mano» no: aquí el terme va darrere) no és senyal de roba usada; cal almenys una
+# coincidència que no vagi seguida d'un d'aquests objectes. Només rebaixa un PASS; mai en crea cap.
+NONFASHION_OBJ = re.compile(r'\s*(?:[\w-]*bikes?|fahrr[äa]d\w*|r[äa]der|bicicl\w*|v[ée]los?|fietsen?|autos?|cars?|m[öo]bel\w*|furniture|'
+                            r'meubles?|muebles?|mobili|meubels?|teile|ersatzteile|parts|pi[eè]ces|recambios|ricambi|onderdelen|ger[äa]te|'
+                            r'devices|appareils|i?phones?|ipads?|macs?|apple|smartphones?|handys?|telefon\w*|laptops?|notebooks?|computer\w*|'
+                            r'b[üu]cher|books?|livres?|libros?|libri|boeken|maschinen|machines|werkzeug\w*|instrument\w*|kameras?|cameras?|'
+                            r'objektive?|spielzeug\w*|toys?|jouets?|juguetes?|giocattoli|speelgoed|kinderw[äa]gen|reifen|felgen|'
+                            r'\w*ausstattung\w*|\w*einrichtung\w*|ladenbau|gastro\w*|k[üu]chen\w*|sp[üu]lmaschinen?)\b', re.I)
+
+
+# C-208-05 (lot 208): el participi com a verb no és estat de segona mà: «Kleidung, die direkt auf der Haut getragen wird» (es porta),
+# «was Sie gebraucht haben» (necessitar), «kan worden gebruikt» (es pot fer servir), «es usado» (s'utilitza). Compta l'adjectiu
+# («Gebrauchte Jacken», «getragene Kleidung», «zgn. gebruikt») o el terme sol a la fitxa, no el verb.
+VERB_AFTER = re.compile(r'\s+(?:wird|werden|worden|wurde|wurden|haben|hat|hatte|ist|sind|war|kann|können|soll|sollte|muss|müssen|'
+                        r'wordt|werd|zijn|is|es|son|fue|viene|è|sono)\b', re.I)
+VERB_BEFORE = re.compile(r'\b(?:wordt|worden|werd|werden|kan|kunnen|wird|es|son|fue|viene|è|sono|venire|ser|essere)\s+(?:\w+\s+){0,2}$', re.I)
+PARTICIPLE = re.compile(r'(?:getragen|gebraucht|gebruikt|usado|usata|usato)$', re.I)
+
+
+def _verbal(text: str, m: re.Match) -> bool:
+    """C-208-05. Returns: si la coincidència és un participi usat com a verb (auxiliar just abans o just després)."""
+    if not PARTICIPLE.search(m.group(0)) or re.match(r'\w', text[m.end():m.end() + 1]):
+        return False
+    return bool(VERB_AFTER.match(text, m.end()) or VERB_BEFORE.search(text[max(0, m.start() - 40):m.start()]))
+
+
+def second_hand_fashion_term(text: str) -> bool:
+    """C-208-04, C-208-05 i C-209-03. Returns: si la fitxa té algun terme de segona mà (SECOND) que no vagi seguit d'un objecte que no
+    és moda, ni en paraula pròpia ni com a segon element d'un compost («Gebrauchtgeräte»), i que no sigui un participi usat com a verb."""
+    return any(not NONFASHION_OBJ.match(text, re.match(r'\w*', text[m.end():]).end() + m.end())
+               and not NONFASHION_OBJ.match(text, m.end()) and not _verbal(text, m)
+               for m in SECOND.finditer(text))
 
 
 def fashion_signal(text: str) -> bool:
@@ -450,6 +516,9 @@ def shop_payment(text: str, labels: str) -> re.Match | None:
     return None
 
 
+LONG_TOKEN = re.compile(r'\w{60,}')
+
+
 class Collection:
     """Custòdia de recollida (tar): informe i pàgines adreçades per contingut, verificades en llegir-les."""
 
@@ -476,7 +545,9 @@ class Collection:
         if raw is None:
             return ''
         t = re.sub(r'(?is)<(script|style).*?</\1>', ' ', raw.decode('utf-8', 'replace'))
-        return re.sub(r'\s+', ' ', html.unescape(re.sub(r'(?s)<[^>]+>', ' ', t)))
+        # C-209-04: una tira de 60 o més caràcters de paraula seguits no és cap paraula (imatge en base64, hash); fora, perquè els
+        # patrons que comencen amb \w* (ON_REQUEST, FASHION) hi feien una cerca quadràtica (2,5 MB: tanda s2 c19 penjada al runner).
+        return re.sub(r'\s+', ' ', LONG_TOKEN.sub(' ', html.unescape(re.sub(r'(?s)<[^>]+>', ' ', t))))
 
     def labels(self, sha: str | None) -> str:
         """Returns: valors dels atributs alt, title i aria-label de la pàgina (icones de mitjans de pagament, lot 104)."""
@@ -647,13 +718,13 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
                 break
     if prod:
         ptxt, paytxt = col.text(prod['sha256']), col.text(pg.get('zahlung'))
-        checks['S03_SECOND_HAND'] = ev(prod['sha256'], 'PASS', 'fitxa amb senyal de segona mà') if ('Used' in str(prod.get('condition')) or SECOND.search(ptxt)) else unk('fitxa sense senyal de segona mà', [prod['sha256']])
+        checks['S03_SECOND_HAND'] = ev(prod['sha256'], 'PASS', 'fitxa amb senyal de segona mà') if ('Used' in str(prod.get('condition')) or second_hand_fashion_term(ptxt)) else unk('fitxa sense senyal de segona mà', [prod['sha256']])
         if checks['S03_SECOND_HAND']['status'] != 'PASS':  # «second hand works» (drets d'autor) no és una botiga de segona mà
             # C-189-04 (repesca): la botiga declara que ven segona mà (inici, condicions o preguntes freqüents), amb terme inequívoc
             for kind in ('home', 'agb', 'faq'):
                 t3 = col.text(pg.get(kind)) if pg.get(kind) else ''
                 m3 = next((x for x in SECOND_SHOP.finditer(t3) if not NEGATION.search(t3[max(0, x.start() - 40):x.start()])
-                           and not re.match(r'\s*works?\b', t3[x.end():x.end() + 8], re.I)), None)
+                           and not re.match(r'\s*works?\b', t3[x.end():x.end() + 8], re.I) and not shop_clause(t3, x)), None)
                 if m3:
                     checks['S03_SECOND_HAND'] = ev(pg[kind], 'PASS', f'C-189-04: la botiga declara segona mà: «{_excerpt(t3, m3)}»')
                     break
