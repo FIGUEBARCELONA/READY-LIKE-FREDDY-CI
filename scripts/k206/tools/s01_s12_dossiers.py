@@ -516,6 +516,9 @@ def shop_payment(text: str, labels: str) -> re.Match | None:
     return None
 
 
+LONG_TOKEN = re.compile(r'\w{60,}')
+
+
 class Collection:
     """Custòdia de recollida (tar): informe i pàgines adreçades per contingut, verificades en llegir-les."""
 
@@ -542,7 +545,9 @@ class Collection:
         if raw is None:
             return ''
         t = re.sub(r'(?is)<(script|style).*?</\1>', ' ', raw.decode('utf-8', 'replace'))
-        return re.sub(r'\s+', ' ', html.unescape(re.sub(r'(?s)<[^>]+>', ' ', t)))
+        # C-209-04: una tira de 60 o més caràcters de paraula seguits no és cap paraula (imatge en base64, hash); fora, perquè els
+        # patrons que comencen amb \w* (ON_REQUEST, FASHION) hi feien una cerca quadràtica (2,5 MB: tanda s2 c19 penjada al runner).
+        return re.sub(r'\s+', ' ', LONG_TOKEN.sub(' ', html.unescape(re.sub(r'(?s)<[^>]+>', ' ', t))))
 
     def labels(self, sha: str | None) -> str:
         """Returns: valors dels atributs alt, title i aria-label de la pàgina (icones de mitjans de pagament, lot 104)."""
