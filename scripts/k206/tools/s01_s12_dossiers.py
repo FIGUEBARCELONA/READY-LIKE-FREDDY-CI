@@ -438,9 +438,27 @@ NONFASHION_OBJ = re.compile(r'\s*(?:[\w-]*bikes?|fahrr[äa]d\w*|r[äa]der|bicicl
                             r'objektive?|spielzeug\w*|toys?|jouets?|juguetes?|giocattoli|speelgoed|kinderw[äa]gen|reifen|felgen)\b', re.I)
 
 
+# C-208-05 (lot 208): el participi com a verb no és estat de segona mà: «Kleidung, die direkt auf der Haut getragen wird» (es porta),
+# «was Sie gebraucht haben» (necessitar), «kan worden gebruikt» (es pot fer servir), «es usado» (s'utilitza). Compta l'adjectiu
+# («Gebrauchte Jacken», «getragene Kleidung», «zgn. gebruikt») o el terme sol a la fitxa, no el verb.
+VERB_AFTER = re.compile(r'\s+(?:wird|werden|worden|wurde|wurden|haben|hat|hatte|ist|sind|war|kann|können|soll|sollte|muss|müssen|'
+                        r'wordt|werd|zijn|is|es|son|fue|viene|è|sono)\b', re.I)
+VERB_BEFORE = re.compile(r'\b(?:wordt|worden|werd|werden|kan|kunnen|wird|es|son|fue|viene|è|sono|venire|ser|essere)\s+(?:\w+\s+){0,2}$', re.I)
+PARTICIPLE = re.compile(r'(?:getragen|gebraucht|gebruikt|usado|usata|usato)$', re.I)
+
+
+def _verbal(text: str, m: re.Match) -> bool:
+    """C-208-05. Returns: si la coincidència és un participi usat com a verb (auxiliar just abans o just després)."""
+    if not PARTICIPLE.search(m.group(0)) or re.match(r'\w', text[m.end():m.end() + 1]):
+        return False
+    return bool(VERB_AFTER.match(text, m.end()) or VERB_BEFORE.search(text[max(0, m.start() - 40):m.start()]))
+
+
 def second_hand_fashion_term(text: str) -> bool:
-    """C-208-04. Returns: si la fitxa té algun terme de segona mà (SECOND) que no vagi seguit d'un objecte que no és moda."""
-    return any(not NONFASHION_OBJ.match(text, re.match(r'\w*', text[m.end():]).end() + m.end()) for m in SECOND.finditer(text))
+    """C-208-04 i C-208-05. Returns: si la fitxa té algun terme de segona mà (SECOND) que no vagi seguit d'un objecte que no és moda
+    i que no sigui un participi usat com a verb."""
+    return any(not NONFASHION_OBJ.match(text, re.match(r'\w*', text[m.end():]).end() + m.end()) and not _verbal(text, m)
+               for m in SECOND.finditer(text))
 
 
 def fashion_signal(text: str) -> bool:
