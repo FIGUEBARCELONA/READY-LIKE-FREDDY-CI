@@ -218,7 +218,7 @@ ON_REQUEST = re.compile(r'(?:andere\s+landen|buitenland\w*|other\s+countries|int
                         r'sur\s+demande|sur\s+devis|bajo\s+(?:petici[oó]n|consulta|presupuesto)|a\s+consultar|su\s+richiesta|'
                         r'pyydet[äa][äa]n\s+(?:toimitus)?tarjou\w*|p[åa]\s+f[öo]rfr[åa]gan|p[åa]\s+foresp[øo]rgsel|na\s+zapytanie)', re.I)
 SECOND = re.compile(r'second[\s-]?hand|gebraucht|pre[\s-]?loved|pre[\s-]?owned|getragen|seconde main|d[\'’]occasion|segunda mano|usado|usata|usato|di seconda mano|'
-                    r'tweedehands|gebruikt|używan\w*|z drugiej ręki|použit\w*|z druhé ruky|z druhej ruky|begagnad\w*|brugt\w*|genbrug|käytet\w*|'
+                    r'tweedehands|gebruikt|używan\w*|z drugiej ręki|použit\w*|z druhé ruky|z druhej ruky|begagnad\w*|brugt\w*|genbrug(?:t|s(?:butik\w*|t[øo]j\w*|mode\w*|vare\w*))?\b|käytet(?:y|ty)\w*|'
                     r'kasutatud|lietot\w*|naudot\w*|dėvėt\w*|segunda m[ãa]o|second[ăa] m[âa]n[ăa]|purtat\w*|használt|rabljen\w*|polovn\w*|rabljen|'
                     r'употребяван\w*|втора употреба|μεταχειρισμέν\w*|second-hand|vintage pre-owned', re.I)
 # C-190-01: també les monedes de fora de la UE dels selectors (Bosnia & Herzegovina BAM КМ…), que tallaven la cadena.
@@ -362,8 +362,29 @@ def legal_block(text: str, country: str | None = None, window: int = 200) -> tup
 # «used/usato/usado/gebruikt» (també són verbs: «kan worden gebruikt») ni «vintage» sol.
 SECOND_SHOP = re.compile(r'second[\s-]?hand|pre[\s-]?owned|pre[\s-]?loved|seconde[\s-]main|d[\'’]occasion\b|de\s+segunda\s+mano|'
                          r'gebrauchte?[nrs]?\s+(?:Ware|Waren|Sachen|Artikel|Kleidung|Mode)|Gebrauchtwaren|tweedehands|begagnad\w*|'
-                         r'genbrug|brugt\w*\s+t[øo]j|käytet\w*|z\s+drugiej\s+ręki|second[ăa]\s+m[âa]n[ăa]|di\s+seconda\s+mano|'
+                         r'genbrug(?:t|s(?:butik\w*|t[øo]j\w*|mode\w*|vare\w*))?\b|brugt\w*\s+t[øo]j|käytet(?:y|ty)\w*|z\s+drugiej\s+ręki|second[ăa]\s+m[âa]n[ăa]|di\s+seconda\s+mano|'
                          r'segunda\s+m[ãa]o|použit[ée]\s+(?:oblečení|zboží)|használt\s+ruh', re.I)
+
+# C-208-01 (lot 208): una clàusula legal genèrica sobre articles usats («für gebrauchte Sachen wird die Gewährleistung
+# ausgeschlossen», «bei gebrauchten Waren die Mängelrechte…», «1 año para productos de segunda mano», «Retur av begagnade varor»)
+# no és una declaració de la botiga que ven segona mà: el terme ve just després d'una preposició o d'un verb condicional i hi ha
+# una paraula de garantia, defectes o devolució a prop. «nunca/never/jamais… » també neguen. Els compostos «genbrugsspand»
+# (cubell de reciclatge) i el verb «käytetään» (s'utilitza) no són segona mà.
+SHOP_NEVER = re.compile(r'\b(?:nunca|jam[aá]s|jamais|never|niemals|nooit|aldrig|koskaan|mai)\b', re.I)
+SHOP_CONDITIONAL = re.compile(r'\b(?:für|fuer|bei|beim|soweit|sofern|wenn|falls|von|Verkauf|Lieferung|para|por|pour|for|per|av|of|voor|op)'
+                              r'\W+(?:\w+\W+){0,2}$', re.I)
+SHOP_LEGAL = re.compile(r'gew[äa]hrleist\w*|m[äa]ngel\w*|verj[äa]hr\w*|haftung|garant\w*|warrant\w*|retur\w*|reklamation\w*|'
+                        r'conformit\w*|defect\w*|d[ée]faut\w*|defekt\w*', re.I)
+
+
+def shop_clause(text: str, m: re.Match) -> bool:
+    """C-208-01. Args: text de la pàgina i coincidència de SECOND_SHOP. Returns: si és una clàusula legal genèrica (condicional amb garantia o
+    devolució a prop) o una negació («nunca vendemos…»), i per tant no declara que la botiga ven segona mà."""
+    before = text[max(0, m.start() - 40):m.start()]
+    if SHOP_NEVER.search(before):
+        return True
+    return bool(SHOP_CONDITIONAL.search(before)) and bool(SHOP_LEGAL.search(text[max(0, m.start() - 200):m.end() + 200]))
+
 
 # C-194-05 (lot 194): S03 és «activitat real de roba/complements usats» (§3.3.20) dins l'abast de D-111-05 (botigues que
 # potencialment puguin tenir Fred Perry). Una botiga de segona mà sense cap paraula de roba, calçat o complements de moda a
@@ -653,7 +674,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             for kind in ('home', 'agb', 'faq'):
                 t3 = col.text(pg.get(kind)) if pg.get(kind) else ''
                 m3 = next((x for x in SECOND_SHOP.finditer(t3) if not NEGATION.search(t3[max(0, x.start() - 40):x.start()])
-                           and not re.match(r'\s*works?\b', t3[x.end():x.end() + 8], re.I)), None)
+                           and not re.match(r'\s*works?\b', t3[x.end():x.end() + 8], re.I) and not shop_clause(t3, x)), None)
                 if m3:
                     checks['S03_SECOND_HAND'] = ev(pg[kind], 'PASS', f'C-189-04: la botiga declara segona mà: «{_excerpt(t3, m3)}»')
                     break
