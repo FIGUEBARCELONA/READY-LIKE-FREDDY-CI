@@ -342,6 +342,14 @@ def ships_near(text: str, span: int = 80) -> re.Match | None:
 # C-189-04 (lot 189, repesca): quan l'avís legal no hi és o no identifica, el bloc d'identitat legal de les condicions o del peu de
 # l'inici; la forma jurídica (o identificador), el codi postal i el país o la ciutat han de ser a ≤200 caràcters els uns dels altres
 # (un selector de països o una sigla soltera no ho són), i ha de casar un sol país UE-27.
+# C-208-03 (lot 208): la forma jurídica d'un organisme de resolució de conflictes, mediació o arbitratge citat a les condicions
+# («Universalschlichtungsstelle des Bundes am Zentrum für Schlichtung e.V., Straßburger Straße 8, 77694 Kehl») no és la identitat
+# de la botiga: una forma jurídica amb un d'aquests noms a ≤60 caràcters al davant no compta.
+DISPUTE_BODY = re.compile(r'schlichtung\w*|streitbeilegung\w*|streitschlichtung\w*|ombuds\w*|m[ée]diat(?:eur|ion|rice)\w*|'
+                          r'mediador\w*|mediaci[oó]n|arbitra\w*|geschillencommissie|geschillen|tvisteløsning\w*|reklamationsnævn\w*|'
+                          r'allmänna reklamationsnämnden|kuluttajariitalautakunta', re.I)
+
+
 def legal_block(text: str, country: str | None = None, window: int = 200) -> tuple[str, re.Match] | None:
     """C-189-04 i C-190-01. Args: text d'una pàgina de la botiga i, si se sap, el país. Returns: (país, coincidència de la forma
     jurídica) si hi ha un bloc d'identitat legal d'un sol país UE-27: forma o identificador i, a ≤`window` caràcters, una adreça
@@ -352,6 +360,8 @@ def legal_block(text: str, country: str | None = None, window: int = 200) -> tup
     for k in ([country] if known else sorted(LEGAL)):
         for m in re.finditer(LEGAL[k], text):
             win = text[max(0, m.start() - window):m.end() + window]
+            if DISPUTE_BODY.search(text[max(0, m.start() - 60):m.end()]):  # C-208-03: el nom de l'organisme just davant de la forma
+                continue
             if not NON_EU.search(win) and _addr_near(win, k, need_word=not known):
                 hits[k] = m
                 break
@@ -416,6 +426,21 @@ FASHION = re.compile(r'\b(?:cloth(?:es|ing)|apparel|fashion|\w*wear|jackets?|coa
 # C-198-01: un nom genèric de bossa («Sac de rangement» d'un portàtil, «Laptoptasche», «torba») no és per si sol senyal de moda:
 # cal algun altre terme de roba, calçat o complements (les bosses de mà sí que compten).
 BAG_GENERIC = re.compile(r'(?:bags?|sacs?|\w*taschen?|\w*tassen?|bolsos?|bors[ae]|torb\w*|kabelk\w*|\w*v[äa]sk\w*|\w*taske\w*|\w*laukku\w*)', re.I)
+
+
+# C-208-04 (lot 208): un terme de segona mà de la fitxa seguit d'un objecte que no és moda («Gebrauchte Bikes», «Begagnad iPad»,
+# «Gebrauchte E-Bikes», «muebles de segunda mano» no: aquí el terme va darrere) no és senyal de roba usada; cal almenys una
+# coincidència que no vagi seguida d'un d'aquests objectes. Només rebaixa un PASS; mai en crea cap.
+NONFASHION_OBJ = re.compile(r'\s*(?:[\w-]*bikes?|fahrr[äa]d\w*|r[äa]der|bicicl\w*|v[ée]los?|fietsen?|autos?|cars?|m[öo]bel\w*|furniture|'
+                            r'meubles?|muebles?|mobili|meubels?|teile|ersatzteile|parts|pi[eè]ces|recambios|ricambi|onderdelen|ger[äa]te|'
+                            r'devices|appareils|i?phones?|ipads?|macs?|apple|smartphones?|handys?|telefon\w*|laptops?|notebooks?|computer\w*|'
+                            r'b[üu]cher|books?|livres?|libros?|libri|boeken|maschinen|machines|werkzeug\w*|instrument\w*|kameras?|cameras?|'
+                            r'objektive?|spielzeug\w*|toys?|jouets?|juguetes?|giocattoli|speelgoed|kinderw[äa]gen|reifen|felgen)\b', re.I)
+
+
+def second_hand_fashion_term(text: str) -> bool:
+    """C-208-04. Returns: si la fitxa té algun terme de segona mà (SECOND) que no vagi seguit d'un objecte que no és moda."""
+    return any(not NONFASHION_OBJ.match(text, re.match(r'\w*', text[m.end():]).end() + m.end()) for m in SECOND.finditer(text))
 
 
 def fashion_signal(text: str) -> bool:
@@ -668,7 +693,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
                 break
     if prod:
         ptxt, paytxt = col.text(prod['sha256']), col.text(pg.get('zahlung'))
-        checks['S03_SECOND_HAND'] = ev(prod['sha256'], 'PASS', 'fitxa amb senyal de segona mà') if ('Used' in str(prod.get('condition')) or SECOND.search(ptxt)) else unk('fitxa sense senyal de segona mà', [prod['sha256']])
+        checks['S03_SECOND_HAND'] = ev(prod['sha256'], 'PASS', 'fitxa amb senyal de segona mà') if ('Used' in str(prod.get('condition')) or second_hand_fashion_term(ptxt)) else unk('fitxa sense senyal de segona mà', [prod['sha256']])
         if checks['S03_SECOND_HAND']['status'] != 'PASS':  # «second hand works» (drets d'autor) no és una botiga de segona mà
             # C-189-04 (repesca): la botiga declara que ven segona mà (inici, condicions o preguntes freqüents), amb terme inequívoc
             for kind in ('home', 'agb', 'faq'):
