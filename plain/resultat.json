@@ -1,0 +1,135 @@
+{
+"run": "eval-p06-206-50840520440-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "27936dff2b9a696def70d8ba747f75c7038103224b71c2e343049b6bf4b11b7e",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "98c7d6b12b347a3e8a3bec4be6027333d9bbf84cecb02b82ac666ae640b41912",
+"tools/s11_termini.py": "9818798a06b02506b708c8e664fa196e945b6fd5e78d8dd5bea1fd1308f9f03b",
+"tools/s11_transportista.py": "98c2e25e3ca5ed9e5c275bf91ed54e742602467c077e364ab7f179f915069c47",
+"tools/p05_dedup.py": "00c7023d6485963a25ecc9f6c2216712cf10e4d14667d458ee166c18040c532e",
+"data/governance/s11_transportistes.json": "8abd609585de35995787c094ad8bed78135d50db341a5366c8032b4da0ac2977"
+},
+"hosts": 1,
+"decisions": {
+"HOLD": 1
+},
+"pass_checks_distribution": {
+"12": 1
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"PASS": 1
+},
+"dossiers": [
+{
+"host": "www.lendthelabel.es",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 12,
+"decision": "HOLD",
+"reasons": [
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/pages/aviso-legal",
+"evidence_sha256": "d8dd7ee95af4b91a054d66be99b3fddfaeacbff23d532e69826eb10a379196a5",
+"observed_at_utc": "2026-12-21T16:01:37.920165+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/pages/aviso-legal",
+"evidence_sha256": "d8dd7ee95af4b91a054d66be99b3fddfaeacbff23d532e69826eb10a379196a5",
+"observed_at_utc": "2026-12-21T16:01:37.920165+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/products/zimmermann-vestido-largo-niza-laiza",
+"evidence_sha256": "911329b95da9f5cb26948fa65a8128ac61e059c6177adc34d1c32656b378b937",
+"observed_at_utc": "2026-12-21T16:05:24.394127+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/products/zimmermann-vestido-largo-niza-laiza",
+"evidence_sha256": "911329b95da9f5cb26948fa65a8128ac61e059c6177adc34d1c32656b378b937",
+"observed_at_utc": "2026-12-21T16:05:24.394127+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/products/zimmermann-vestido-largo-niza-laiza",
+"evidence_sha256": "911329b95da9f5cb26948fa65a8128ac61e059c6177adc34d1c32656b378b937",
+"observed_at_utc": "2026-12-21T16:05:24.394127+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/products/zimmermann-vestido-largo-niza-laiza",
+"evidence_sha256": "911329b95da9f5cb26948fa65a8128ac61e059c6177adc34d1c32656b378b937",
+"observed_at_utc": "2026-12-21T16:05:24.394127+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/products/zimmermann-vestido-largo-niza-laiza",
+"evidence_sha256": "911329b95da9f5cb26948fa65a8128ac61e059c6177adc34d1c32656b378b937",
+"observed_at_utc": "2026-12-21T16:05:24.394127+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/products/zimmermann-vestido-largo-niza-laiza",
+"evidence_sha256": "911329b95da9f5cb26948fa65a8128ac61e059c6177adc34d1c32656b378b937",
+"observed_at_utc": "2026-12-21T16:05:24.394127+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/products/zimmermann-vestido-largo-niza-laiza",
+"evidence_sha256": "911329b95da9f5cb26948fa65a8128ac61e059c6177adc34d1c32656b378b937",
+"observed_at_utc": "2026-12-21T16:05:24.394127+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/products/zimmermann-vestido-largo-niza-laiza",
+"evidence_sha256": "911329b95da9f5cb26948fa65a8128ac61e059c6177adc34d1c32656b378b937",
+"observed_at_utc": "2026-12-21T16:05:24.394127+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/policies/shipping-policy",
+"evidence_sha256": "fe7ed7de73f819cb92395f74e897d55787e84ebf4d8236e1f7d8a620baf91e94",
+"observed_at_utc": "2026-12-21T16:03:00.691429+00:00",
+"reason": "D-189-02: transportista declarat CORREOS_ES (48-72 horas) des de ES: cas pitjor 3 dies naturals ≤6; botiga establerta a Espanya, enviament domèstic (C-189-05): «Política de envío – Lend the Label Ir directamente al contenido WELCOME LENDER Alquila Compra Pre»; termini d’entrega a Espanya no declarat",
+"rule": "D-189-02",
+"carrier": "CORREOS_ES",
+"term_days_max": 3
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://www.lendthelabel.es/pages/terminos-y-condiciones",
+"evidence_sha256": "0dd7b5bdcb1e13224e95bb06e5daf5e2766e53c81db1b762aa8b63b703981325",
+"observed_at_utc": "2026-12-21T16:01:59.025531+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"ES:B05393582": {
+"literal": "NIF: B05393582",
+"pages": [
+"0dd7b5bdcb1e13224e95bb06e5daf5e2766e53c81db1b762aa8b63b703981325"
+],
+"context": "usive Accesorios Bolsos Capas Tocados Total looks Packs Búsqueda Iniciar sesión Carrito Artículo agregado a tu carrito Ver carrito Pagar pedido Seguir comprando Términos y Condiciones Datos de Identificación Titular: Lend the Label, S.L. Domicilio social: C/Maudes, 46. – 28003 – Madrid (Madrid) CIF/NIF: B05393582 Registro Público: Inscrita en el Registro Mercantil de Madrid Tomo 41833, Folio 30, Hoja M-740943, Inscripción 1ª. Teléfono: 644540485 E-mail: pedidos@lendthelabel.es 1. Objetivo y exposición Las presentes Condiciones Generales de Contratación regulan el acceso, navegación y uso del sitio web www.l"
+}
+}
+}
+]
+}
