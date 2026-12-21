@@ -1,0 +1,33 @@
+[
+ {
+  "key": "ES:B05393582",
+  "ms": "ES",
+  "number": "B05393582",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/B05393582",
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-21T15:27:49Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_B05393582.json",
+  "sha256": "2327fac99638aa1657c5212fd9176808ba728ba74f60b6bbcb1ad903c71367af"
+ },
+ {
+  "key": "ES:B05393582",
+  "kind": "APPROXIMATE",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+   "countryCode": "ES",
+   "vatNumber": "B05393582",
+   "traderName": "LEND THE LABEL SL",
+   "traderStreet": "CALLE MAUDES 46",
+   "traderPostalCode": "28003",
+   "traderCity": "MADRID",
+   "traderCompanyType": ""
+  },
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-21T15:27:55Z",
+  "status": 200,
+  "file": "ES_B05393582_approx.json",
+  "sha256": "86cd3d1bb3618c825db3a67a82d6d51b3dfd517b45a5b65640db7938180d9617"
+ }
+]
