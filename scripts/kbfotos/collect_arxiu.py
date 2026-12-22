@@ -2,7 +2,9 @@
 coordinates of the index (never from the shop), and only the product photos it names are asked for, live, with the same rules as
 collect.py: GET only, robots.txt fail-closed per image host, 401/403/429 parks the host, paced per host, the brand's own site and
 marketplaces are never contacted. The inventory keeps the archive file, offset, length, capture time and digest of every page.
-Usage: collect_arxiu.py ITEMS.json OUT_DIR   (ITEMS: list of {page, at, file, offset, length, digest})"""
+With CODES.json (official style -> colour codes of the KB) the photos of a page are asked for only when its own product data name exactly one
+of those codes (`page_codes`, with the text where each was read).
+Usage: collect_arxiu.py ITEMS.json OUT_DIR [CODES.json]   (ITEMS: list of {page, at, file, offset, length, digest})"""
 import base64
 import concurrent.futures as cf
 import gzip
@@ -85,6 +87,63 @@ def urls(page, body, prods):
     return out[:k.MAX_IMAGES]
 
 
+CODES = {}
+FIELD = re.compile(r'(?<![A-Z0-9])([A-Z]{1,3}\d{2,5})(?:[^A-Z0-9]{0,3}([A-Z0-9]{3})(?![A-Z0-9]))?')
+
+
+def flat(v):
+    return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', str(v or '')))).strip()
+
+
+def product_texts(body, prods, images):
+    """The texts in which the page speaks about its own product, never the related-products blocks."""
+    out = []
+    if prods:
+        p = prods[0]
+        out += [('jsonld.' + f, flat(p.get(f))) for f in ('sku', 'mpn', 'productID', 'model', 'name', 'description')]
+        offers = p.get('offers')
+        out += [('jsonld.offer.sku', flat(o.get('sku'))) for o in (offers if isinstance(offers, list) else [offers]) if isinstance(o, dict)]
+    for name, rx in (('title', r'<title[^>]*>(.*?)</title>'), ('h1', r'<h1[^>]*>(.*?)</h1>'),
+                     ('itemprop.sku', r'itemprop=["\'](?:sku|mpn|model|productID)["\'][^>]*?(?:content=["\']([^"\']+)|>([^<]+)<)'),
+                     ('class.sku', r'class=["\'][^"\']*\bsku\b[^"\']*["\'][^>]*>([^<]{2,60})<')):
+        m = re.search(rx, body, re.S | re.I)
+        if m:
+            out.append((name, flat(next((g for g in m.groups() if g), ''))))
+    for m in re.finditer(r'<meta[^>]+>', body[:200_000], re.I):
+        if re.search(r'(?:name|property)=["\'](?:og:)?(?:title|description)["\']', m[0], re.I):
+            c = re.search(r'content=(["\'])(.*?)\1', m[0], re.S)
+            out.append(('meta', flat(c[2]) if c else ''))
+    m = re.search(r'"variants"\s*:\s*\[(.*?)\]', body, re.S)
+    out += [('shopify.variant.sku', flat(x)) for x in re.findall(r'"sku"\s*:\s*"([^"]{3,60})"', m[1])[:40]] if m else []
+    for lab in re.finditer(r'(?:style|product|model|manufacturer|mfr|sku|item|artikel|art|ref|r[eé]f[eé]rence|c[oó]digo|code)[^<>\w]{0,3}(?:code|no|nr|number|nummer|id)?\.?\s*[:#]\s*(?:<[^>]+>\s*){0,4}([A-Za-z]{1,3}\d{2,5}[^<]{0,12})', body, re.I):
+        out.append(('label', flat(lab[1])))
+    out += [('photo.file', urllib.parse.unquote(urllib.parse.urlsplit(u).path.rsplit('/', 1)[-1]).replace('_', ' ')) for u in images[:4]]
+    return [(n, t) for n, t in out if t]
+
+
+def page_codes(body, prods, images, colour):
+    """Official KB codes that the page gives to its own product: {code: 'field: text'}."""
+    found, styles = {}, {}
+    for name, text in product_texts(body, prods, images):
+        up = text.upper()
+        for m in FIELD.finditer(up):
+            style, col = m[1], m[2]
+            if style not in CODES:
+                continue
+            styles.setdefault(style, f'{name}: {text[:80]}')
+            if col in CODES[style]:
+                found.setdefault(f'{style}-{col}', f'{name}: {text[max(0, m.start() - 20):m.end() + 20]}')
+        for t in re.findall(r'(?<![A-Z0-9])[A-Z]{1,3}\d[0-9A-Z]{4,9}', up):  # written without separator: L6277102
+            for n in range(3, len(t)):
+                if t[:n] in CODES and t[n:n + 3] in CODES[t[:n]] and not t[n + 3:n + 4].isdigit():
+                    found.setdefault(f'{t[:n]}-{t[n:n + 3]}', f'{name}: {text[:80]}')
+    lead = re.match(r'\s*([A-Z0-9]{3})(?![A-Z0-9])', colour.upper())
+    if not found and len(styles) == 1 and lead and lead[1] in CODES[next(iter(styles))]:  # style in one field, colour code in the colour field
+        style = next(iter(styles))
+        found[f'{style}-{lead[1]}'] = f'{styles[style]} | colour: {colour[:40]}'
+    return found, styles
+
+
 def read_page(it):
     """Facts of one archived page and the photo URLs it names."""
     p = urllib.parse.urlsplit(it['page'])
@@ -102,8 +161,15 @@ def read_page(it):
         if not FRED.search(row['name'] + json.dumps(first.get('brand') or '') + it['page']):
             row['status'] = 'NOT_FRED_PERRY'
         else:
-            row['images'] = [{'url': u} for u in urls(it['page'], body, prods)]
+            named = urls(it['page'], body, prods)
             row['status'] = 'NO_PHOTO'
+            if CODES:
+                found, styles = page_codes(body, prods, named, row['colour'])
+                row.update(page_codes=sorted(found), code_evidence=found, styles=styles)
+                if len(found) != 1:
+                    row['status'] = 'AMBIGUOUS_CODE' if found else 'STYLE_ONLY' if styles else 'NO_CODE'
+                    named = []
+            row['images'] = [{'url': u} for u in named]
     except Exception as e:
         row['status'] = f'ARCHIVE:{type(e).__name__}'
     return row
@@ -138,6 +204,8 @@ def fetch_host(jobs, photos, t0):
 
 def main():
     items, out = json.load(open(sys.argv[1])), Path(sys.argv[2])
+    if len(sys.argv) > 3:
+        CODES.update({s: set(v) for s, v in json.load(open(sys.argv[3])).items()})
     photos = out / 'photos'
     photos.mkdir(parents=True, exist_ok=True)
     with cf.ThreadPoolExecutor(3) as ex:
