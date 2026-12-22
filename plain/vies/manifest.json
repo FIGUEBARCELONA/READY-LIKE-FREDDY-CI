@@ -1,0 +1,66 @@
+[
+ {
+  "key": "ES:B67892745",
+  "ms": "ES",
+  "number": "B67892745",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/B67892745",
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T09:56:25Z",
+  "status": 200,
+  "attempts": 2,
+  "file": "ES_B67892745.json",
+  "sha256": "60f9d2b506877ee0330803dbc1a1a8d632f0843b578702a0e9e1571e55d39765"
+ },
+ {
+  "key": "ES:B67892745",
+  "kind": "APPROXIMATE",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+   "countryCode": "ES",
+   "vatNumber": "B67892745",
+   "traderName": "FESTIVAL DU TEMPS SL",
+   "traderStreet": "CALLE SAN ALVARO 4",
+   "traderPostalCode": "14002",
+   "traderCity": "CORDOBA",
+   "traderCompanyType": ""
+  },
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T09:56:31Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_B67892745_approx0.json",
+  "sha256": "8b07297a29acbce5348b577768fd39172a079ee82437fdd0fb26485cd5dbf595"
+ },
+ {
+  "key": "ES:B67892745",
+  "ms": "ES",
+  "number": "B67892745",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/B67892745",
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T09:56:38Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_B67892745.json",
+  "sha256": "0687eea6f7ed0eeeb269f367e9055ef03ffeec44d4831c77d803431644522dbf"
+ },
+ {
+  "key": "ES:B67892745",
+  "kind": "APPROXIMATE",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+   "countryCode": "ES",
+   "vatNumber": "B67892745",
+   "traderName": "FESTIVAL DU TEMPS SL",
+   "traderStreet": "PLAZA DE LA OCA 2",
+   "traderPostalCode": "14010",
+   "traderCity": "CORDOBA",
+   "traderCompanyType": ""
+  },
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T09:56:45Z",
+  "status": 200,
+  "attempts": 4,
+  "file": "ES_B67892745_approx1.json",
+  "sha256": "f114ea3f128d36fe49a7cbbb00045f7b6702f2d8e5fdecd96c80c6afc9fa39a2"
+ }
+]

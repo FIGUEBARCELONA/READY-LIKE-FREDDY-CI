@@ -1,0 +1,126 @@
+{
+"run": "eval-p06-206-51026680996-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "61b3fb7f11b0418132a480a218b1e407ac4036d16f42de83c9730c2dc76f4820",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "3589e3523d2f87670492357533f2083512b07e8fc9270dd7b53f8c91de108895",
+"tools/s11_termini.py": "3c81c96cd412bf4d47f3fa089a0b4a0fca04c91abfe1405daf44fb676d668a74",
+"tools/s11_transportista.py": "ac0684af657023605ef65a6bd62842eb0c0c00860669ca4a59dfef4ea86c66f8",
+"tools/p05_dedup.py": "00c7023d6485963a25ecc9f6c2216712cf10e4d14667d458ee166c18040c532e",
+"data/governance/s11_transportistes.json": "7d5aad06a5816596c0a72198e056259003d97dfa9e800eab5265570d2b035219"
+},
+"hosts": 1,
+"decisions": {
+"HOLD": 1
+},
+"pass_checks_distribution": {
+"12": 1
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"PASS": 1
+},
+"dossiers": [
+{
+"host": "festivaldutemps.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 12,
+"decision": "HOLD",
+"reasons": [
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/content/3-terminos-y-condiciones-de-uso",
+"evidence_sha256": "f2f608f66603d509dbc9f0da997880c60d7c9802a2d04e0dc2884771ba7c5263",
+"observed_at_utc": "2026-12-22T09:52:21.231985+00:00",
+"reason": "C-189-04: forma jurídica/identificador i adreça a les condicions generals: «ón ni reserva alguna, a las ventas realizadas por la sociedad FESTIVAL DU TEMPS S,L, B: 662 428 101 con domicilio en Calle San Álvaro, 4. Con código postal 14002 e»"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/content/3-terminos-y-condiciones-de-uso",
+"evidence_sha256": "f2f608f66603d509dbc9f0da997880c60d7c9802a2d04e0dc2884771ba7c5263",
+"observed_at_utc": "2026-12-22T09:52:21.231985+00:00",
+"reason": "C-189-04: adreça a ES a les condicions generals"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/content/4-about",
+"evidence_sha256": "be3ed2c3045946acc5c52e096aedd024cc7d1dda318d09001d0cf0e76b47a9fe",
+"observed_at_utc": "2026-12-22T09:54:06.635296+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «reciclado y precio justo. Complementado con las prendas únicas de buena calidad de segunda mano. Defendiendo el diseño y la creatividad para crear una imagen única y actual. F»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/camisetas/794-camiseta-flor.html",
+"evidence_sha256": "dff5df847b112c95a5d4562bb26645f3740fb5f928933088f7f845364a7e2abf",
+"observed_at_utc": "2026-12-22T09:55:53.977840+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/camisetas/794-camiseta-flor.html",
+"evidence_sha256": "dff5df847b112c95a5d4562bb26645f3740fb5f928933088f7f845364a7e2abf",
+"observed_at_utc": "2026-12-22T09:55:53.977840+00:00",
+"reason": "C-211-14: fitxa de producte a URL pròpia (OG_PRODUCT)"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/camisetas/794-camiseta-flor.html",
+"evidence_sha256": "dff5df847b112c95a5d4562bb26645f3740fb5f928933088f7f845364a7e2abf",
+"observed_at_utc": "2026-12-22T09:55:53.977840+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/camisetas/794-camiseta-flor.html",
+"evidence_sha256": "dff5df847b112c95a5d4562bb26645f3740fb5f928933088f7f845364a7e2abf",
+"observed_at_utc": "2026-12-22T09:55:53.977840+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/camisetas/794-camiseta-flor.html",
+"evidence_sha256": "dff5df847b112c95a5d4562bb26645f3740fb5f928933088f7f845364a7e2abf",
+"observed_at_utc": "2026-12-22T09:55:53.977840+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/camisetas/794-camiseta-flor.html",
+"evidence_sha256": "dff5df847b112c95a5d4562bb26645f3740fb5f928933088f7f845364a7e2abf",
+"observed_at_utc": "2026-12-22T09:55:53.977840+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («Tarjeta») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/camisetas/794-camiseta-flor.html",
+"evidence_sha256": "dff5df847b112c95a5d4562bb26645f3740fb5f928933088f7f845364a7e2abf",
+"observed_at_utc": "2026-12-22T09:55:53.977840+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/content/1-envios-y-devoluciones",
+"evidence_sha256": "724ac9b8f636101dd87ac3200372ad3431894a679edbc70ea870927cebd35bdf",
+"observed_at_utc": "2026-12-22T09:52:41.910855+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 7); botiga establerta a Espanya, enviament domèstic (C-189-05): «Envíos y devoluciones Este sitio utiliza cookies para mejorar tu experiencia de usuar»",
+"term_days_max": 7,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://festivaldutemps.com/content/3-terminos-y-condiciones-de-uso",
+"evidence_sha256": "f2f608f66603d509dbc9f0da997880c60d7c9802a2d04e0dc2884771ba7c5263",
+"observed_at_utc": "2026-12-22T09:52:21.231985+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {}
+}
+]
+}
