@@ -1,22 +1,22 @@
-name: "KB photos from public shop pages, with inventory (lot 210)"
+name: "KB photos from public shop pages, with inventory read from the public archive when the page is gone (lot 212)"
 on:
   push:
-    branches: [qa/kb-fotos-210]
-    paths: ['scripts/kbfotos/**', '.github/workflows/kb-fotos-210.yml']
+    branches: [qa/kb-fotos-212]
+    paths: ['scripts/kbfotos/**', '.github/workflows/kb-fotos-212.yml']
 permissions:
   contents: write
-concurrency: {group: kb-fotos-210}
+concurrency: {group: kb-fotos-212}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       matrix: {part: [0, 1, 2, 3, 4, 5]}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pillow==11.3.0
-      - run: mkdir -p data out && python3 scripts/kbfotos/collect.py scripts/kbfotos/items9_${{ matrix.part }}.json data | tee out/summary.json
+      - run: mkdir -p data out && python3 scripts/kbfotos/collect_arxiu.py scripts/kbfotos/arxiu10_${{ matrix.part }}.json data | tee out/summary.json
       - name: "Persist: photos encrypted, inventory as facts"
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -30,4 +30,4 @@ jobs:
           cd out && sha256sum * > SHA256SUMS.txt
           git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
           git add -A && git commit -q -m "KB photos custody (encrypted) and inventory, run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-fotos-210-r${{ github.run_number }}-c${{ matrix.part }}
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-fotos-212-r${{ github.run_number }}-c${{ matrix.part }}
