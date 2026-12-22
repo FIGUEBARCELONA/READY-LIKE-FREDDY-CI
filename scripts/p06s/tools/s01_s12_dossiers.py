@@ -47,7 +47,7 @@ CHECKS = ('S01_LEGAL_ID', 'S02_EU', 'S03_SECOND_HAND', 'S04_OWN_WEBSITE', 'S05_I
 RULE = 'D-075-01 + B02-16 lot 101 + D-111-02/03/04 (N-09, lot 127) + D-111-01 (N-10, lot 128) + C-187-01 (país de l’avís legal) + C-190-01 (bloc legal únic)'
 BLOCK = ('S04_OWN_WEBSITE', 'S05_INDIVIDUAL_PRODUCT_URL', 'S07_REAL_THIRD_PARTY_PHOTO', 'S08_TEXT_AND_ATTRIBUTES', 'S09_ADD_TO_CART')
 LEGAL = {'DE': r'\b(GmbH|UG|e\.\s?K\.|GbR|KG|AG|e\.\s?V\.|gGmbH|Inhaber(?:in)?|Inh\.)', 'AT': r'\b(GmbH|e\.\s?U\.|OG|KG|AG|Verein|Inhaber(?:in)?|UID|FN\s?\d+\s?[a-z]?)',
-         'FR': r'\b(SARL|SAS|SASU|EURL|SIRET|SIREN|RCS|auto-?entrepreneur|micro-?entreprise|association)', 'ES': r'\b(S\.\s?L\.|S\.\s?A\.|CIF|NIF|aut[oó]nom[oa])',
+         'FR': r'\b(SARL|SAS|SASU|EURL|SIRET|SIREN|RCS|auto-?entrepreneur|micro-?entreprise|association)', 'ES': r'\b(S\.\s?L\.?|S\.\s?A\.?|(?<=[A-ZÀ-Ú]\s)S,\s?L\b|CIF|NIF|aut[oó]nom[oa])',
          'IT': r'\b(S\.r\.l\.|S\.p\.A\.|s\.n\.c\.|s\.a\.s\.|P\.\s?IVA|Partita IVA|ditta individuale|cooperativa)'}
 ADDR = {k: r'\b\d{4,5},?\s+\(?\s*\w+' for k in LEGAL}
 # Lot 107: resta de la UE-27 (forma jurídica o identificador oficial, format de codi postal i nom del país o capital).
@@ -172,6 +172,9 @@ SPAIN_EXPLICIT = re.compile(r'Spanien|\bSpain\b|España|Espagne|Spagna|Spanje|Hi
                             # d'enviament per a tota la UE («EU (Europese Unie): €12,95») a la política d'enviament
                             r'\b(?:within|to|across|throughout)\s+(?:the\s+)?(?:European\s+Union|EU|Europe)\b|\b(?:all|every)\s+(?:European|EU)\s+(?:countries|member\s+states)|'
                             r'\b(?:binnen|naar)\s+(?:de\s+)?(?:EU|Europa|Europese\s+Unie)\b|\binnerhalb\s+(?:der\s+)?(?:EU|Europäischen\s+Union|Europas)\b|'
+                            # C-211-63: «in die Mitgliedstaaten der Europäischen Union» i les tarifes amb una llista de codis ISO («Europa 2 (FR, IT, ES, PT)»)
+                            r'\b(?:in|to|into)\s+(?:die|alle|the|all)\s+(?:Mitgliedstaaten|member\s+states)\s+(?:der|of\s+the)\s+(?:EU\b|Europäischen\s+Union|European\s+Union)|'
+                            r'(?-i:\((?:[A-Z]{2},\s*){1,30}ES(?:,\s*[A-Z]{2}){1,30}\)|\(ES(?:,\s*[A-Z]{2}){2,30}\)|\((?:[A-Z]{2},\s*){2,30}ES\))|'
                             r'dans\s+l[\'’]Union\s+européenne|\b(?:EU|Europese\s+Unie|Europäische\s+Union|Union\s+européenne|Unión\s+Europea)\s*(?:\([^)]{0,25}\))?\s*:\s*€\s?\d', re.I)
 NEGATION = re.compile(r'\b(?:kein\w*|nicht|leider|nur|ausgenommen|außer|ausser|pas|sauf|except\w*|not|no|non|tranne|salvo|excepto|'
                       r'niet|geen|uitgezonderd|nie|ne|nezasíláme|nedoručujeme|inte|ej|ikke|ei|não|nao|nu|nem|δεν|όχι|nav|nėra|не|ma|'
@@ -762,7 +765,8 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
     # 6 productes amb URL #item-N) o diversos Product independents no és la URL pròpia d'una peça. Les variants d'un ProductGroup
     # (hasVariant, p. ex. Shopify) sí ho són.
     # C-211-42: una fitxa recollida per una versió anterior, que no hi va trobar cap dada, es torna a llegir de la pàgina custodiada
-    saved = [p if p.get('jsonld_products') or p.get('html_card') or col.page(p.get('sha256')) is None
+    # i C-211-56: també la que hi va trobar un producte sense preu
+    saved = [p if (p.get('jsonld_products') or p.get('html_card')) and p.get('price') or col.page(p.get('sha256')) is None
              else {**p, **frc.product_info(p['url'], p['sha256'], col.page(p['sha256']))} for p in r.get('products', [])]
     prods = [p for p in saved if (p.get('jsonld_products') or p.get('html_card')) and not GIFT.search(f"{p.get('url', '')} {p.get('name') or ''}")
              and not (p['jsonld_products'] > 1 and _is_listing(col.page(p.get('sha256'))))]
@@ -899,8 +903,9 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
     s11 = checks.get('S11_TERMS_LOGISTICS')
     spain_ok = bool(s11 and s11['status'] == 'UNKNOWN' and s11.get('missing_field') == 'S11.termini_entrega_espanya')
     if pg.get('agb') and has_withdrawal and (s11 is None or spain_ok or (s11['status'] == 'UNKNOWN' and 'rule' not in s11 and 'contradicció' not in s11['reason'])):
-        # C-189-03: sense declaració a la política, les preguntes freqüents, l'inici i les fitxes de la mateixa botiga (en aquest ordre)
-        others = [pg.get('faq'), pg.get('home')] + ([pg.get('agb')] if country == 'ES' else []) + [p.get('sha256') for p in r.get('products', [])]
+        # C-189-03: sense declaració a la política, les preguntes freqüents, l'inici i les fitxes de la mateixa botiga (en aquest ordre);
+        # C-211-63: amb el destí confirmat i sense termini, també les condicions («w Europie 3–10 dni roboczych»), abans del transportista
+        others = [pg.get('faq'), pg.get('home')] + ([pg.get('agb')] if country == 'ES' or spain_ok else []) + [p.get('sha256') for p in r.get('products', [])]
         for sha in [x for x in dict.fromkeys(others) if x and col.page(x) is not None]:
             txt = SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', col.text(sha))))
             m = ships_near(txt)
