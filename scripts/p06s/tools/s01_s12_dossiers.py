@@ -387,7 +387,36 @@ def legal_block(text: str, country: str | None = None, window: int = 200) -> tup
             if not NON_EU.search(win) and _addr_near(win, k, need_word=not known):
                 hits[k] = m
                 break
+    if country == 'ES' and not hits and (m := _es_nif_and_street(text)):
+        return 'ES', m
     return next(iter(hits.items())) if len(hits) == 1 else None
+
+
+SITE_USE = re.compile(r'condiciones\s+(?:generales\s+)?de\s+(?:uso|acceso)|condicions\s+d[’\'](?:ús|accés)|Nutzungsbedingungen|condizioni\s+d[’\']uso|conditions\s+d[’\']utilisation|terms\s+of\s+use', re.I)
+ES_NIF = re.compile(r'(?<!\w)(?:C\.?\s?I\.?\s?F|N\.?\s?I\.?\s?F|D\.?\s?N\.?\s?I)\.?\s?(?:n[ºo°]?\.?)?\s?:?\s?([A-Z0-9]-?\d{7}-?[A-Z0-9])(?!\w)', re.I)
+ES_STREET = re.compile(r'(?<!\w)(?:calle|c/|carrer|avda\.?|avenida|avinguda|pla[zç]a|paseo|passeig|ronda|camino|pol[íi]gono)\s?[^:;|]{2,60}?\d{1,4}\b[^:;|]{0,40}?(?<!\d)'
+                       r'(?:0[1-9]|[1-4]\d|5[0-2])\d{3}\b,?\s+[A-ZÀ-Ú]\w+', re.I)
+
+
+def es_nif_ok(nif: str) -> bool:
+    """C-211-55. Args: NIF espanyol sense signes. Returns: si el caràcter de control és el de l'algorisme oficial (DNI i NIE: lletra del mòdul
+    23, Ordre INT/2058/2008; entitats: dígit o lletra de control, Ordre EHA/451/2008)."""
+    if m := re.fullmatch(r'([XYZ]?)(\d{7,8})([A-Z])', nif):
+        n = ('XYZ'.index(m[1]) if m[1] else '')
+        return len(m[1] + m[2]) == 8 and 'TRWAGMYFPDXBNJZSQVHLCKE'[int(f'{n}{m[2]}') % 23] == m[3]
+    if m := re.fullmatch(r'([ABCDEFGHJNPQRSUVW])(\d{7})([0-9A-J])', nif):
+        odd = sum(sum(divmod(int(x) * 2, 10)) for x in m[2][::2])
+        c = (10 - (odd + sum(map(int, m[2][1::2]))) % 10) % 10
+        return m[3] == 'JABCDEFGHI'[c] if m[1] in 'NPQRSW' else m[3] in (str(c), 'JABCDEFGHI'[c]) if m[1] not in 'ABEH' else m[3] == str(c)
+    return False
+
+
+def _es_nif_and_street(text: str) -> re.Match | None:
+    """C-211-55. Args: text de l'avís legal d'una botiga del domini espanyol. Returns: la coincidència del NIF si el text en publica un amb la
+    seva etiqueta i el caràcter de control oficial correcte, i també una adreça postal espanyola completa (via, número, codi postal i
+    població) encara que sigui a un altre paràgraf de la mateixa pàgina (l'avís legal al cos i la botiga al peu); None si en falta cap."""
+    nif = next((m for m in ES_NIF.finditer(text) if es_nif_ok(re.sub(r'\W', '', m[1]).upper())), None)
+    return nif if nif and ES_STREET.search(text) else None
 
 
 # C-189-04: declaració de segona mà a nivell de botiga (inici, condicions, preguntes freqüents). Només termes inequívocs: mai
@@ -947,6 +976,8 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             if mc := closed_list_without_spain(tc):
                 checks['S11_TERMS_LOGISTICS'] = ev(pg[k], 'FAIL', f'C-211-44: la política d’enviament té una llista tancada de països sense Espanya: «{_excerpt(tc, mc)}»')
                 break
+    if not pg.get('agb') and pg.get('impressum') and SITE_USE.search(col.text(pg['impressum'])):
+        pg = {**pg, 'agb': pg['impressum']}  # C-211-57: l'avís legal que conté les condicions d'ús del web és el text que regula l'accés
     agb = col.text(pg.get('agb'))
     if r.get('robots') in ('ROBOTS_RULE', 'ROBOTS_ABSENT') and agb and prod is not None:
         hit = PROHIBIT.search(DATA_FILE.sub(' ', agb))

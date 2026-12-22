@@ -61,7 +61,7 @@ _TERMS_BASE = {
     'agb': r'agb|terms|conditions|geschaeftsbedingungen|geschäftsbedingungen|\bcgv\b|cgv|cgu|condizioni|t[ée]rminos|condiciones|condicions|termes[-_ ]i[-_ ]condicions',  # C-211-20: castellà i català
     'versand': r'versand|shipping|lieferung|delivery|livraison|exp[ée]dition|spedizion|consegna|env[ií]o|enviament',
     'widerruf': r'widerruf|returns?|rueckgabe|rückgabe|retoure|retour|r[ée]tractation|recesso|\bresi\b|\breso\b|devoluci|desist[ie]mi?ent|\bcambios\b',
-    'zahlung': r'zahlung|payment|paiement|pagament|pago|modalit[àa]',
+    'zahlung': r'zahlung|payment|paiement|pagament|pago|modalit[àa]|gu[íi]a[-_ ]de[-_ ]compra|c[óo]mo[-_ ]comprar',  # C-211-56: la guia de compra diu com es paga
     # C-189-03 (lot 189): les preguntes freqüents sovint declaren destins i terminis d'enviament que la botiga no posa enlloc més
     'faq': r'\bfaq\b|preguntas[-_ ]?frecuentes|questions[-_ ]?fr[ée]quentes|h[äa]ufige[-_ ]?fragen|domande[-_ ]?frequenti|\bhelp\b|\baide\b|ayuda|hilfe',
     # C-211-25: moltes botigues vintage només diuen que venen segona mà a «Sobre nosotros»; és l'última pàgina que es busca
@@ -496,7 +496,7 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
         for name, rx in TERMS.items():
             # C-211-20: primer les adreces que ho diuen; després el text curt d'un enllaç que no és cap fitxa
             matched = [u for u, _ in links if rx.search(u)] or [u for u, t in links if len(t) <= 60 and rx.search(t) and not is_product_path(urllib.parse.urlsplit(u).path)]
-            for u in matched:  # un enllaç de política que porta a la cistella, al checkout o al compte es refusa i queda registrat
+            for u in dict.fromkeys(u for u, t in links if rx.search(u) or rx.search(t)):  # C-211-53: un enllaç de política que porta a la cistella, al checkout o al compte es refusa i queda registrat, tingui o no una altra adreça bona
                 if FORBIDDEN_PATH.search(urllib.parse.urlsplit(u).path or '/'):
                     rec['requests'].append({'url': u, 'kind': name, 'skipped': 'E08_NO_CART_ACCOUNT_PAYMENT'})
             matched = [u for u in matched if not FORBIDDEN_PATH.search(urllib.parse.urlsplit(u).path or '/')]
@@ -624,7 +624,8 @@ def _locs(body: bytes) -> list[str]:
         root = ET.fromstring(body)
     except ET.ParseError:
         return []
-    return [e.text.strip() for e in root.iter() if e.tag.endswith('loc') and e.text]
+    # C-211-56: <image:loc> és una fotografia, no una pàgina («Envios-gratuitos-1.png» no és la política d'enviament)
+    return [e.text.strip() for e in root.iter() if e.tag.endswith('loc') and e.text and not ASSET.search(urllib.parse.urlsplit(e.text.strip()).path)]
 
 
 # C-211-39: obrir, tancar o editar la cistella de la capçalera («cart-drawer», «navbar-cart», «mini-cart») no és comprar aquesta peça
@@ -690,6 +691,9 @@ def product_info(url: str, sha: str | None, body: bytes) -> dict[str, Any]:
         o = lp[0]
         off = o.get('offers')
         off = off[0] if isinstance(off, list) and off else off if isinstance(off, dict) else {}
+        spec = off.get('priceSpecification')
+        spec = spec[0] if isinstance(spec, list) and spec else spec if isinstance(spec, dict) else {}
+        off = {**off, 'price': off.get('price') or spec.get('price'), 'priceCurrency': off.get('priceCurrency') or spec.get('priceCurrency')}  # C-211-56: WooCommerce
         img = o.get('image')
         img = img[0] if isinstance(img, list) and img else img
         brand = o.get('brand')
