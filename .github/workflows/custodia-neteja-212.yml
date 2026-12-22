@@ -1,0 +1,16 @@
+name: "Delete the custody branches already copied to a verified release (owner's decision, lot 212)"
+on:
+  push:
+    branches: [qa/custodia-neteja-212]
+    paths: ['scripts/custneteja/**', '.github/workflows/custodia-neteja-212.yml']
+permissions:
+  contents: write
+concurrency: {group: custodia-neteja-212}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: {GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/custneteja/delete_copied.py scripts/custneteja/refs.json custodia-p02-lot212 --apply
