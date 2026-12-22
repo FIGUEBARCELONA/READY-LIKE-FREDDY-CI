@@ -17,6 +17,9 @@ import urllib.robotparser
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'p06s'))
+from tools.fitxes_recollida import is_challenge  # noqa: E402
+
 UA, GAP_S, MAX_OFFERS, MAX_PHOTOS = 'RLF-agent/1.0 (+public listing pages; GET only)', 20.0, 40, 12
 BRAND = re.compile(r'fred[-_ +]?perry', re.I)
 
@@ -47,6 +50,15 @@ def listings(tar: tarfile.TarFile, shop: dict) -> list[str]:
     return out[:MAX_OFFERS]
 
 
+def unread(tar: tarfile.TarFile, shop: dict) -> str | None:
+    """Return why the shop's product list could not be read, or None when it was: 'no offers' and 'not read' are different facts."""
+    names = {Path(n).name.split('.')[0]: n for n in tar.getnames()}
+    for r in shop.get('requests', []):
+        if r.get('kind') == 'sitemap' and r.get('http') == 200 and re.search('product', r.get('url', '')) and r.get('sha256') in names:
+            return None
+    return shop.get('parked') or (shop.get('robots') if not shop.get('host_used') else None) or 'NO_PRODUCT_SITEMAP'
+
+
 def photos(body: str, base: str) -> list[str]:
     """Return the listing's own photos: gallery links, og:image and JSON-LD images, largest version, in page order."""
     found = re.findall(r'data-large_image="([^"]+)"', body) or re.findall(r'woocommerce-product-gallery__image[^>]*><a href="([^"]+)"', body)
@@ -67,6 +79,7 @@ def main() -> None:
     with tarfile.open(sys.argv[1]) as tar:
         shops = json.load(tar.extractfile('collect_report.json'))['results']
         found = {s['host']: listings(tar, s) for s in shops}
+        missed = {s['host']: w for s in shops if (w := unread(tar, s))}
     for host, urls in found.items():
         if not urls:
             continue
@@ -85,7 +98,8 @@ def main() -> None:
             time.sleep(GAP_S)
             st, body, ctype = read(u)
             row |= {'http': st, 'state': 'CAPTURED' if st == 200 else 'NOT_CAPTURED'}
-            if st in (401, 403, 429):
+            if st in (401, 403, 429) or is_challenge(body):
+                row['state'] = 'NOT_CAPTURED'
                 break
             if st != 200:
                 continue
@@ -102,8 +116,8 @@ def main() -> None:
                     h = hashlib.sha256(b).hexdigest()
                     (pics / h).write_bytes(b)
                     row['photos'].append({'url': p, 'sha256': h, 'bytes': len(b), 'content_type': t, 'at_utc': datetime.now(timezone.utc).isoformat()})
-    (pages / 'ofertes.json').write_text(json.dumps({'contract': 'RLF-N29-OFERTES-CAPTURA/1.0', 'rows': rows}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(json.dumps({'offers': len(rows), 'captured': sum(r.get('state') == 'CAPTURED' for r in rows), 'photos': sum(len(r.get('photos', [])) for r in rows)}))
+    (pages / 'ofertes.json').write_text(json.dumps({'contract': 'RLF-N29-OFERTES-CAPTURA/1.0', 'rows': rows, 'unread': missed}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(json.dumps({'unread': missed, 'offers': len(rows), 'captured': sum(r.get('state') == 'CAPTURED' for r in rows), 'photos': sum(len(r.get('photos', [])) for r in rows)}))
 
 
 if __name__ == '__main__':

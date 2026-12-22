@@ -6,7 +6,7 @@ set -uo pipefail
 KIT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$KIT"
 mkdir -p out_data
-(cd scripts/p06s && python3 -m tools.fitxes_recollida ../n29/hosts.json --out ../../out_data/collect_n29_c0.tar \
+(cd scripts/p06s && python3 -m tools.fitxes_recollida ../n29/${N29_HOSTS:-hosts.json} --out ../../out_data/collect_n29_c0.tar \
    --run-id "n29-diari-${GITHUB_RUN_ID}-c0" --workers 1 --min-gap 20 | tee ../../out_data/summary.json) || true
 python3 scripts/n29/offers.py out_data/collect_n29_c0.tar out_data/ofertes out_fotos | tee out_data/ofertes_summary.json || true
 (cd out_data && [ -d ofertes ] && tar -cf ofertes.tar ofertes && rm -r ofertes) || true
