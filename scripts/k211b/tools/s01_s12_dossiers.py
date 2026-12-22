@@ -12,8 +12,8 @@ l'arbre i comprova que cada pàgina té el SHA-256 del seu nom (adreçament per 
   · N-09 (lot 127): S06 per estoc actiu a nivell de botiga (D-111-03), S10 per pagament amb protecció del comprador — targeta,
     PayPal, Apple Pay o Google Pay — i compra immediata amb l'enllaç de compra de la fitxa (D-111-02), i bloc de fitxa
     S04/S05/S07/S08/S09 (`fitxa_block`, D-111-04);
-  · N-10 (lot 128): S11 PASS només si, a més d'enviar a Espanya, el termini d'entrega declarat per a Espanya és ≤4 dies naturals
-    en el cas pitjor (`tools/s11_termini.py`, D-111-01 i D-211-02); >4 dies és FAIL; sense termini declarat, UNKNOWN amb el camp exacte.
+  · N-10 (lot 128): S11 PASS només si, a més d'enviar a Espanya, el termini d'entrega declarat per a Espanya és ≤5 dies laborables
+    en el cas pitjor (`tools/s11_termini.py`, D-211-03: 7 dies naturals com a màxim); més és FAIL; sense termini declarat, UNKNOWN amb el camp exacte.
   · C-187-01 (lot 187): país d'una botiga amb TLD genèric inferit de l'avís legal (`infer_country`). Les custòdies del runner
     porten també una còpia plana de les pàgines públiques (D-187-01, Nivell 6;
     `docs/source-register/RLF_DECISIO_NIVELL6_D-187-01.md`), que és la que llegeix aquesta eina.
@@ -239,6 +239,19 @@ GIFT = re.compile(r'gift[\s-]?card|gift[\s-]?voucher|voucher|gutschein|geschenkk
                   r'karta[\s-]podarunkowa|bon[\s-]podarunkowy|d[áa]rkov[áa][\s-](?:karta|poukaz)|aj[áa]nd[ée]kk[áa]rtya|kinkekaart|dāvanu[\s-]karte|'
                   r'dovanų[\s-]kort|poklon[\s-]bon|darilni[\s-]bon|ваучер|подаръчна|δωροκάρτα|δωροεπιταγή', re.I)
 DOMESTIC = re.compile(r"(?:nur|ausschließlich|ausschliesslich)\s+innerhalb\s+Deutschlands|Lieferung erfolgt (?:nur )?innerhalb Deutschlands|livraison (?:uniquement )?en France m[ée]tropolitaine|livraisons?\s+(?:se\s+font|sont\s+effectu[ée]es|s[’']effectuent|est\s+effectu[ée]e)\s+(?:uniquement|exclusivement|seulement)\s+en\s+France(?:\s+m[ée]tropol\w*)?|solo (?:in|per l[’'])Italia|(?:s[oó]lo|[uú]nicamente) (?:a|en|dentro de) (?:la )?Pen[ií]nsula|nur innerhalb Österreichs|nur nach Österreich", re.I)
+# C-211-44: llista tancada de països de destí («Die Lieferung erfolgt im Inland (Deutschland) und in die nachstehenden Länder:
+# Österreich, Schweiz.»). Si no hi surt Espanya, la UE ni tot el món, la política exclou Espanya encara que una fitxa o un selector
+# de moneda digui una altra cosa: el contracte és la política d'enviament.
+CLOSED_COUNTRIES = re.compile(r'(?:in die (?:nachstehenden|folgenden|nachfolgenden) l[äa]nder|(?:ship|deliver) (?:only )?to the following countries(?: only)?|'
+                              r'spediamo (?:solo |solamente )?nei seguenti paesi|livrons (?:uniquement )?(?:dans|vers) les pays suivants)\s*:?\s*([^.;]{4,600})', re.I)
+
+
+def closed_list_without_spain(text: str) -> re.Match | None:
+    """C-211-44. Args: política d'enviament o condicions. Returns: la llista tancada de països si no inclou Espanya, la UE ni tot el món."""
+    m = CLOSED_COUNTRIES.search(text)
+    return m if m and not any(p.search(m[1]) for p in (s11t.SPAIN, s11t.EUROPE, s11t.WORLD)) else None
+
+
 # C-191-01: «només dins del país» explícit en la resta de llengües de la UE-27 (taaskasutuspood.ee: «Teenust pakume ainult Eesti
 # piires»). Sempre amb el marcador d'exclusivitat i el país de la botiga. C-199-01: en danès i suec, fins a dos mots entre el
 # marcador i la preposició («Vi leverer kun varer inden for Danmark»).
@@ -273,9 +286,11 @@ DELIVERY_AREA = re.compile(r"(?:wir\s+(?:liefern|versenden)|Lieferung\s+erfolgt|
                            + r"|(?:enviamos|realizamos\s+env[ií]os)\s+(?:\w+\s+){0,4}?(?:a|en)\s+(?:toda\s+)?(?:Alemania|Francia|Italia)\b" + _MORE, re.I)
 # C-211-24: la fórmula de protecció de dades («incorporados a un fichero automatizado», «tratamiento automatizado de datos») parla de les dades
 # del client, no de l'accés a la web: no és una restricció. Es treu del text abans de buscar-hi una prohibició.
-DATA_FILE = re.compile(r'\b(?:ficheros?|fitxers?|ficheiros?|archivos?|arxius?|soportes?|bases?\s+de\s+datos|bases?\s+de\s+dades|bases?\s+de\s+dados|registros?)\s+(?:\w+\s+){0,2}?(?:no\s+)?'
+DATA_FILE = re.compile(r'\b(?:tratad|procesad|tractad|processad|trattat|tratad)\w+\s+(?:de\s+(?:forma|manera)|in\s+modo)\s+automati[tz]\w*|'
+                       r'\b(?:ficheros?|fitxers?|ficheiros?|archivos?|arxius?|soportes?|bases?\s+de\s+datos|bases?\s+de\s+dades|bases?\s+de\s+dados|registros?)\s+(?:\w+\s+){0,2}?(?:no\s+)?'
                        r'(?:semi)?automati[tz]a\w*|\b(?:tratamientos?|tractaments?|tratamentos?|trattament[oi]|decisi(?:ones|ón|ons|ó)|decis(?:ões|ão)|decision[ei])\s+(?:\w+\s+){0,2}?(?:no\s+|não\s+)?'
                        r'(?:semi)?automati[tz]\w*(?:\s+(?:o|y|i|e|ou)\s+(?:no|não|non)\s+automati[tz]\w*)?', re.I)
+CONTROLLER = re.compile(r'responsable|titular|verantwortlich|controller|titolare|respons[áa]vel|identi(?:dad|tat|t[ée])', re.I)  # C-211-45
 PROHIBIT = re.compile(r'crawl\w*|scrap\w*|data[- ]?mining|\bbots?\b|spider|automatisierte?n?\s+(?:Abfrage|Zugriff|Programm|System)\w*|automated\s+(?:access|means|queries|systems)|extraction automatis\w*|acceso automatizado|accesso automatizzato|'
                      r'\brobot\w*|geautomatiseerd\w*|automatyczn\w*|automatick\w*|automatiser\w*\s+(?:åtkomst|adgang|insamling)|automaattis\w*|'
                      r'automatizad\w*|automatizat\w*|automatikus\w*|αυτοματοποιημ\w*', re.I)
@@ -519,7 +534,7 @@ def og_photo(page: str) -> str | None:
 
 def domestic_over_six(texts: list[tuple[str, str]], home: re.Pattern[str] | None) -> dict[str, Any] | None:
     """C-198-03: Args: pàgines (sha, text) de la botiga i patró del seu país. Returns: el primer termini declarat per al propi
-    país (no exprés, no de preparació) de més de 4 dies naturals, o None. Si el lliurament dins del país ja supera 4 dies, el
+    país (no exprés, no de preparació) de més de 5 dies laborables (7 de naturals), o None. Si el lliurament dins del país ja el supera, el
     termini estàndard del transportista cap a Espanya (D-189-02) no és el cas pitjor de la botiga."""
     if home is None:
         return None
@@ -717,7 +732,10 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
     # C-109-04: una pàgina on els Product JSON-LD són elements d'un ItemList (llistat; p. ex. okkasiounsbuttik.lu/de/shop/article//,
     # 6 productes amb URL #item-N) o diversos Product independents no és la URL pròpia d'una peça. Les variants d'un ProductGroup
     # (hasVariant, p. ex. Shopify) sí ho són.
-    prods = [p for p in r.get('products', []) if (p.get('jsonld_products') or p.get('html_card')) and not GIFT.search(f"{p.get('url', '')} {p.get('name') or ''}")
+    # C-211-42: una fitxa recollida per una versió anterior, que no hi va trobar cap dada, es torna a llegir de la pàgina custodiada
+    saved = [p if p.get('jsonld_products') or p.get('html_card') or col.page(p.get('sha256')) is None
+             else {**p, **frc.product_info(p['url'], p['sha256'], col.page(p['sha256']))} for p in r.get('products', [])]
+    prods = [p for p in saved if (p.get('jsonld_products') or p.get('html_card')) and not GIFT.search(f"{p.get('url', '')} {p.get('name') or ''}")
              and not (p['jsonld_products'] > 1 and _is_listing(col.page(p.get('sha256'))))]
     prod = next((p for p in prods if 'InStock' in str(p.get('availability'))), prods[0] if prods else None)
     imp = col.text(pg.get('impressum'))
@@ -735,13 +753,15 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         checks['S02_EU'] = ev(pg['impressum'], 'PASS', f'adreça a {country} a l’avís legal') if addr else unk('adreça no reconeguda', [pg['impressum']])
     if (checks.get('S01_LEGAL_ID') or {}).get('status') != 'PASS':
         # C-189-04 (repesca): bloc d'identitat legal a les condicions o al peu de l'inici
-        for kind in ('agb', 'home'):
+        for kind in ('agb', 'home', 'privacy'):
             sha = pg.get(kind)
             lb = legal_block(col.text(sha), country if country in LEGAL else None) if sha else None
+            if lb and kind == 'privacy' and not CONTROLLER.search(col.text(sha)[max(0, lb[1].start() - 300):lb[1].end()]):
+                lb = None  # C-211-45: només el responsable del tractament és el titular; els encarregats que també hi surten no ho són
             if lb:
                 if country not in LEGAL:
                     inferred, country, inferred_src, inferred_rule = lb[0], lb[0], sha, 'C-189-04'
-                where = {'agb': 'a les condicions generals', 'home': 'al peu de l’inici'}[kind]
+                where = {'agb': 'a les condicions generals', 'home': 'al peu de l’inici', 'privacy': 'a la política de privadesa (responsable del tractament, C-211-45)'}[kind]
                 checks['S01_LEGAL_ID'] = ev(sha, 'PASS', f'C-189-04: forma jurídica/identificador i adreça {where}: «{_excerpt(col.text(sha), lb[1])}»')
                 checks['S02_EU'] = ev(sha, 'PASS', f'C-189-04: adreça a {country} {where}')
                 break
@@ -830,7 +850,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         elif dom:
             checks['S11_TERMS_LOGISTICS'] = ev(ver_sha, 'FAIL', f'àrea de lliurament declarada que no inclou Espanya: «{_excerpt(ver, dom)}»')
         elif es:
-            # N-10 (D-111-01): a més del destí, el termini d'entrega a Espanya declarat ha de ser ≤4 dies naturals (cas pitjor)
+            # N-10 (D-111-01): a més del destí, el termini d'entrega a Espanya declarat ha de ser ≤5 dies laborables (cas pitjor, D-211-03)
             home = re.compile(COUNTRYWORD[country], re.I) if country in COUNTRYWORD else None
             term = s11t.evaluate(ver, home, domestic_is_spain=spanish, working_only=wd_only)
             where = (f'botiga establerta a Espanya, enviament domèstic (C-189-05): «{_excerpt(ver, es)}»' if spanish
@@ -888,14 +908,14 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             and checks.get('S02_EU', {}).get('status') == 'PASS'):
         # D-189-02 (titular, 2026-12-14): Espanya confirmada sense termini declarat ⇒ termini públic del transportista declarat
         texts = [(pg[k], SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', col.text(pg[k])))))
-                 for k in ('versand', 'agb', 'faq', 'home', 'zahlung') if pg.get(k) and col.page(pg[k]) is not None]
+                 for k in ('versand', 'agb', 'faq', 'home', 'zahlung', 'privacy') if pg.get(k) and col.page(pg[k]) is not None]
         home = re.compile(COUNTRYWORD[country], re.I) if country in COUNTRYWORD else None
         slow = domestic_over_six(texts + [(p['sha256'], col.text(p['sha256'])) for p in r.get('products', [])
                                           if p.get('sha256') and col.page(p['sha256']) is not None], home)
         dd = None if slow else s11c.deduce(carriers, texts, country, s11.get('handling_days') or 0)
         if slow:
             checks['S11_TERMS_LOGISTICS'] = {**s11, 'reason': f"{s11['reason']}; C-198-03: la botiga declara per al seu país fins a "
-                                             f"{slow['days_max']} dies naturals («{slow['excerpt']}»), més de {s11t.LIMIT_DAYS}: no s'aplica D-189-02",
+                                             f"{slow['days_max']} dies naturals («{slow['excerpt']}»), més de {s11t.LIMIT_TEXT}: no s'aplica D-189-02",
                                              'domestic_term_sha256': slow['sha256']}
         if dd and dd['status'] == 'PASS':
             c = ev(dd['evidence_sha256'], 'PASS', f"{dd['reason']}; {s11['reason']}")
@@ -921,6 +941,12 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         dm = DOMESTIC.search(at) or DOMESTIC_EU.search(at)
         if dm and country != 'ES' and not FOREIGN.search(at) and not ABROAD.search(at):
             checks['S11_TERMS_LOGISTICS'] = ev(pg['agb'], 'FAIL', f'C-191-01: les condicions limiten el lliurament al país de la botiga: «{_excerpt(at, dm)}»')
+    if country != 'ES':
+        for k in ('versand', 'agb'):  # C-211-44: preval sobre el termini d'una fitxa o d'un transportista
+            tc = SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', col.text(pg.get(k)) or '')))
+            if mc := closed_list_without_spain(tc):
+                checks['S11_TERMS_LOGISTICS'] = ev(pg[k], 'FAIL', f'C-211-44: la política d’enviament té una llista tancada de països sense Espanya: «{_excerpt(tc, mc)}»')
+                break
     agb = col.text(pg.get('agb'))
     if r.get('robots') in ('ROBOTS_RULE', 'ROBOTS_ABSENT') and agb and prod is not None:
         hit = PROHIBIT.search(DATA_FILE.sub(' ', agb))

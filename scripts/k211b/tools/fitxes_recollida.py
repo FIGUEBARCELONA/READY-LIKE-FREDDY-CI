@@ -66,6 +66,8 @@ _TERMS_BASE = {
     'faq': r'\bfaq\b|preguntas[-_ ]?frecuentes|questions[-_ ]?fr[ée]quentes|h[äa]ufige[-_ ]?fragen|domande[-_ ]?frequenti|\bhelp\b|\baide\b|ayuda|hilfe',
     # C-211-25: moltes botigues vintage només diuen que venen segona mà a «Sobre nosotros»; és l'última pàgina que es busca
     'about': r'sobre[-_ ]?(?:nosotr|n[óo]s\b|vintage|la[-_ ]tienda)|qui[ée]nes[-_ ]?somos|qui[-_ ]?som\b|quem[-_ ]?somos|\babout(?:[-_ ]?us)?\b|(?:ueber|über|uber)[-_ ]?uns|[àa][-_ ]?propos|chi[-_ ]?siamo|qui[-_ ]?sommes[-_ ]?nous|over[-_ ]?ons',
+    # C-211-45: la política de privadesa identifica el titular i sol anomenar el transportista («Packlink y Correos: envíos»)
+    'privacy': r'privac|datenschutz|confidentialit|riservatezza|prywatno|soukrom|adatv[ée]d|integritet|privatliv|tietosuoja|privaatsus|priv[āa]tum|privatum|zasebnost|privatnost',
 }
 _TERMS_EU = {
     'impressum': (r'colofon|juridische|tiedot|yhteystiedot|om oss|om os|kontakt|impresum|nota legal|informa[cç][õo]es legais|'
@@ -87,7 +89,7 @@ EXTRA = {'impressum': ('/policies/legal-notice', '/impressum'), 'agb': ('/polici
          'zahlung': ('/pages/zahlungsarten', '/zahlungsarten'), 'faq': ('/pages/faq', '/faq')}
 GERMAN_PATHS = frozenset({'/impressum', '/agb', '/versand', '/widerruf', '/pages/zahlungsarten', '/zahlungsarten'})
 _LANG = re.compile(rb'<html[^>]*\blang=["\']?([a-z]{2})', re.I)
-SITEMAP_PAGE_KINDS = ('versand', 'widerruf', 'faq', 'agb', 'impressum', 'about')  # C-189-03: si l'inici no hi enllaça, es busquen al sitemap de pàgines (C-211-20: també condicions i avís legal)
+SITEMAP_PAGE_KINDS = ('versand', 'widerruf', 'faq', 'agb', 'impressum', 'about', 'privacy')  # C-189-03: si l'inici no hi enllaça, es busquen al sitemap de pàgines (C-211-20: també condicions i avís legal)
 BRANDS = ('fred perry', 'stone island', 'lacoste', 'ben sherman', 'lonsdale', 'sergio tacchini', 'fila', 'diadora', 'lyle & scott',
           'c.p. company', 'cp company')
 HOME_SIGNALS = ('second hand', 'secondhand', 'gebraucht', 'vintage', 'pre-loved', 'preloved', 'fred perry', 'warenkorb', 'cart', 'kasse',
@@ -172,6 +174,10 @@ class Links(HTMLParser):
         self.text: list[str] = []
         self.props: dict[str, str] = {}
         self.h1: list[int] = []
+        self.title: int | None = None  # on comença el text de <title>
+        self.code: set[int] = set()  # fragments de `text` que són <script> o <style>, no text visible
+        self._code = False
+        self.woo: dict[str, Any] = {}  # C-211-42: la fitxa de WooCommerce llegida de les seves classes
         self._ld = False
         self._buf: list[str] = []
         self._a = False
@@ -192,16 +198,46 @@ class Links(HTMLParser):
             self.props['itemtype:product'] = '1'
         if tag == 'h1':
             self.h1.append(len(self.text))
+        self._code = tag in ('script', 'style')
+        if tag == 'title' and self.title is None:
+            self.title = len(self.text)
+        self._woocommerce(tag, a)
         if tag == 'form':
             self.forms.append(a.get('action') or '')
         values = ' '.join(str(v) for v in a.values() if v)
         if tag in ('button', 'input') and re.search(r'warenkorb|cart|kaufen|add', values, re.I):
             self.forms.append('BUTTON:' + values[:120])
 
+    def _woocommerce(self, tag: str, a: dict[str, str | None]) -> None:
+        """C-211-42: WooCommerce marca la fitxa amb la classe `single-product` al <body>; el preu de la peça és l'últim
+        `woocommerce-Price-amount` abans de l'estoc o del botó de compra (els d'abans són del cistell i els de després, d'altres peces)."""
+        cl = set((a.get('class') or '').split())
+        if tag == 'body' and 'single-product' in cl:
+            self.woo['product'] = True
+        if not self.woo:
+            return
+        if 'woocommerce-Tabs-panel--description' in cl:
+            self.woo['tab'] = len(self.text)
+        if 'single_add_to_cart_button' in cl:
+            self.woo['button'] = True
+        elif 'stock' in cl and cl & {'in-stock', 'out-of-stock'}:
+            self.woo.setdefault('stock', 'InStock' if 'in-stock' in cl else 'OutOfStock')
+        elif 'end' not in self.woo:
+            if 'woocommerce-Price-amount' in cl:
+                self.woo['price'] = len(self.text)
+            elif tag == 'img' and (src := a.get('data-large_image') or a.get('src') or '') and '/wp-content/uploads/' in src and not re.search(
+                    r'logo|favicon|placeholder|banner', src, re.I) and (a.get('data-large_image') or 'wp-post-image' in cl or min(
+                        int(a.get(k) or 0) if (a.get(k) or '').isdigit() else 0 for k in ('width', 'height')) >= 500):
+                self.woo['image'] = src
+            return
+        self.woo.setdefault('end', len(self.text))
+
     def handle_endtag(self, tag: str) -> None:
         """Tanca el bloc JSON-LD o l'enllaç en curs."""
         if tag == 'a':
             self._a = False
+        if tag in ('script', 'style'):
+            self._code = False
         if tag == 'script' and self._ld:
             self._ld = False
             self.jsonld.append(''.join(self._buf))
@@ -216,7 +252,13 @@ class Links(HTMLParser):
             if len(seen) < 80:
                 self.links[-1] = (href, f'{seen} {data.strip()}'.strip()[:120])
         if len(self.text) < 4000:
+            if self._code:
+                self.code.add(len(self.text))
             self.text.append(data)
+
+    def visible(self, start: int, end: int) -> str:
+        """Args: posicions de `text`. Returns: el text visible entre totes dues, sense codi ni espais repetits."""
+        return ' '.join(' '.join(t for i, t in enumerate(self.text[start:end], start) if i not in self.code).split())
 
 
 def ld_products(blobs: list[str]) -> list[dict[str, Any]]:
@@ -598,6 +640,22 @@ def buys_this(signal: str) -> bool:
 PRICE_TEXT = re.compile(r'(?P<c1>€|EUR|£|PLN|DKK|SEK|CZK|RON|HUF)\s?(?P<p1>\d[\d.,\u00a0]*)|(?P<p2>\d[\d.,\u00a0]*)\s?(?P<c2>€|EUR|PLN|zł|DKK|SEK|kr\b|Kč|lei\b|RON|Ft\b|HUF)')
 
 
+def woo_card(p: Links) -> dict[str, Any] | None:
+    """C-211-42: fitxa de WooCommerce sense JSON-LD ni Open Graph (temes fets amb un maquetador). Returns: els camps de la fitxa, o None si
+    la pàgina no és `single-product`, no té preu amb moneda o no té ni botó de compra ni estoc declarat."""
+    w = p.woo
+    if not w or 'price' not in w or 'end' not in w:
+        return None
+    m = PRICE_TEXT.search(p.visible(w['price'], min(w['price'] + 6, w['end'])))
+    name = re.split(r'\s+[–—|-]\s+', p.visible(p.title, p.title + 1))[0] if p.title is not None else ''
+    if not m or not name:
+        return None
+    text = p.visible(w['price'], w['end'])[m.end():] + (p.visible(w['tab'], w['tab'] + 40) if 'tab' in w else '')
+    return {'html_card': 'WOOCOMMERCE', 'name': name[:200], 'price': m['p1'] or m['p2'], 'currency': m['c1'] or m['c2'], 'image': w.get('image'),
+            'description_len': len(text.strip()) if len(text.strip()) >= 40 else 0,
+            'availability': w.get('stock') or ('InStock' if w.get('button') else None)}
+
+
 def html_card(p: Links) -> dict[str, Any] | None:
     """C-211-14: fitxa d'una peça sense JSON-LD (botigues fetes amb eines petites). Returns: els mateixos camps que el JSON-LD llegits de
     l'HTML, amb `html_card` = la prova usada, o None si la pàgina no es presenta com a producte. Prova: `og:type` product, microdades de
@@ -606,14 +664,14 @@ def html_card(p: Links) -> dict[str, Any] | None:
     basis = ('OG_PRODUCT' if get('og:type', '').lower().startswith('product') else 'MICRODATA' if get('itemtype:product')
              else 'CART_AND_PRICE' if len(p.h1) == 1 and any(buys_this(f) for f in p.forms) else None)
     if basis is None:
-        return None
+        return woo_card(p)
     price = get('product:price:amount') or get('og:price:amount') or get('price')
     currency = get('product:price:currency') or get('og:price:currency') or get('pricecurrency')
     if not (price and currency):
         m = PRICE_TEXT.search(' '.join(p.text[p.h1[0]:p.h1[0] + 400])) if len(p.h1) == 1 else None
         price, currency = (m['p1'] or m['p2'], m['c1'] or m['c2']) if m else (None, None)
     if basis == 'CART_AND_PRICE' and not price:
-        return None
+        return woo_card(p)
     name = get('og:title') or (next((t.strip() for t in p.text[p.h1[0]:] if t.strip()), '') if p.h1 else '')
     stock = f"{get('product:availability', '')} {get('og:availability', '')} {get('availability', '')}".lower().replace(' ', '')
     return {'html_card': basis, 'name': name[:200] or None, 'price': price, 'currency': currency, 'image': get('og:image') or get('image') or None,

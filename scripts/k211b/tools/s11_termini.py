@@ -1,4 +1,4 @@
-"""S11 amb termini d'entrega a L'Hospitalet ≤96 h de rellotge (N-10, D-111-01, esmenat per D-211-02, lot 211).
+"""S11 amb termini d'entrega a L'Hospitalet ≤5 dies laborables (N-10, D-111-01, esmenat per D-211-02 i D-211-03, lot 211).
 
 Objectiu: llegir de la política d'enviament d'una botiga el termini d'entrega declarat per a Espanya (o per a tota la UE, l'estranger
 o el món) en qualsevol de les llengües de la UE, i decidir S11 sense cap estimació optimista (§3.14.5, §4.1).
@@ -13,7 +13,7 @@ Regles:
    UNKNOWN amb el camp exacte que falta.
 3. **Dies naturals, cas pitjor.** Els dies laborables es converteixen al màxim de dies naturals que poden ocupar
    (n + 2·⌈n/5⌉); les setmanes, ×7. Un temps de preparació declarat (p. ex. «Bearbeitungszeit», «dispatch within») se suma.
-4. **Decisió.** Termini aplicable màxim ≤4 dies naturals (96 h) ⇒ PASS; >4 ⇒ FAIL, excepte si hi ha una opció exprés aplicable ≤4, que
+4. **Decisió.** Termini aplicable màxim ≤7 dies naturals (5 dies laborables, D-211-03) ⇒ PASS; >7 ⇒ FAIL, excepte si hi ha una opció exprés aplicable ≤7, que
    dona PASS amb `express_required` (el cost entra a P07, D-111-01). Sense termini aplicable ⇒ UNKNOWN. ≤3 dies naturals (72 h) és l'ideal del titular: es marca
    (`is_ideal`) i dona preferència, no exclou.
 """
@@ -24,9 +24,11 @@ import math
 import re
 from typing import Any
 
-LIMIT_DAYS = 4  # D-211-02: 96 h de rellotge des de l'expedició, preparació declarada inclosa
+LIMIT_DAYS = 7  # D-211-03: 5 dies laborables, preparació declarada inclosa; 7 dies naturals seguits en contenen sempre 5 de laborables
+LIMIT_TEXT = '5 dies laborables'
 IDEAL_DAYS = 3  # D-211-02: 72 h
-RULE = 'D-211-02'
+RULE = 'D-211-03'
+OLD_LIMIT = re.compile(r'\d dies naturals, més de [46]\b')
 NUM = r'(?<!\d)(\d{1,3})(?:\s*(?:-|–|—|/|bis|à|a|to|tot|do|až|till|til|–|ar|iki|és|până la|la|до|έως|ως)\s*(\d{1,3})(?!\d))?'
 UNIT_DAY = (r'(?:werktag\w*|arbeitstag\w*|geschäftstag\w*|tag\w*|business\s+days?|working\s+days?|days?|jours?\s+ouvr\w+|jours?|'
             r'd[ií]as?\s+(?:h[aá]biles|laborab?les|[uú]teis)|d[ií]as?|giorni\s+lavorativi|giorno\s+lavorativo|giorni|giorno|werkdag\w*|dag\w*|dni\s+robocz\w*|dni|'
@@ -152,13 +154,29 @@ def is_ideal(days: int | None) -> bool:
 
 
 def tighten(check: dict[str, Any]) -> dict[str, Any]:
-    """Args: criteri S11 desat amb el límit antic (6 dies). Returns: el mateix criteri amb el límit vigent. Només pot endurir: un PASS amb un
+    """Args: criteri S11 desat amb un límit anterior (6 dies o 96 h). Returns: el mateix criteri amb el límit vigent. Només pot endurir: un PASS amb un
     termini desat superior passa a UNKNOWN (l'expedient antic no desa si hi havia una opció exprés més ràpida) i cal reavaluar la custòdia."""
     days = check.get('term_days_max')
     if check.get('status') != 'PASS' or (days is not None and days <= LIMIT_DAYS):
         return check
-    why = f'termini desat de {days} dies naturals, més de {LIMIT_DAYS}' if days is not None else 'PASS desat sense termini mesurat'
+    why = f'termini desat de {days} dies naturals, més de {LIMIT_TEXT}' if days is not None else 'PASS desat sense termini mesurat'
     return {**check, 'status': 'UNKNOWN', 'missing_field': 'S11.termini_entrega_espanya', 'reason': f"{RULE}: {why}; {check.get('reason') or ''}"}
+
+
+def rejudge(check: dict[str, Any]) -> dict[str, Any]:
+    """Args: criteri S11 desat amb qualsevol límit anterior (6 dies, D-111-01; 96 h, D-211-02). Returns: el mateix criteri amb el límit vigent.
+    `term_days_max` és el pitjor termini a Espanya que la botiga (o el seu transportista) declara: si l'única causa del rebuig era el límit
+    d'aleshores i aquell termini cap en el vigent, és PASS amb la mateixa evidència. Tota la resta passa per `tighten`."""
+    d = check.get('carrier_deduction') or {}
+    days = check.get('term_days_max') if check.get('status') == 'FAIL' else d.get('term_days_max') if check.get('status') == 'UNKNOWN' else None
+    why = str((check if check.get('status') == 'FAIL' else d).get('reason') or '')
+    if days is None or days > LIMIT_DAYS or not OLD_LIMIT.search(why):
+        return tighten(check)
+    out = {**check, 'status': 'PASS', 'term_days_max': days, 'reason': f"{RULE}: {days} dies naturals com a màxim, dins de {LIMIT_TEXT}; criteri desat: {check.get('reason') or ''}"}
+    out.pop('missing_field', None)
+    if d:
+        out['evidence_sha256'] = d.get('evidence_sha256')
+    return out
 
 
 def calendar_days(n: int, business: bool) -> int:
@@ -278,14 +296,14 @@ def evaluate(text: str, home: re.Pattern[str] | None = None, domestic_is_spain: 
     base = {'terms': terms, 'limit_days': LIMIT_DAYS, 'handling_days': handling, 'destination_level': level}
     if standard and max(standard) <= LIMIT_DAYS:
         return {**base, 'status': 'PASS', 'days_max': max(standard), 'express_required': False,
-                'reason': f'{RULE}: termini a Espanya ≤{LIMIT_DAYS} dies naturals (cas pitjor {max(standard)})'}
+                'reason': f'{RULE}: termini a Espanya ≤{LIMIT_TEXT} (cas pitjor, en dies naturals: {max(standard)})'}
     if express and min(express) <= LIMIT_DAYS:
         return {**base, 'status': 'PASS', 'days_max': min(express), 'express_required': True,
-                'reason': f'{RULE}: només amb enviament exprés ≤{LIMIT_DAYS} dies naturals (cas pitjor {min(express)}); el cost entra a P07'}
+                'reason': f'{RULE}: només amb enviament exprés ≤{LIMIT_TEXT} (cas pitjor, en dies naturals: {min(express)}); el cost entra a P07'}
     if standard or express:
         worst = max(standard or express)
         return {**base, 'status': 'FAIL', 'days_max': worst, 'express_required': False,
-                'reason': f'{RULE}: termini a Espanya de fins a {worst} dies naturals, més de {LIMIT_DAYS}'}
+                'reason': f'{RULE}: termini a Espanya de fins a {worst} dies naturals, més de {LIMIT_TEXT}'}
     found = sorted({t['destination'] for t in terms})
     return {**base, 'status': 'UNKNOWN', 'days_max': None, 'express_required': False, 'missing_field': 'S11.termini_entrega_espanya',
             'reason': 'termini d’entrega a Espanya no declarat' + (f' (només terminis {", ".join(found)})' if found else '')}
