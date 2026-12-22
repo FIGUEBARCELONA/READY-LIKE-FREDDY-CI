@@ -1,0 +1,326 @@
+{
+  "schema": "RLF-S11-TRANSPORTISTES/1.0",
+  "decision": "D-189-02",
+  "rule": "Sense termini a Espanya declarat per la botiga, si la botiga declara un transportista i té establiment a la UE (S02 PASS) al país d'origen d'una entrada utilitzable, s'aplica el termini públic estàndard d'aquell transportista des d'aquell país cap a Espanya, convertit a dies naturals en cas pitjor (s11_termini.calendar_days) i sumant-hi el temps de preparació declarat per la botiga. Si la botiga esmenta diversos transportistes, compta el pitjor; si algun no té entrada utilitzable per al país, no hi ha deducció.",
+  "carriers": [
+    {
+      "id": "DHL_DE",
+      "origin": "DE",
+      "pattern": "\\bDHL\\b|\\bDeutsche\\s+Post\\b",
+      "usable": true,
+      "service": "DHL Paket International (particulars) / Premium (empreses)",
+      "declared": "3-4 Werktage",
+      "days_hi": 4,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "dhl_de_spanien_privat",
+          "url": "https://www.dhl.de/de/privatkunden/pakete-versenden/weltweit-versenden/land/spanien.html",
+          "quote": "Laufzeitorientierung: 3-4 Werktage",
+          "sha256": "664b302ef32db981574b1c2f344f052186212dc93ceb9ceba5adbed56484b10d",
+          "captured_at_utc": "2026-12-14T14:15:13Z",
+          "file": "data/sources/s11_transportistes/run_49302491964/dhl_de_spanien_privat.bin"
+        }
+      ]
+    },
+    {
+      "id": "DHL_NL",
+      "origin": "NL",
+      "pattern": "\\bDHL\\b",
+      "usable": true,
+      "service": "DHL eCommerce (Parcel) Nederland, pakket naar Spanje",
+      "declared": "within four working days",
+      "days_hi": 4,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "dhl_nl_spain",
+          "url": "https://dhlecommerce.nl/en/consumer/send-a-parcel-to-spain",
+          "quote": "will get to Spain safe and sound within four working days",
+          "sha256": "1b0f181c7a91b39da8d71c6db8bbdb1870306de57807257e806155387b449de6",
+          "captured_at_utc": "2026-12-14T15:09:42Z",
+          "file": "data/sources/s11_transportistes/run_49316775554/dhl_nl_spain.bin"
+        }
+      ]
+    },
+    {
+      "id": "GLS_DE",
+      "origin": "DE",
+      "pattern": "\\bGLS\\b",
+      "usable": true,
+      "service": "GLS paquet estàndard",
+      "declared": "3-4 days (Mon - Fri)",
+      "days_hi": 4,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "gls_de_spain",
+          "url": "https://gls-pakete.de/en/private-shipping/shipping-to-spain",
+          "quote": "Standard delivery time: 3-4 days (Mon - Fri)",
+          "sha256": null,
+          "capture_error": "HTTPError: HTTP Error 403: Forbidden"
+        }
+      ]
+    },
+    {
+      "id": "POSTEIT_IT",
+      "origin": "IT",
+      "pattern": "\\bPoste\\s+Italiane\\b|\\bPoste\\s+Delivery\\b|\\bPostepay\\b(?=.{0,40}spedi)",
+      "usable": true,
+      "service": "Poste Delivery Europe",
+      "declared": "3 giorni lavorativi oltre a quello di spedizione",
+      "days_hi": 4,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "posteit_delivery_europe",
+          "url": "https://www.poste.it/prodotti/poste-delivery-europe.html",
+          "quote": "Tempi indicativi di consegna: 3 giorni lavorativi oltre a quello di spedizione",
+          "sha256": "6ca1b0910d3c9b367f456b29eb855479840e3d42687503f9e61d058550aab7d6",
+          "captured_at_utc": "2026-12-14T14:15:34Z",
+          "file": "data/sources/s11_transportistes/run_49302491964/posteit_delivery_europe.bin"
+        }
+      ]
+    },
+    {
+      "id": "CORREOS_ES",
+      "origin": "ES",
+      "pattern": "\\bCorreos\\b",
+      "usable": true,
+      "service": "Paquete Estándar (nacional, península)",
+      "declared": "48-72 horas",
+      "days_hi": 3,
+      "business": false,
+      "sources": [
+        {
+          "capture_id": "correos_paquete_estandar",
+          "url": "https://www.correos.es/es/es/particulares/enviar/envios-nacionales/envios-economicos/paquete-estandar",
+          "quote": "48 a 72 horas (península)",
+          "sha256": "993d65018faebbcdd1447a5ffe07c7384d54c6718d3ef865a00ebbc65cd486f1",
+          "captured_at_utc": "2026-12-14T14:15:43Z",
+          "file": "data/sources/s11_transportistes/run_49302491964/correos_paquete_estandar.bin"
+        }
+      ]
+    },
+    {
+      "id": "POSTNL_NL",
+      "origin": "NL",
+      "pattern": "\\bPostNL\\b",
+      "usable": false,
+      "service": "Pakket buitenland",
+      "declared": "3-5 days (packages)",
+      "days_hi": 5,
+      "business": true,
+      "unusable_reason": "cas pitjor 5 dies (laborables no exclosos) = 7 dies naturals > 6",
+      "sources": [
+        {
+          "capture_id": "postnl_intl_times",
+          "url": "https://www.postnl.nl/en/sending/sending-a-parcel/international-parcel/estimated-international-delivery-times/",
+          "quote": "Spain* | 3–4 days | 3–5 days | 1–9 days",
+          "sha256": null,
+          "capture_error": "ROBOTS_UNREADABLE_TimeoutError"
+        }
+      ]
+    },
+    {
+      "id": "COLISSIMO_FR",
+      "origin": "FR",
+      "pattern": "\\bColissimo\\b|\\bLa\\s+Poste\\b",
+      "usable": false,
+      "service": "Colissimo International",
+      "declared": "From D+3 (mainland Spain)",
+      "days_hi": null,
+      "business": null,
+      "unusable_reason": "només un mínim («from D+3»), sense termini màxim publicat",
+      "sources": [
+        {
+          "capture_id": "colissimo_spain",
+          "url": "https://www.colissimo.entreprise.laposte.fr/en/shipping-parcels-spain",
+          "quote": "From D+3 (mainland Spain)",
+          "sha256": "134d6135cbf9be875148305965a4f1fb7d5f8f3454f3c31956115e24644acd0b",
+          "captured_at_utc": "2026-12-14T14:16:26Z",
+          "file": "data/sources/s11_transportistes/run_49302491964/colissimo_spain.bin"
+        }
+      ]
+    },
+    {
+      "id": "POSTNORD_SE",
+      "origin": "SE",
+      "pattern": "\\bPostNord\\b",
+      "usable": false,
+      "service": "Parcel Post International",
+      "declared": "usually delivered 2 days after being handed in (Europe)",
+      "days_hi": null,
+      "business": null,
+      "unusable_reason": "«usually»: no és un termini màxim i no és específic d'Espanya",
+      "sources": [
+        {
+          "capture_id": "postnord_intl",
+          "url": "https://www.postnord.se/en/private/sending/letters-and-parcels/parcel-post-international",
+          "quote": "Within Europe, parcels are usually delivered 2 days after being handed in",
+          "sha256": null,
+          "capture_error": "ROBOTS_UNREADABLE_403"
+        }
+      ]
+    },
+    {
+      "id": "SEUR_ES",
+      "origin": "ES",
+      "pattern": "\\bSEUR\\b",
+      "usable": true,
+      "service": "SEUR 24, servei estàndard a la península",
+      "declared": "next business day after collection",
+      "days_hi": 1,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "seur_peninsular_en",
+          "url": "https://www.seur.com/en/professional/services/national-transport/peninsular-shipping-express/",
+          "quote": "This is our standard service for any delivery in Spain and Portugal, delivering the goods the next business day after collection.",
+          "sha256": "f87a6312b48b09e2e396e1c0a6dac438dd1e80eca16ec1d866839ce93d11f207",
+          "captured_at_utc": "2026-12-22T03:13:52Z",
+          "file": "data/sources/s11_transportistes/run_50960881131/seur_peninsular_en.bin"
+        }
+      ]
+    },
+    {
+      "id": "GLS_ES",
+      "origin": "ES",
+      "pattern": "\\bGLS\\b",
+      "usable": true,
+      "service": "GLS nacional, península",
+      "declared": "24/48 horas laborables",
+      "days_hi": 2,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "gls_es_nacional",
+          "url": "https://gls-group.com/ES/es/enviar-paquetes/envios-para-empresas/envios-nacionales/",
+          "quote": "El tiempo estándar de entrega en la península es de 24/48 horas laborables",
+          "sha256": "7e55d09c54e04abdd4716a91a917ef9c376566ca0b35d85a4b6afc22ce385d44",
+          "captured_at_utc": "2026-12-22T03:13:59Z",
+          "file": "data/sources/s11_transportistes/run_50960881131/gls_es_nacional.bin"
+        }
+      ]
+    },
+    {
+      "id": "CTT_PT",
+      "origin": "PT",
+      "pattern": "\\bCTT\\b",
+      "usable": true,
+      "service": "CTT Expresso, e-commerce em dois dias, Espanha península",
+      "declared": "2 dias úteis",
+      "days_hi": 2,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "ctt_pt_dois_dias",
+          "url": "https://www.ctt.pt/application/themes/pdfs/prazos_de_entrega_expresso_ecommerce_envios_em_dois_dias.pdf",
+          "quote": "ESPANHA PENÍNSULA (**) E BALEARES 2 dias",
+          "sha256": "f2ed8655c172761d09443113ae791691c7f4e998fa45df699e472a93f3f428e5",
+          "captured_at_utc": "2026-12-22T03:14:34Z",
+          "file": "data/sources/s11_transportistes/run_50960881131/ctt_pt_dois_dias.bin"
+        }
+      ]
+    },
+    {
+      "id": "GLS_AT",
+      "origin": "AT",
+      "pattern": "\\bGLS\\b",
+      "usable": true,
+      "service": "GLS Regellaufzeiten",
+      "declared": "4-6",
+      "days_hi": 6,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "gls_at_regellaufzeiten",
+          "url": "https://gls-group.com/AT/de/regellaufzeiten/",
+          "quote": "Spanien 4-6",
+          "sha256": "22b540778e49e58c14a0b9dadecedcef33cc883d6d4539c06a5a7fce5325d908",
+          "captured_at_utc": "2026-12-22T03:14:20Z",
+          "file": "data/sources/s11_transportistes/run_50960881131/gls_at_regellaufzeiten.bin"
+        }
+      ]
+    },
+    {
+      "id": "GLS_PL",
+      "origin": "PL",
+      "pattern": "\\bGLS\\b",
+      "usable": true,
+      "service": "GLS paczki do Hiszpanii",
+      "declared": "od 4 do 6 dni roboczych",
+      "days_hi": 6,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "gls_pl_hiszpania",
+          "url": "https://gls-group.com/PL/pl/wysylanie-paczek/przesylki-miedzynarodowe/paczki-do-hiszpanii/",
+          "quote": "czas realizacji najczęściej wynosi od 4 do 6 dni roboczych",
+          "sha256": "b0b958b21bdf1fff21b1b4dac2be194f10dcd27f92d4038d2c581083349d6c9b",
+          "captured_at_utc": "2026-12-22T03:14:27Z",
+          "file": "data/sources/s11_transportistes/run_50960881131/gls_pl_hiszpania.bin"
+        }
+      ]
+    },
+    {
+      "id": "DHL_BE",
+      "origin": "BE",
+      "pattern": "\\bDHL\\b",
+      "usable": true,
+      "service": "DHL Parcel Connect",
+      "declared": "3",
+      "days_hi": 3,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "dhl_be_tt",
+          "url": "https://www.dhlecommerce.be/sites/dhlparcel.be/files/content/docs/TT_BE_nl_v03-2026.pdf",
+          "quote": "Spanje 3 4-6 3",
+          "sha256": "60cee742d444147548ad3d6637d07652c6ffc8afbd511e3090086a27d4bdcb3f",
+          "captured_at_utc": "2026-12-22T03:15:40Z",
+          "file": "data/sources/s11_transportistes/run_50960881131/dhl_be_tt.bin"
+        }
+      ]
+    },
+    {
+      "id": "DPD_AT",
+      "origin": "AT",
+      "pattern": "\\bDPD\\b",
+      "usable": true,
+      "service": "DPD Regellaufzeiten",
+      "declared": "3 Werktage",
+      "days_hi": 3,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "dpd_at_regellaufzeit",
+          "url": "https://www.dpd.com/at/wp-content/uploads/sites/224/2019/10/2019-03-Brosch%C3%BCre-Paketversand-International.pdf",
+          "quote": "Laufzeiten von Österreich nach:",
+          "sha256": "1622e3e8273e4edf0ea70c0b9c7926c54571fe2bff20779c6ac44dc949e114e2",
+          "captured_at_utc": "2026-12-22T03:15:46Z",
+          "file": "data/sources/s11_transportistes/run_50960881131/dpd_at_regellaufzeit.bin"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "run_id": 49302491964,
+    "branch": "custody/s11-transportistes-189-r1",
+    "dir": "data/sources/s11_transportistes/run_49302491964",
+    "manifest_sha256": "c204312715605107f9140e46839f468e635d214133b8937d20d00aaed6c50865",
+    "checked": "Cada cita comprovada dins dels bytes capturats (lot 190). La font de DHL per a empreses s'ha retirat perquè la fila d'Espanya no es pot llegir sense ambigüitat al text capturat."
+  },
+  "other_carriers": {
+    "note": "Transportistes sense entrada: si la botiga n'esmenta un en context d'enviament, no hi ha deducció (cas pitjor, lot 190).",
+    "pattern": "\\b(?:Hermes|UPS|FedEx|TNT|Chronopost|Mondial\\s+Relay|InPost|Bpost|bpost|MRW|Nacex|BRT|SDA|Evri|Royal\\s+Mail|Österreichische\\s+Post|Austrian\\s+Post|Post\\.at|Swiss\\s+Post|Die\\s+Schweizerische\\s+Post|Packeta|Zásilkovna|Omniva|Venipak|Posti|Budbee|Instabox|Sendle|Asendia|Spring\\s+GDS|Cainiao|Yodel|DX\\s+Freight|An\\s+Post|Poczta\\s+Polska|Česká\\s+pošta|Magyar\\s+Posta|Hrvatska\\s+pošta|Pošta\\s+Slovenije|ELTA|Cyprus\\s+Post|MaltaPost|Latvijas\\s+Pasts|Lietuvos\\s+paštas|Eesti\\s+Post|Bulgarian\\s+Posts|Poșta\\s+Română|Slovenská\\s+pošta)\\b"
+  },
+  "capture_2": {
+    "run_id": 49316775554,
+    "branch": "custody/s11-transportistes-189-r2",
+    "dir": "data/sources/s11_transportistes/run_49316775554",
+    "manifest_sha256": "030d3998d194fe77d4615619cefd47996447736cfb4d237e952346c209c4a82c",
+    "checked": "Cita de DHL_NL comprovada dins dels bytes capturats (lot 190). GLS_DE continua amb HTTP 403: segueix inactiu."
+  },
+  "rule_d211_02": "El límit són 96 h de rellotge (4 dies naturals) en el cas pitjor; una entrada més lenta queda al registre perquè compti si la botiga la declara."
+}
