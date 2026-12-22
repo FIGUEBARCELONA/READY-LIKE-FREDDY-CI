@@ -36,7 +36,7 @@ def main(src: str, out: str) -> None:
         rec['robots'] = allowed(it['url'])
         if rec['robots'] in ('ROBOTS_RULE', 'ROBOTS_ABSENT'):
             try:
-                req = urllib.request.Request(it['url'], headers={'User-Agent': UA, 'Accept-Language': 'de,en;q=0.8'})
+                req = urllib.request.Request(it['url'], headers={'User-Agent': UA, 'Accept-Language': 'es,en;q=0.8'})
                 with urllib.request.urlopen(req, timeout=60) as r:
                     body = r.read()
                     rec.update(status=r.status, final_url=r.geturl(), content_type=r.headers.get('Content-Type'))

@@ -1,8 +1,8 @@
 name: "S11 D-189-02: captura de terminis públics de transportistes cap a Espanya"
 on:
   push:
-    branches: [qa/s11-transportistes-189]
-    paths: ['.github/workflows/s11-transportistes-189.yml', 'scripts/s11t/**']
+    branches: [qa/s11-transportistes-211]
+    paths: ['.github/workflows/s11-transportistes-211.yml', 'scripts/s11t/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,4 +22,4 @@ jobs:
           cd out && sha256sum * > SHA256SUMS.txt
           git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
           git add -A && git commit -q -m "S11 D-189-02 carrier transit-time capture, run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/s11-transportistes-189-r${{ github.run_number }}
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/s11-transportistes-211-r${{ github.run_number }}
