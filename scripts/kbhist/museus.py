@@ -110,13 +110,22 @@ def one(base, paths):
     return run
 
 
-SOURCES = {'vam': vam, 'westminster': atom, 'london': london, 'met': met,
-           'finna': one('https://api.finna.fi', [f'/v1/search?lookfor=%22Fred%20Perry%22&limit=100&page={n}' for n in (1, 2, 3)]),
-           'digitaltmuseum': one('https://api.dimu.org', ['/api/solr/select?q=%22fred+perry%22&wt=json&rows=200&api.key=demo']),
-           'victoria': one('https://collections.museumsvictoria.com.au', ['/api/search?query=%22fred+perry%22&perpage=100']),
-           'smg': one('https://collection.sciencemuseumgroup.org.uk', ['/search?q=%22fred%20perry%22&page[size]=100']),
-           'leicester': one('https://leicestermuseums.org', ['/news/object-of-the-month-september-2022']),
-           'design': one('https://designmuseum.org', ['/exhibitions/fred-perry-a-british-icon'])}
+def search(base, listing, link, limit=40):
+    return lambda: pages(base, listing, link, limit=limit)
+
+
+Q = 'fred%20perry'
+SOURCES = {'wa': search('https://museum.wa.gov.au', ['/online-collections/content/H2014.331.1-3/', f'/online-collections/search?search_api_fulltext={Q}'], r'href="(/online-collections/content/[^"]+)"'),
+           'ngv': one('https://www.ngv.vic.gov.au', ['/explore/collection/work/47522/', '/explore/collection/search/?q=fred+perry']),
+           'vamlookup': one('https://lookup.vam.ac.uk', ['/east-storehouse/storagedisplays/USE12202/']),
+           'powerhouse': search('https://collection.powerhouse.com.au', [f'/search?q={Q}', f'/?search={Q}'], r'href="(/object/\d+[^"]*)"'),
+           'nationaltrust': search('https://www.nationaltrustcollections.org.uk', ['/results?SearchTerms=fred+perry'], r'href="(/object/[^"]+)"'),
+           'fashionmuseum': one('https://www.fashionmuseum.co.uk', [f'/search?keys={Q}']),
+           'manchester': search('https://manchesterartgallery.org', [f'/explore/collection/?s={Q}'], r'href="(?:https://manchesterartgallery.org)?(/explore/title/[^"]+)"'),
+           'tepapa': search('https://collections.tepapa.govt.nz', ['/search/fred%20perry/results'], r'href="(/object/\d+)"'),
+           'nms': search('https://www.nms.ac.uk', [f'/search-our-collections/collection-search-results?term={Q}'], r'href="(/search-our-collections/[^"]+entry[^"]*)"'),
+           'mfa': one('https://collections.mfa.org', [f'/search/objects/*/{Q}']),
+           'glasgow': one('http://collections.glasgowmuseums.com', [f'/mwebcgi/mweb?request=keyword;keyword={Q}'])}
 
 
 def safe(n):
@@ -127,7 +136,7 @@ def safe(n):
         return n, {'stop': f'ERROR {type(e).__name__}: {e}', 'requests': []}
 
 
-with cf.ThreadPoolExecutor(10) as ex:
+with cf.ThreadPoolExecutor(11) as ex:
     res = dict(ex.map(safe, SOURCES))
 (OUT / 'report.json').write_text(json.dumps(res, indent=1))
 print({n: (r['stop'], sum(q.get('http') == 200 for q in r['requests']), len(r['requests'])) for n, r in res.items()})
