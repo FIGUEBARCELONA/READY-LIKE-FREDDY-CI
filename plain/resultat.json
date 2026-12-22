@@ -1,0 +1,247 @@
+{
+"run": "eval-p06-206-50968947612-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "ceb8000ddf0afc578386efec5cbc38e93e00881d785c47d6c3fb1ec2267d144d",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "ddf2634022b8a01e13bf68fd8ca78c8e923cf6620bbd3d682e431fc4e66aa118",
+"tools/s11_termini.py": "a17fe1e72bb745c6c9b28826487f894d366f1979586db8a1f5bcbad190a289a1",
+"tools/s11_transportista.py": "75b8bfd9767646ba5eba76e1230f197c23f718cb5526175d7e67ef71d8edfcf7",
+"tools/p05_dedup.py": "00c7023d6485963a25ecc9f6c2216712cf10e4d14667d458ee166c18040c532e",
+"data/governance/s11_transportistes.json": "7d5aad06a5816596c0a72198e056259003d97dfa9e800eab5265570d2b035219"
+},
+"hosts": 2,
+"decisions": {
+"HOLD": 2
+},
+"pass_checks_distribution": {
+"11": 1,
+"12": 1
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"PASS": 2
+},
+"dossiers": [
+{
+"host": "stoneshp.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 12,
+"decision": "HOLD",
+"reasons": [
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/policies/legal-notice",
+"evidence_sha256": "678fe85e5e47c4168b8cd105bd3f3d45ca3ec85102134e1d91842d9d04f6ab40",
+"observed_at_utc": "2026-12-22T04:08:58.351681+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/policies/legal-notice",
+"evidence_sha256": "678fe85e5e47c4168b8cd105bd3f3d45ca3ec85102134e1d91842d9d04f6ab40",
+"observed_at_utc": "2026-12-22T04:08:58.351681+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/de/products/bermuda-cargo-stone-island-parche-brujula-azul",
+"evidence_sha256": "02889e8e65179877f862dd9d36a25159d2e41ebe96c7701f9115545a4d794a79",
+"observed_at_utc": "2026-12-22T04:11:45.625592+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/de/products/bermuda-cargo-stone-island-parche-brujula-azul",
+"evidence_sha256": "02889e8e65179877f862dd9d36a25159d2e41ebe96c7701f9115545a4d794a79",
+"observed_at_utc": "2026-12-22T04:11:45.625592+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/de/products/bermuda-cargo-stone-island-parche-brujula-azul",
+"evidence_sha256": "02889e8e65179877f862dd9d36a25159d2e41ebe96c7701f9115545a4d794a79",
+"observed_at_utc": "2026-12-22T04:11:45.625592+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/de/products/bermuda-cargo-stone-island-parche-brujula-azul",
+"evidence_sha256": "02889e8e65179877f862dd9d36a25159d2e41ebe96c7701f9115545a4d794a79",
+"observed_at_utc": "2026-12-22T04:11:45.625592+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/de/products/bermuda-cargo-stone-island-parche-brujula-azul",
+"evidence_sha256": "02889e8e65179877f862dd9d36a25159d2e41ebe96c7701f9115545a4d794a79",
+"observed_at_utc": "2026-12-22T04:11:45.625592+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/de/products/bermuda-cargo-stone-island-parche-brujula-azul",
+"evidence_sha256": "02889e8e65179877f862dd9d36a25159d2e41ebe96c7701f9115545a4d794a79",
+"observed_at_utc": "2026-12-22T04:11:45.625592+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/de/products/bermuda-cargo-stone-island-parche-brujula-azul",
+"evidence_sha256": "02889e8e65179877f862dd9d36a25159d2e41ebe96c7701f9115545a4d794a79",
+"observed_at_utc": "2026-12-22T04:11:45.625592+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («Visa») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/de/products/bermuda-cargo-stone-island-parche-brujula-azul",
+"evidence_sha256": "02889e8e65179877f862dd9d36a25159d2e41ebe96c7701f9115545a4d794a79",
+"observed_at_utc": "2026-12-22T04:11:45.625592+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/policies/shipping-policy",
+"evidence_sha256": "baad5974f71300c310887208f7337eefa84f555bd7734f19284fef154b2da86d",
+"observed_at_utc": "2026-12-22T04:09:40.111366+00:00",
+"reason": "D-211-02: termini a Espanya ≤4 dies naturals (cas pitjor 4); botiga establerta a Espanya, enviament domèstic (C-189-05): «res, sin pedido mínimo 1-2 días laborables a Península y Baleares; 3-5 al resto España y 6 países más Portugal, Francia, Bélgica, Países Bajos, Luxemburgo e Italia To»",
+"term_days_max": 4,
+"rule": "D-211-02"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://stoneshp.com/policies/terms-of-service",
+"evidence_sha256": "febbc1ba1bd06660db01edce1d1947a0a4331f4ada099fe91deac2b74bc390aa",
+"observed_at_utc": "2026-12-22T04:09:18.862214+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"ES:J05841606": {
+"literal": "NIF: J05841606",
+"pages": [
+"678fe85e5e47c4168b8cd105bd3f3d45ca3ec85102134e1d91842d9d04f6ab40",
+"febbc1ba1bd06660db01edce1d1947a0a4331f4ada099fe91deac2b74bc390aa",
+"be58ae8689334bfbaec2350c8f578bd179c8cc53e171ac2583760292837e0e78"
+],
+"context": "n de una prenda para guardarla aquí. Ver todos mis favoritos Carrito 0 Aviso legal Datos del titular En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), te informamos de los datos del titular de este sitio web: Titular: GRUPO JP S.C. NIF: J05841606 Domicilio: Rúa do Doutor Carracido 47, 3G, 36205 Vigo (Pontevedra), España Correo electrónico: stoneshpclients@gmail.com Teléfono: +34 746 070 638 Sitio web: stoneshp.com Actividad: venta online de ropa y complementos de segunda mano Condiciones de uso El acceso a esta web es gratuito. Al usarla ac"
+}
+}
+},
+{
+"host": "barcinovintagefactory.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 11,
+"decision": "HOLD",
+"reasons": [
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://barcinovintagefactory.com/aviso-legal/",
+"evidence_sha256": "c06df8c94a766f269ce60b0cf248bbc8ba93c470132dcfdcf3f75f5c1bd886c9",
+"observed_at_utc": "2026-12-22T04:09:00.149052+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://barcinovintagefactory.com/aviso-legal/",
+"evidence_sha256": "c06df8c94a766f269ce60b0cf248bbc8ba93c470132dcfdcf3f75f5c1bd886c9",
+"observed_at_utc": "2026-12-22T04:09:00.149052+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://barcinovintagefactory.com/terminos-y-condiciones/",
+"evidence_sha256": "55b7f40ef5472678fa9969abbfe214d2200775007c5335193a98eff06781b6d5",
+"observed_at_utc": "2026-12-22T04:09:21.605879+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «d de los productos cumpla con tus expectativas, ya que se trata de ropa vintage de segunda mano y casi siempre tienen signos de uso por muy pequeños e imperceptibles que sean.»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://barcinovintagefactory.com/producto/vintage-90s-cargo-military-pants-dark-green-brown-m-l/",
+"evidence_sha256": "63d8f853744b593bc115a49237fe956602968a15c879d2c9c97b90ee5a4184ca",
+"observed_at_utc": "2026-12-22T04:14:00.328316+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://barcinovintagefactory.com/producto/vintage-90s-cargo-military-pants-dark-green-brown-m-l/",
+"evidence_sha256": "63d8f853744b593bc115a49237fe956602968a15c879d2c9c97b90ee5a4184ca",
+"observed_at_utc": "2026-12-22T04:14:00.328316+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://barcinovintagefactory.com/producto/vintage-90s-cargo-military-pants-dark-green-brown-m-l/",
+"evidence_sha256": "63d8f853744b593bc115a49237fe956602968a15c879d2c9c97b90ee5a4184ca",
+"observed_at_utc": "2026-12-22T04:14:00.328316+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://barcinovintagefactory.com/producto/vintage-90s-cargo-military-pants-dark-green-brown-m-l/",
+"evidence_sha256": "63d8f853744b593bc115a49237fe956602968a15c879d2c9c97b90ee5a4184ca",
+"observed_at_utc": "2026-12-22T04:14:00.328316+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://barcinovintagefactory.com/producto/vintage-90s-cargo-military-pants-dark-green-brown-m-l/",
+"evidence_sha256": "63d8f853744b593bc115a49237fe956602968a15c879d2c9c97b90ee5a4184ca",
+"observed_at_utc": "2026-12-22T04:14:00.328316+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://barcinovintagefactory.com/terminos-y-condiciones/",
+"evidence_sha256": "55b7f40ef5472678fa9969abbfe214d2200775007c5335193a98eff06781b6d5",
+"observed_at_utc": "2026-12-22T04:09:21.605879+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («tarjeta» a les condicions (C-189-04)) i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://barcinovintagefactory.com/producto/vintage-90s-cargo-military-pants-dark-green-brown-m-l/",
+"evidence_sha256": "63d8f853744b593bc115a49237fe956602968a15c879d2c9c97b90ee5a4184ca",
+"observed_at_utc": "2026-12-22T04:14:00.328316+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://barcinovintagefactory.com/envios/",
+"evidence_sha256": "67dd69c6def4b30d41af6c05627b1941a53895c3543d1fafcf055d0ca0b0ea95",
+"observed_at_utc": "2026-12-22T04:09:43.100436+00:00",
+"reason": "D-211-02: termini a Espanya ≤4 dies naturals (cas pitjor 3); botiga establerta a Espanya, enviament domèstic (C-189-05): «s envíos a la península tardan entre 48/72h normalmente. Los envíos al resto de España pueden variar entre 2 y 10 días. Los envíos a la Unión Europea pueden variar en»",
+"term_days_max": 3,
+"rule": "D-211-02"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "condicions amb restricció possible: «automatizado» (a la segona passada d’auditoria interna de l’agent, D-111-11)",
+"examined_sha256": [
+"55b7f40ef5472678fa9969abbfe214d2200775007c5335193a98eff06781b6d5"
+]
+}
+},
+"ids": {
+"ES:43574476X": {
+"literal": "CIF: 43574476X",
+"pages": [
+"c06df8c94a766f269ce60b0cf248bbc8ba93c470132dcfdcf3f75f5c1bd886c9",
+"55b7f40ef5472678fa9969abbfe214d2200775007c5335193a98eff06781b6d5"
+],
+"context": "/3/2025] Bienvenida/o a Barcino Vintage Factory (en adelante también, “el sitio web”). A continuación, te proporcionamos la información legal necesaria sobre nuestra web y el uso que hacemos de ella. Datos del Responsable Se informa que esta web es propiedad de: Titular: Jennifer Chorrero Soler NIF/CIF: 43574476X Domicilio: Calle Cubellas1, 08031, Barcelona, España Correo electrónico: info@barcinovintagefactory.com Protección de datos En cumplimiento con la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), y en cumplimiento de la Ley Orgánica 15/"
+}
+}
+}
+]
+}
