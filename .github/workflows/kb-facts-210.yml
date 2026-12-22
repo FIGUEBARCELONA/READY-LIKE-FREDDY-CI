@@ -9,7 +9,7 @@ concurrency: {group: kb-facts-210}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       matrix: {part: [0]}

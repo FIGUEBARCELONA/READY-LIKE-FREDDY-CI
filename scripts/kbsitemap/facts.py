@@ -8,6 +8,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kbfotos'))
 from collect import Client, Parked, products  # noqa: E402
 
 CODE = re.compile(r'(?<![A-Za-z0-9])((?:FP)?[A-Z]{1,3}\d{2,5}[A-Z]?)\s?[-_/. ]?\s?([0-9A-Z]{3})(?![A-Za-z0-9])')
-GAP, BUDGET = 4.0, 50 * 60
+GAP, BUDGET = 4.0, 92 * 60
 
 
 def page_facts(body):
@@ -46,7 +47,7 @@ def lane(host, urls, t0):
             row['status'] = 'BUDGET'
             continue
         try:
-            final, raw = c.get(u, GAP)
+            final, raw = c.get(urllib.parse.quote(u, safe=":/?&=%#+,;@!$'()*~[]"), GAP)
             row.update(final_url=final, page_sha256=hashlib.sha256(raw).hexdigest(), status='OK', **page_facts(raw.decode('utf-8', 'replace')))
         except Parked as e:
             row['status'] = f'PARKED:{e}'
