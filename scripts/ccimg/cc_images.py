@@ -8,11 +8,14 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
 
 UA = 'rlf-ci/1.0 (Common Crawl public data, read-only)'
-PREFIXES = ('com,fredperry)/media', 'com,fredperry)/pub/media', 'net,cloudfront,d1hfpno9kp1rjn)/', 'net,cloudfront,d30l99xc13l2t1)/')
+PREFIXES = ('net,cloudfront,d1yk18ot3qjyqd)/', 'net,cloudfront,d1hkon23sv50gp)/')  # image hosts of the official pages of 2014-2020
+CONTROL = 'com,fredperry)/uk'  # pages known to be in the archive: the search must find captures here, or a zero proves nothing
 KEEP = ('url', 'status', 'mime', 'mime-detected', 'digest', 'length', 'offset', 'filename')
 WINDOW = 65536
+SEEN = Counter()
 
 
 def get(url, start=None, end=None):
@@ -77,6 +80,7 @@ def captures(base, prefix):
         data = gzip.decompress(get(base + b[1], int(b[2]), int(b[2]) + int(b[3]) - 1)[0])
         for line in data.decode('utf-8', 'replace').splitlines():
             if line.startswith(prefix):
+                SEEN[prefix] += 1
                 _, stamp, body = line.split(' ', 2)
                 r = json.loads(body)
                 if 'image' in f"{r.get('mime')} {r.get('mime-detected')}" and str(r.get('status')) == '200':
@@ -87,9 +91,9 @@ def captures(base, prefix):
 
 def main(out):
     rows, failed, per = [], [], {}
-    crawls = [c['id'] for c in json.loads(get('https://index.commoncrawl.org/collinfo.json')[0])]
-    for crawl in crawls:
-        for prefix in PREFIXES:
+    crawls = [c['id'] for c in json.loads(get('https://index.commoncrawl.org/collinfo.json')[0]) if '2014' <= c['id'][8:12] <= '2021']
+    for n, crawl in enumerate(crawls):
+        for prefix in (*PREFIXES, CONTROL) if n % 10 == 0 else PREFIXES:
             try:
                 got = captures(f'https://data.commoncrawl.org/cc-index/collections/{crawl}/indexes/', prefix)
             except (RuntimeError, ValueError, OSError) as e:
@@ -99,7 +103,7 @@ def main(out):
             rows += [{'crawl': crawl, **g} for g in got]
         print(crawl, len(rows), len(failed), flush=True)
         with open(out, 'w') as fh:
-            json.dump({'contract': 'RLF-CC-IMAGES/1.0', 'crawls': len(crawls), 'per_query': per, 'failed': failed, 'rows': rows}, fh)
+            json.dump({'contract': 'RLF-CC-IMAGES/1.0', 'crawls': len(crawls), 'per_query': per, 'failed': failed, 'captures_any_type': SEEN, 'rows': rows}, fh)
 
 
 if __name__ == '__main__':
