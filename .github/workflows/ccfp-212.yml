@@ -1,0 +1,28 @@
+name: "Shop URLs naming Fred Perry and an official code, from the Common Crawl index with archive coordinates, 2018-2025 (lot 212)"
+on:
+  push:
+    branches: [qa/ccfp-212]
+    paths: ['scripts/ccidx/fp_urls.py', '.github/workflows/ccfp-212.yml']
+permissions:
+  contents: write
+concurrency: {group: ccfp-212}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: {nth: ['2018-47', '2019-22', '2019-47', '2020-24', '2020-50', '2021-21', '2021-49', '2022-27', '2022-49', '2023-23', '2023-50', '2024-26', '2024-51', '2025-26']}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb
+      - run: cd scripts/ccidx && python3 fp_urls.py CC-MAIN-${{ matrix.nth }} ../../urls_nth${{ matrix.nth }}.json
+      - name: Persist facts
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir out && cp urls_nth*.json out/ && cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "ccfp urls run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/ccfp-212-r${{ github.run_number }}-n${{ matrix.nth }}
