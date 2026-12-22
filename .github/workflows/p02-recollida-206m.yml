@@ -1,0 +1,129 @@
+name: "P-02 lot 211 (cens de botigues, D-211-01): captura S01-S12 de botigues de segona mà amb marques casual a Common Crawl"
+on:
+  push:
+    branches: [qa/p02-recollida-206]
+    paths: ['scripts/go206m.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: p02-recollida-206m
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - {chunk: s15-0, hosts: "../h206s15/hosts_0.json"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: S01-S12 collection (GET only, robots fail-closed, >= 6 s per domain, no cart, checkout or account)
+        shell: bash
+        timeout-minutes: 330
+        continue-on-error: true
+        run: |
+          mkdir -p out_data
+          cd scripts/k211b && python3 -m tools.fitxes_recollida ${{ matrix.hosts }} --out ../../out_data/collect_206_c${{ matrix.chunk }}.tar --run-id "p02-recollida-206m-${{ github.run_id }}-c${{ matrix.chunk }}" --workers 16 --min-gap 15 | tee ../../out_data/summary.json
+      - name: Evaluate with the governed evaluator (tree code of lot 209, C-208-01..05, C-209-03, C-209-04, C-211-14, C-211-17, D-211-02)
+        shell: bash
+        continue-on-error: true
+        run: |
+          [ -f out_data/collect_206_c${{ matrix.chunk }}.tar ] && cd scripts/k211b && python3 -I evaluate.py ../../out_data/collect_206_c${{ matrix.chunk }}.tar ${{ matrix.hosts }} "eval-206m-${{ github.run_id }}-c${{ matrix.chunk }}" ../../out_data/resultat.json | tee ../../out_data/eval_summary.json
+      - name: Encrypt and persist custody, with a plain copy of the candidates only (D-187-01, D-209-01)
+        if: always()
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/recipient.crt" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEKTCCApGgAwIBAgIUMFOctLLHZYzSUNkp60evbaXJY5wwDQYJKoZIhvcNAQEL
+          BQAwJDEiMCAGA1UEAwwZUkxGLUxPVDEwNy1TMDFTMTItQ1VTVE9EWTAeFw0yNjEx
+          MzAwMjQzNTlaFw0yNjEyMzAwMjQzNTlaMCQxIjAgBgNVBAMMGVJMRi1MT1QxMDct
+          UzAxUzEyLUNVU1RPRFkwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQDE
+          WaA6Z8fz1VF57NlN55Qm3MKpgsEHZkHiDUVOmUiB3/YsEa2jJ7VY9XrRUwx0T4pG
+          QQh32Epxa6YW8ppdxDASYY+krxUN5Hv6vlpd4cN5Wd1wsVZaj4VhWiUWvyGH0i1u
+          7KMVNU7+LyrdEwxTYWLZfUQidS1JmvE8iqUX5eS6cJuI9oZaWRIoSVT5xbh+lCO6
+          +3/VftNDqo1M0H2v1AvvsQm2KafSwRyik3Gvs/15q3c5sJP17g9J6tZfMvXnMhNi
+          QuV5jOqGAkImOjmy0Vm1sUMWh8HgwF5C0FoYfQ4dqwANpDENAj+3G4da+LPwdZXh
+          k+rP3bS3H/87bMFA9+n03hllrAWnPQGDTKJ8MRnhQBbheptzMeqOW248Pu4/kuNB
+          zWJOuyw+r8U5WMuycpfTaO7pEJfSVsfWVz0fbH4mLSJFQC7ipafKPorQRAivBAJM
+          6ibLLlXqcsIeWXAcQzjPf7/dHCu7Gj5RGRksHKXHj2vV5qYDG7Akx5l4qS8GGrcC
+          AwEAAaNTMFEwHQYDVR0OBBYEFDN5zxnYY3olxSuCjGRAUZ7FHB7BMB8GA1UdIwQY
+          MBaAFDN5zxnYY3olxSuCjGRAUZ7FHB7BMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZI
+          hvcNAQELBQADggGBAAVALAhy9XHvfG4K1rpCAadNPnK9CmKpv0D8vzKhsgEYUnU0
+          ZcM38EXfpTsoTs0w0r0VSG/WfgPdO5/zdm+tAsvC79W5uypc8ktS9JJ7MYsLLBUp
+          UQMK+Lq4i8pdNGlFuAa9fwogqJ2poB6e9oqkAuaSiUM16Zru99aXmDdLumo0gC0g
+          0ZYZjJuMhhYVz2UuK/MX7+gRCwGaoyRAjtoiX963imtDpGNi7n4BSJhdH9sZuX8x
+          v3wCLJexz1nesuuLkm38B+JZqms/b0gVHQcc8/VJ2Ii/dutAjdv1fWKXbeTRJ134
+          vkxYd0oiy7N82obBe+sFrQN5AfVNAWPpjVZq+U0RmGdJIB7hwN2fm1gI+8TzkJaf
+          D+swIDi5uqh2SJMRIAdghVBjBmgtlI3g9dTDM4eP6bDTGZKQwC2uxQjYeYr10xN+
+          m0f4z1d3j3Oc/3RRXpr5NqYGexyvVPqIDtpTsd/c1MX5jG14trJn00mN5RnEEUXo
+          +iHuNh4WswN9VEc9Lg==
+          -----END CERTIFICATE-----
+          CERT
+          mkdir -p out_data out/plain
+          tar -C out_data -cf run.tar .
+          # C-209-05: the CMS custody holds the whole run tar compressed (gzip -n, ~6x smaller); gunzip after decrypting gives back
+          # the same run.tar (hash in plain_sha256.txt).
+          gzip -6 -n -c run.tar > run.tar.gz
+          openssl cms -encrypt -binary -aes-256-gcm -in run.tar.gz -outform DER -out run.tar.gz.cms "$RUNNER_TEMP/recipient.crt"
+          sha256sum run.tar | tee out/plain_sha256.txt
+          sha256sum run.tar.gz | tee -a out/plain_sha256.txt
+          sha256sum run.tar.gz.cms | tee out/cms_sha256.txt
+          split -b 90m -d -a 3 run.tar.gz.cms out/run.tar.gz.cms.part-
+          rm run.tar run.tar.gz run.tar.gz.cms
+          # D-187-01 (owner, 2026-12-14): public shop pages also as a plain copy next to the encrypted custody.
+          # GitHub refuses files over 100 MB: split big plain files into 90 MB parts; whole-file hashes kept apart.
+          (cd out_data && sha256sum *) > out/PLAIN_WHOLE_SHA256.txt
+          # D-209-01 (owner, 2026-12-21): the plain copy keeps the whole report and only the pages of hosts at >= 10/12; the whole
+          # evaluated tar stays in the CMS custody and its hash stays in PLAIN_WHOLE_SHA256.txt. No result (evaluation did not
+          # finish): keep the whole tar in plain so it can be evaluated off the runner.
+          if [ -s out_data/resultat.json ]; then
+            for t in out_data/collect_*.tar; do python3 -I scripts/p209/plain_subset.py "$t" out_data/resultat.json 10 "${t%.tar}_candidats.tar" > out/plain_subset.json && rm "$t"; done
+            (cd out_data && sha256sum *_candidats.tar) >> out/PLAIN_WHOLE_SHA256.txt
+          fi
+          cp out/PLAIN_WHOLE_SHA256.txt "$RUNNER_TEMP/whole0.txt"
+          for f in out_data/*; do n=$(basename "$f"); if [ "$(stat -c%s "$f")" -gt 94371840 ]; then split -b 90m -d -a 3 "$f" "out/plain/$n.part-"; else cp "$f" out/plain/; fi; done
+          (cd out && sha256sum *.part-* > SHA256SUMS.txt && (cd plain && sha256sum * > ../PLAIN_SHA256SUMS.txt))
+          cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "P-02 S01-S12 collection custody (lot 210, D-209-01 plain copy of candidates, D-210-01 wave 7), run ${{ github.run_id }}"
+          B=refs/heads/custody/p02-recollida-206m-r${{ github.run_number }}-c${{ matrix.chunk }}
+          U="https://x-access-token:${TOKEN}@github.com/${{ github.repository }}"
+          if ! git push -q "$U" HEAD:$B; then
+            # C-189-01: GitHub push protection refused the plain copy. Rebuild it without the pages that carry a
+            # secret-shaped string (they stay in the encrypted CMS custody) and retry once.
+            echo "plain copy refused: filtering secret-shaped pages"
+            cd "$GITHUB_WORKSPACE"
+            for t in out_data/*.tar; do python3 scripts/p189/plain_filter.py "$t" "$t.f" out/plain_dropped.json && mv "$t.f" "$t"; done
+            rm -rf out/plain && mkdir out/plain
+            (cd out_data && sha256sum *) > out/PLAIN_WHOLE_SHA256.txt
+            grep -v -F -f <(cd out_data && ls) "$RUNNER_TEMP/whole0.txt" >> out/PLAIN_WHOLE_SHA256.txt || true
+            for f in out_data/*; do n=$(basename "$f"); if [ "$(stat -c%s "$f")" -gt 94371840 ]; then split -b 90m -d -a 3 "$f" "out/plain/$n.part-"; else cp "$f" out/plain/; fi; done
+            (cd out/plain && sha256sum * > ../PLAIN_SHA256SUMS.txt)
+            cd out && rm -rf .git && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+            git add -A && git commit -q -m "P-02 S01-S12 collection custody (lot 210, plain copy filtered C-189-01), run ${{ github.run_id }}"
+            if ! git push -q "$U" HEAD:$B; then
+              # C-210-02 (D-210-01): keep the evaluated result readable. The plain copy drops every page tar (they stay in the
+              # encrypted CMS custody) and keeps the report, the result and the whole-file hashes of the evaluated tar (whole0).
+              echo "filtered plain copy refused too: plain copy of the result and hashes only"
+              git rm -rq --cached plain PLAIN_SHA256SUMS.txt PLAIN_WHOLE_SHA256.txt
+              rm -rf plain && mkdir plain
+              for f in "$GITHUB_WORKSPACE"/out_data/*.json; do cp "$f" plain/; done
+              cp "$RUNNER_TEMP/whole0.txt" PLAIN_WHOLE_SHA256.txt
+              (cd plain && sha256sum * > ../PLAIN_SHA256SUMS.txt)
+              echo PLAIN_RESULT_ONLY > PLAIN_STATUS.txt
+              git add -A
+              git commit -q --amend -m "P-02 S01-S12 collection custody (lot 210, plain copy of result and hashes only, C-210-02), run ${{ github.run_id }}"
+              if ! git push -q "$U" HEAD:$B; then
+                echo "result-only plain copy refused: pushing the encrypted custody only"
+                git rm -rq --cached plain PLAIN_SHA256SUMS.txt PLAIN_WHOLE_SHA256.txt; echo PLAIN_REFUSED > PLAIN_STATUS.txt; git add PLAIN_STATUS.txt
+                git commit -q --amend -m "P-02 S01-S12 collection custody (lot 210, CMS only: plain copy refused), run ${{ github.run_id }}"
+                git push -q "$U" HEAD:$B
+              fi
+            fi
+          fi
