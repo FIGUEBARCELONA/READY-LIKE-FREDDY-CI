@@ -1,0 +1,999 @@
+<!-- JDASILVA mynacex INI -->
+<!-- JDASILVA mynacex FIN -->
+<!DOCTYPE html>
+<html>
+<head>
+<title>NACEX</title>
+<meta name="keywords"     content="envíos urgentes, mensajería urgente, envio paquetería, envíos rápidos, enviar correo, envíos nacionales, envíos internacionales, paquetería urgente">
+<!--  
+<meta name="description"  content="Nacex, la mejor compañía para el envío de correo y paquetería nacional. Envíos nacionales urgentes con todas las garantías de calidad. Solicita información ahora.">
+-->
+<meta name="description"  content="Nacex. Compañía líder en mensajería urgente de paquetería y documentación. Envíos nacionales, internacionales y de valor añadido con todas las garantías de calidad. Solicita información."> 
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="keywords"  content="empresa mensajería urgente, envíos urgentes, envío paquetería, envíos rápidos, envíos nacionales, envíos internacionales">
+<!--  
+<meta name="description"  content="Nacex somos una compañía de mensajería urgente de paquetería y documentación. Empresa de mensajería urgente líder en el envío de paquetes nacionales e internacionales.">
+-->
+<meta name="description"  content="Nacex. Compañía líder en mensajería urgente de paquetería y documentación. Envíos nacionales, internacionales y de valor añadido con todas las garantías de calidad. Solicita información.">
+<meta name="copyright" content="NACEX">
+<meta name="language" content="es">
+<meta name="revisit-after" content="1 month">
+<meta name="rating" content="General">
+<meta name="author" content="NACEX-webmaster">
+<meta name="robots" content="index, follow">
+<!-- 
+<meta http-equiv="X-Frame-Options" content="sameorigin">
+ -->
+    <link rel="shortcut icon" href="favicon.ico?v=1" >
+    <link rel="icon" href="animated_favicon.gif?v=1" type="image/gif" >
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/jquery-3.6.0.js"></script>
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/jquery-ui.js"></script>
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/nx-jquery-clock.js"></script>
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/nx-jquery-menu.js"></script>
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/nx-jquery-language.js"></script>
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/nx-jquery-forms.js"></script>
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/nx-jquery-slider.js"></script>
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/nx-jquery-accordion.js"></script>
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/nx-jquery-inputmask.js"></script>
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/encriptar.js"></script>
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/nx-jquery-functions.js"></script>
+<script language="JavaScript" type="text/javascript" src="/pages/nx-js/nx-cookies.js"></script>
+<link href="/pages/css/jquery-ui.css" rel="stylesheet" type="text/css">
+<link href="/pages/css/web2017.css" rel="stylesheet" type="text/css">
+<script type='text/javascript'>
+ $( function() {
+  // inicializa idiomas selector
+  $.nx_language.defaults.languages = ['es','ca','en','pt','de','fr'];
+  $('.Z1 #idioma').nx_language({language : 'es'});
+  $("#slider").nx_slider();
+   $("#panel_usuario").nx_accordion();
+  $("#codigo_nacex_shop").on('change', function() {
+	     var seleccion = document.forms["seleccionUsuarioAdmin"].codigo_nacex_shop.value;
+	     $.ajax({
+	       dataType : "text",
+	       url : '/usuarioAdminShop.do?codigo_nacex_shop=' + seleccion + "&tipo_llamada=ajax",
+	       method : 'GET',
+	       success: function(transport) {
+	             setTimeout(function(){
+	                 mostrarCapaTrabajando(null, null);
+	             },100);
+	             if (transport && transport.length>0) {
+                     setTimeout(function(){
+                         window.location = transport;
+                     },300);            
+	             } else {
+                     setTimeout(function(){
+                         window.location.reload();
+                     },300);            
+	             }
+	       }
+	     });
+	   });
+});
+ function validar_usuario() {
+   var formulario=document.forms[0];
+   var valor = formulario.clave.value;//.toUpperCase();
+   var usuario = formulario.usuario.value;
+   if (valor != "" && usuario != "" ){
+   var hash = hex_md5(valor);
+   formulario.usuario.value = formulario.usuario.value.toUpperCase();
+   formulario.clave.value=hash.toUpperCase();
+   setTimeout(function(){
+       mostrarCapaTrabajando(null, null);
+   },100);                
+   formulario.submit();
+   } else {
+     $(".cuadro_error").html("<i class='fa fa-exclamation-triangle' aria-hidden='true'></i> - Este usuario no pertenece a Nacex.");
+   }
+   calc_labels();
+ }
+ function modificar_usuario() {
+   document.location = "irGestionUsuarioHome.do";
+ }
+ function cerrarSesion() {
+   document.location = "cerrarSesion.do";
+ } 
+ function volver(){
+   window.location = '' + '/recargarPagina.do?pagina=0';
+ }
+ function open_login() {
+   //$("#panel_usuario").data("nx_accordion").openMe();
+   window.location = "/login.do";
+ }
+ function usuarioBurbuja(){
+   $.ajax({
+     method : 'GET',
+     dataType : "text",
+     url : '/cerrarBurbuja.do',
+     success: function(transport) {
+     }
+   });
+ }
+ /*JDASILVA mynacex INI*/
+ try {
+    $(document).ready(function() {
+   	 $('.nx-shop-table thead td').each(function(i, obj) {
+   			if($(obj).closest('table').attr('id') != "tabla_inventario" && !$(obj).find('input').eq(0).is(':checkbox')){
+   				$(obj).html($(obj).html() + '&nbsp;&nbsp;&nbsp;');
+		   		$(obj).addClass("sort_table");
+   	   	   	}
+        });
+    });
+ } catch (error) {
+	  console.error(error);
+ }
+ /*JDASILVA mynacex FIN*/
+ </script>
+<script type="text/javascript">
+try{
+ window.dataLayer = window.dataLayer || [];
+ function gtag(){
+    dataLayer.push(arguments);
+ } 
+ gtag('js', new Date()); 
+ gtag('config', 'G-BY1VGDC27X'); 
+ (function() {
+  var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+  ga.src = ('https:' == document.location.protocol ? 'https://www' : 'http://www') + '.googletagmanager.com/gtag/js?id=G-BY1VGDC27X';
+  var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+ })();
+} catch(err) {alert(err);}
+</script>
+<script type='text/javascript'>
+  $(function(){
+    $("#menu_s2").addClass("active");
+  });
+</script>
+<style>
+  .nx-column {
+    min-height: 25em;
+    padding: 10px 20px 0px 20px;
+  }
+  p {font-size: 15px;}
+</style>
+</head>
+<body>
+<!-- JDASILVA mynacex INI -->
+<!-- JDASILVA mynacex FIN -->
+<script type="text/javascript">
+    $(function () {
+        $("#link_shop").tooltip({
+            content: function () {
+                return $(this).prop('title');
+            }
+        });
+        $(':text').keypress(function (e) {
+        	if ($(this).attr("tipo_nx_selector")=="true" || $(this).attr("tipo_nx_selector")==true) {
+                var keyCode = e.keyCode || e.which;
+                var regex = /^[%¿?]*$/;
+                var isValid = !regex.test(String.fromCharCode(keyCode));
+                return isValid;
+        	}        	
+        });        
+        $(document).on('change',':text', function () {
+            if ($(this).attr("tipo_nx_selector")=="true" || $(this).attr("tipo_nx_selector")==true) {
+                var regex = /[%¿?]/g;
+                if (this.value.match(regex)) {
+                    this.value = this.value.replace(regex, '');
+                }
+            }
+        });    
+        $(document).on('change',':text,textarea', function () {
+        });
+        jQuery(document).on('keyup',function(evt) {
+            if (evt.keyCode == 27 && $("#panel_usuario_title_0").is(":visible")) {
+            	usuarioBurbuja();
+            	$("#panel_usuario").data("nx_accordion").closeMe();
+            }
+        });;        
+    });
+    function seleccionar_contactenos_calidad () { 
+       Xlen=1220;
+       if (screen.width<Xlen) {
+          Xlen=screen.width
+       }
+       Ylen=900;
+       if (screen.height<Ylen) {
+          Ylen=screen.height
+       }
+       Xpos=(screen.width/2)-(Xlen/2);
+       Ypos=(screen.height/2)-(Ylen/2);
+    }
+    function showResolScreen(){
+        $("#screenW").css("color","#000 !important");
+        $("#screenH").css("color","#000 !important");
+    }
+    function cerrarSesionApp() {
+      if (typeof(Storage) !== 'undefined') {
+        localStorage.removeItem('usuario');
+        localStorage.removeItem('clave');
+      }
+      document.location = "cerrarSesion.do";
+    }
+    function solicitar_cambiar_pwd () {
+    	window.location = "/solicitud_cambio_pwd.do";
+    }    
+</script>
+<!-- JDASILVA speedLink INI -->
+<!-- JDASILVA speedLink FIN -->
+    <script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'es'; // For example, enter 'en' or 'en-US'
+			embeddedservice_bootstrap.init(
+				'00D09000003Rfc3',
+				'Nacex_Chatbot',
+				'https://nacexbylogista.my.site.com/ESWNacexChatbot1784720198426',
+				{
+					scrt2URL: 'https://nacexbylogista.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://nacexbylogista.my.site.com/ESWNacexChatbot1784720198426/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+<script type='text/javascript'>
+const css = `
+.embeddedMessagingFrame, .embeddedMessagingConversationButtonWrapper {
+  z-index: 9990;
+}
+.embeddedMessagingConversationButtonWrapper .embeddedMessagingConversationButton{     
+box-shadow: black 2px 2px 2px; 
+}
+.embeddedMessagingConversationButton::before {     
+position: fixed;     
+padding: 4px 38px;     
+bottom: calc(var(--eswButtonBottom,25px) + 4px);     
+right: calc(var(--eswButtonRight,30px) + 30px);     
+font-size: 8pt;     
+border-radius: 18px;     
+border: solid 2px white;     
+content: "¿Te ayudamos?";     
+background: #3f3d56;     
+color: white;     
+z-index: -1;     
+box-shadow: black 2px 2px 2px; 
+}
+`;
+const style = document.createElement("style");
+style.textContent = css;
+document.head.appendChild(style);
+</script>    
+<div class="Z1">
+   <div id="logoNacex">  
+    	<!-- JDASILVA speedLink INI -->
+         <a href="https://www.nacex.com"><img src="pages/img/NACEX_logo.svg"></a>
+         <!-- JDASILVA speedLink FIN -->
+  </div>
+  <!-- JDASILVA speedLink INI -->
+  <div id="menu" style="padding-left: 10px;">
+  <!-- JDASILVA speedLink FIN -->
+    <ul id="ul_menu" class="menuNav menuNav_margen1">
+      <li class="menu_opcion_responsive"><a href="irHome.do">Inicio</a></li>
+      <li id="iconMenu" class="icon"><a href="javascript:void(0);" onclick="nx_menu_show()"><i class="fa fa-bars" aria-hidden="true"></i></a></li>
+      <li class="menu_opcion_responsive">
+          <a id="menu_s5" href="#s5">Empresa</a><span id="s5"></span>
+          <ul class="subs wide">
+           <li style="min-width: 33%!important;">
+             <a href="#"><h2>Franquicias</h2></a>
+             <ul>   
+              <li><a href="irCerca.do">Localizador de franquicias</a></li>
+              <li><a href="irContactenosFranquiciado.do">¿Quiere ser franquiciado?</a></li>
+              <li></li>
+             </ul>
+             <a href="irContactenosContacto.do"><h2>Contacte con nosotros</h2></a>
+             <a href="irPrensaNews.do"><h2>Prensa</h2></a>
+           </li>   
+           <li style="min-width: 33%!important;"> 
+             <a href="irEmpresaQuienes.do"><h2>Nacex</h2></a>
+             <ul>   
+              <li><a href="irEmpresaQuienes.do">¿Quiénes somos?</a></li>
+              <li><a href="irEmpresaHistoria.do">Historia</a></li>
+              <li><a href="irEmpresaObjetivos.do">Objetivos</a></li>
+              <li><a href="irEmpresaCompromiso.do">Compromiso</a></li>
+              <li><a href="irEmpresaRSC.do">Responsabilidad social corporativa</a></li>
+              <li><a href="irEmpresaCertificados.do">Certificados y Política</a></li>
+             </ul> 
+           </li>   
+           <li style="min-width: 33%!important;">
+             <a href="#"><h2>INFO PRIVACIDAD</h2></a>
+             <ul>   
+              <li><a href="irLOPD.do">Localice su franquicia</a></li>
+             </ul>            
+           <!-- Nuevo Atención al cliente -->
+             <a href="#"><h2>ATENCIÓN AL CLIENTE</h2></a>
+             <ul>
+              <li><a href="irAtencionAlCliente.do">Encantados de atenderle</a></li>
+              <li><a href="irAtencionAlClienteAyuda.do">Ayúdenos a Mejorar</a></li>
+              <li><a href="irContactenosContacto.do">Contacte con nosotros</a></li>
+              <li><a href='irContactenosBolsaTrabajo.do'>Bolsa de trabajo</a></li>
+             </ul>
+           <!--    ------------------    -->
+           </li>   
+        </ul>        
+      </li>
+      <li class="menu_opcion_responsive"><a id="menu_s1" href="#s1">Envíos</a><span id="s1"></span>
+        <ul class="subs wide">
+           <li class="half"> 
+              <a href="irSeguimiento.do"><h4>Seguimiento de envíos</h4></a>
+              <a href="irCerca.do?menu=menu_s1&cp=1"><h4>Búsqueda por código postal</h4></a>
+           </li>   
+           <li class="half"> 
+              <a href="irRecogida.do"><h4>Solicitar Recogida</h4></a>
+              <a href="irPrefacturacion.do"><h4>Pida presupuesto</h4></a>
+           </li>   
+        </ul>
+      </li>
+      <li class="menu_opcion_responsive"><a id="menu_s2" href="#s2">Servicios</a><span id="s2"></span>
+        <ul class="subs wide">
+          <li>
+            <a href="irServicioNacional.do?seccion=premium"><h2>PREMIUM</h2></a>
+            <ul>
+              <li><a href="irServicioNacional.do?seccion=premium#nacex830">Nacex 8:30 H</a></li>
+              <li><a href="irServicioNacional.do?seccion=premium#nacex10">Nacex 10:00 H</a></li>
+              <li><a href="irServicioNacional.do?seccion=premium#nacex12">Nacex 12:00 H </a></li>
+              <li><a href="irServicioNacional.do?seccion=premium#valijaNacex">Valija - 1/2 valija</a></li>
+              <li></li>
+              <li></li>
+            </ul>
+            <a href="irServicioNacional.do?seccion=internacionales"><h2>Internacionales</h2></a>
+            <ul>
+              <li><a href="irServicioNacional.do?seccion=internacionales#expres">Internacional exprés</a></li>
+              <li><a href="irServicioNacional.do?seccion=internacionales#euronacex">Business Europa</a></li>
+              <li><a href="irServicioNacional.do?seccion=internacionales#europluspack">Ecommerce Europa</a></li>
+            </ul>
+          </li>
+          <li><a href="irServicioNacional.do?seccion=urgentes"><h2>URGENTES</h2></a>
+            <ul>
+              <li><a href="irServicioNacional.do?seccion=urgentes#nacex19">Nacex 19:00 H</a></li>
+              <li><a href="irServicioNacional.do?seccion=urgentes#interdia">Nacex interdía</a></li>
+              <li><a href="irServicioNacional.do?seccion=urgentes#sabado">Entrega en sábado </a></li>
+              <li><a href="irServicioNacional.do?seccion=urgentes#canarias">Canarias, Ceuta y Melilla</a></li>
+              <li><a href="irServicioNacional.do?seccion=urgentes#intracanarias">Inter-Intra Canarias</a></li>
+              <li><a href="irServicioNacional.do?seccion=urgentes#maritimocanarias">Canarias marítimo</a></li>
+              <li><a href="irServicioNacional.do?seccion=urgentes#canariasinterislas">Canarias interislas marítimo</a></li>
+              <li><a href="irServicioNacional.do?seccion=urgentes#balearesmaritimo">Baleares marítimo</a></li>
+            </ul>
+            <a href="irServicioNacional.do?seccion=portugal#"><h2>Portugal</h2></a>
+            <ul>  
+              <li><a href="irServicioNacional.do?seccion=portugal#portugal9">Portugal 9:00 H</a></li>
+              <li><a href="irServicioNacional.do?seccion=portugal#portugal1030">Portugal 10:30 H</a></li>
+              <li><a href="irServicioNacional.do?seccion=portugal#portugal12">Portugal 12:00 H</a></li>
+              <li><a href="irServicioNacional.do?seccion=portugal#portugal19">Portugal 19:00 H</a></li>
+              <li><a href="irServicioNacional.do?seccion=portugal#portugalislas">Islas Azores y Madeira</a></li>
+              <li></li>
+            </ul>
+          </li>  
+          <li><a href="irServicioNacional.do?seccion=nacexpharma">
+            <h2>NACEXpharma</h2></a>
+            <ul>
+              <li><a href="irServicioNacional.do?seccion=nacexpharma">NACEXpharma 15ºC-25ºC</a></li>
+              <li><a href="irServicioNacional.do?seccion=nacexpharma">NACEXpharma 2ºC-8ºC</a></li>
+              <li></li>
+              <li></li>
+            </ul>
+            <a href="irServicioNacional.do?seccion=ecommerce"><h2>e-COMMERCE</h2></a>
+            <ul>  
+              <li><a href="irServicioNacional.do?seccion=ecommerce#enacexshop">e-NACEX.shop</a></li>
+              <li><a href="irServicioNacional.do?seccion=ecommerce#enacex">e-NACEX</a></li>
+              <li><a href="irServicioNacional.do?seccion=ecommerce#nacexcambio">NACEX cambio</a></li>
+              <li><a href="irServicioNacional.do?seccion=ecommerce#devoluciones">Devoluciones economy</a></li>
+              <li><a href="irServicioNacional.do?seccion=ecommerce#enacex_economy">e-NACEX economy</a></li>
+            </ul>
+          </li>    
+          <li><a><h2>Otros</h2></a>
+            <ul>
+              <li><a href="irEnvases.do?seccion=envases">Envases</a></li>
+              <li><a href="irTramitacionesAduaneras.do?seccion=tramaduan">Tramitaciones</a></li>
+              <li><a href="irSeguroTramitacion.do?&seccion=seguros">Gestión de seguros</a></li>
+              <li></li>
+              <li></li>    
+            </ul>
+          </li> 
+          <li>
+            <a href="irServicioNacional.do?seccion=otros"><h2>OTROS SERVICIOS</h2></a>
+            <a href="irServicioNacional.do?seccion=complementarios"><h2>COMPLEMENTARIOS</h2></a>
+          </li>
+          <li>
+            <a href="irServicioValor.do"><h2>VALOR AÑADIDO</h2></a>
+            <a href="irServicioIntegraciones.do"><h2>INTEGRACIONES</h2></a>
+          </li>
+          <li>
+            <a href="irServicioNacional.do?seccion=enviosmasivos"><h2>SERVICIOS ESPECIALES</h2></a>
+            <a href="irServicioNacional.do?seccion=condiciones"><h2>Condiciones Y Tramitaciones</h2></a>
+          </li>
+          <!-- covid 19 -->
+          <li>
+            <a href="irInfoCovid19.do"><h2>COVID-19</h2></a>
+          </li>
+          <!-- covid 19 -->
+        </ul>
+      </li>
+      <li class="menu_opcion_responsive"><a id="menu_s3" href="#s3">SOLUCIONES SECTORIALES</a><span id="s3"></span>
+        <ul class="subs wide">
+           <li style="min-width: 33%!important;">
+              <a href="irSolucionesSectoriales.do"><h4>PHARMA</h4></a>
+              <a href="irSolucionesSectoriales.do"><h4>SERVICIOS TÉCNICOS</h4></a>
+           </li>   
+           <li style="min-width: 33%!important;">
+              <a href="irSolucionesSectoriales.do"><h4>MEDICAL</h4></a>
+              <a href="irSolucionesSectoriales.do"><h4>E-COMMERCE</h4></a>
+           </li>   
+        </ul>
+      </li>
+      <!-- 
+      <li><a id="menu_s6" href="#s6">NACEX.shop</a><span id="s6"></span>
+        <ul class="subs wide">
+           <li style="min-width: 33%!important;" id="link_shop" title='NACEX.shop es la alternativa a las entregas domiciliarias más <b>sostenible, cómoda y flexible</b> de NACEX.<br>Una red de puntos de entrega y recogida, que, formada por <b>establecimientos comerciales y lockers</b>, ofrece una amplia red de puntos para la recogida y devolución de las compras online, con un amplio horario de apertura, muchos de ellos abren sábados y domingos.<br>Está enfocada a clientes del sector eCommerce y ofrece a los consumidores puntos de proximidad para la recogida y devolución de sus compras online.<br>Actualmente, la red NACEX.shop tiene una amplia cobertura geográfica en España y Portugal.<br><b>Tienes un punto NACEX.shop a menos de 10 minutos de ti, donde puedes recoger cómodamente tus compras online, sin tener que estar esperando al mensajero</b>.'>
+              <a href="irEnvioSostenible.do"><h4>¿QUÉ ES NACEX.shop?</h4></a>
+           </li>   
+           <li style="min-width: 33%!important;">
+              <a href="irQuieresSerPuntoShop.do"><h4>¿QUIERES SER PUNTO NACEX.shop?</h4></a>
+           </li>   
+           <li style="min-width: 33%!important;">
+              <a href="irCerca.do"><h4>LOCALIZADOR DE PUNTOS NACEX</h4></a>
+           </li>   
+        </ul>
+      </li>
+       -->
+      <li class="menu_opcion_responsive"><a id="menu_s6" href="#s6">NACEX.shop</a><span id="s6"></span>
+        <ul class="subs wide">
+            <li id='link_shop' title='NACEX.shop es la alternativa a las entregas domiciliarias más <b>sostenible, cómoda y flexible</b> de NACEX.<br>Una red de puntos de entrega y recogida, que, formada por <b>establecimientos comerciales y lockers</b>, ofrece una amplia red de puntos para la recogida y devolución de las compras online, con un amplio horario de apertura, muchos de ellos abren sábados y domingos.<br>Está enfocada a clientes del sector eCommerce y ofrece a los consumidores puntos de proximidad para la recogida y devolución de sus compras online.<br>Actualmente, la red NACEX.shop tiene una amplia cobertura geográfica en España y Portugal.<br><b>Tienes un punto NACEX.shop a menos de 10 minutos de ti, donde puedes recoger cómodamente tus compras online, sin tener que estar esperando al mensajero</b>.' style="min-width: 33%!important;"><a href="irEnvioSostenible.do"><h2>¿QUÉ ES NACEX.shop?</h2></a>
+                <ul>
+                  <li><a href="irQuieresSerPuntoShop.do">¿QUIERES SER PUNTO NACEX.shop?</a></li>
+                  <li><a href="irCerca.do">LOCALIZADOR DE PUNTOS NACEX</a></li>
+                </ul>
+            </li>
+            <li id='link_shop_mobile' style="min-width: 33%!important;"><a href="irEnvioSostenible.do"><h2>¿QUÉ ES NACEX.shop?</h2></a>
+                <ul>
+                  <li><a href="irQuieresSerPuntoShop.do">¿QUIERES SER PUNTO NACEX.shop?</a></li>
+                  <li><a href="irCerca.do">LOCALIZADOR DE PUNTOS NACEX</a></li>
+                </ul>
+            </li>
+        </ul>
+      </li>
+          <li class="menu_opcion_responsive"><a href="javascript:open_login();">MY NACEX</a></li>        
+      <div class="footer">
+        <br>
+        <button onclick="javascript:document.location='irSeguimiento.do';" class="menu-rounded-white transparent nx-center-x">Seguimiento de envío</button>
+        <br>
+        <button onclick="javascript:document.location='irCerca.do?menu=menu_s1&cp=1';" class="menu-rounded-white transparent nx-center-x">Buscar puntos cercanos</button>
+        <br>
+        <div id="idiomas">
+          <a href="/cambiarIdioma.do?idioma=es&path=/irHome.do" >ES</a>
+          <a href="/cambiarIdioma.do?idioma=ca&path=/irHome.do" >CA</a>
+          <a href="/cambiarIdioma.do?idioma=en&path=/irHome.do" >EN</a>
+          <a href="/cambiarIdioma.do?idioma=pt&path=/irHome.do" >PT</a>
+          <a href="/cambiarIdioma.do?idioma=de&path=/irHome.do" >DE</a>
+          <a href="/cambiarIdioma.do?idioma=fr&path=/irHome.do" >FR</a>
+        </div>
+        <br>
+        <br>        
+        <br>
+        <div class="c12" style="margin:0px; height: 40px;">
+            <a target="_blank" href="http://www.logista.es"><img style="float: left; margin-left: 40px;" src="/pages/img/pie/logista_pie.svg"/></a>
+        </div>
+        <div class="c12" style="margin:0px; height: 40px;">
+            <img style="float: left; margin-left: 40px;" src="/pages/img/pie/shop_pie.svg"/>
+        </div>
+        <br><br>
+        <div style="float: left; margin-left: 40px; width: auto;">
+            <a target="_blank" href="http://www.linkedin.com/company/nacex"><img src="/pages/img/pie/linkedin.svg"/></a>
+            <a target="_blank" href="https://www.youtube.com/NACEXservicioexpres"><img src="/pages/img/pie/youtube.svg"/></a>
+            <a target="_blank" href="files/rss/feed_ec_es.xml" ><img src="/pages/img/pie/wp.svg"/></a>        
+        </div>
+        <br>
+        <br>
+        <br>
+        <br>
+      </div>
+    </ul>
+  </div>
+  <div id="logoLogista">
+    <a href="http://www.logista.es"><img src="pages/img/LOGISTA_logo.png" /></a>
+  </div>
+  <div id="idioma"></div>
+  <div id="reloj"></div>
+         <div id="panel_usuario" class="burbuja" style="top: 50px;">
+           <script type="text/javascript">
+           $(document).ready(function() {
+               $("#panel_usuario_title_0").on("mouseup", function() {
+            	   open_login ();
+               });
+           });
+           </script>
+           <div class="nx-directo">
+             <div class="title"><i class="fa fa-user-circle"></i><p>Usuario</p></div>
+             <!--
+               <div class="content">
+                 <div class="cuadro_error">
+                 </div>
+                 <div>
+                    <form action="validarUsuarioPagina.do" method="post" id="formValidar" autocomplete="off" style="">
+                      <input placeholder="Usuario" type="text" name="usuario" id="usuario" autofocus="autofocus"/>
+                      <input placeholder="Clave" type="password" name="clave" id="clave"/>
+                      <button type="button" style="margin: 0px 0px 20px 0px; float: right;" onclick="validar_usuario()">Aceptar<i class="fa fa-sign-in"></i></button>
+                    </form>
+                </div>
+                <div style="margin-bottom: 10px">
+                 <a href="javascript:solicitar_cambiar_pwd();">Obtener nueva contraseña</a>
+                </div>
+              </div>
+              -->
+           </div>
+         </div>    
+  </div>
+</div>
+<script type="text/javascript">
+    function validar_fnc_nacex_shop (url) {
+        var msg = "Seleccione un Punto NacexShop:";
+        msg = msg.replace(":", "");
+        var shop = "";
+        if (shop!="") {
+            window.location = url;
+        } else {
+            alert (msg);        
+        }
+    }
+    $(document).ready(function() {
+        var shop = "";
+        if (shop!="") {
+        	$("#Z1_MENU_NACEX_SHOP").show();
+        } else {
+        	$("#Z1_MENU_NACEX_SHOP").hide();
+        }        
+    });
+ </script>
+  <div class="Z2">
+        <div class="banner" >
+              <h1>Internacionales</h1>
+        </div>
+  </div>
+  <div class="Z3">
+    <div class="nx-row">
+            <div class="nx-column-container" style="height: 220px;">
+                        <div class="nx-column" id="expres">
+                    <img src="pages/img/svg/servicios/internacionales/Inter_Expres.svg" width="80px" height="80px" />
+                  <h2>
+                    Internacional exprés
+                  </h2>
+                  <h4>
+                  </h4>
+                  <p>
+                    Envío de documentos y paquetería por vía aérea con cobertura mundial.
+                  </p>
+                </div>
+                        <div class="nx-column" id="euronacex">
+                    <img src="pages/img/svg/servicios/internacionales/EuroNacex.svg" width="80px" height="80px" />
+                  <h2>
+                    Business Europa
+                  </h2>
+                  <h4>
+                  </h4>
+                  <p>
+                    Servicio terrestre para expediciones destinadas a empresas (B2B) desde Península y Portugal con el resto de Europa.
+                  </p>
+                </div>
+                        <div class="nx-column" id="europluspack">
+                    <img src="pages/img/svg/servicios/internacionales/PlusPack.svg" width="80px" height="80px" />
+                  <h2>
+                    Ecommerce Europa
+                  </h2>
+                  <h4>
+                  </h4>
+                  <p>
+                    Servicio terrestre para expediciones destinadas a domicilios particulares (B2C) desde Península y Portugal con el resto de Europa, para envíos monobulto de hasta 40 kg con entrega a domicilio o de hasta 20 kg para entregas en punto de recogida (consultar disponibilidad).
+                  </p>
+                </div>
+            </div>
+          <div class="nx-column-container" style="height: 180px; text-align: center;">
+            <p>
+            </p>
+              <span class="link_condiciones_out">
+                <a class="link_condiciones" href="irCondicionesInternacionales.do?seccion=condiciones">Consulte la disponibilidad y las condiciones de cada servicio aquí.</a>
+              </span>
+          </div>
+    </div>
+  </div>
+<!-- JDASILVA mynacex INI -->
+<!-- JDASILVA mynacex FIN -->
+<div class="Z4">
+  <div id="capa_pie_izq">
+      <div id="capa_pie_1">
+        <a href="irSeguimiento.do">SEGUIMIENTO DE ENVÍOS</a>
+        <a href="irCerca.do?cp">BUSCAR PUNTOS CERCANOS</a>
+        <a href="irContactenosContacto.do">CONTACTO</a>
+        <a href="irContactenosBolsaTrabajo.do">BOLSA DE TRABAJO</a>
+        <a href="irFaqs.do">FAQ</a>    
+      </div>
+      <div id="capa_pie_2">
+        <a href="/irAvisoLegal.do">Aviso Legal</a>
+        |
+        <a href="irInfoCookies.do">Política de Cookies</a>
+        |
+        <a href="/irPolitica.do">Política de Privacidad</a>
+        |
+        <a href="https://www.logista.com/es/home/sustainability/whistleblowing-channel.html" target="_new">Canal de denuncias</a>        
+        |
+        <span>Copyright ©<script>document.write( new Date().getFullYear());</script>&nbsp;- NACEX  -  Todos los derechos reservados</span>
+      </div>
+  </div>
+  <div id="capa_pie_der">
+    <a href="https://www.movilidadsostenible.com.es/entrega-sostenible/" target="_blank"><img style="height:56px" src="/pages/img/logos_certificados/logos_certificaciones_web_nacex/entrega_sostenible.svg"/></a>  
+    <a href="/irEnvioSostenible.do"><img style="height:24px;" src="pages/img/svg/logo_NACEXshop/color/NACEXshop_sostenible_ES.svg"></a>
+    <a target="_blank" href="https://play.google.com/store/apps/details?id=com.nibbledev.nacex"><img class="icon_24" src="pages/img/svg/pie/android-logo.svg"></a>
+    <a target="_blank" href="https://www.nacex.com/app.do?tipo=iphone"><img class="icon_24" src="pages/img/svg/pie/apple.svg" /></a>
+    &nbsp;
+    &nbsp;
+    &nbsp;
+    <a target="_blank"href="http://www.linkedin.com/company/nacex"><img class="icon_24" src="pages/img/svg/pie/linkedin-logo-button.svg" /></a>
+    <a target="_blank" href="https://www.youtube.com/NACEXservicioexpres"><img class="icon_24" src="pages/img/svg/pie/youtube-logotype.svg"></a> 
+    <a style="margin-right: 42px;" target="_blank"href="https://blog.nacex.es/"><img class="icon_24" src="pages/img/svg/pie/rrss_BLOG.svg" /></a>
+  </div>
+  <div id="capa_pie_responsive">
+      <div style="width:49.99999%; max-width: 170px; float: left;">
+        <a href="irSeguimiento.do">SEGUIMIENTO DE ENVÍOS</a>
+      </div>
+      <div style="width:49.99999%; max-width: 170px; float: left;">
+        <a href="irCerca.do?cp">BUSCAR PUNTOS CERCANOS</a>
+      </div>
+      <br>
+      <div style="width:49.99999%; max-width: 170px; float: left;">
+        <a href="irContactenosContacto.do">CONTACTO</a>
+      </div>
+      <div style="width:49.99999%; max-width: 170px; float: left;">
+        <a href="irContactenosBolsaTrabajo.do">BOLSA DE TRABAJO</a>
+      </div>
+      <div style="width:49.99999%; max-width: 40px; float: left;">
+        <a href="irFaqs.do">FAQ</a>
+      </div>
+      <div style="width:99.99999%; float: left;">
+        <a href="/irAvisoLegal.do">Aviso Legal</a>
+        |
+        <a href="irInfoCookies.do">Política de Cookies</a>
+        |
+        <a href="/irPolitica.do">Política de Privacidad</a>
+        |
+        <a href="https://www.logista.com/es/home/sustainability/whistleblowing-channel.html" target="_new">Canal de denuncias</a>
+      </div>
+      <div style="width:89.99999%; float: left; border-top: 2px solid #fff;">
+        Copyright ©<script>document.write( new Date().getFullYear());</script>&nbsp;- NACEX  -  Todos los derechos reservados
+      </div>
+  </div>
+</div>
+<div class="capa_trabajando" id="capaEspera" height="100%" align="center">
+<div class="sk-fading-circle">
+  <div class="sk-circle1 sk-circle"></div>
+  <div class="sk-circle2 sk-circle"></div>
+  <div class="sk-circle3 sk-circle"></div>
+  <div class="sk-circle4 sk-circle"></div>
+  <div class="sk-circle5 sk-circle"></div>
+  <div class="sk-circle6 sk-circle"></div>
+  <div class="sk-circle7 sk-circle"></div>
+  <div class="sk-circle8 sk-circle"></div>
+  <div class="sk-circle9 sk-circle"></div>
+  <div class="sk-circle10 sk-circle"></div>
+  <div class="sk-circle11 sk-circle"></div>
+  <div class="sk-circle12 sk-circle"></div>
+</div>
+</div>
+</div>
+<script>
+$( function() { 
+  ini_nx_components(); 
+  /* La gestion de cookies no la aplicamos al seguimiento de envíos */
+    if ((window.location.toString().indexOf("/goSeguimiento.do")==-1) && (window.location.toString().indexOf("/irInfoCookies.do")==-1)){
+    	showCookieAlert();  	
+    }
+  /* La gestion de cookies no la aplicamos al seguimiento de envíos */
+  if ($('.Z3').height() > $(window).height()){
+      $('.Z4').css('position', 'relative');
+  }else{
+      $('.Z3').css('min-height', $(window).height()-80-33-100);
+      $('.Z4').css('position', 'relative');
+      //$('.Z4').css('position', 'absolute');
+  } 
+ });
+</script>
+<script type="text/javascript">
+$(function(){
+  $("#panel").nx_accordion(); 
+  $("#panelg").nx_accordion();
+  $("#panelct").nx_accordion();
+// marca todos los checkboxes menos el de rechazar todo 
+  $('#aceptar').click(function() {  
+    var checked = $(this).prop('checked');
+    $('input:checkbox').prop('checked', checked);
+    $('#rechazar').not(checked).prop('checked', false);
+  });
+// marca solo checkbox de rechazar  
+  $('#rechazar').click(function() {  
+    var checked = $(this).prop('checked');
+    $('input:checkbox').prop('checked', false);  
+    $('#rechazar').prop('checked', checked);
+  });
+//marca todos los checkboxes de: cookies preferencias o personalizacion 
+  $('#cpp').click(function() {  
+    var checked = $(this).prop('checked');
+    $(':checkbox').each(function() {
+      $(".preferencia").prop('checked', checked);
+    }); 
+    $('#rechazar').prop('checked', false);
+  });
+//marca todos los checkboxes de: cookies preferencias o personalizacion -> terceros 
+  $('#terceros').click(function() {  
+    var checked = $(this).prop('checked');
+    $(':checkbox').each(function() {
+      $(".preferterc").prop('checked', checked);
+    }); 
+    $('#rechazar').prop('checked', false);
+  });
+//marca todos los checkboxes de: cookies de analisis o medicion
+  $('#cam').click(function() {  
+    var checked = $(this).prop('checked');
+    $(':checkbox').each(function() {
+      $(".analisis").prop('checked', checked);
+    }); 
+    $('#rechazar').prop('checked', false);
+  });
+//marca todos los checkboxes de: cookies preferencias o personalizacion -> terceros 
+  $('#terceros1').click(function() {  
+    var checked = $(this).prop('checked');
+    $(':checkbox').each(function() {
+      $(".mediter").prop('checked', checked);
+    }); 
+    $('#rechazar').prop('checked', false);
+  });
+  $('#chat').click(function() {  
+    $('#rechazar').prop('checked', false);
+  });
+  $('#twitter').click(function() {    
+    $('#rechazar').prop('checked', false);
+  });
+  $('#analitycs').click(function() {  
+    $('#rechazar').prop('checked', false);
+  });
+});
+var fecha = new Date();   
+var check = getCookie("configuracion_cookies");
+function showCookieAlert() {
+     if (getCookie("politica_cookie_message") == null) {
+     show_message();
+   } 
+}
+function show_message() {
+	var ancho_popup_cookie = ($(window).width() < 700) ? "90%" : "45%";
+    $("html, body").animate( {scrollTop: 0}, 1000);
+    $( "#dialog-info" ).dialog({
+    modal: true,
+    open: function(event, ui) { 
+      $(".ui-dialog-titlebar-close").hide(); }, // para que no salga la "X" de cerrar (parte superior - derecha)    
+    title : "NACEX Configuración de cookies",
+    width : ancho_popup_cookie,
+    buttons: [{
+               id: "accept",
+               text: "Aceptar cookies",
+               click: function () {
+                 setCookie("politica_cookie_message", "1", new Date(fecha.getDay()+ "/" +fecha.getMonth() + "/" + (fecha.getFullYear() + 1)));
+                 setCookie("configuracion_cookies", "SSS", new Date(fecha.getDay()+ "/" +fecha.getMonth() + "/" + (fecha.getFullYear() + 1)));
+                 /*
+                 window.location.reload(true);
+                 */
+                 $('input:checkbox').prop('checked', true);
+                 $('#rechazar').prop('checked', false);                
+                 $(this).dialog('close');                    
+               }
+              },
+              {
+               id: "cancel",
+               text: "Rechazar cookies",
+               click: function () {               
+                  $(this).dialog('close');                 
+                  config_cookies(); 
+               }
+             }]
+      });
+    }
+function config_cookies() {
+	var ancho_popup_cookie = ($(window).width() < 700) ? "90%" : "45%";
+  $( "#dialog-cookie" ).dialog({
+    modal: true,
+    open: function(event, ui) { 
+      $(".ui-dialog-titlebar-close").hide();  
+      $(".ui-dialog").css("top", "+=50px");
+      $(".ui-dialog").css("z-index", "9999");
+        },
+    title : "Panel de configuración de cookies",
+    width : ancho_popup_cookie,
+    buttons: {  
+      'Guardar': function() {
+        procesar_cookies();  
+      }
+    }   
+  });
+}   
+function procesar_cookies() {
+  var cookies = "";
+  var checkBox = $("#rechazar").is(":checked");
+  var controlBox = $('input:checkbox').is(":checked");
+  if (controlBox) {   
+    if (checkBox == true){
+      setCookie("configuracion_cookies", "NNN",  new Date(fecha.getDay()+ "/" +fecha.getMonth() + "/" + (fecha.getFullYear() + 1)));
+      window.location.reload(true);
+     } else {
+      cookies += $("#chat").prop('checked') ? 'S' : "N";
+      cookies += $("#twitter").prop('checked') ? 'S' : "N"; 
+      cookies += $("#analitycs").prop('checked') ? 'S' : "N";
+     setCookie("configuracion_cookies", cookies,  new Date(fecha.getDay()+ "/" +fecha.getMonth() + "/" + (fecha.getFullYear() + 1)));
+   }    
+    $( "#dialog-cookie" ).dialog('close');
+    window.location.reload(true);
+  } else {
+    alert("No se ha seleccionado qué tipo de cookies quiere aceptar y cuáles quiere rechazar.");
+    return;
+    }
+  setCookie("politica_cookie_message", "1",  new Date(fecha.getDay()+ "/" +fecha.getMonth() + "/" + (fecha.getFullYear() + 1)));
+  window.location.reload(true);
+}   
+  function update_cookie() {
+    if (check == null) {
+      return;
+    }
+     if (check.charAt(0) == "S") {
+      $('#chat').prop('checked', true);
+    }
+    if (check.charAt(1) == "S") {
+      $('#twitter').prop('checked', true);
+    }
+    if (check.charAt(0) == "S" && check.charAt(1) == "S") {
+      $('#terceros').prop('checked', true);
+      $('#cpp').prop('checked', true);
+    }
+    if (check.charAt(2) == "S") {
+      $('#cam').prop('checked', true);
+      $('#analitycs').prop('checked', true);    
+      $('#terceros1').prop('checked', true);
+    }
+    if (check.charAt(0) == "S" && check.charAt(1) == "S" && check.charAt(2) == "S") {
+      $('#aceptar').prop('checked', true);
+    }
+    if (check.charAt(0) == "N" && check.charAt(1) == "N" && check.charAt(2) == "N") {
+      $('#rechazar').prop('checked', true);
+     }
+    config_cookies();
+} 
+</script>     
+  <!-- ---------- dialogo info cookies ---------- -->
+      <div id="dialog-info" style="display: none;">
+        <p>En Nacex utilizamos cookies, propias y de terceros, <b>de personalización</b> para mejorar la calidad del producto o servicio ofrecido; <b>de análisis</b> para medir la audiencia y analizar el comportamiento de los usuarios.<br>Puede obtener más información en nuestra <a class="link_cookies" href="irInfoCookies.do" style="color: #FE5000;">Política de Cookies.</a> Puede gestionar estas cookies y, por lo tanto, aceptarlas o rechazarlas de forma unitaria o en su totalidad, en el <a class="link_cookies" onclick="config_cookies();" style="color: #FE5000;">Panel de Configuración.</a></p>   
+      </div>   
+  <!-- ---------- fin dialogo info cookies ---------- -->
+ <!-- ---------- dialogo panel configuracion cookies ---------- -->
+      <div id="dialog-cookie" style="display: none;">
+        <p>Utilizamos cookies técnicas necesarias para el funcionamiento y la prestación de los servicios ofrecidos.</p>
+        <p>Respecto al resto de cookies, a través del presente Panel de configuración de cookies, puede aceptar o rechazar en su totalidad todas las cookies que utilizamos o puede seleccionar qué tipo de cookies quiere aceptar y cuáles quiere rechazar.</p> 
+        <p>Para obtener más información, acceda a nuestra <a class="link_cookies" href="irInfoCookies.do" style="color: #FE5000;">Política de Cookies.</a></p>
+        <input type="checkbox"  id="aceptar" value="0">
+        <label for="aceptar">Acepto todas las cookies</label>
+        <br>    
+        <input type="checkbox"  id="rechazar" value="1">
+        <label for="rechazar">Rechazo todas las cookies</label>
+        <p>
+          <b><b>Selección de cookies que el usuario puede aceptar o rechazar</b>:</b><br>  
+        </p>
+          <input type="checkbox"  id="cpp" value="2" >
+          <label for="cpp">Cookies de preferencias o personalización</label>
+        <ul>
+          <input type="checkbox" name="tipoFichero" id="terceros" class="preferencia" value="7" >
+          <label for="terceros">Terceros</label>
+            <ul>
+             <input type="checkbox"  id="chat" class="preferencia preferterc"   >
+             <label for="chat">Zendesk Chat - Duración:  7 días  </label><br>
+             <div id="panelct" class="vertical" style="width: 100%; position: relative; float: left;">
+                <div class="nx-directo">
+                  <div class="title">
+                   <p>listado de este tipo de cookies</p>   
+                  </div>
+                  <div class="content">
+                    <table class="nx-table">   
+                      <thead class="nx-center-xy">
+                        <tr>
+                          <td>Dominio</td>
+                          <td>Nombre</td>
+                          <td>Duración: </td>
+                          <td>Finalidad</td>
+                        </tr>
+                    </thead>
+                    <tbody class="nx-center-xy">
+                       <tr><td><b>nacex.es</b></td>      <td>__zlcmid</td>     <td>1&nbsp;años</td>       <td>Zendesk Chat</td></tr>
+                    </tbody>
+                  </table>
+                  </div>
+                </div>  
+              </div>
+              <br><br>
+             <input type="checkbox"  id="twitter" class="preferencia preferterc" value="8" >
+             <label for="twitter">Twitter</label>
+               <div id="panel" class="vertical" style="width: 100%; position: relative; float: left;">
+                <div class="nx-directo">
+                  <div class="title">
+                   <p>listado de este tipo de cookies</p>   
+                  </div>
+                  <div class="content">
+                    <table class="nx-table">
+                      <thead class="nx-center-xy">
+                        <tr>
+                          <td>Dominio</td>
+                          <td>Nombre</td>
+                          <td>Duración: </td>
+                          <td>Finalidad</td>
+                       </tr>
+                     </thead>
+                     <tbody class="nx-center-xy">
+                       <tr><td><b>.twiter.com</b></td> <td>guest_id</td>            <td>2&nbsp;años</td>     <td>Twitter ID</td></tr>
+                       <tr><td><b>.twiter.com</b></td> <td>personalization_id</td>  <td>2&nbsp;años</td>     <td>Twitter preferences</td></tr>
+                     </tbody>
+                  </table>
+                  </div>
+                </div>
+              </div>
+            </ul>
+        </ul>
+        <br><br>
+          <input type="checkbox"   id="cam"   >
+          <label for="cam">Cookies de análisis o medición</label>
+        <ul>
+          <input type="checkbox"   id="terceros1"  class="analisis" >
+          <label for="terceros1">Terceros</label>
+          <ul>
+            <input type="checkbox"   id="analitycs" class="analisis mediter" >
+            <label for="analitycs">Google Analytics</label>
+            <div id="panelg" class="vertical" style="width: 100%; position: relative; float: left;">
+                <div class="nx-directo">
+                  <div class="title">
+                   <p>listado de este tipo de cookies</p>   
+                  </div>
+                  <div class="content">
+                    <table class="nx-table">   
+                      <thead class="nx-center-xy">
+                        <tr>
+                          <td>Dominio</td>
+                          <td>Nombre</td>
+                          <td>Duración: </td>
+                          <td>Finalidad</td>
+                        </tr>
+                    </thead>
+                    <tbody class="nx-center-xy">
+                       <tr><td><b>google.com</b></td>    <td>NID</td>          <td>6&nbsp;meses</td>      <td>Google ID</td></tr>             
+                       <tr><td><b>google.es</b></td>     <td>1P_JAR</td>       <td>29&nbsp;días  </td>      <td>Google Conversion rates</td></tr>
+                       <tr><td><b>google.es</b></td>     <td>CONSENT</td>      <td>01/01/2038</td>                                                                     <td>Google cookieconsent JS</td></tr>
+                       <tr><td><b>google.es</b></td>     <td>NID</td>          <td>6&nbsp;meses</td>      <td>Google Secure  ID</td></tr>
+                       <tr><td><b>google.es</b></td>     <td>SNID</td>         <td>6&nbsp;meses</td>      <td>Google AD ID</td></tr>
+                       <tr><td><b>nacex.es</b></td>      <td>__utma</td>       <td>2&nbsp;años</td>       <td>Google Analitycs</td></tr>
+                       <tr><td><b>nacex.es</b></td>      <td>__utmb</td>       <td>30&nbsp;minutos</td>   <td>Google Analitycs</td></tr>
+                       <tr><td><b>nacex.es</b></td>      <td>__utmc</td>       <td>sesión</td>            <td>Google Analitycs</td></tr>
+                       <tr><td><b>nacex.es</b></td>      <td>__utmt</td>       <td>5&nbsp;minutos</td>    <td>Google Analitycs</td></tr>
+                       <tr><td><b>nacex.es</b></td>      <td>__utmt_b</td>     <td>5&nbsp;minutos</td>    <td>Google Analitycs</td></tr>
+                       <tr><td><b>nacex.es</b></td>      <td>__utmz</td>       <td>6&nbsp;meses</td>      <td>Google Analitycs</td></tr>
+                       <tr><td><b>www.google.es</b></td> <td>DV</td>           <td>1&nbsp;días  </td>       <td>Google preferences</td></tr>
+                    </tbody>
+                  </table>
+                  </div>
+                </div>  
+              </div>
+          </ul>   
+        </ul>
+      </div>
+ <style>
+   .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset > button {font-size: 1.0em;}
+   @media (max-width:600Rpx) {
+       .ui-dialog { max-width:  92% !important; font-size: 1.0em !important; }
+       #dialog-cookie p, #dialog-cookie label  { font-size: 0.9em !important; }
+       #dialog-cookie ul { padding: 0; }
+       #dialog-cookie ul ul { padding: 16px; }
+</style>
+  <!-- ---------- dialogo panel configuracion cookies ---------- --> 
+</body>
+</html>

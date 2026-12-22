@@ -54,10 +54,10 @@ FORBIDDEN_PATH = re.compile(r'/(?:cart|basket|warenkorb|panier|carrito|carrello|
                             r'account|konto|login|log-in|signin|sign-in|register|anmelden|registrier\w*|mon-compte|mi-cuenta|'
                             r'my-account|customer/account|wishlist)(?:[/?#.]|$)', re.I)
 _TERMS_BASE = {
-    'impressum': r'impressum|imprint|legal[-_ ]?notice|mentions[-_ ]?l[ée]gales|note[-_ ]?legali|informazioni[-_ ]?legali|aviso[-_ ]?legal|legal',
-    'agb': r'agb|terms|conditions|geschaeftsbedingungen|geschäftsbedingungen|\bcgv\b|cgv|cgu|condizioni|t[ée]rminos',
-    'versand': r'versand|shipping|lieferung|delivery|livraison|exp[ée]dition|spedizion|consegna|env[ií]o',
-    'widerruf': r'widerruf|returns?|rueckgabe|rückgabe|retoure|retour|r[ée]tractation|recesso|\bresi\b|\breso\b|devoluci',
+    'impressum': r'impressum|imprint|legal[-_ ]?notice|mentions[-_ ]?l[ée]gales|note[-_ ]?legali|informazioni[-_ ]?legali|av[ií]s(?:o)?[-_ ]?legal|legal',
+    'agb': r'agb|terms|conditions|geschaeftsbedingungen|geschäftsbedingungen|\bcgv\b|cgv|cgu|condizioni|t[ée]rminos|condiciones|condicions|termes[-_ ]i[-_ ]condicions',  # C-211-20: castellà i català
+    'versand': r'versand|shipping|lieferung|delivery|livraison|exp[ée]dition|spedizion|consegna|env[ií]o|enviament',
+    'widerruf': r'widerruf|returns?|rueckgabe|rückgabe|retoure|retour|r[ée]tractation|recesso|\bresi\b|\breso\b|devoluci|desist[ie]mi?ent|\bcambios\b',
     'zahlung': r'zahlung|payment|paiement|pagament|pago|modalit[àa]',
     # C-189-03 (lot 189): les preguntes freqüents sovint declaren destins i terminis d'enviament que la botiga no posa enlloc més
     'faq': r'\bfaq\b|preguntas[-_ ]?frecuentes|questions[-_ ]?fr[ée]quentes|h[äa]ufige[-_ ]?fragen|domande[-_ ]?frequenti|\bhelp\b|\baide\b|ayuda|hilfe',
@@ -80,7 +80,7 @@ TERMS = {k: re.compile(_TERMS_BASE[k] + '|' + _TERMS_EU[k], re.I) for k in _TERM
 EXTRA = {'impressum': ('/policies/legal-notice', '/impressum'), 'agb': ('/policies/terms-of-service', '/agb'),
          'versand': ('/policies/shipping-policy', '/versand'), 'widerruf': ('/policies/refund-policy', '/widerruf'),
          'zahlung': ('/pages/zahlungsarten', '/zahlungsarten'), 'faq': ('/pages/faq', '/faq')}
-SITEMAP_PAGE_KINDS = ('versand', 'widerruf', 'faq')  # C-189-03: si l'inici no hi enllaça, es busquen al sitemap de pàgines
+SITEMAP_PAGE_KINDS = ('versand', 'widerruf', 'faq', 'agb', 'impressum')  # C-189-03: si l'inici no hi enllaça, es busquen al sitemap de pàgines (C-211-20: també condicions i avís legal)
 BRANDS = ('fred perry', 'stone island', 'lacoste', 'ben sherman', 'lonsdale', 'sergio tacchini', 'fila', 'diadora', 'lyle & scott',
           'c.p. company', 'cp company')
 HOME_SIGNALS = ('second hand', 'secondhand', 'gebraucht', 'vintage', 'pre-loved', 'preloved', 'fred perry', 'warenkorb', 'cart', 'kasse',
@@ -136,6 +136,12 @@ def scheme_for(netloc: str, policy: Policy) -> str:
     return 'http' if policy.allow_loopback_http and is_loopback(netloc) else 'https'
 
 
+def _own_scheme(url: str, netloc: str, scheme: str) -> str:
+    """C-211-20: un enllaç antic «http://» al mateix domini es demana amb l'esquema permès. Returns: l'adreça corregida o la mateixa."""
+    u = urllib.parse.urlsplit(url)
+    return u._replace(scheme=scheme).geturl() if u.scheme == 'http' and u.netloc.lower() == netloc.lower() else url
+
+
 def url_allowed(url: str, netloc: str, policy: Policy) -> str | None:
     """Comprova una URL abans de demanar-la. Returns: None si es pot demanar, o el motiu del refús."""
     u = urllib.parse.urlsplit(url)
@@ -161,12 +167,14 @@ class Links(HTMLParser):
         self.h1: list[int] = []
         self._ld = False
         self._buf: list[str] = []
+        self._a = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         """Registra enllaços, l'inici d'un bloc JSON-LD i els formularis o botons de compra (mai s'envien)."""
         a = dict(attrs)
         if tag == 'a' and a.get('href'):
             self.links.append((str(a['href']), a.get('title') or ''))
+            self._a = True
         if tag == 'script' and (a.get('type') or '').lower() == 'application/ld+json':
             self._ld, self._buf = True, []
         # C-211-14: fets de la fitxa escrits a l'HTML (Open Graph, product:* i microdades), el primer valor de cada propietat
@@ -184,7 +192,9 @@ class Links(HTMLParser):
             self.forms.append('BUTTON:' + values[:120])
 
     def handle_endtag(self, tag: str) -> None:
-        """Tanca el bloc JSON-LD en curs."""
+        """Tanca el bloc JSON-LD o l'enllaç en curs."""
+        if tag == 'a':
+            self._a = False
         if tag == 'script' and self._ld:
             self._ld = False
             self.jsonld.append(''.join(self._buf))
@@ -193,7 +203,12 @@ class Links(HTMLParser):
         """Acumula el JSON-LD o el text visible (fins a 4.000 fragments)."""
         if self._ld:
             self._buf.append(data)
-        elif len(self.text) < 4000:
+            return
+        if self._a and data.strip():  # C-211-20: el text visible de l'enllaç també diu quina pàgina és («Condiciones de compra»)
+            href, seen = self.links[-1]
+            if len(seen) < 80:
+                self.links[-1] = (href, f'{seen} {data.strip()}'.strip()[:120])
+        if len(self.text) < 4000:
             self.text.append(data)
 
 
@@ -383,11 +398,12 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
                     return
                 rp.parse(r[1].decode('utf-8', 'replace').splitlines() if r[0]['http'] == 200 else [])
             rec['host_final'] = final
-        links = [(urllib.parse.urljoin(base, href).split('#')[0], t) for href, t in p.links]
+        links = [(_own_scheme(urllib.parse.urljoin(base, href).split('#')[0], netloc, scheme), t) for href, t in p.links]
         links = [(u, t) for u, t in links if urllib.parse.urlsplit(u).netloc.lower() == netloc.lower()]
         site_pages: list[str] | None = None
         for name, rx in TERMS.items():
-            matched = [u for u, t in links if rx.search(u) or rx.search(t)]
+            # C-211-20: primer les adreces que ho diuen; després el text curt d'un enllaç que no és cap fitxa
+            matched = [u for u, _ in links if rx.search(u)] or [u for u, t in links if len(t) <= 60 and rx.search(t) and not PRODUCT_HINT.search(urllib.parse.urlsplit(u).path)]
             for u in matched:  # un enllaç de política que porta a la cistella, al checkout o al compte es refusa i queda registrat
                 if FORBIDDEN_PATH.search(urllib.parse.urlsplit(u).path or '/'):
                     rec['requests'].append({'url': u, 'kind': name, 'skipped': 'E08_NO_CART_ACCOUNT_PAYMENT'})

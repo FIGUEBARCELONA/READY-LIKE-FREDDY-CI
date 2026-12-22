@@ -824,13 +824,14 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             txt = SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', col.text(sha))))
             m = ships_near(txt)
             home = re.compile(COUNTRYWORD[country], re.I) if country in COUNTRYWORD else None
-            if not m and spain_ok:
+            es_shop = country == 'ES'  # C-211-21: el termini d'una botiga d'Espanya pot ser només a l'inici o a les preguntes («Envíos 48/72h»)
+            if not m and (spain_ok or es_shop):
                 # C-194-04: Espanya ja confirmada a les condicions sense termini: el termini d'una taula d'una altra pàgina
                 # (p. ex. «EUROPE ZONE 1 … 2 à 3 jours» amb Espagne a la definició de la zona 1) també compta
-                term = s11t.evaluate(txt, home)
+                term = s11t.evaluate(txt, home, domestic_is_spain=es_shop)
                 if term['status'] in ('PASS', 'FAIL') and term['destination_level'] in ('SPAIN', 'EU'):
                     best = next((x for x in term['terms'] if x['destination'] == term['destination_level'] and not x['handling']), None)
-                    c = ev(sha, term['status'], f"{term['reason']}; termini en una altra pàgina de la botiga (C-194-04): «{best['excerpt'] if best else ''}»; {s11['reason']}")
+                    c = ev(sha, term['status'], f"{term['reason']}; termini en una altra pàgina de la botiga (C-194-04): «{best['excerpt'] if best else ''}»" + (f"; {s11['reason']}" if s11 else ''))
                     if c['status'] == term['status']:
                         c.update({'term_days_max': term['days_max'], 'express_required': term['express_required'], 'rule': s11t.RULE})
                         checks['S11_TERMS_LOGISTICS'] = c
@@ -839,7 +840,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             if not m:
                 continue
             win = txt[max(0, m.start() - 600):m.end() + 600]
-            term = s11t.evaluate(win, home)
+            term = s11t.evaluate(win, home, domestic_is_spain=es_shop)
             where = f"enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «{_excerpt(txt, m)}»"
             if term['status'] in ('PASS', 'FAIL'):
                 c = ev(sha, term['status'], f"{term['reason']}; {where}")

@@ -224,6 +224,66 @@
       ]
     },
     {
+      "id": "CTT_ES",
+      "origin": "ES",
+      "pattern": "\\bCTT\\b",
+      "usable": true,
+      "service": "CTT Express 48h, península",
+      "declared": "48 h",
+      "days_hi": 2,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "cttexpress_nacionales",
+          "url": "https://www.cttexpress.com/envios/nacionales/",
+          "quote": "Entrega garantizada en un plazo de 48hs (España y Portugal)",
+          "sha256": "fddedaa82051849ba81beb1d1bf38ecdfd552120dbca0e54b4fd4f81c5f2eeb8",
+          "captured_at_utc": "2026-12-22T03:30:59Z",
+          "file": "data/sources/s11_transportistes/run_50961953315/cttexpress_nacionales.bin"
+        }
+      ]
+    },
+    {
+      "id": "MRW_ES",
+      "origin": "ES",
+      "pattern": "\\bMRW\\b",
+      "usable": true,
+      "service": "MRW Urgente 19, península",
+      "declared": "de hoy para mañana, antes de las 19 h",
+      "days_hi": 1,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "mrw_nacional",
+          "url": "https://www.mrw.es/servicios_transporte_urgente/MRW_transporte_nacional.asp",
+          "quote": "Urgente 19 De hoy para mañana, entrega antes de las 19 h",
+          "sha256": "3fb94184ca447bafe920cc3f9f7cc26ad5dff5cbea2418794a597bc5b34bfdeb",
+          "captured_at_utc": "2026-12-22T03:31:33Z",
+          "file": "data/sources/s11_transportistes/run_50961953315/mrw_nacional.bin"
+        }
+      ]
+    },
+    {
+      "id": "NACEX_ES",
+      "origin": "ES",
+      "pattern": "\\b(?:NACEX|Nacex)\\b",
+      "usable": true,
+      "service": "NACEX 19:00 H, península",
+      "declared": "siguiente día laborable",
+      "days_hi": 1,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "nacex_urgentes",
+          "url": "https://www.nacex.es/irServicioNacional.do?seccion=urgentes",
+          "quote": "Servicio con garantía de entrega antes de las 19:00 h del siguiente día laborable",
+          "sha256": "b328801538561ee9645eb98f2db4edbe94591356e3934e694a8a6a7e02c00072",
+          "captured_at_utc": "2026-12-22T03:31:52Z",
+          "file": "data/sources/s11_transportistes/run_50961953315/nacex_urgentes.bin"
+        }
+      ]
+    },
+    {
       "id": "GLS_AT",
       "origin": "AT",
       "pattern": "\\bGLS\\b",
@@ -313,7 +373,7 @@
   },
   "other_carriers": {
     "note": "Transportistes sense entrada: si la botiga n'esmenta un en context d'enviament, no hi ha deducció (cas pitjor, lot 190).",
-    "pattern": "\\b(?:Hermes|UPS|FedEx|TNT|Chronopost|Mondial\\s+Relay|InPost|Bpost|bpost|MRW|Nacex|BRT|SDA|Evri|Royal\\s+Mail|Österreichische\\s+Post|Austrian\\s+Post|Post\\.at|Swiss\\s+Post|Die\\s+Schweizerische\\s+Post|Packeta|Zásilkovna|Omniva|Venipak|Posti|Budbee|Instabox|Sendle|Asendia|Spring\\s+GDS|Cainiao|Yodel|DX\\s+Freight|An\\s+Post|Poczta\\s+Polska|Česká\\s+pošta|Magyar\\s+Posta|Hrvatska\\s+pošta|Pošta\\s+Slovenije|ELTA|Cyprus\\s+Post|MaltaPost|Latvijas\\s+Pasts|Lietuvos\\s+paštas|Eesti\\s+Post|Bulgarian\\s+Posts|Poșta\\s+Română|Slovenská\\s+pošta)\\b"
+    "pattern": "\\b(?:Hermes|UPS|FedEx|TNT|Chronopost|Mondial\\s+Relay|InPost|Bpost|bpost|BRT|SDA|Evri|Royal\\s+Mail|Österreichische\\s+Post|Austrian\\s+Post|Post\\.at|Swiss\\s+Post|Die\\s+Schweizerische\\s+Post|Packeta|Zásilkovna|Omniva|Venipak|Posti|Budbee|Instabox|Sendle|Asendia|Spring\\s+GDS|Cainiao|Yodel|DX\\s+Freight|An\\s+Post|Poczta\\s+Polska|Česká\\s+pošta|Magyar\\s+Posta|Hrvatska\\s+pošta|Pošta\\s+Slovenije|ELTA|Cyprus\\s+Post|MaltaPost|Latvijas\\s+Pasts|Lietuvos\\s+paštas|Eesti\\s+Post|Bulgarian\\s+Posts|Poșta\\s+Română|Slovenská\\s+pošta)\\b"
   },
   "capture_2": {
     "run_id": 49316775554,

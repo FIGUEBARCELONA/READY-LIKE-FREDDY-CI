@@ -34,7 +34,7 @@ UNIT_DAY = (r'(?:werktag\w*|arbeitstag\w*|geschäftstag\w*|tag\w*|business\s+day
             r'p[äa]iv\w*|t[öo][öo]p[äa]ev\w*|p[äa]ev\w*|darba\s+dien\w*|dien\w*|darbo\s+dien\w*|d\.\s?d\.|munkanap\w*|nap\w*|'
             r'zile\s+lucr[ăa]toare|zile|radnih\s+dana|radna\s+dana|dana|delovnih\s+dni|delovni\s+dnevi|dni|работни\s+дни|дни|ден|'
             r'εργάσιμες\s+ημέρες|εργάσιμων\s+ημερών|ημέρες|ημερών)')
-UNIT_HOUR = (r'(?:stunden|std\.?|hours?|heures|horas|ore|uur|godzin\w*|hodin\w*|timmar|timer|tuntia|tundi\w*|stund\w*|valand\w*|'
+UNIT_HOUR = (r'(?:stunden|std\.?|hours?|heures|horas|hores|ore|uur|godzin\w*|hodin\w*|timmar|timer|tuntia|tundi\w*|stund\w*|valand\w*|'
              r'órá\w*|óra|sati|ur|часа|ώρες|ωρών|hrs?|h)')  # C-211-18: «24/48h», «48-72 H» (només múltiples de 24, vegeu extract_terms)
 UNIT_WEEK = r'(?:wochen?|weeks?|semaines?|semanas?|settimane|settimana|weken|week|tygodni\w*|týdn\w*|veckor|uger|viikko\w*|nädal\w*)'
 BUSINESS = re.compile(r'werktag|arbeitstag|geschäftstag|business|working|ouvr|h[aá]bil|laborable|[uú]tei|lavorativ|werkdag|robocz|pracovn|'
@@ -43,7 +43,7 @@ BUSINESS = re.compile(r'werktag|arbeitstag|geschäftstag|business|working|ouvr|h
 HOUR_BUSINESS = r'(?:(?:working|business)\s+)?'
 TERM = re.compile(NUM + r'\s*(?:(?P<week>' + UNIT_WEEK + r')|(?P<hour>' + HOUR_BUSINESS + UNIT_HOUR + r'(?:\s+ouvr\w+)?)|(?P<day>' + UNIT_DAY + r'))\b', re.I)
 DELIVERY = re.compile(r'liefer|zustell|versand|geliefert|laufzeit|sendung|ankomm|ankunft|deliver|shipping|transit|arriv|livraison|livr[ée]|acheminement|exp[ée]di|'
-                      r'entrega|env[ií]o|plazo|consegna|spedizion|recapit|levertijd|levering|bezorg|verzend|prazo|dostaw|doręcz|wysyłk|'
+                      r'entrega|env[ií]o|enviament|lliurament|plazo|consegna|spedizion|recapit|levertijd|levering|bezorg|verzend|prazo|dostaw|doręcz|wysyłk|'
                       r'doručen|dodán|dodan|doprav|leverans|leverera|leveringstid|levere|forsendelse|toimitus|toimitet|tarne|kohale|'
                       r'piegād|pristat|llegar|llegada|recib|arribar|arriver|ricev|receb|chegar|siunt|szállít|kézbesít|livrare|livrar|dostav|isporu|достав|παράδοσ|αποστολ', re.I)
 STANDARD = re.compile(r'standard|normal|regular|klassisch|economy|économique|est[aá]ndar|ordinari', re.I)
@@ -67,6 +67,11 @@ HANDLING_AFTER = re.compile(r'^\s*[)\]]?\s*(?:\w+\s+){0,2}?(?:te\s+)?(?:verzende
                             r'dispatched|shipped\s+out|spedit\w*)', re.I)
 # C-211-18: «24/48h en días laborables», «48 h (hábiles)»: hores laborables dites després de la unitat
 HOUR_BUSINESS_AFTER = re.compile(r'\s*[(,]?\s*(?:(?:en|de|dies|días|dias|giorni|jours)\s+){0,3}(?:laborables|h[aá]biles|feiners|[uú]teis|lavorativ\w+|ouvr\w+)', re.I)
+# C-211-22: «En 24-48 horas en península» diu el lliurament amb el destí just després del termini
+IN_PENINSULA = re.compile(r'\s*(?:laborables\s*)?(?:en|a|para)\s+(?:toda\s+)?(?:la\s+)?pen[ií]nsula', re.I)
+# C-211-22: «24 a 48 horas en toda España (no fines de semana ni festivos)»: les hores són laborables i es compten amb el cap de setmana
+NO_WEEKEND = re.compile(r'(?:\bno|\bsin|except\w*|salvo|excluid\w*|excluyendo|excluding|not\s+including|hors)\s+(?:(?:se\s+incluyen|incluye|los|en|contar|las?|les)\s+){0,3}(?:s[áa]bados|fines?\s+de\s+semana|festivos|caps?\s+de\s+setmana|weekends?|week-ends?)|'
+                        r'de\s+lunes\s+a\s+viernes|de\s+dilluns\s+a\s+divendres|monday\s+to\s+friday', re.I)
 # C-197-02: el punt d'una abreviatura («max.», «ca.», «z. B.», «approx.») no tanca la frase del termini
 ABBR = re.compile(r'\b(?:max|min|ca|approx|aprox|env|bzw|inkl|zzgl|evtl|ggf|z\.\s?B|u\.\s?a|d\.\s?h|resp|vgl|max\s+ca)\.', re.I)
 
@@ -154,12 +159,13 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
         near = before[-60:]
         # C-197-02: «(innerhalb von max. 48 Stunden) verschickt»: el verb d'expedició després del termini també el fa termini de preparació
         after_handling = bool(HANDLING_AFTER.search(text[m.end():m.end() + 40]))
-        if not (DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near) or after_handling):
+        in_spain = bool(IN_PENINSULA.match(text, m.end()))
+        if not (in_spain or DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near) or after_handling):
             continue
         if RETURN.search(before + text[m.start():m.end() + 12]):
             continue
         unit = m.group('week') or m.group('hour') or m.group('day')
-        business = bool(m.group('day') or m.group('hour')) and bool(BUSINESS.search(unit) or (m.group('hour') and HOUR_BUSINESS_AFTER.match(text, m.end())))
+        business = bool(m.group('day') or m.group('hour')) and bool(BUSINESS.search(unit) or (m.group('hour') and (HOUR_BUSINESS_AFTER.match(text, m.end()) or NO_WEEKEND.search(text[m.end():m.end() + 90]))))
         n_days = math.ceil(hi / 24) if m.group('hour') else hi
         days = hi * 7 if m.group('week') else calendar_days(n_days, business) if m.group('hour') and business else n_days if m.group('hour') else calendar_days(hi, business)
         hd, dl = [x.start() for x in HANDLING.finditer(near)], [x.start() for x in DELIVERY.finditer(near)]
