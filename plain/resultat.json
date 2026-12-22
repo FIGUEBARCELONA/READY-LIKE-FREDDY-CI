@@ -1,0 +1,762 @@
+{
+"run": "eval-p06-206-50988206157-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "2462d79b4c41894acee0b402bf982ecb459ca1f12a2c2c41a78337722fdb2f85",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "51e83f9591d3137d08fcaf1cf8e6fedc23b90a3094a9632829933346891080a7",
+"tools/s11_termini.py": "3c81c96cd412bf4d47f3fa089a0b4a0fca04c91abfe1405daf44fb676d668a74",
+"tools/s11_transportista.py": "ac0684af657023605ef65a6bd62842eb0c0c00860669ca4a59dfef4ea86c66f8",
+"tools/p05_dedup.py": "00c7023d6485963a25ecc9f6c2216712cf10e4d14667d458ee166c18040c532e",
+"data/governance/s11_transportistes.json": "7d5aad06a5816596c0a72198e056259003d97dfa9e800eab5265570d2b035219"
+},
+"hosts": 7,
+"decisions": {
+"HOLD": 6,
+"REJECT": 1
+},
+"pass_checks_distribution": {
+"0": 1,
+"9": 1,
+"10": 1,
+"11": 2,
+"12": 2
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"PASS": 5,
+"UNKNOWN": 1,
+"FAIL": 1
+},
+"dossiers": [
+{
+"host": "vintageshit.de",
+"country": "DE",
+"country_inferred": null,
+"pass_checks": 11,
+"decision": "HOLD",
+"reasons": [
+"S03_SECOND_HAND_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://vintageshit.de/policies/legal-notice",
+"evidence_sha256": "8c7002fe3111b62a938801c90f306e1a6f30d71d266eeee74aba92992b96b51a",
+"observed_at_utc": "2026-12-22T06:15:29.493104+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://vintageshit.de/policies/legal-notice",
+"evidence_sha256": "8c7002fe3111b62a938801c90f306e1a6f30d71d266eeee74aba92992b96b51a",
+"observed_at_utc": "2026-12-22T06:15:29.493104+00:00",
+"reason": "adreça a DE a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"0350dd64fd5d309eb1d05c0e5480c2db1f885db7d45a76d67320258648c7ead2"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://vintageshit.de/products/925-silber-figarro-kette",
+"evidence_sha256": "0350dd64fd5d309eb1d05c0e5480c2db1f885db7d45a76d67320258648c7ead2",
+"observed_at_utc": "2026-12-22T06:18:35.102037+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://vintageshit.de/products/925-silber-figarro-kette",
+"evidence_sha256": "0350dd64fd5d309eb1d05c0e5480c2db1f885db7d45a76d67320258648c7ead2",
+"observed_at_utc": "2026-12-22T06:18:35.102037+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://vintageshit.de/products/925-silber-figarro-kette",
+"evidence_sha256": "0350dd64fd5d309eb1d05c0e5480c2db1f885db7d45a76d67320258648c7ead2",
+"observed_at_utc": "2026-12-22T06:18:35.102037+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://vintageshit.de/products/925-silber-figarro-kette",
+"evidence_sha256": "0350dd64fd5d309eb1d05c0e5480c2db1f885db7d45a76d67320258648c7ead2",
+"observed_at_utc": "2026-12-22T06:18:35.102037+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://vintageshit.de/products/925-silber-figarro-kette",
+"evidence_sha256": "0350dd64fd5d309eb1d05c0e5480c2db1f885db7d45a76d67320258648c7ead2",
+"observed_at_utc": "2026-12-22T06:18:35.102037+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://vintageshit.de/products/925-silber-figarro-kette",
+"evidence_sha256": "0350dd64fd5d309eb1d05c0e5480c2db1f885db7d45a76d67320258648c7ead2",
+"observed_at_utc": "2026-12-22T06:18:35.102037+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://vintageshit.de/products/925-silber-figarro-kette",
+"evidence_sha256": "0350dd64fd5d309eb1d05c0e5480c2db1f885db7d45a76d67320258648c7ead2",
+"observed_at_utc": "2026-12-22T06:18:35.102037+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://vintageshit.de/",
+"evidence_sha256": "c2f0c8d1be97454b8d180e3d19f190cb234651c056b7e2b571943823111440ee",
+"observed_at_utc": "2026-12-22T06:15:08.961497+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 7); enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «ndet! Innerhalb Deutschlands beträgt die Versandzeit in der Regel 1–4 Werktage. Innerhalb der EU dauert der Versand typischerweise 3–7 Tage. Außerhalb der EU kann die Lieferung»",
+"term_days_max": 7,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://vintageshit.de/policies/terms-of-service",
+"evidence_sha256": "4f517ddc1a76f7bdc0c537a00dd4fe31930cd8ca03b3a2bbbcf632c1cff07d49",
+"observed_at_utc": "2026-12-22T06:15:49.713533+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"DE:VAT:356818829": {
+"literal": "DE356818829",
+"pages": [
+"8c7002fe3111b62a938801c90f306e1a6f30d71d266eeee74aba92992b96b51a"
+],
+"context": "ck Revival Supreme True Religion Versace Vivienne Westwood Voi Yves Saint Laurent Für Frauen Mystery Boxen SALE Suchen Einloggen Warenkorb Impressum Lennox Kedzierski Johann Heuck Str.17 24111 Kiel Deutschland Tel.: +4915204195383 E-Mail: vintageshit.de@gmail.com Umsatzsteuer-Identifikationsnummer: DE356818829 Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit. Stand: 17.12.2026, 17:25:44 Kostenloser Versand ab 99€ 14 Tage Rückgaberecht Mehr als 3000 zufriedene Kunden Quick links Home AGB Impressum Widerrufsrecht Datenschutz Za"
+}
+}
+},
+{
+"host": "vintagelovers.es",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 12,
+"decision": "HOLD",
+"reasons": [
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/aviso-legal/",
+"evidence_sha256": "524c49fec76748e9f3d76d958402c97bc4e47ca6ba6ed9d770e592bc79101052",
+"observed_at_utc": "2026-12-22T06:15:37.486016+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/aviso-legal/",
+"evidence_sha256": "524c49fec76748e9f3d76d958402c97bc4e47ca6ba6ed9d770e592bc79101052",
+"observed_at_utc": "2026-12-22T06:15:37.486016+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/sobre-vintage-lovers/",
+"evidence_sha256": "01d8fe358a34db0bef892688154e8c2b4a1f369ef1cc0979dd0f6f164ea0591c",
+"observed_at_utc": "2026-12-22T06:17:12.160883+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «todo este tiempo he viajado y he encontrado maravillas recorriendo mercadillos de segunda mano. Me di cuenta que la industria textil es la segunda más contaminante en nuestro»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/producto/chaqueta-madelaine-bolero-cuero/",
+"evidence_sha256": "037cd8d084b66baaf82b2ae1fcbefa64ca7975393f892742ca2750e0fa6c0909",
+"observed_at_utc": "2026-12-22T06:17:57.356026+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/producto/chaqueta-madelaine-bolero-cuero/",
+"evidence_sha256": "037cd8d084b66baaf82b2ae1fcbefa64ca7975393f892742ca2750e0fa6c0909",
+"observed_at_utc": "2026-12-22T06:17:57.356026+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/producto/chaqueta-madelaine-bolero-cuero/",
+"evidence_sha256": "037cd8d084b66baaf82b2ae1fcbefa64ca7975393f892742ca2750e0fa6c0909",
+"observed_at_utc": "2026-12-22T06:17:57.356026+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/producto/chaqueta-madelaine-bolero-cuero/",
+"evidence_sha256": "037cd8d084b66baaf82b2ae1fcbefa64ca7975393f892742ca2750e0fa6c0909",
+"observed_at_utc": "2026-12-22T06:17:57.356026+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/producto/chaqueta-madelaine-bolero-cuero/",
+"evidence_sha256": "037cd8d084b66baaf82b2ae1fcbefa64ca7975393f892742ca2750e0fa6c0909",
+"observed_at_utc": "2026-12-22T06:17:57.356026+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/producto/chaqueta-madelaine-bolero-cuero/",
+"evidence_sha256": "037cd8d084b66baaf82b2ae1fcbefa64ca7975393f892742ca2750e0fa6c0909",
+"observed_at_utc": "2026-12-22T06:17:57.356026+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («PayPal») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/producto/chaqueta-madelaine-bolero-cuero/",
+"evidence_sha256": "037cd8d084b66baaf82b2ae1fcbefa64ca7975393f892742ca2750e0fa6c0909",
+"observed_at_utc": "2026-12-22T06:17:57.356026+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/condiciones-generales/",
+"evidence_sha256": "a009a9b22d4139974d47d129cd68844484a6679ada3b49d0d1c7efdc03c48a05",
+"observed_at_utc": "2026-12-22T06:16:03.113242+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 5); enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «los servicios de entrega y/o envío a través de TIPSA. Gastos de envío Envíos a España (Península y Baleares) (2-3 días) Hasta 1 kilo: 6€ Hasta 2 kilo: 9€ Envíos a Eu»",
+"term_days_max": 5,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.es/condiciones-generales/",
+"evidence_sha256": "a009a9b22d4139974d47d129cd68844484a6679ada3b49d0d1c7efdc03c48a05",
+"observed_at_utc": "2026-12-22T06:16:03.113242+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"ES:77462205E": {
+"literal": "NIF : 77462205E",
+"pages": [
+"524c49fec76748e9f3d76d958402c97bc4e47ca6ba6ed9d770e592bc79101052"
+],
+"context": " aviso legal vintage lovers tienda online Ir al contenido Ayuda Iniciar Sesión Novedades Hombre Alternar menú Ropa Complementos Mujer Alternar menú Ropa Complementos Buscar por: Buscar Buscar Main Menu AVISO LEGAL 1. IDENTIFICACIÓN DEL PRESTADOR Titular fiscal : Sandra Camacho Meis CIF/NIF : 77462205E Dirección : Lugar de Borreiros, 1 2E Código postal : 36980 Ayuntamiento : O Grove Correo electrónico : aloha@vintagelovers.es Teléfono : 622 351 564 2. OBJETO Las presentes condiciones regularán el uso que el Prestador pone a disposición de los usuarios de la Web, y con ellas se pretende dar cumpli"
+}
+}
+},
+{
+"host": "flamavintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+}
+},
+"ids": {}
+},
+{
+"host": "www.circularsecondhand.org",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S06_STOCK_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://www.circularsecondhand.org/avis-legal/",
+"evidence_sha256": "5a41d4133004a91ed1c8a67f743602e47d0873c3a8fba32dcba2b4a1cf8ed370",
+"observed_at_utc": "2026-12-22T06:15:38.115168+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://www.circularsecondhand.org/avis-legal/",
+"evidence_sha256": "5a41d4133004a91ed1c8a67f743602e47d0873c3a8fba32dcba2b4a1cf8ed370",
+"observed_at_utc": "2026-12-22T06:15:38.115168+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://www.circularsecondhand.org/bermudes-mickey/",
+"evidence_sha256": "7baff8e29e179ea3d768f6b794ecfd8b4a8cea5b44f77f303d2f330c42641327",
+"observed_at_utc": "2026-12-22T06:18:18.714118+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://www.circularsecondhand.org/bermudes-mickey/",
+"evidence_sha256": "7baff8e29e179ea3d768f6b794ecfd8b4a8cea5b44f77f303d2f330c42641327",
+"observed_at_utc": "2026-12-22T06:18:18.714118+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://www.circularsecondhand.org/bermudes-mickey/",
+"evidence_sha256": "7baff8e29e179ea3d768f6b794ecfd8b4a8cea5b44f77f303d2f330c42641327",
+"observed_at_utc": "2026-12-22T06:18:18.714118+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://www.circularsecondhand.org/bermudes-mickey/",
+"evidence_sha256": "7baff8e29e179ea3d768f6b794ecfd8b4a8cea5b44f77f303d2f330c42641327",
+"observed_at_utc": "2026-12-22T06:18:18.714118+00:00",
+"reason": "D-075-01 (C-198-04): foto de l’article a la fitxa pròpia (og:image, sense imatge al JSON-LD)"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://www.circularsecondhand.org/bermudes-mickey/",
+"evidence_sha256": "7baff8e29e179ea3d768f6b794ecfd8b4a8cea5b44f77f303d2f330c42641327",
+"observed_at_utc": "2026-12-22T06:18:18.714118+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "sense enllaç de compra reconegut",
+"examined_sha256": [
+"7baff8e29e179ea3d768f6b794ecfd8b4a8cea5b44f77f303d2f330c42641327"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "sense enllaç de compra immediata a la fitxa",
+"examined_sha256": [
+"7baff8e29e179ea3d768f6b794ecfd8b4a8cea5b44f77f303d2f330c42641327"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "cap peça amb estoc actiu observada a la botiga",
+"examined_sha256": [
+"7baff8e29e179ea3d768f6b794ecfd8b4a8cea5b44f77f303d2f330c42641327",
+"17c97c719deb62164d5d9706bcf364e0a2313be41758ef802d362859d41387ca",
+"f37f539175c3686e5024a73ed38c17a8b69c8ffdcda7252755af422c86c2f2b0",
+"b9a633c17ac865f8a0ded35937fa3339bddd38dd4441ae08be8f2a6b31ab44ad",
+"c50c93681a0b2fb6260affcd9039e5dc460fb280f224418fbedf0bcaad40ae40",
+"248a3122f03df686c7e82231398d4f5354b2acb5153580369f49e439656149e5"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://www.circularsecondhand.org/enviaments-i-devolucions/",
+"evidence_sha256": "664368cdd45ac331fe5e216cfc41ef1480de52138014df1c65bb6953d2a8db12",
+"observed_at_utc": "2026-12-22T06:16:25.126391+00:00",
+"reason": "D-189-02: transportista declarat CORREOS_ES (48-72 horas) des de ES: cas pitjor 3 dies naturals, dins de 5 dies laborables; botiga establerta a Espanya, enviament domèstic (C-189-05): «Enviaments i Devolucions | Circular Second Hand Vés al contingut Nosaltres Botigues Conta»; termini d’entrega a Espanya no declarat",
+"rule": "D-189-02",
+"carrier": "CORREOS_ES",
+"term_days_max": 3
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://www.circularsecondhand.org/condicions-generals/",
+"evidence_sha256": "fc3dcd53f3ae130f5fd51d64bef3d0625491b1357199a801b4c22d7977b407f7",
+"observed_at_utc": "2026-12-22T06:16:01.965944+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {}
+},
+{
+"host": "twovaultvintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 11,
+"decision": "HOLD",
+"reasons": [
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://twovaultvintage.com/policies/legal-notice",
+"evidence_sha256": "ac76ec4a973dcc232b0244b130bc010284862bddcac019af357f7839f004c9cb",
+"observed_at_utc": "2026-12-22T06:20:18.329213+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://twovaultvintage.com/policies/legal-notice",
+"evidence_sha256": "ac76ec4a973dcc232b0244b130bc010284862bddcac019af357f7839f004c9cb",
+"observed_at_utc": "2026-12-22T06:20:18.329213+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://twovaultvintage.com/",
+"evidence_sha256": "e0568da63da158143a72df4c6beb40e5c23ccf7966ac6d69b309cdaaa406de36",
+"observed_at_utc": "2026-12-22T06:19:57.980391+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «▷ TWOVAULT | Vintage & Second Hand Designer Fashion Skip to content Worldwide Shipping. Returns accepted. Woman Vi»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://twovaultvintage.com/products/twovault-vintage-marlboro-lizardrock-cap",
+"evidence_sha256": "24c9a609ab99f90d14aad2d1b4e09c766e67c3e28ef2f52512c4c0292b073c1c",
+"observed_at_utc": "2026-12-22T06:25:50.173790+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://twovaultvintage.com/products/twovault-vintage-marlboro-lizardrock-cap",
+"evidence_sha256": "24c9a609ab99f90d14aad2d1b4e09c766e67c3e28ef2f52512c4c0292b073c1c",
+"observed_at_utc": "2026-12-22T06:25:50.173790+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://twovaultvintage.com/products/twovault-vintage-marlboro-lizardrock-cap",
+"evidence_sha256": "24c9a609ab99f90d14aad2d1b4e09c766e67c3e28ef2f52512c4c0292b073c1c",
+"observed_at_utc": "2026-12-22T06:25:50.173790+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://twovaultvintage.com/products/twovault-vintage-marlboro-lizardrock-cap",
+"evidence_sha256": "24c9a609ab99f90d14aad2d1b4e09c766e67c3e28ef2f52512c4c0292b073c1c",
+"observed_at_utc": "2026-12-22T06:25:50.173790+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://twovaultvintage.com/products/twovault-vintage-marlboro-lizardrock-cap",
+"evidence_sha256": "24c9a609ab99f90d14aad2d1b4e09c766e67c3e28ef2f52512c4c0292b073c1c",
+"observed_at_utc": "2026-12-22T06:25:50.173790+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://twovaultvintage.com/products/twovault-vintage-marlboro-lizardrock-cap",
+"evidence_sha256": "24c9a609ab99f90d14aad2d1b4e09c766e67c3e28ef2f52512c4c0292b073c1c",
+"observed_at_utc": "2026-12-22T06:25:50.173790+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://twovaultvintage.com/products/twovault-vintage-marlboro-lizardrock-cap",
+"evidence_sha256": "24c9a609ab99f90d14aad2d1b4e09c766e67c3e28ef2f52512c4c0292b073c1c",
+"observed_at_utc": "2026-12-22T06:25:50.173790+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://twovaultvintage.com/policies/shipping-policy",
+"evidence_sha256": "5d7c7ef6de5268f735da54f966bc9edab44f813407a3e7e50ab56be49584c01b",
+"observed_at_utc": "2026-12-22T06:20:59.692170+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 7); botiga establerta a Espanya, enviament domèstic (C-189-05): «Shipping policy – TWOVAULT Skip to content Worldwide Shipping. Returns accepted. Woman Vintage Vintage Band T-Shirts Jackets & Coats»",
+"term_days_max": 7,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "condicions amb restricció possible: «spider» (a la segona passada d’auditoria interna de l’agent, D-111-11)",
+"examined_sha256": [
+"e590e1d225bbd9a05e8d013b1a937fa17690fd6717ce23524ab3704c9d9f5aaf"
+]
+}
+},
+"ids": {
+"ES:34283702V": {
+"literal": "ES34283702V",
+"pages": [
+"ac76ec4a973dcc232b0244b130bc010284862bddcac019af357f7839f004c9cb"
+],
+"context": "o Ralph Lauren Stone Island Stüssy The North Face Tommy Hilfiger Versace West Coast Choppers SHOP ALL Search Log in Cart Item added to your cart Check out Continue shopping Legal notice Responsable de este sitio web Denominación: 34283702V (en adelante, la Empresa) NIF de Operador Intracomunitario: ES34283702V Domicilio social: C/Aviador Zorita 32,4-6, 28020 Madrid. España Dirección de correo electrónico: info@twovaultvintage.com POLÍTICA DE PRIVACIDAD I.A.- RESPONSABLE (DEL TRATAMIENTO) Datos de contacto del responsable: TWOVAULT con domicilio en C/Aviador Zorita 32, 4-6, 28020, Madrid. España . y corre"
+}
+}
+},
+{
+"host": "larcabarcelona.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 12,
+"decision": "HOLD",
+"reasons": [
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/terminos-y-condiciones/",
+"evidence_sha256": "31209a48cf888120ad5687ab57928c7caab47c905004c79896ae3268d262b172",
+"observed_at_utc": "2026-12-22T06:16:30.873046+00:00",
+"reason": "C-189-04: forma jurídica/identificador i adreça a les condicions generals: «social se encuentra en la calle Banys Nous nº 20, Bajos, 08002 de Barcelona con NIF 47724850B. El teléfono es el +34 93 302 15 98 y correo electrónico de contacto»"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/terminos-y-condiciones/",
+"evidence_sha256": "31209a48cf888120ad5687ab57928c7caab47c905004c79896ae3268d262b172",
+"observed_at_utc": "2026-12-22T06:16:30.873046+00:00",
+"reason": "C-189-04: adreça a ES a les condicions generals"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/terminos-y-condiciones/",
+"evidence_sha256": "31209a48cf888120ad5687ab57928c7caab47c905004c79896ae3268d262b172",
+"observed_at_utc": "2026-12-22T06:16:30.873046+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «s productos nuevos, desglosable en la factura de venta. Los productos vintage o de segunda mano, tendrán el IVA incluido y no será desglosable en la factura, al estar el estab»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/producto/tunica-nueva-tipo-anos-20-de-pedreria-lavanda-y-plata/",
+"evidence_sha256": "60ce5c8c526ead47a9da44d62a2cfbddf25d9788b3aedb9a24056ab03a67c776",
+"observed_at_utc": "2026-12-22T06:19:07.368535+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/producto/tunica-nueva-tipo-anos-20-de-pedreria-lavanda-y-plata/",
+"evidence_sha256": "60ce5c8c526ead47a9da44d62a2cfbddf25d9788b3aedb9a24056ab03a67c776",
+"observed_at_utc": "2026-12-22T06:19:07.368535+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/producto/tunica-nueva-tipo-anos-20-de-pedreria-lavanda-y-plata/",
+"evidence_sha256": "60ce5c8c526ead47a9da44d62a2cfbddf25d9788b3aedb9a24056ab03a67c776",
+"observed_at_utc": "2026-12-22T06:19:07.368535+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/producto/tunica-nueva-tipo-anos-20-de-pedreria-lavanda-y-plata/",
+"evidence_sha256": "60ce5c8c526ead47a9da44d62a2cfbddf25d9788b3aedb9a24056ab03a67c776",
+"observed_at_utc": "2026-12-22T06:19:07.368535+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/producto/tunica-nueva-tipo-anos-20-de-pedreria-lavanda-y-plata/",
+"evidence_sha256": "60ce5c8c526ead47a9da44d62a2cfbddf25d9788b3aedb9a24056ab03a67c776",
+"observed_at_utc": "2026-12-22T06:19:07.368535+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/producto/tunica-nueva-tipo-anos-20-de-pedreria-lavanda-y-plata/",
+"evidence_sha256": "60ce5c8c526ead47a9da44d62a2cfbddf25d9788b3aedb9a24056ab03a67c776",
+"observed_at_utc": "2026-12-22T06:19:07.368535+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («Visa») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/producto/tunica-nueva-tipo-anos-20-de-pedreria-lavanda-y-plata/",
+"evidence_sha256": "60ce5c8c526ead47a9da44d62a2cfbddf25d9788b3aedb9a24056ab03a67c776",
+"observed_at_utc": "2026-12-22T06:19:07.368535+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/envios/",
+"evidence_sha256": "7ee2acceb2e3d70a136c943da9d3226e866db87f5f86f1f94cc260c273a28919",
+"observed_at_utc": "2026-12-22T06:16:55.995053+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 7); botiga establerta a Espanya, enviament domèstic (C-189-05): «total del pedido. Los tiempos estimados de entrega son los siguientes: Envíos a España Peninsular y Portugal: coste 6,90 € y plazo de entrega de 1 semana Envíos a Isl»",
+"term_days_max": 7,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://larcabarcelona.com/terminos-y-condiciones/",
+"evidence_sha256": "31209a48cf888120ad5687ab57928c7caab47c905004c79896ae3268d262b172",
+"observed_at_utc": "2026-12-22T06:16:30.873046+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"ES:47724850B": {
+"literal": "NIF 47724850B",
+"pages": [
+"31209a48cf888120ad5687ab57928c7caab47c905004c79896ae3268d262b172"
+],
+"context": "nos y condiciones 1. Nuestros datos Os damos la bienvenida a nuestra web. Los términos y condiciones que a continuación se indican regulan el acceso y el uso de esta web, titularidad de Nina Balmes Viñas, cuyo domicilio social se encuentra en la calle Banys Nous nº 20, Bajos, 08002 de Barcelona con NIF 47724850B. El teléfono es el +34 93 302 15 98 y correo electrónico de contacto info@larca.es. 2. Objeto Estas condiciones se acuerdan entre las personas que desean efectuar una compra a través de L’Arca, de ahora en adelante denominada “el cliente” y la empresa l’Arca. L’Arca conserva la plena propiedad de l"
+}
+}
+},
+{
+"host": "capitolvintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 10,
+"decision": "REJECT",
+"reasons": [
+"S11_TERMS_LOGISTICS_FAIL"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://capitolvintage.com/legal-notice/",
+"evidence_sha256": "2c60cb60b6bf6fa1984bb206241652d15709bc22a1ad0dd73c35f7521439d890",
+"observed_at_utc": "2026-12-22T06:15:39.007484+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://capitolvintage.com/legal-notice/",
+"evidence_sha256": "2c60cb60b6bf6fa1984bb206241652d15709bc22a1ad0dd73c35f7521439d890",
+"observed_at_utc": "2026-12-22T06:15:39.007484+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://capitolvintage.com/",
+"evidence_sha256": "7f4cd68a732a14d4392e94a8a5891785743122603dd099d2e324981a0c76ae81",
+"observed_at_utc": "2026-12-22T06:15:15.685079+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «to content Facebook X-twitter My Account List Item 0,00 € 0 Cart More than just second-hand clothes Since 1992 offering original garments rescued from all over the world f»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://capitolvintage.com/product/5208/",
+"evidence_sha256": "5787606ab6f29ca1a63822354bb8047c3aa5c190d078de9882c124cacf2ffb31",
+"observed_at_utc": "2026-12-22T06:20:45.169186+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://capitolvintage.com/product/5208/",
+"evidence_sha256": "5787606ab6f29ca1a63822354bb8047c3aa5c190d078de9882c124cacf2ffb31",
+"observed_at_utc": "2026-12-22T06:20:45.169186+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://capitolvintage.com/product/5208/",
+"evidence_sha256": "5787606ab6f29ca1a63822354bb8047c3aa5c190d078de9882c124cacf2ffb31",
+"observed_at_utc": "2026-12-22T06:20:45.169186+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://capitolvintage.com/product/5208/",
+"evidence_sha256": "5787606ab6f29ca1a63822354bb8047c3aa5c190d078de9882c124cacf2ffb31",
+"observed_at_utc": "2026-12-22T06:20:45.169186+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://capitolvintage.com/product/5208/",
+"evidence_sha256": "5787606ab6f29ca1a63822354bb8047c3aa5c190d078de9882c124cacf2ffb31",
+"observed_at_utc": "2026-12-22T06:20:45.169186+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "pagament amb protecció del comprador no indicat a la fitxa ni a la pàgina de pagament",
+"examined_sha256": [
+"5787606ab6f29ca1a63822354bb8047c3aa5c190d078de9882c124cacf2ffb31"
+]
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://capitolvintage.com/product/5208/",
+"evidence_sha256": "5787606ab6f29ca1a63822354bb8047c3aa5c190d078de9882c124cacf2ffb31",
+"observed_at_utc": "2026-12-22T06:20:45.169186+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "FAIL",
+"evidence_url": "https://capitolvintage.com/shipping-returns/",
+"evidence_sha256": "8eeaa2f6641a4d5273a1df4e03288a8b01e1982390a29b9b2f20305aa8e4e58a",
+"observed_at_utc": "2026-12-22T06:16:25.587114+00:00",
+"reason": "D-211-03: termini a Espanya de fins a 10 dies naturals, més de 5 dies laborables; botiga establerta a Espanya, enviament domèstic (C-189-05): «obe. Forget about worrying over the weight or the number of items in your cart: Spain: €6.00 (Flat rate per order). Europe and United Kingdom: €12.00 (Flat rate per»",
+"term_days_max": 10,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://capitolvintage.com/general-conditions/",
+"evidence_sha256": "3b95f538f21a43e47d8b8c21ae2da461a6ecf42c63806087b427fcd7fe1bda5b",
+"observed_at_utc": "2026-12-22T06:16:01.949929+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {}
+}
+]
+}
