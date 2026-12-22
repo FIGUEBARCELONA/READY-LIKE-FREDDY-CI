@@ -1,0 +1,136 @@
+{
+"run": "eval-p06-206-50996917488-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "5d1aa7183014be7cc9bbe4b4077d0df5e05814d674a031cf06047eed52a551d0",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "a1cefdabbdfa0f1cf0ff24424392408efae4c84a9fdc220104758d622125f35d",
+"tools/s11_termini.py": "3c81c96cd412bf4d47f3fa089a0b4a0fca04c91abfe1405daf44fb676d668a74",
+"tools/s11_transportista.py": "ac0684af657023605ef65a6bd62842eb0c0c00860669ca4a59dfef4ea86c66f8",
+"tools/p05_dedup.py": "00c7023d6485963a25ecc9f6c2216712cf10e4d14667d458ee166c18040c532e",
+"data/governance/s11_transportistes.json": "7d5aad06a5816596c0a72198e056259003d97dfa9e800eab5265570d2b035219"
+},
+"hosts": 1,
+"decisions": {
+"HOLD": 1
+},
+"pass_checks_distribution": {
+"12": 1
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"PASS": 1
+},
+"dossiers": [
+{
+"host": "trioletvintage.es",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 12,
+"decision": "HOLD",
+"reasons": [
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/aviso-legal/",
+"evidence_sha256": "d4cfd9903d258629d966c537bafcf8ec0d173070c03fffe07c5a0720ecbcc7fd",
+"observed_at_utc": "2026-12-22T07:45:42.837886+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/aviso-legal/",
+"evidence_sha256": "d4cfd9903d258629d966c537bafcf8ec0d173070c03fffe07c5a0720ecbcc7fd",
+"observed_at_utc": "2026-12-22T07:45:42.837886+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/product/pringle-of-scotland-jersey-de-bloques-de-color-unisex-talla-xxl/",
+"evidence_sha256": "1a413b941e4d5d1744f62e812c87304ace26898b60f1fa9782f44f193ad00b6a",
+"observed_at_utc": "2026-12-22T07:50:17.354469+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/product/pringle-of-scotland-jersey-de-bloques-de-color-unisex-talla-xxl/",
+"evidence_sha256": "1a413b941e4d5d1744f62e812c87304ace26898b60f1fa9782f44f193ad00b6a",
+"observed_at_utc": "2026-12-22T07:50:17.354469+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/product/pringle-of-scotland-jersey-de-bloques-de-color-unisex-talla-xxl/",
+"evidence_sha256": "1a413b941e4d5d1744f62e812c87304ace26898b60f1fa9782f44f193ad00b6a",
+"observed_at_utc": "2026-12-22T07:50:17.354469+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/product/pringle-of-scotland-jersey-de-bloques-de-color-unisex-talla-xxl/",
+"evidence_sha256": "1a413b941e4d5d1744f62e812c87304ace26898b60f1fa9782f44f193ad00b6a",
+"observed_at_utc": "2026-12-22T07:50:17.354469+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/product/pringle-of-scotland-jersey-de-bloques-de-color-unisex-talla-xxl/",
+"evidence_sha256": "1a413b941e4d5d1744f62e812c87304ace26898b60f1fa9782f44f193ad00b6a",
+"observed_at_utc": "2026-12-22T07:50:17.354469+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/product/pringle-of-scotland-jersey-de-bloques-de-color-unisex-talla-xxl/",
+"evidence_sha256": "1a413b941e4d5d1744f62e812c87304ace26898b60f1fa9782f44f193ad00b6a",
+"observed_at_utc": "2026-12-22T07:50:17.354469+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/product/pringle-of-scotland-jersey-de-bloques-de-color-unisex-talla-xxl/",
+"evidence_sha256": "1a413b941e4d5d1744f62e812c87304ace26898b60f1fa9782f44f193ad00b6a",
+"observed_at_utc": "2026-12-22T07:50:17.354469+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («tarjeta») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/product/pringle-of-scotland-jersey-de-bloques-de-color-unisex-talla-xxl/",
+"evidence_sha256": "1a413b941e4d5d1744f62e812c87304ace26898b60f1fa9782f44f193ad00b6a",
+"observed_at_utc": "2026-12-22T07:50:17.354469+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/privacidad/",
+"evidence_sha256": "fa2618291fbde92556d58da98f3d80291d0a01e8eeb528f27c6b2edd8881201f",
+"observed_at_utc": "2026-12-22T07:48:30.668772+00:00",
+"reason": "D-189-02: transportista declarat CORREOS_ES (48-72 horas) des de ES: cas pitjor 7 dies naturals, dins de 5 dies laborables; enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «lmacena los datos completos de las tarjetas de pago. 6. Envíos – Zona de envío: España peninsular y Baleares – Preparación: 24–48 h laborables desde la confirmación d»; termini d’entrega a Espany",
+"rule": "D-189-02",
+"carrier": "CORREOS_ES",
+"term_days_max": 7
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://trioletvintage.es/condiciones-de-compra/",
+"evidence_sha256": "b19c1d5face41ac2ee63f5cafe09824c65382f4a031dab635b3f53090626bb0b",
+"observed_at_utc": "2026-12-22T07:46:03.540957+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"ES:B09952045": {
+"literal": "NIF: B09952045",
+"pages": [
+"d4cfd9903d258629d966c537bafcf8ec0d173070c03fffe07c5a0720ecbcc7fd",
+"fa2618291fbde92556d58da98f3d80291d0a01e8eeb528f27c6b2edd8881201f"
+],
+"context": "al Aviso legal 1. Datos identificativos En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSICE), se informa que el titular del sitio web trioletvintage.es es: – Denominación social: VINTAGE JACARANDA S.L. – CIF/NIF: B09952045 – Domicilio social: Calle Corredera Alta de San Pablo 18, Local 1, 28004 Madrid (Madrid), España – Correo electrónico: hola@trioletvintage.es – Teléfono: 914350441 – Datos registrales: Registro Mercantil de Madrid, tomo 43390, libro 0, folio 120, sección 8.ª, hoja M-766433, inscripción 1.ª 2. Objet"
+}
+}
+}
+]
+}

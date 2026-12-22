@@ -1,0 +1,34 @@
+[
+ {
+  "key": "ES:B09952045",
+  "ms": "ES",
+  "number": "B09952045",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/B09952045",
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T07:50:18Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_B09952045.json",
+  "sha256": "af6d8273af9cb6dca8f410cd713d2a08f415556ea9b1b8e5536b88d72acaab27"
+ },
+ {
+  "key": "ES:B09952045",
+  "kind": "APPROXIMATE",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+   "countryCode": "ES",
+   "vatNumber": "B09952045",
+   "traderName": "VINTAGE JACARANDA SL",
+   "traderStreet": "CALLE CORREDERA ALTA DE SAN PABLO 18",
+   "traderPostalCode": "28004",
+   "traderCity": "MADRID",
+   "traderCompanyType": ""
+  },
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T07:50:23Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_B09952045_approx0.json",
+  "sha256": "d376757c090ad9acbb86d21ac8bdd6527dcc23f29fe0c2fc9b25db41db514b72"
+ }
+]
