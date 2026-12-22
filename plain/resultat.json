@@ -1,0 +1,201 @@
+{
+"run": "eval-p06-206-51012928901-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "b758c6d045a88fabca908d1bdc50a36ba3b56f9d23eb781be9d64d2c772ac945",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "509a316d136068a6a05477d448a8319b39c8776ec9b3c46a61809e9f312fb28f",
+"tools/s11_termini.py": "3c81c96cd412bf4d47f3fa089a0b4a0fca04c91abfe1405daf44fb676d668a74",
+"tools/s11_transportista.py": "ac0684af657023605ef65a6bd62842eb0c0c00860669ca4a59dfef4ea86c66f8",
+"tools/p05_dedup.py": "00c7023d6485963a25ecc9f6c2216712cf10e4d14667d458ee166c18040c532e",
+"data/governance/s11_transportistes.json": "7d5aad06a5816596c0a72198e056259003d97dfa9e800eab5265570d2b035219"
+},
+"hosts": 1,
+"decisions": {
+"HOLD": 1
+},
+"pass_checks_distribution": {
+"3": 1
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"PASS": 1
+},
+"dossiers": [
+{
+"host": "www.selectovintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 3,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://www.selectovintage.com/policies/legal-notice",
+"evidence_sha256": "e0dc5d46d276df3810bdbe3a969874d94bfdaaa5694479422bf923fa5f977c4f",
+"observed_at_utc": "2026-12-22T08:43:37.293203+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://www.selectovintage.com/policies/legal-notice",
+"evidence_sha256": "e0dc5d46d276df3810bdbe3a969874d94bfdaaa5694479422bf923fa5f977c4f",
+"observed_at_utc": "2026-12-22T08:43:37.293203+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://www.selectovintage.com/policies/shipping-policy",
+"evidence_sha256": "04149d8f6e2dd7eb215d6df79f983190d30b8c6f7140f0f7556c6cb4d831f082",
+"observed_at_utc": "2026-12-22T08:45:39.190485+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 2); botiga establerta a Espanya, enviament domèstic (C-189-05): «S M L XL/XL+ DEPORTE DEPORTE DEPORTE XS S M L XL/XL+ Iniciar sesión País/región España | EUR €  lbard y Jan Mayen EUR € Ucrania UAH ₴ Idioma Español Español English I»",
+"term_days_max": 2,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"86bf7fece9f126a8eb79265e8c7d178316684ca1a4c2a5b147d0a64b602b26b5"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"04149d8f6e2dd7eb215d6df79f983190d30b8c6f7140f0f7556c6cb4d831f082",
+"0420dd26095b401830dda2a0ac58cbfc0d9bcc5cf33a7f31c6d5f8f1bd07ab32",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"78d1fb373cc478b612496e03a8271cc3e8aa6e37a0dfb0ae5138f8e2e6cecf19",
+"86bf7fece9f126a8eb79265e8c7d178316684ca1a4c2a5b147d0a64b602b26b5",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e0dc5d46d276df3810bdbe3a969874d94bfdaaa5694479422bf923fa5f977c4f",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"04149d8f6e2dd7eb215d6df79f983190d30b8c6f7140f0f7556c6cb4d831f082",
+"0420dd26095b401830dda2a0ac58cbfc0d9bcc5cf33a7f31c6d5f8f1bd07ab32",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"78d1fb373cc478b612496e03a8271cc3e8aa6e37a0dfb0ae5138f8e2e6cecf19",
+"86bf7fece9f126a8eb79265e8c7d178316684ca1a4c2a5b147d0a64b602b26b5",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e0dc5d46d276df3810bdbe3a969874d94bfdaaa5694479422bf923fa5f977c4f",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"04149d8f6e2dd7eb215d6df79f983190d30b8c6f7140f0f7556c6cb4d831f082",
+"0420dd26095b401830dda2a0ac58cbfc0d9bcc5cf33a7f31c6d5f8f1bd07ab32",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"78d1fb373cc478b612496e03a8271cc3e8aa6e37a0dfb0ae5138f8e2e6cecf19",
+"86bf7fece9f126a8eb79265e8c7d178316684ca1a4c2a5b147d0a64b602b26b5",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e0dc5d46d276df3810bdbe3a969874d94bfdaaa5694479422bf923fa5f977c4f",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"04149d8f6e2dd7eb215d6df79f983190d30b8c6f7140f0f7556c6cb4d831f082",
+"0420dd26095b401830dda2a0ac58cbfc0d9bcc5cf33a7f31c6d5f8f1bd07ab32",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"78d1fb373cc478b612496e03a8271cc3e8aa6e37a0dfb0ae5138f8e2e6cecf19",
+"86bf7fece9f126a8eb79265e8c7d178316684ca1a4c2a5b147d0a64b602b26b5",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e0dc5d46d276df3810bdbe3a969874d94bfdaaa5694479422bf923fa5f977c4f",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"04149d8f6e2dd7eb215d6df79f983190d30b8c6f7140f0f7556c6cb4d831f082",
+"0420dd26095b401830dda2a0ac58cbfc0d9bcc5cf33a7f31c6d5f8f1bd07ab32",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"78d1fb373cc478b612496e03a8271cc3e8aa6e37a0dfb0ae5138f8e2e6cecf19",
+"86bf7fece9f126a8eb79265e8c7d178316684ca1a4c2a5b147d0a64b602b26b5",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e0dc5d46d276df3810bdbe3a969874d94bfdaaa5694479422bf923fa5f977c4f",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"04149d8f6e2dd7eb215d6df79f983190d30b8c6f7140f0f7556c6cb4d831f082",
+"0420dd26095b401830dda2a0ac58cbfc0d9bcc5cf33a7f31c6d5f8f1bd07ab32",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"78d1fb373cc478b612496e03a8271cc3e8aa6e37a0dfb0ae5138f8e2e6cecf19",
+"86bf7fece9f126a8eb79265e8c7d178316684ca1a4c2a5b147d0a64b602b26b5",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e0dc5d46d276df3810bdbe3a969874d94bfdaaa5694479422bf923fa5f977c4f",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"04149d8f6e2dd7eb215d6df79f983190d30b8c6f7140f0f7556c6cb4d831f082",
+"0420dd26095b401830dda2a0ac58cbfc0d9bcc5cf33a7f31c6d5f8f1bd07ab32",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"78d1fb373cc478b612496e03a8271cc3e8aa6e37a0dfb0ae5138f8e2e6cecf19",
+"86bf7fece9f126a8eb79265e8c7d178316684ca1a4c2a5b147d0a64b602b26b5",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e0dc5d46d276df3810bdbe3a969874d94bfdaaa5694479422bf923fa5f977c4f",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"04149d8f6e2dd7eb215d6df79f983190d30b8c6f7140f0f7556c6cb4d831f082",
+"0420dd26095b401830dda2a0ac58cbfc0d9bcc5cf33a7f31c6d5f8f1bd07ab32",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"78d1fb373cc478b612496e03a8271cc3e8aa6e37a0dfb0ae5138f8e2e6cecf19",
+"86bf7fece9f126a8eb79265e8c7d178316684ca1a4c2a5b147d0a64b602b26b5",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e0dc5d46d276df3810bdbe3a969874d94bfdaaa5694479422bf923fa5f977c4f",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a"
+]
+}
+},
+"ids": {
+"ES:33571849Z": {
+"literal": "CIF: 33571849Z",
+"pages": [
+"e0dc5d46d276df3810bdbe3a969874d94bfdaaa5694479422bf923fa5f977c4f"
+],
+"context": "arrito Artículo agregado a tu carrito Ver carrito Pagar pedido Seguir comprando Instagram TikTok Mystery Box disponible ahora. Descubre sorpresas increíbles en cada caja. Aviso legal LEY DE LOS SERVICIOS DE LA SOCIEDAD DE LA INFORMACIÓN (LSSI) GUAYAQUIL MARTINEZ HUGO, responsable del sitio web, con CIF: 33571849Z, en adelante RESPONSABLE, pone a disposición de los usuarios el presente documento, con el que pretende dar cumplimiento a las obligaciones dispuestas en la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSICE), así como informar a todos los "
+}
+}
+}
+]
+}
