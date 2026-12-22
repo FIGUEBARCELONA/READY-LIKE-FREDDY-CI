@@ -1,0 +1,28 @@
+name: "Hosts naming Fred Perry or casual brands, now and in past crawls, from the Common Crawl index (lot 211)"
+on:
+  push:
+    branches: [qa/ccmarques-211]
+    paths: ['scripts/ccidx/brand_hosts.py', '.github/workflows/ccmarques-211.yml']
+permissions:
+  contents: write
+concurrency: {group: ccmarques-211}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {nth: [0, 3, 8, 15, 24, 34]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb && cd scripts/ccidx && python3 brand_hosts.py --selftest
+      - run: cd scripts/ccidx && python3 brand_hosts.py nth:${{ matrix.nth }} ../../hosts_nth${{ matrix.nth }}.json.gz
+      - name: Persist facts
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir out && cp hosts_nth*.json.gz out/ && cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "cc brand hosts run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/ccmarques-211-r${{ github.run_number }}-n${{ matrix.nth }}
