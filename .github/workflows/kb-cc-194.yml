@@ -29,7 +29,7 @@ jobs:
                   cols = json.load(urllib.request.urlopen(req, timeout=60)); break
               except Exception:
                   time.sleep(30 * (i + 1))
-          ids = sorted({c['id'] for c in cols if c['id'].startswith('CC-MAIN-') and c['id'] not in done and c['id'] < 'CC-MAIN-2025-18'}, reverse=True)
+          ids = sorted({c['id'] for c in cols if c['id'].startswith('CC-MAIN-') and c['id'] not in done and c['id'] in ('CC-MAIN-2025-21', 'CC-MAIN-2025-26')}  # r3 (lot 211): 3,145 candidate pages that r1 never read, reverse=True)
           print('list=' + json.dumps(ids))
           PY
   screen:
