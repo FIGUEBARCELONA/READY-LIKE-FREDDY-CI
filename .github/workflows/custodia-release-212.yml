@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --prerelease --title "Custody bundles P-02 (lot 212)" --notes "Git bundles of the custody branches, one JSON manifest per bundle with commits and SHA-256."
       - id: b
-        run: echo "b=$(python3 -c "import json;print(json.dumps(sorted(json.load(open('scripts/custrel/batches.json')))[:1]))")" >> "$GITHUB_OUTPUT"
+        run: echo "b=$(python3 -c "import json;print(json.dumps(sorted(json.load(open('scripts/custrel/batches.json')))[:]))")" >> "$GITHUB_OUTPUT"
   pack:
     needs: plan
     runs-on: ubuntu-latest
