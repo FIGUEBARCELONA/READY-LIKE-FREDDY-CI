@@ -48,7 +48,10 @@ MAXB = 4 * 1024 * 1024
 LOOPBACK = ('127.0.0.1', '::1', 'localhost')
 PRODUCT_HINT = re.compile(r'/(products?|product-page|produkt(?:er|y)?|produits?|productos?|prodott[oi]|produtos?|tuote|termek|vare|artikel|item|p|shop|vintage)'
                           r'/[^/?#]+', re.I)  # C-211-14: també en les altres llengües de la UE i les fitxes de Wix
-GIFT_HINT = re.compile(r'gift[\s_-]?card|gift[\s_-]?voucher|voucher|gutschein|geschenk|cadeau|carte[\s_-]?cadeau|tarjeta[\s_-]?regalo|lahjakortti|presentkort|gavekort', re.I)  # C-194-07
+SHOP_FRONT = re.compile(r'/?(?:(?:[a-z]{2}/)?(?:shop|tienda|botiga|boutique|store|negozio|loja|productos?|productes?|products?|catalog\w*)?/?)', re.I)  # C-211-33
+PRESTA_PRODUCT = re.compile(r'/\d{1,7}-[a-z0-9][a-z0-9-]*\.html$', re.I)  # C-211-33: fitxa de PrestaShop («/faldas/123-falda-roja.html»)
+ASSET = re.compile(r'\.(?:jpe?g|png|webp|gif|svg|ico|css|js|pdf|zip|mp4)$', re.I)
+GIFT_HINT = re.compile(r'm[iy]ster[iy]o?s?[\s_-]?(?:box|pack)|caja[\s_-]?misteri|gift[\s_-]?card|gift[\s_-]?voucher|voucher|gutschein|geschenk|cadeau|carte[\s_-]?cadeau|tarjeta[\s_-]?regalo|lahjakortti|presentkort|gavekort', re.I)  # C-194-07
 # E-08 (§3.3.12 esmenat, D-075-01, D-111-02): la prova de compra pública és a la fitxa; cap ruta de cistella, compte ni pagament.
 FORBIDDEN_PATH = re.compile(r'/(?:cart|basket|warenkorb|panier|carrito|carrello|winkelwagen|kosz\w*|ko[sš]ik|checkout|kasse|caisse|'
                             r'account|konto|login|log-in|signin|sign-in|register|anmelden|registrier\w*|mon-compte|mi-cuenta|'
@@ -413,11 +416,47 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
                 rp.parse(r[1].decode('utf-8', 'replace').splitlines() if r[0]['http'] == 200 else [])
             rec['host_final'] = final
         links = [(_own_scheme(urllib.parse.urljoin(base, href).split('#')[0], netloc, scheme), t) for href, t in p.links]
-        links = [(u, t) for u, t in links if urllib.parse.urlsplit(u).netloc.lower() == netloc.lower()]
+        links = [(u, t) for u, t in links if urllib.parse.urlsplit(u).netloc.lower() == netloc.lower() and not ASSET.search(urllib.parse.urlsplit(u).path)]
+        def products() -> None:
+            """Baixa la mostra de fitxes de la botiga (sitemap i, si cal, inici) i en desa les dades."""
+            prods = _sitemap_products(rp, scheme, netloc, get) or [u for u, _ in links if is_product_path(urllib.parse.urlsplit(u).path)]
+            prods = list(dict.fromkeys(prods))
+            rec['product_candidates'] = len(prods)
+            # C-194-07 (lot 194): en una botiga de segona mà les fitxes modificades més recentment al sitemap són sovint les que
+            # s'acaben de vendre (esgotades). Si la mostra del sitemap no troba cap peça InStock, es proven les fitxes que l'inici
+            # enllaça (novetats a l'aparador), sense repetir les ja vistes ni els vals regal, fins a `max_home_products`.
+            home_prods = [u for u, t in links if is_product_path(urllib.parse.urlsplit(u).path) and not GIFT_HINT.search(f'{u} {t}')]
+            seen: set[str] = set()
+
+            def fetch(urls: list[str], limit: int) -> bool:
+                """Baixa fins a `limit` fitxes noves de `urls`. Returns: True si alguna és InStock."""
+                for u in urls:
+                    key = urllib.parse.urlsplit(u)._replace(query='', fragment='').geturl().rstrip('/')
+                    if key in seen:
+                        continue
+                    if limit <= 0:
+                        return False
+                    seen.add(key)
+                    limit -= 1
+                    g = get(u, 'product')
+                    if not g or g[0]['http'] != 200:
+                        continue
+                    info = product_info(u, g[0]['sha256'], g[1])
+                    rec.setdefault('products', []).append(info)
+                    if 'InStock' in str(info.get('availability')):
+                        return True
+                return False
+            if not fetch(prods, policy.max_products):
+                fetch(home_prods, policy.max_home_products)
+
+        # C-211-34: Shopify limita les fitxes (429) quan el mateix client ja ha demanat les pàgines de política; la fitxa es demana primer
+        first = b'cdn.shopify.com' in home[1] or b'/cdn/shop/' in home[1]
+        if first:
+            products()
         site_pages: list[str] | None = None
         for name, rx in TERMS.items():
             # C-211-20: primer les adreces que ho diuen; després el text curt d'un enllaç que no és cap fitxa
-            matched = [u for u, _ in links if rx.search(u)] or [u for u, t in links if len(t) <= 60 and rx.search(t) and not PRODUCT_HINT.search(urllib.parse.urlsplit(u).path)]
+            matched = [u for u, _ in links if rx.search(u)] or [u for u, t in links if len(t) <= 60 and rx.search(t) and not is_product_path(urllib.parse.urlsplit(u).path)]
             for u in matched:  # un enllaç de política que porta a la cistella, al checkout o al compte es refusa i queda registrat
                 if FORBIDDEN_PATH.search(urllib.parse.urlsplit(u).path or '/'):
                     rec['requests'].append({'url': u, 'kind': name, 'skipped': 'E08_NO_CART_ACCOUNT_PAYMENT'})
@@ -432,39 +471,17 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
                 if g and g[0]['http'] == 200:
                     rec['pages'][name], rec[name + '_url'] = g[0]['sha256'], cand
                     break
-        prods = _sitemap_products(rp, scheme, netloc, get) or [u for u, _ in links if PRODUCT_HINT.search(urllib.parse.urlsplit(u).path)]
-        prods = list(dict.fromkeys(prods))
-        rec['product_candidates'] = len(prods)
-        # C-194-07 (lot 194): en una botiga de segona mà les fitxes modificades més recentment al sitemap són sovint les que
-        # s'acaben de vendre (esgotades). Si la mostra del sitemap no troba cap peça InStock, es proven les fitxes que l'inici
-        # enllaça (novetats a l'aparador), sense repetir les ja vistes ni els vals regal, fins a `max_home_products`.
-        home_prods = [u for u, t in links if PRODUCT_HINT.search(urllib.parse.urlsplit(u).path) and not GIFT_HINT.search(f'{u} {t}')]
-        seen: set[str] = set()
-
-        def fetch(urls: list[str], limit: int) -> bool:
-            """Baixa fins a `limit` fitxes noves de `urls`. Returns: True si alguna és InStock."""
-            for u in urls:
-                key = urllib.parse.urlsplit(u)._replace(query='', fragment='').geturl().rstrip('/')
-                if key in seen:
-                    continue
-                if limit <= 0:
-                    return False
-                seen.add(key)
-                limit -= 1
-                g = get(u, 'product')
-                if not g or g[0]['http'] != 200:
-                    continue
-                info = product_info(u, g[0]['sha256'], g[1])
-                rec.setdefault('products', []).append(info)
-                if 'InStock' in str(info.get('availability')):
-                    return True
-            return False
-        if not fetch(prods, policy.max_products):
-            fetch(home_prods, policy.max_home_products)
+        if not first:
+            products()
         hometxt = ' '.join(p.text).lower()
         rec['home_signals'] = {k: (k in hometxt) for k in HOME_SIGNALS}
     except _Stop:
         return
+
+
+def is_product_path(path: str) -> bool:
+    """Args: camí d'una URL. Returns: True si l'adreça és la d'una fitxa de producte (paraula de fitxa o forma de PrestaShop)."""
+    return bool(PRODUCT_HINT.search(path) or PRESTA_PRODUCT.search(path))
 
 
 def guess_paths(kind: str, home: bytes, netloc: str) -> tuple[str, ...]:
@@ -487,13 +504,22 @@ def _sitemap_products(rp: urllib.robotparser.RobotFileParser, scheme: str, netlo
             continue
         body = g[1]
         locs = _locs(body)
+        listed = False
         subs = [x for x in locs if x.endswith('.xml') or 'sitemap' in x.lower()]
         if subs and len(subs) == len(locs):
-            psub = [x for x in subs if re.search(r'product', x, re.I)] or subs
+            # C-211-33: «product_cat-sitemap.xml» llista categories; el de fitxes és «product-sitemap.xml»
+            own = [x for x in subs if re.search(r'product', x, re.I) and not re.search(r'product[_-]?(?:cat|tag|brand)|categor', x, re.I)]
+            psub = own or [x for x in subs if re.search(r'product', x, re.I)] or subs
+            listed = bool(own)
             g2 = get(psub[0], 'sitemap')
             body = g2[1] if g2 and g2[0]['http'] == 200 else b''
             locs = _locs(body)
-        prods = [x for x in locs if PRODUCT_HINT.search(urllib.parse.urlsplit(x).path) and not x.endswith('.xml')]
+        prods = [x for x in locs if is_product_path(urllib.parse.urlsplit(x).path) and not x.endswith('.xml')]
+        if not prods and listed:
+            # C-211-33: el sitemap de productes de la botiga ja diu què és fitxa encara que l'adreça no ho digui («/polo-verd-clar-lacoste/»);
+            # s'hi salten l'inici i la portada de la botiga
+            prods = [x for x in locs if not x.endswith('.xml') and not SHOP_FRONT.fullmatch(urllib.parse.urlsplit(x).path)]
+        prods = [x for x in prods if not GIFT_HINT.search(x)] or prods
         if prods:
             # C-194-03: el sitemap de Shopify llista primer les fitxes més antigues (sovint esgotades) i la mostra de
             # max_products no veia mai l'estoc actiu (S06 UNKNOWN). Amb <lastmod>, primer les modificades més recentment.
