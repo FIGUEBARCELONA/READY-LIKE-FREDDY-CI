@@ -67,6 +67,29 @@ HANDLING_AFTER = re.compile(r'^\s*[)\]]?\s*(?:\w+\s+){0,2}?(?:te\s+)?(?:verzende
                             r'dispatched|shipped\s+out|spedit\w*)', re.I)
 # C-211-18: «24/48h en días laborables», «48 h (hábiles)»: hores laborables dites després de la unitat
 HOUR_BUSINESS_AFTER = re.compile(r'\s*[(,]?\s*(?:(?:en|de|dies|días|dias|giorni|jours)\s+){0,3}(?:laborables|h[aá]biles|feiners|[uú]teis|lavorativ\w+|ouvr\w+)', re.I)
+# C-211-23: «14 días para devoluciones»: el termini és el de la devolució encara que la paraula vingui després
+RETURN_AFTER = re.compile(r'\s*(?:naturales\s+|laborables\s+|h[áa]biles\s+)?(?:para|de|por|per|for|to|zur|zum|pour|voor)\s+(?:\w+\s+){0,2}?(?:devol|cambi|return|desist|retour|r[üu]ck|reso\b|canvi|exchange|refund)', re.I)
+# C-211-23: l'Hospitalet és a la península. Una botiga espanyola que separa zones («48/72h a la península … resto de España 2-10 días»)
+# es jutja pel termini peninsular; el de les illes, Ceuta, Melilla o «resto de España» no hi arriba
+PENINSULA = re.compile(r'pen[ií]nsula(?:r(?:es)?)?\b|\bpeninsula\b', re.I)
+OTHER_ZONE = re.compile(r'rest[oa]\s+(?:de\s+)?(?:la\s+)?(?:Espa[ñn]a|Espanya|Europa|UE|pa[íi]ses|mundo)|Baleares|Balears|Canarias|Canàries|Ceuta|Melilla|\bislas?\b|\billes\b|'
+                        r'Uni[óo]n\s+Europea|Europa|internacional\w*|extranjero|Portugal|Francia|Italia|Alemania|B[ée]lgica', re.I)
+ZONE_AFTER = re.compile(r'\s*(?:laborables|h[áa]biles)?\s*(?:a|en|para|al|en\s+la|a\s+la|para\s+la)\s+(?:toda\s+)?(?:la\s+)?(?:Espa[ñn]a\s+)?$', re.I)
+
+
+def in_peninsula(before: str, after: str) -> bool:
+    """Args: la frase abans del termini i el text de després. Returns: si el termini és el de la península: la zona escrita just després
+    («1-2 días laborables a Península y Baleares») o, si no n'hi ha cap, l'última zona escrita abans dins la frase."""
+    tail = re.split(r'[.;!?]', after[:60])[0]
+    p, o = PENINSULA.search(tail), OTHER_ZONE.search(tail)
+    if p and ZONE_AFTER.match(tail[:p.start()]):
+        return True
+    if o and ZONE_AFTER.match(tail[:o.start()]):
+        return False
+    pen, other = [m.start() for m in PENINSULA.finditer(before)], [m.start() for m in OTHER_ZONE.finditer(before)]
+    return bool(pen) and (not other or max(pen) > max(other) or re.match(r'\s*[^,;]{0,12}(?:y|e|i)\s+$', before[max(pen) + 9:max(other)]) is not None)
+
+
 # C-211-22: «En 24-48 horas en península» diu el lliurament amb el destí just després del termini
 IN_PENINSULA = re.compile(r'\s*(?:laborables\s*)?(?:en|a|para)\s+(?:toda\s+)?(?:la\s+)?pen[ií]nsula', re.I)
 # C-211-22: «24 a 48 horas en toda España (no fines de semana ni festivos)»: les hores són laborables i es compten amb el cap de setmana
@@ -162,7 +185,7 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
         in_spain = bool(IN_PENINSULA.match(text, m.end()))
         if not (in_spain or DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near) or after_handling):
             continue
-        if RETURN.search(before + text[m.start():m.end() + 12]):
+        if RETURN.search(before + text[m.start():m.end() + 12]) or RETURN_AFTER.match(text, m.end()):
             continue
         unit = m.group('week') or m.group('hour') or m.group('day')
         business = bool(m.group('day') or m.group('hour')) and bool(BUSINESS.search(unit) or (m.group('hour') and (HOUR_BUSINESS_AFTER.match(text, m.end()) or NO_WEEKEND.search(text[m.end():m.end() + 90]))))
@@ -196,7 +219,7 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
             dest = 'SPAIN' if zref[-1].group(1) in zones else 'OTHER_COUNTRY'
         out.append({'days_max': days, 'declared': m.group(0), 'business': business, 'n_hi': hi if m.group('day') else n_days if m.group('hour') and business else None,
                     'destination': dest, 'express': bool(EXPRESS.search(re.split(r'[,(]', before)[-1])),
-                    'handling': is_handling,
+                    'handling': is_handling, 'peninsula': in_peninsula(before, text[m.end():]),
                     'excerpt': text[max(0, m.start() - 80):m.end() + 20].strip()})
     return out
 
@@ -207,7 +230,9 @@ def evaluate(text: str, home: re.Pattern[str] | None = None, domestic_is_spain: 
     veredicte S11 del termini (PASS, FAIL o UNKNOWN), motiu, dies naturals màxims, si cal exprés (cost a P07) i terminis trobats."""
     terms = extract_terms(text, home)
     if domestic_is_spain:
-        terms = [{**t, 'destination': 'SPAIN'} if t['destination'] in ('DOMESTIC', 'GENERIC') else t for t in terms]
+        terms = [{**t, 'destination': 'SPAIN'} if t['destination'] in ('DOMESTIC', 'GENERIC') or t['peninsula'] else t for t in terms]
+        if any(t['peninsula'] and not t['handling'] and not t['express'] for t in terms):  # C-211-23
+            terms = [t if t['peninsula'] or t['handling'] or t['express'] or t['destination'] != 'SPAIN' else {**t, 'destination': 'OTHER_ZONE'} for t in terms]
     hand = [t for t in terms if t['handling'] and t['destination'] not in ('DOMESTIC', 'NON_EU', 'OTHER_COUNTRY')]
     nxt = HANDLING_NEXT.search(text)
     if nxt:
