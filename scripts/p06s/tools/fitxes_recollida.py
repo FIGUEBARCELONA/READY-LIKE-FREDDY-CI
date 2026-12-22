@@ -66,6 +66,8 @@ _TERMS_BASE = {
     'faq': r'\bfaq\b|preguntas[-_ ]?frecuentes|questions[-_ ]?fr[ée]quentes|h[äa]ufige[-_ ]?fragen|domande[-_ ]?frequenti|\bhelp\b|\baide\b|ayuda|hilfe',
     # C-211-25: moltes botigues vintage només diuen que venen segona mà a «Sobre nosotros»; és l'última pàgina que es busca
     'about': r'sobre[-_ ]?(?:nosotr|n[óo]s\b|vintage|la[-_ ]tienda)|qui[ée]nes[-_ ]?somos|qui[-_ ]?som\b|quem[-_ ]?somos|\babout(?:[-_ ]?us)?\b|(?:ueber|über|uber)[-_ ]?uns|[àa][-_ ]?propos|chi[-_ ]?siamo|qui[-_ ]?sommes[-_ ]?nous|over[-_ ]?ons',
+    # C-211-45: la política de privadesa identifica el titular i sol anomenar el transportista («Packlink y Correos: envíos»)
+    'privacy': r'privac|datenschutz|confidentialit|riservatezza|prywatno|soukrom|adatv[ée]d|integritet|privatliv|tietosuoja|privaatsus|priv[āa]tum|privatum|zasebnost|privatnost',
 }
 _TERMS_EU = {
     'impressum': (r'colofon|juridische|tiedot|yhteystiedot|om oss|om os|kontakt|impresum|nota legal|informa[cç][õo]es legais|'
@@ -87,7 +89,7 @@ EXTRA = {'impressum': ('/policies/legal-notice', '/impressum'), 'agb': ('/polici
          'zahlung': ('/pages/zahlungsarten', '/zahlungsarten'), 'faq': ('/pages/faq', '/faq')}
 GERMAN_PATHS = frozenset({'/impressum', '/agb', '/versand', '/widerruf', '/pages/zahlungsarten', '/zahlungsarten'})
 _LANG = re.compile(rb'<html[^>]*\blang=["\']?([a-z]{2})', re.I)
-SITEMAP_PAGE_KINDS = ('versand', 'widerruf', 'faq', 'agb', 'impressum', 'about')  # C-189-03: si l'inici no hi enllaça, es busquen al sitemap de pàgines (C-211-20: també condicions i avís legal)
+SITEMAP_PAGE_KINDS = ('versand', 'widerruf', 'faq', 'agb', 'impressum', 'about', 'privacy')  # C-189-03: si l'inici no hi enllaça, es busquen al sitemap de pàgines (C-211-20: també condicions i avís legal)
 BRANDS = ('fred perry', 'stone island', 'lacoste', 'ben sherman', 'lonsdale', 'sergio tacchini', 'fila', 'diadora', 'lyle & scott',
           'c.p. company', 'cp company')
 HOME_SIGNALS = ('second hand', 'secondhand', 'gebraucht', 'vintage', 'pre-loved', 'preloved', 'fred perry', 'warenkorb', 'cart', 'kasse',
