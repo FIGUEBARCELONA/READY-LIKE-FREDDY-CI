@@ -1,0 +1,24 @@
+name: "Public Common Crawl captures of official product photographs, index only (lot 212)"
+on:
+  push:
+    branches: [qa/ccimg-212]
+    paths: ['scripts/ccimg/**', '.github/workflows/ccimg-212.yml']
+permissions:
+  contents: write
+concurrency: {group: ccimg-212}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/ccimg/cc_images.py images.json
+      - name: Persist facts
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir out && cp images.json out/ && cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "cc images index run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/ccimg-212-r${{ github.run_number }}
