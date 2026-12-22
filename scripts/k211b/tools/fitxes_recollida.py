@@ -217,7 +217,8 @@ class Links(HTMLParser):
 
 
 def ld_products(blobs: list[str]) -> list[dict[str, Any]]:
-    """Returns: objectes JSON-LD de tipus Product (a qualsevol nivell) de la pàgina."""
+    """Returns: objectes JSON-LD de tipus Product (a qualsevol nivell) de la pàgina. C-211-29: la variant d'un ProductGroup que no porta
+    descripció pren la del grup (a Shopify la descripció i la marca són al grup i les talles, a les variants)."""
     out: list[dict[str, Any]] = []
 
     def walk(o: Any) -> None:
@@ -226,6 +227,9 @@ def ld_products(blobs: list[str]) -> list[dict[str, Any]]:
             t = o.get('@type')
             if 'Product' in (t if isinstance(t, list) else [t]):
                 out.append(o)
+            if 'ProductGroup' in (t if isinstance(t, list) else [t]) and isinstance(o.get('hasVariant'), list):
+                shared = {k: o[k] for k in ('description', 'brand') if o.get(k)}
+                o = {**o, 'hasVariant': [{**shared, **v} if isinstance(v, dict) else v for v in o['hasVariant']]}
             for v in o.values():
                 walk(v)
         elif isinstance(o, list):
