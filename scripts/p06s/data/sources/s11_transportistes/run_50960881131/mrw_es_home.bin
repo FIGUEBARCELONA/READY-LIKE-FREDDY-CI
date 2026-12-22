@@ -1,0 +1,941 @@
+﻿<!-- Cumple WCAG 2.1 y tiene traducción -->
+<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js webp" lang="">
+<!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title litIdioma="@Home.Title">MRW - Env&iacute;os urgentes desde Andorra, Espa&ntilde;a, Gibraltar y Portugal</title>
+  <meta name="description"
+        content="MRW compa&ntilde;&iacute;a l&iacute;der en transporte urgente de paqueter&iacute;a en env&iacute;os nacionales e internacionales, desde Andorra, Espa&ntilde;a, Gibraltar y Portugal">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, minimum-scale=0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/img/favicon.png">
+
+
+  <link rel="stylesheet" type="text/css" href="/css/reset.min.css" media="all">
+  <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" media="all">
+  <link rel="stylesheet" type="text/css" href="/css/fontawesome-6.4.2.min.css" media="all">
+
+  <link rel="stylesheet" type="text/css" href="/css/newStyles.css" media="all">
+  <link rel="stylesheet" type="text/css" href="/css/styles-2019.css" media="all">
+  <link rel="stylesheet" type="text/css" href="/css/forms.css" media="all">
+  <link rel="stylesheet" type="text/css" href="/css/klaro.min.css">
+
+</head>
+
+<body data-title="home">
+  <!--[if lt IE 8]>
+    <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+  <![endif]-->
+  <header id="navigation-header" role="banner">
+    <div id="navigationLanguage">
+      <div class="container">
+        <div class="dropdown">
+
+          <button id="langActual" class="btn dropdown-toggle" role="button" data-toggle="dropdown" aria-expanded="false"
+                  style="text-decoration: none;">
+            <i class="fa fa-globe"></i>
+            ES
+            <i class="fa fa-angle-down"></i>
+          </button>
+          <ul id="changeLanguage" class="dropdown-menu" role="menu">
+            <li role="menuitem"><a href="#" rel="es" aria-label="@WCAG.Espanol" litIdioma="@WCAG.Espanol">Espa&ntilde;ol</a></li>
+            <li role="menuitem"><a href="#" rel="pt" aria-label="@WCAG.Portugues" litIdioma="@WCAG.Portugues">Portugu&ecirc;s</a></li>
+            <li role="menuitem"><a href="#" rel="ca" aria-label="@WCAG.Catalan" litIdioma="@WCAG.Catalan">Catal&aacute;n</a></li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li>
+              <a href="/MRW_acceso_cliente.asp">
+                <i class="fa fa-lock" aria-hidden="true"></i><span litIdioma="@AccesoClientes">Acceso clientes</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li>
+              <a href="/mi-mrw/">
+                <i class="fa fa-lock" aria-hidden="true"></i><span litIdioma="@MiMRW">Mi MRW</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-inverse navbar-fixed-top" id="navigationMenu">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar" aria-label="@WCAG.MenuPrincipal.Navegacion">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <div class="navbar-header navbar-left pull-left logo-mobile-html">
+          <a href="/" class="navbar-brand" aria-label="@WCAG.LogoMRW">
+            <img alt="@WCAG.ExplicacionLogoMRW" src="/img/logo.png" />
+          </a>
+        </div>
+      </div>
+      <div class="collapse navbar-collapse" id="myNavbar">
+        <div id="menuResponsive">
+          <ul class="nav navbar-nav">
+            <li class="dropdown">
+              <a class="dropdown-toggle nav-mobile" data-toggle="dropdown" href="#"
+                 litIdioma="@Particulares">Particulares</a>
+              <ul class="dropdown-menu">
+                <li><a href="/mi-mrw/" litIdioma="@MiMRW">Mi MRW</a></li>
+                <li><a href="/particulares/" litIdioma="@TusEnvios">Tus env&iacute;os</a></li>
+                <li id="hacerEnvioHeader"><a href="/enviar/destino/" litIdioma="@HacerUnEnvio">Hacer un env&iacute;o</a></li>
+                <li class="dropdown-submenu">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" litIdioma="@SeguimientoEnvios">
+                    Seguimiento
+                    de env&iacute;os
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <a href="/seguimiento/"
+                         litIdioma="@Seguimiento">Seguimiento</a>
+                    </li>
+                    <li><a href="/seguimiento_envios/MRW_alertas.asp" litIdioma="@Alertas">Alertas</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="/servicios_transporte_urgente/MRW_transporte_nacional.asp"
+                     litIdioma="@ServiciosNacionales">Servicios nacionales</a>
+                </li>
+                <li>
+                  <a href="/servicios_transporte_urgente/MRW_transporte_internacional.asp"
+                     litIdioma="@ServiciosInternacionales">Servicios internacionales</a>
+                </li>
+                <li>
+                  <a href="/servicios_transporte_urgente/MRW_servicios_descuento.asp"
+                     litIdioma="@ServiciosDescuento">Servicios con descuento</a>
+                </li>
+                <li id="promocionesHeader" class="dropdown-submenu">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" litIdioma="@Promociones">Promociones</a>
+                  <ul class="dropdown-menu">
+                    <li><a href="/mrw-pack/index.html" litIdioma="@MRWPack">MRW Pack</a></li>
+                  </ul>
+                </li>
+                <li id="serClienteHeader">
+                  <a href="/empresa_mensajeria_urgente/MRW_quiero_ser_cliente.asp"
+                     litIdioma="@QuieroSerCliente">Quiero ser cliente</a>
+                </li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a class="dropdown-toggle" data-toggle="dropdown" href="#" litIdioma="@Empresas">Empresas</a>
+              <ul class="dropdown-menu">
+                <li><a href="/empresas/" litIdioma="@Enviosparatuempresa">Env&iacute;os para tu empresa</a></li>
+                <li id="pointHeader"><a href="/mrw-point/" litIdioma="@MrwPoint.Titulo1">Hazte MRW Point</a></li>
+                <li>
+                  <a href="/servicios_transporte_urgente/MRW_transporte_nacional.asp"
+                     litIdioma="@ServiciosNacionales">Servicios nacionales</a>
+                </li>
+                <li>
+                  <a href="/servicios_transporte_urgente/MRW_transporte_internacional.asp"
+                     litIdioma="@ServiciosInternacionales">Servicios internacionales</a>
+                </li>
+                <li id="burofaxHeader" class="dropdown-submenu">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" litIdioma="@Burofax">Burofax</a>
+                  <ul class="dropdown-menu">
+                    <li id="burofaxcomofunciona">
+                      <a href="https://www.mrwburofax.es/"
+                         litIdioma="@ComoFunciona.Texto1">&iquest;C&oacute;mo funciona&quest;</a>
+                    </li>
+                    <li>
+                      <a href="/servicios_transporte_urgente_burofax/MRW_burofax_cliente.asp"
+                         litIdioma="@Servicios.BuroFax.SerCliente.Menu">Ser cliente</a>
+                    </li>
+                    <li>
+                      <a href="/servicios_transporte_urgente_burofax/MRW_burofax_acceso_cliente_abonado.asp"
+                         litIdioma="@Servicios.BuroFax.AccesoAbonado.Menu">Acceso cliente abonado</a>
+                    </li>
+                    <li>
+                      <a href="/servicios_transporte_urgente_burofax/MRW_servicio_burofax.asp"
+                         litIdioma="@Servicios.BuroFax.Modalidades.Menu">Modalidades</a>
+                    </li>
+                    <li>
+                      <a href="/servicios_transporte_urgente_burofax/MRW_burofax_ventajas.asp"
+                         litIdioma="@Servicios.BuroFax.Ventajas.Menu">Ventajas</a>
+                    </li>
+                    <li>
+                      <a href="/seguimiento_envios/MRW_seguimiento_envios_burofax.asp"
+                         litIdioma="@Servicios.BuroFax.Seguimiento.Menu">Seguimiento de env&iacute;o</a>
+                    </li>
+                    <li id="burofaxverificaciondocumentos">
+                      <a href="http://www.mrwburofax.es/verify.html"
+                         litIdioma="@Servicios.BuroFax.VerificacionDocumentos.Menu">Verificaci&oacute;n de documentos</a>
+                    </li>
+                  </ul>
+                </li>
+                <li id="logisticaDigitalHeader">
+                  <a href="/logisticadigital/index.asp"
+                     litIdioma="@Empresas.burofax.parrafo2">Log&iacute;stica Digital</a>
+                </li>
+                <li id="ecommercePTHeader">
+                  <a href="/servicios_transporte_urgente/MRW_logistica_e_commerce.asp"
+                     litIdioma="@Ecommerce">e-Commerce</a>
+                </li>
+                <li id="ecommerceHeader" class="dropdown-submenu">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown">e-Commerce</a>
+                  <ul class="dropdown-menu">
+                    <li><a href="/ecommerce/">Servicio e-Commerce</a></li>
+                    <li><a href="/devoluciones/">MRW Devoluciones</a></li>
+                    <li><a href="/integracion/">Integraci&oacute;n</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="/servicios_transporte_urgente/MRW_soluciones_logisticas.asp"
+                     litIdioma="@SolucionesLogisticas">Soluciones log&iacute;sticas</a>
+                </li>
+                <li>
+                  <a href="/servicios_transporte_urgente/MRW_soluciones_especificas.asp"
+                     litIdioma="@Servicios.Soluciones.Sectoriales">Soluciones sectoriales</a>
+                </li>
+                <li>
+                  <a href="/servicios_transporte_urgente/MRW_servicios_descuento.asp"
+                     litIdioma="@ServiciosDescuento">Servicios con descuento</a>
+                </li>
+                <li>
+                  <a href="/servicios_transporte_urgente/MRW_embalajes_nacional.asp"
+                     litIdioma="@Embalajes">Embalajes</a>
+                </li>
+                <li>
+                  <a href="/servicios_transporte_urgente/MRW_prestaciones_complementarias.asp"
+                     litIdioma="@PrestacionesComplementarias">Prestaciones complementarias</a>
+                </li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown"
+                 litIdioma="@ResponsabilidadSocial">Responsabilidad Social</a>
+              <ul class="dropdown-menu">
+                <li id="rsocialHeader">
+                  <a href="/responsabilidadsocial/index.asp" litIdioma="@RSocial.Menu">
+                    Nuestra
+                    RSC
+                  </a>
+                </li>
+                <li class="dropdown-submenu">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" litIdioma="@MRWSolidario">MRW Solidario</a>
+                  <ul class="dropdown-menu">
+                    <li id="solidarioHeader">
+                      <a href="/responsabilidad_social/MRW_solidario.asp"
+                         litIdioma="@EnviosSolidarios">Envíos solidarios</a>
+                    </li>
+                    <li id="discapacidadHeader">
+                      <a href="/responsabilidadsocial/solidario-discapacidad.asp"
+                         litIdioma="@MRW.Solidario.Discapacidad">Personas con discapacidad</a>
+                    </li>
+                    <li id="estudiantesHeader">
+                      <a href="/responsabilidadsocial/solidario-estudiantes.asp"
+                         litIdioma="@MRW.Solidario.Estudiantes">Estudiantes</a>
+                    </li>
+                    <li id="familiasHeader">
+                      <a href="/responsabilidadsocial/solidario-familias-numerosas.asp"
+                         litIdioma="@MRW.Solidario.FamiliasNumerosas">Familias numerosas</a>
+                    </li>
+                    <li id="paradosHeader">
+                      <a href="/responsabilidadsocial/solidario-desempleo.asp"
+                         litIdioma="@MRW.Solidario.Parados">Personas en paro</a>
+                    </li>
+                    <li id="mayoresHeader">
+                      <a href="/responsabilidadsocial/solidario-mayores.asp"
+                         litIdioma="@MRW.Solidario.Mayores">Personas mayores</a>
+                    </li>
+                    <li id="EstudantesestrangeiroHeader">
+                      <a href="/servicios_transporte_urgente/MRW_solidario_estudiante_extranjero.asp">
+                        Estudantes e
+                        professores deslocados no estrangeiro
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li id="actualidadHeader" class="dropdown">
+              <a class="dropdown-toggle" data-toggle="dropdown" href="#" litIdioma="@Actualidad">Actualidad</a>
+              <ul class="dropdown-menu">
+                <li id="noticiasHeader">
+                  <a href="/sala_de_prensa/MRW_historico_noticias.asp"
+                     litIdioma="@Noticias">Noticias</a>
+                </li>
+                <li id="blogHeader"><a href="http://blog.mrw.es/" target="_blank" litIdioma="@Blog">Blog</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a class="dropdown-toggle" data-toggle="dropdown" href="#" litIdioma="@SobreMRW">Sobre MRW</a>
+              <ul class="dropdown-menu">
+                <li class="dropdown-submenu">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" litIdioma="@QuienesSomos">
+                    Qui&eacute;nes
+                    somos
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <a href="/empresa_mensajeria_urgente/MRW_empresa_paqueteria.asp" litIdioma="@MRW.Empresa">
+                        Grupo
+                        MRW
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/empresa_mensajeria_urgente/MRW_compromisos_ambientales.asp"
+                         litIdioma="@Quienes.Compromisos.Title">Compromisos ambientales</a>
+                    </li>
+                    <li>
+                      <a href="/empresa_mensajeria_urgente/MRW_politica_excelencia.asp"
+                         litIdioma="@Quienes.Politica.Title">Pol&iacute;tica de Excelencia</a>
+                    </li>
+                    <li id="politicaigualdad">
+                      <a href="/empresa_mensajeria_urgente/MRW_politica_igualdad.asp">
+                        Pol&iacute;tica de Igualdad
+                      </a>
+                    </li>
+                    <li><a href="/empresa_mensajeria_urgente/MRW_politica_seguridad.asp" litIdioma="@PoliticaSeguridadInformacion.Menu">Política de Seguridad</a></li>
+                    <li id="convenioHeader">
+                      <a href="/empresa_mensajeria_urgente/MRW_convenio_social.asp"
+                         litIdioma="@Quienes.Convenios.Title">Convenios</a>
+                    </li>
+                    <li id="administracionesHeader">
+                      <a href="/empresa_mensajeria_urgente/MRW_administraciones_publicas.asp"
+                         litIdioma="@Quienes.Administraciones.Title">Administraciones p&uacute;blicas</a>
+                    </li>
+                    <li id="galeriaCorporativaHeader">
+                      <a href="/empresa_mensajeria_urgente/MRW_administraciones_publicas.asp"
+                         litIdioma="@Quienes.Galeria.Title">Galer&iacute;a corporativa</a>
+                    </li>
+                    <li id="videosCorporativosHeader">
+                      <a href="/empresa_mensajeria_urgente/MRW_administraciones_publicas.asp"
+                         litIdioma="@Quienes.Videos.Title">V&iacute;deos corporativos</a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="dropdown-submenu">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" litIdioma="@NuestrasOficinas">
+                    Nuestras
+                    oficinas
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <a href="/oficina_transporte_urgente/MRW_franquicia.asp" litIdioma="@LocalizarOficina">
+                        Localizar
+                        oficina
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/oficina_transporte_urgente/MRW_franquicia.asp?franquicia=06000"
+                         litIdioma="@Oficinas.Andorra">Andorra</a>
+                    </li>
+                    <li>
+                      <a href="/oficina_transporte_urgente/MRW_franquicia.asp?franquicias_mrw_en=Espana"
+                         litIdioma="@Oficinas.Espana">Espa&ntilde;a</a>
+                    </li>
+                    <li>
+                      <a href="/oficina_transporte_urgente/MRW_franquicia.asp?franquicia=05200"
+                         litIdioma="@Oficinas.Gibraltar">Gibraltar</a>
+                    </li>
+                    <li>
+                      <a href="/oficina_transporte_urgente/MRW_franquicia.asp?franquicias_mrw_en=Portugal"
+                         litIdioma="@Oficinas.Portugal">Portugal</a>
+                    </li>
+                    <li>
+                      <a href="/oficina_transporte_urgente/MRW_GrupoMRW.asp" litIdioma="@Oficinas.Central">
+                        Oficinas
+                        centrales
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/oficina_transporte_urgente/MRW_horario_paqueteria.asp"
+                         litIdioma="@Oficinas.HorariosAmpliados">Oficinas horarios ampliados</a>
+                    </li>
+                    <li>
+                      <a href="/oficina_transporte_urgente/MRW_festividades.asp"
+                         litIdioma="@Oficinas.Festivos">Festividades</a>
+                    </li>
+                  </ul>
+                </li>
+                <li id="empleoHeader">
+                  <a href="/trabaja_con_nosotros/index.asp" litIdioma="@TrabajaConNosotros">Trabaja con nosotros</a>
+                </li>
+                <li>
+                  <a href="/empresa_mensajeria_urgente/MRW_contacto_paqueteria.asp"
+                     litIdioma="@ContactoNosotros">Contacta con nosotros</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="row" id="redes">
+          <!--Aquí se cargan los iconos de redes sociales en versión móvil-->
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main id="main-content">
+    <div id="home" class="new-wrapper">
+      <h1 class="sr-only" litIdioma="@WCAG.Index.H1">MRW - Envíos urgentes nacionales e internacionales</h1>
+      <h2 class="sr-only" litIdioma="@WCAG.Index.H2">Secciones Principales</h2>
+      <section id="slide">
+        <div id="carouselImagenes" class="carousel slide lazy-load" data-ride="carousel">
+
+          <ol class="carousel-indicators">
+            <li data-target="#carouselImagenes" data-slide-to="0" class="active"></li>
+            <li data-target="#carouselImagenes" data-slide-to="1"></li>
+            <li data-target="#carouselImagenes" data-slide-to="2"></li>
+          </ol>
+
+          <div class="carousel-inner">
+
+            <!--1-->
+            <div id="entregaPunto" class="item active">
+              <a href="/oficina_transporte_urgente/MRW_franquicia.asp">
+                <picture>
+                  <source media="(max-width: 767px)" srcset="/img/slide-entrega-punto-mobile-es.jpg"
+                          class="img img-responsive" />
+                  <img loading="lazy" src="/img/slide-entrega-punto-desktop-es.jpg"
+                        class="img img-responsive" />
+                </picture>
+              </a>
+            </div>
+
+            <!--Portugal 2-->
+            <div id="internacional" class="item">
+              <a href="/oficina_transporte_urgente/MRW_franquicia.asp">
+                <picture>
+                  <source media="(max-width: 767px)" srcset="/img/slide-entrega-punto-mobile-es.jpg"
+                          class="img img-responsive" />
+                  <img loading="lazy" src="/img/slide-entrega-punto-desktop-pt.jpg"
+                       class="img img-responsive" />
+                </picture>
+              </a>
+            </div>
+
+            <!--3  -->
+            <div id="ecommerce" class="item">
+              <a id="ecommerce-link" href="/ecommerce/">
+                <picture>
+                  <source media="(max-width: 767px)" srcset="/img/slide-ecommerce-mobile-es.jpg"
+                          class="img img-responsive" />
+                  <img loading="lazy" src="/img/slide-ecommerce-desktop-es.jpg" title="@MRW.Ecommerce" alt="@MRW.Ecommerce"
+                       class="img img-responsive" />
+                </picture>
+              </a>
+            </div>
+
+            <!-- 4 -->
+            <div id="ld" class="item">
+              <a href="/logisticadigital/">
+                <picture>
+                  <source media="(max-width: 767px)" srcset="/img/slide-logistica-digital-mobile-es.jpg"
+                          class="img img-responsive" />
+                  <img loading="lazy" src="/img/slide-logistica-digital-es.jpg" title="@LogisticaDigital.title"
+                       alt="@LogisticaDigital.title" class="img img-responsive" />
+                </picture>
+              </a>
+            </div>
+
+            <!-- 5 -->
+            <div id="entregados" class="item">
+              <picture>
+                <source media="(max-width: 767px)" srcset="/img/slide-runner-woman-mobile-es.jpg"
+                        class="img img-responsive" />
+                <img loading="lazy" src="/img/slide-runner-woman-es.jpg" title="@Runner.Banner.Alt" alt="@Runner.Banner.Alt"
+                     class="img img-responsive" />
+              </picture>
+            </div>
+
+          </div>
+
+          <a class="left carousel-control" href="#carouselImagenes" role="button" data-slide="prev" aria-label="@WCAG.carousel-control.prev">
+            <span class="fa fa-angle-left fa-3x" aria-hidden="true"></span>
+          </a>
+
+          <a class="right carousel-control" href="#carouselImagenes" role="button" data-slide="next" aria-label="@WCAG.carousel-control.next">
+            <span class="fa fa-angle-right fa-3x" aria-hidden="true"></span>
+          </a>
+
+        </div>
+      </section>
+
+      <section id="acciones" class="container">
+
+        <div class="row aligned-row">
+          <div id="hacerEnvio" class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+            <h3 litIdioma="@Acciones.1.Texto">Quiero hacer un envío</h3>
+            <div class="text-center">
+              <a href="/enviar/" class="btn btn-rectangular formularios"
+                 role="button" litIdioma="@Acciones.1.Boton1">NACIONAL</a>
+              <a href="https://www.mrwinternacional.es/ytll/" target="_blank" class="btn btn-rectangular formularios"
+                 role="button" litIdioma="@Acciones.1.Boton2">INTERNACIONAL</a>
+            </div>
+          </div>
+          <div id="localizarEnvio" class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+            <h3 litIdioma="@Acciones.2.Texto">¿Dónde está mi envío?</h3>
+            <form class="form-inline" action="/seguimiento/validar_seguimiento.asp" method="post" id="seguimiento"
+                  name="seguimiento">
+              <div class="form-group">
+                <div class="input-group">
+                  <label for="mrw-finder-follow-code" class="sr-only" litIdioma="@WCAG.mrw-finder-follow-code.Label">Número de envío</label>
+                  <input type="text" class="form-control" name="mrw-finder-follow-code"
+                         placeholder="N&ordm; de env&iacute" id="mrw-finder-follow-code"
+                         pattern="[0-9A-Za-z\s]+" required />
+                  <span class="input-group-btn">
+                    <button type="submit" class="btn btn-default btn-action" value="Encontrar"
+                            id="mrw-finder-follow-btn" aria-label="@WCAG.FlechaEnvios.AriaLabel">
+                      <img src="/img/action.png" alt="@WCAG.FlechaEnvios.Alt" />
+                    </button>
+                  </span>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div id="localizarOficinas" class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+            <h3 litIdioma="@Acciones.3.Texto">
+              <!--Localizador de oficinas-->
+            </h3>
+            <form class="form-inline"
+                  action="/oficina_transporte_urgente/MRW_buscador_franquicia.asp?submenu=subOficinas&menu=SobreMRW"
+                  method="post" id="oficinas">
+              <div class="form-group">
+                <div class="input-group">
+                  <label for="mrw-finder-offices-code" class="sr-only" litIdioma="@WCAG.mrw-finder-offices-code.Label">Código postal o localidad</label>
+                  <input type="text" class="form-control" name="mrw-finder-offices-code" id="mrw-finder-offices-code"
+                         pattern="[a-zA-ZÀ-ÖØ-öø-ÿ0-9]+$" required />
+                  <span class="input-group-btn">
+                    <button type="submit" class="btn btn-default btn-action" value="Encontrar"
+                            id="mrw-finder-offices-btn" aria-label="@WCAG.Particulares.Inc_Buscar_Oficina.Button">
+                      <img src="/img/action.png" alt="@WCAG.FlechaOficinas.Alt" />
+                    </button>
+                  </span>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div id="concertacionEntrega" class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+            <h3 litIdioma="@Acciones.4.Texto">
+              <!--Concertar una entrega-->
+            </h3>
+            <form class="form-inline" action="concertar.asp" id="concertarEntrega">
+              <div class="form-group">
+                <label for="clave" class="sr-only" litIdioma="@NumeroEnvio">Número de envío</label>
+                <input type="text" class="form-control" name="clave" id="clave" placeholder="N&uacute;mero de envío"
+                       pattern="[0-9A-Za-z]{12}" required />
+                <div class="input-group">
+                  <input type="hidden" class="form-control" name="id" id="id" value="ES" />
+                  <label for="valida" class="sr-only" litIdioma="@WCAG.valida.Label">Número de teléfono</label>
+                  <input type="text" class="form-control" name="valida" id="valida" placeholder="Nº tel&eacute;fono"
+                         pattern="[0-9]{9,12}" required />
+                  <span class="input-group-btn">
+                    <button type="submit" class="btn btn-default btn-action" aria-label="@ConcertarEntrega">
+                      <img src="/img/action.png" alt="@WCAG.FlechaConcertacion.Alt" />
+                    </button>
+                  </span>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </section>
+
+      <section id="particulares-empresas" class="row aligned-row">
+        <div class="col-xs-12 col-sm-6">
+          <h2 litIdioma="@Home.Particulares.Title">Para ti</h2>
+          <p litIdioma="@Home.Particulares.Parrafo1">
+            Las maletas, tu bicicleta, los palos de golf o un simple paquete. Para tus env&iacute;os
+            particulares,
+            recogemos y entregamos donde t&uacute; nos digas en menos de 24 horas. Descubre todo lo que podemos hacer por
+            ti...
+          </p>
+          <div class="text-center">
+            <a href="/particulares/" class="btn btn-default btn-rectangular" role="button">
+              <span litIdioma="@MasInformacion">M&Aacute;S INFORMACI&Oacute;N</span>
+            </a>
+          </div>
+        </div>
+        <div class="col-xs-12 col-sm-6">
+          <h2 litIdioma="@Home.Empresas.Title">Para empresas</h2>
+          <p litIdioma="@Home.Empresas.Parrafo1">
+            Un equipo humano de m&aacute;s de 10.000 personas, m&aacute;s de 550 oficinas,
+            58 centros log&iacute;sticos y m&aacute;s de 3.300 veh&iacute;culos,
+            nos permiten ofrecer la m&aacute;xima rapidez, garant&iacute;a y calidad a empresas como la tuya.
+          </p>
+          <div class="text-center">
+            <a href="/empresas/" class="btn btn-default btn-rectangular azul-oscuro" role="button">
+              <span litIdioma="@MasInformacion">M&Aacute;S INFORMACI&Oacute;N</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="mrw-point" class="barra padding">
+        <div id="rowBarra" class="row aligned-row">
+          <div class="col-xs-12 col-sm-7 col-md-9 text-center">
+            <h3 litIdioma="@InformacionFraude.Head">Información importante sobre el fraude a través de internet</h3>
+          </div>
+          <div class="col-xs-12 col-sm-5 col-md-3 text-center">
+            <a href="/informacion-fraude" class="btn btn-default btn-rectangular" role="button">
+              <span litIdioma="@MasInformacion">MÁS INFORMACIÓN</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="cifras" class="container">
+        <div class="row center-block" id="cifras-row">
+          <div class="col-xs-12 col-sm-6 col-md-3 text-center">
+            <p class="count" data-count="550" litIdioma="@Cifras.Oficinas.P1">550</p>
+            <p litIdioma="@Cifras.Oficinas.P2">
+              <!--oficinas-->
+            </p>
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3 text-center">
+            <p>+<span class="count" data-count="1600">1.600</span></p>
+            <p litIdioma="@Cifras.Rutas.P2">
+              <!--rutas-->
+            </p>
+          </div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3 text-center">
+            <p>+<span class="count" data-count="3300">3.300</span></p>
+            <p litIdioma="@Cifras.Vehiculos.P2">
+              <!--vehículos-->
+            </p>
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3 text-center">
+            <p><span class="count" data-count="70">70</span>M</p>
+            <p litIdioma="@Cifras.Envios.P2">
+              <!--envíos al año-->
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="ser-franquiciado">
+        <h2 litIdioma="@QuieroSerfranquiciado">Quiero ser franquiciado</h2>
+        <p litIdioma="@Oficinas.cercadeti.parrafo4">
+          ¿Quieres formar parte de la mayor red de transporte urgente a nivel
+          nacional?
+        </p>
+        <div class="text-center">
+          <a href="../oficina_transporte_urgente/MRW_solicitud_franquicia.asp" target="_blank" id="ytl-nacional"
+             class="btn btn-default btn-rectangular" role="button" litIdioma="@Contactar.Boton">CONTACTAR</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="navbar-inverse footer " id="menuFooter">
+    <div class="container">
+
+      <div class="row aligned-row">
+
+        <div class="col-xs-12 col-sm-6 col-md-2 footer-links">
+          <h3 litIdioma="@Envios">
+            <!--Envios-->
+          </h3>
+          <ul>
+            <li>
+              <a title="Seguimiento de envíos" href="/seguimiento/"
+                 litIdioma="@SeguimientoEnvios">Seguimiento de env&iacute;os</a>
+            </li>
+            <li>
+              <a title="Localizar oficina" href="/oficina_transporte_urgente/MRW_franquicia.asp"
+                 litIdioma="@LocalizarOficina">
+                <!--Localizar oficina-->
+              </a>
+            </li>
+            <li>
+              <a title="Concertar entrega" id="concertarmrw" href="/concertarmrw.asp?clave=&id=ES"
+                 litIdioma="@ConcertarEntrega">
+                <!--Concertar entrega-->
+              </a>
+            </li>
+            <li>
+              <a title="Embalajes" href="/servicios_transporte_urgente/MRW_embalajes_nacional.asp"
+                 litIdioma="@Embalajes">
+                <!--Embalajes-->
+              </a>
+            </li>
+            <li>
+              <a title="Prestaciones" href="/servicios_transporte_urgente/MRW_prestaciones_complementarias.asp"
+                 litIdioma="@Prestaciones">
+                <!--Prestaciones-->
+              </a>
+            </li>
+            <li id="combustibleFooter">
+              <a title="Suplemento por combustible"
+                 href="/servicios_transporte_urgente/MRW_suplemento_combustible.asp" litIdioma="@SuplementoCombustible">
+                <!--Suplemento por combustible-->
+              </a>
+            </li>
+            <li id="condicionesventa">
+              <a title="Condiciones generales de prestación del servicio nacional de transporte MRW"
+                 href="/uso_MRW_mensajeria/condiciones_venta/" litIdioma="@CondicionesServicio">
+                <!--Condiciones generales del servicio-->
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-xs-12 col-sm-6 col-md-2 footer-links">
+          <h3 litIdioma="@Particulares">
+            <!--Particulares-->
+          </h3>
+          <ul>
+            <li><a href="/mi-mrw/" litIdioma="@MiMRW">Mi MRW</a></li>
+            <li><a href="/particulares/" litIdioma="@TusEnvios">Tus env&iacute;os</a></li>
+            <li id="hacerEnvioFooter"><a href="/enviar/destino/" litIdioma="@HacerUnEnvio">Hacer un env&iacute;o</a></li>
+            <li>
+              <a title="@ServiciosNacionales" href="/servicios_transporte_urgente/MRW_transporte_nacional.asp"
+                 litIdioma="@ServiciosNacionales">
+                <!--Servicios nacionales-->
+              </a>
+            </li>
+            <li>
+              <a title="Servicios internacionales"
+                 href="/servicios_transporte_urgente/MRW_transporte_internacional.asp"
+                 litIdioma="@ServiciosInternacionales">
+                <!--Servicios internacionales-->
+              </a>
+            </li>
+            <li><a href="/mrw-pack/index.html" litIdioma="@MRWPack">MRW Pack</a></li>
+          </ul>
+        </div>
+
+        <div class="col-xs-12 col-sm-6 col-md-2 footer-links">
+          <h3 litIdioma="@Empresas">
+            <!--Empresas-->
+          </h3>
+          <ul>
+            <li><a href="/empresas/" litIdioma="@Enviosparatuempresa">Env&iacute;os para tu empresa</a></li>
+            <li id="pointFooter"><a href="/mrw-point/" litIdioma="@MrwPoint.Titulo1">Hazte MRW Point</a></li>
+            <li>
+              <a title="@ServiciosNacionales" href="/servicios_transporte_urgente/MRW_transporte_nacional.asp"
+                 litIdioma="@ServiciosNacionales">
+                <!--Servicios nacionales-->
+              </a>
+            </li>
+            <li>
+              <a title="Servicios internacionales"
+                 href="/servicios_transporte_urgente/MRW_transporte_internacional.asp"
+                 litIdioma="@ServiciosInternacionales">
+                <!--Servicios internacionales-->
+              </a>
+            </li>
+            <li id="burofaxFooter">
+              <a title="Burofax" href="https://www.mrwburofax.es/" litIdioma="@Burofax">
+                <!--Burofax-->
+              </a>
+            </li>
+            <li id="logisticaDigitalFooter">
+              <a href="/logisticadigital/index.asp"
+                 litIdioma="@Empresas.burofax.parrafo2">Log&iacute;stica Digital</a>
+            </li>
+            <li id="ecommercePTFooter"><a title="e-Commerce" href="/servicios_transporte_urgente/MRW_logistica_e_commerce.asp" litIdioma="@Ecommerce"></a></li>
+            <li id="ecommerceFooter"><a title="e-Commerce" href="/ecommerce/" litIdioma="@Ecommerce"></a></li>
+            <li>
+              <a title="Logística" href="/servicios_transporte_urgente/MRW_soluciones_logisticas.asp"
+                 litIdioma="@SolucionesLogisticas">
+                <!--Log&iacute;stica-->
+              </a>
+            </li>
+            <li>
+              <a title="Soluciones sectoriales" href="/servicios_transporte_urgente/MRW_soluciones_especificas.asp"
+                 litIdioma="@Servicios.Soluciones.Sectoriales">
+                <!--Soluciones sectoriales-->
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-xs-12 col-sm-6 col-md-2 footer-links">
+          <h3 litIdioma="@ResponsabilidadSocial">
+            <!--Responsabilidad Social-->
+          </h3>
+          <ul>
+            <li id="rsocialFooter">
+              <a href="/responsabilidadsocial/index.asp" litIdioma="@RSocial.Menu">Nuestra RSC</a>
+            </li>
+            <li id="solidarioFooter">
+              <a title="Envios solidarios"
+                 href="/servicios_transporte_urgente/MRW_servicio_solidario.asp" litIdioma="@EnviosSolidarios">
+                <!--Env&iacute;os solidarios-->
+              </a>
+            </li>
+            <li>
+              <a title="Servicios con descuento" href="/servicios_transporte_urgente/MRW_servicios_descuento.asp"
+                 litIdioma="@ServiciosDescuento">
+                <!--Servicios con descuento-->
+              </a>
+            </li>
+            <li id="canalDenunciasFooter">
+              <a href="/canal-denuncias/"
+                 litIdioma="@CanalDenuncias">Canal ético</a>
+            </li>
+          </ul>
+        </div>
+
+        <div id="actualidadFooter" class="col-xs-12 col-sm-6 col-md-2 footer-links">
+          <h3 litIdioma="@Actualidad">
+            <!--Actualidad-->
+          </h3>
+          <ul>
+            <li>
+              <a title="Blog" href="http://blog.mrw.es/" target="_blank" litIdioma="@Blog">
+                <!--Blog-->
+              </a>
+            </li>
+            <li>
+              <a title="Notícias" href="/sala_de_prensa/MRW_historico_noticias.asp" litIdioma="@Noticias">
+                <!--Noticias-->
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div id="divSobreMRW" class="col-xs-12 col-sm-6 col-md-2 footer-links">
+          <ul id="social">
+            <li id="facebookFooter">
+              <a href="https://www.facebook.com/mrwespana" target="_blank" aria-label="@WCAG.RedesSociales.Facebook">
+                <i class="fa-brands fa-facebook-f fa-2x" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li id="twitterFooter">
+              <a href="https://twitter.com/mrw_es" target="_blank" aria-label="@WCAG.RedesSociales.Twitter">
+                <i class="fa-brands fa-x-twitter fa-2x" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li id="youtubeFooter">
+              <a href="https://www.youtube.com/mrwurgente" target="_blank" aria-label="@WCAG.RedesSociales.Youtube">
+                <i class="fa-brands fa-youtube fa-2x" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li id="linkedinFooter">
+              <a href="https://www.linkedin.com/company/mrw/" target="_blank" aria-label="@WCAG.RedesSociales.Linkedin">
+                <i class="fa-brands fa-linkedin-in fa-2x" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li id="instagramFooter">
+              <a href="https://www.instagram.com/mrw_es" target="_blank" aria-label="@WCAG.RedesSociales.Instagram">
+                <i class="fa-brands fa-instagram fa-2x" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+
+          <ul>
+            <li>
+              <a title="Contacta con nosotros" href="/empresa_mensajeria_urgente/MRW_contacto_paqueteria.asp"
+                 litIdioma="@ContactoNosotros">
+                <!--Contacta con nosotros-->
+              </a>
+            </li>
+            <li>
+              <a title="Qui&eacute;nes somos"
+                 href="/empresa_mensajeria_urgente/MRW_empresa_paqueteria.asp?menu=SobreMrw" litIdioma="@QuienesSomos">
+                <!--Quienes somos-->
+              </a>
+            </li>
+            <li>
+              <a title="Nuestras oficinas" href="/oficina_transporte_urgente/MRW_franquicia.asp"
+                 litIdioma="@NuestrasOficinas">
+                <!--Nuestras oficinas-->
+              </a>
+            </li>
+            <li id="empleoFooter" style="margin-bottom: 3rem">
+              <a title="Trabaja con nosotros" href="/trabaja_con_nosotros/index.asp" litIdioma="@TrabajaConNosotros">
+                  <!--Trabaja con nosotros-->
+                </a>
+            </li>
+            <li id="noticiasFooter" style="margin-bottom: 3rem">
+              <a title="Notícias" href="/sala_de_prensa/MRW_historico_noticias.asp"
+                 litIdioma="@Noticias">Noticias</a>
+            </li>
+            <li id="twitterAtencionCliente">
+              <a title="Twitter MRW Clientes" href="https://twitter.com/MRW_Clientes"
+                 target="_blank" litIdioma="@AtencionCliente">Atenci&oacute;n al cliente: @mrw_clientes</a>
+            </li>
+            <li id="livroReclamaFooter">
+              <a title="Fazer reclamação" href="http://www.livroreclamacoes.pt/"
+                 target="_blank" litIdioma="@LibroReclamaciones">
+                <!--Fazer reclamação-->
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div id="menuLegal">
+      <ul>
+        <li>Copyright&copy; MRW 2026</li>
+        <li><a title="Accesibilidad" href="/uso_MRW_mensajeria/accesibilidad_paqueteria.asp" litIdioma="@Accesibilidad"><!--Accesibilidad--></a></li>
+        <li><a title="Política de privacidad" href="/uso_MRW_mensajeria/politica_privacidad.asp" litIdioma="@PoliticaCookies.Privacidad">Pol&iacute;tica de privacidad</a></li>
+        <li><a title="Aviso legal" href="/uso_MRW_mensajeria/aviso_legal.asp" litIdioma="@Avisolegal.title">Aviso legal</a></li>
+        <li><a title="Política de cookies" href="/uso_MRW_mensajeria/politica_cookies.asp" litIdioma="@PoliticaCookies"><!--Pol&iacute;tica de cookies--></a></li>
+        <li><a title="Información fraude" id="phisingFooter-link" href="/informacion-fraude" litIdioma="@Informacionfraude">Informaci&oacute;n fraude</a></li>
+        <li><a title="Resolución de litigios UE" id="litigiosUE-link" href="https://ec.europa.eu/consumers/odr/main/index.cfm?event=main.home2.show&lng=ES" target="_blank" litIdioma="@Resolucionlitigios">Resoluci&oacute;n de litigios UE</a></li>
+        <li><a title="Mapa web" href="/uso_MRW_mensajeria/mapaweb_mensajeria.asp" litIdioma="@MapaWeb"><!--Mapa web--></a></li>
+        <li><a title="W3C-WAI" href="https://www.w3.org/WAI/" target="_blank">W3C-WAI</a></li>
+        <li id="gesPymeFooter">
+          <a title="Proyecto G3 - GesPyME" href="/img/Logo_ProyectoG3-GesPyME.png" target="_blank" aria-label="@WCAG.ProyectoG3.AriaLabel">
+            <img src="/img/Logo_Ministerio.png" alt="@WCAG.ProyectoG3.Alt" />
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </footer>
+
+  <div class="overlay"></div>
+
+  <script src="/js/jquery-3.2.1.min.js"></script>
+  <script src="/js/jquery-ui-1.12.1.js"></script>
+  <script>
+    window.jQuery || document.write('<script src="js/jquery-3.2.1.min.js"><\/script>')
+  </script>
+  <script src="/js/bootstrap.min.js" type="text/javascript"></script>
+  <script src="/js/jquery-touchSwipe-1-6-4.min.js"></script>
+
+  <script src="/js/utils.js" type="text/javascript"></script>
+  <script src="/js/utils-html.js" type="text/javascript"></script>
+  <script src="/dictionary/lang.js" type="text/javascript"></script>
+  <script src="/js/change-props-by-language.js" type="text/javascript"></script>
+  <script src="/js/index.js" type="text/javascript"></script>
+  <script defer type="text/javascript" src="/js/klaro-config.js"></script>
+  <script defer type="text/javascript" src="/js/klaro-no-css.js"></script>
+
+  <!-- Configuración inicial del Consent Mode -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V6NT77KMX2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'analytics_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied'
+    });
+  </script>
+</body>
+
+
+</html>

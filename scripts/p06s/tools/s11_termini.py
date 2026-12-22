@@ -1,4 +1,4 @@
-"""S11 amb termini d'entrega a L'Hospitalet ≤6 dies naturals (tasca N-10 del pla mestre, D-111-01, lot 128).
+"""S11 amb termini d'entrega a L'Hospitalet ≤96 h de rellotge (N-10, D-111-01, esmenat per D-211-02, lot 211).
 
 Objectiu: llegir de la política d'enviament d'una botiga el termini d'entrega declarat per a Espanya (o per a tota la UE, l'estranger
 o el món) en qualsevol de les llengües de la UE, i decidir S11 sense cap estimació optimista (§3.14.5, §4.1).
@@ -13,8 +13,9 @@ Regles:
    UNKNOWN amb el camp exacte que falta.
 3. **Dies naturals, cas pitjor.** Els dies laborables es converteixen al màxim de dies naturals que poden ocupar
    (n + 2·⌈n/5⌉); les setmanes, ×7. Un temps de preparació declarat (p. ex. «Bearbeitungszeit», «dispatch within») se suma.
-4. **Decisió.** Termini aplicable màxim ≤6 dies naturals ⇒ PASS; >6 ⇒ FAIL, excepte si hi ha una opció exprés aplicable ≤6, que
-   dona PASS amb `express_required` (el cost entra a P07, D-111-01). Sense termini aplicable ⇒ UNKNOWN.
+4. **Decisió.** Termini aplicable màxim ≤4 dies naturals (96 h) ⇒ PASS; >4 ⇒ FAIL, excepte si hi ha una opció exprés aplicable ≤4, que
+   dona PASS amb `express_required` (el cost entra a P07, D-111-01). Sense termini aplicable ⇒ UNKNOWN. ≤3 dies naturals (72 h) és l'ideal del titular: es marca
+   (`is_ideal`) i dona preferència, no exclou.
 """
 
 from __future__ import annotations
@@ -23,16 +24,18 @@ import math
 import re
 from typing import Any
 
-LIMIT_DAYS = 6
-NUM = r'(\d{1,2})(?:\s*(?:-|–|—|/|bis|à|a|to|tot|do|až|till|til|–|ar|iki|és|până la|la|до|έως|ως)\s*(\d{1,2}))?'
+LIMIT_DAYS = 4  # D-211-02: 96 h de rellotge des de l'expedició, preparació declarada inclosa
+IDEAL_DAYS = 3  # D-211-02: 72 h
+RULE = 'D-211-02'
+NUM = r'(?<!\d)(\d{1,3})(?:\s*(?:-|–|—|/|bis|à|a|to|tot|do|až|till|til|–|ar|iki|és|până la|la|до|έως|ως)\s*(\d{1,3})(?!\d))?'
 UNIT_DAY = (r'(?:werktag\w*|arbeitstag\w*|geschäftstag\w*|tag\w*|business\s+days?|working\s+days?|days?|jours?\s+ouvr\w+|jours?|'
             r'd[ií]as?\s+(?:h[aá]biles|laborables|[uú]teis)|d[ií]as?|giorni\s+lavorativi|giorno\s+lavorativo|giorni|giorno|werkdag\w*|dag\w*|dni\s+robocz\w*|dni|'
             r'dzień|pracovn[íi]ch\s+dn[íiů]|pracovn[íé]\s+dn[iy]|dn[íiůy]|dní|arbetsdag\w*|hverdag\w*|arbejdsdag\w*|arkip[äa]iv\w*|'
             r'p[äa]iv\w*|t[öo][öo]p[äa]ev\w*|p[äa]ev\w*|darba\s+dien\w*|dien\w*|darbo\s+dien\w*|d\.\s?d\.|munkanap\w*|nap\w*|'
             r'zile\s+lucr[ăa]toare|zile|radnih\s+dana|radna\s+dana|dana|delovnih\s+dni|delovni\s+dnevi|dni|работни\s+дни|дни|ден|'
             r'εργάσιμες\s+ημέρες|εργάσιμων\s+ημερών|ημέρες|ημερών)')
-UNIT_HOUR = (r'(?:stunden|std\.?|hours?|heures|horas|ore|uur|godzin\w*|hodin\w*|timmar|timer|tuntia|tundi\w*|stund\w*|valand\w*|'
-             r'órá\w*|óra|sati|ur|часа|ώρες|ωρών)')
+UNIT_HOUR = (r'(?:stunden|std\.?|hours?|heures|horas|hores|ore|uur|godzin\w*|hodin\w*|timmar|timer|tuntia|tundi\w*|stund\w*|valand\w*|'
+             r'órá\w*|óra|sati|ur|часа|ώρες|ωρών|hrs?|h)')  # C-211-18: «24/48h», «48-72 H» (només múltiples de 24, vegeu extract_terms)
 UNIT_WEEK = r'(?:wochen?|weeks?|semaines?|semanas?|settimane|settimana|weken|week|tygodni\w*|týdn\w*|veckor|uger|viikko\w*|nädal\w*)'
 BUSINESS = re.compile(r'werktag|arbeitstag|geschäftstag|business|working|ouvr|h[aá]bil|laborable|[uú]tei|lavorativ|werkdag|robocz|pracovn|'
                       r'arbetsdag|hverdag|arbejdsdag|arkip|t[öo][öo]p|darba|darbo|d\.\s?d\.|munkanap|lucr|radn|delovn|работни|εργάσιμ', re.I)
@@ -40,9 +43,9 @@ BUSINESS = re.compile(r'werktag|arbeitstag|geschäftstag|business|working|ouvr|h
 HOUR_BUSINESS = r'(?:(?:working|business)\s+)?'
 TERM = re.compile(NUM + r'\s*(?:(?P<week>' + UNIT_WEEK + r')|(?P<hour>' + HOUR_BUSINESS + UNIT_HOUR + r'(?:\s+ouvr\w+)?)|(?P<day>' + UNIT_DAY + r'))\b', re.I)
 DELIVERY = re.compile(r'liefer|zustell|versand|geliefert|laufzeit|sendung|ankomm|ankunft|deliver|shipping|transit|arriv|livraison|livr[ée]|acheminement|exp[ée]di|'
-                      r'entrega|env[ií]o|plazo|consegna|spedizion|recapit|levertijd|levering|bezorg|verzend|prazo|dostaw|doręcz|wysyłk|'
+                      r'entrega|env[ií]o|enviament|lliurament|plazo|consegna|spedizion|recapit|levertijd|levering|bezorg|verzend|prazo|dostaw|doręcz|wysyłk|'
                       r'doručen|dodán|dodan|doprav|leverans|leverera|leveringstid|levere|forsendelse|toimitus|toimitet|tarne|kohale|'
-                      r'piegād|pristat|siunt|szállít|kézbesít|livrare|livrar|dostav|isporu|достав|παράδοσ|αποστολ', re.I)
+                      r'piegād|pristat|llegar|llegada|recib|arribar|arriver|ricev|receb|chegar|siunt|szállít|kézbesít|livrare|livrar|dostav|isporu|достав|παράδοσ|αποστολ', re.I)
 STANDARD = re.compile(r'standard|normal|regular|klassisch|economy|économique|est[aá]ndar|ordinari', re.I)
 RETURN = re.compile(r'widerruf|rückgabe|rücksend|retour|return|devoluci|desistim|reso\b|recesso|herroep|zwrot|odstąp|vrácen|odstoup|'
                     r'returrätt|ånger|fortryd|palautu|peruuttam|tagastam|atteik|grąžin|elállás|retur|odustan|odstop|отказ|επιστροφ', re.I)
@@ -62,6 +65,36 @@ OUTSIDE = re.compile(r'(?:buiten|outside|au(?:ß|ss)erhalb|hors|fuera|fuori)(?:\
 # C-189-05: el termini va seguit del verb d'expedició («binnen 1-2 werkdagen te verzenden», «within 2 days dispatched»)
 HANDLING_AFTER = re.compile(r'^\s*[)\]]?\s*(?:\w+\s+){0,2}?(?:te\s+)?(?:verzenden|verzonden|verstuurd|versendet|versandt|verschickt|exp[ée]di\w*|enviad\w*|'
                             r'dispatched|shipped\s+out|spedit\w*)', re.I)
+# C-211-18: «24/48h en días laborables», «48 h (hábiles)»: hores laborables dites després de la unitat
+HOUR_BUSINESS_AFTER = re.compile(r'\s*[(,]?\s*(?:(?:en|de|dies|días|dias|giorni|jours)\s+){0,3}(?:laborables|h[aá]biles|feiners|[uú]teis|lavorativ\w+|ouvr\w+)', re.I)
+# C-211-23: «14 días para devoluciones»: el termini és el de la devolució encara que la paraula vingui després
+RETURN_AFTER = re.compile(r'\s*(?:naturales\s+|laborables\s+|h[áa]biles\s+)?(?:para|de|por|per|for|to|zur|zum|pour|voor)\s+(?:\w+\s+){0,2}?(?:devol|cambi|return|desist|retour|r[üu]ck|reso\b|canvi|exchange|refund)', re.I)
+# C-211-23: l'Hospitalet és a la península. Una botiga espanyola que separa zones («48/72h a la península … resto de España 2-10 días»)
+# es jutja pel termini peninsular; el de les illes, Ceuta, Melilla o «resto de España» no hi arriba
+PENINSULA = re.compile(r'pen[ií]nsula(?:r(?:es)?)?\b|\bpeninsula\b', re.I)
+OTHER_ZONE = re.compile(r'rest[oa]\s+(?:de\s+)?(?:la\s+)?(?:Espa[ñn]a|Espanya|Europa|UE|pa[íi]ses|mundo)|Baleares|Balears|Canarias|Canàries|Ceuta|Melilla|\bislas?\b|\billes\b|'
+                        r'Uni[óo]n\s+Europea|Europa|internacional\w*|extranjero|Portugal|Francia|Italia|Alemania|B[ée]lgica', re.I)
+ZONE_AFTER = re.compile(r'\s*(?:laborables|h[áa]biles)?\s*(?:a|en|para|al|en\s+la|a\s+la|para\s+la)\s+(?:toda\s+)?(?:la\s+)?(?:Espa[ñn]a\s+)?$', re.I)
+
+
+def in_peninsula(before: str, after: str) -> bool:
+    """Args: la frase abans del termini i el text de després. Returns: si el termini és el de la península: la zona escrita just després
+    («1-2 días laborables a Península y Baleares») o, si no n'hi ha cap, l'última zona escrita abans dins la frase."""
+    tail = re.split(r'[.;!?]', after[:60])[0]
+    p, o = PENINSULA.search(tail), OTHER_ZONE.search(tail)
+    if p and ZONE_AFTER.match(tail[:p.start()]):
+        return True
+    if o and ZONE_AFTER.match(tail[:o.start()]):
+        return False
+    pen, other = [m.start() for m in PENINSULA.finditer(before)], [m.start() for m in OTHER_ZONE.finditer(before)]
+    return bool(pen) and (not other or max(pen) > max(other) or re.match(r'\s*[^,;]{0,12}(?:y|e|i)\s+$', before[max(pen) + 9:max(other)]) is not None)
+
+
+# C-211-22: «En 24-48 horas en península» diu el lliurament amb el destí just després del termini
+IN_PENINSULA = re.compile(r'\s*(?:laborables\s*)?(?:en|a|para)\s+(?:toda\s+)?(?:la\s+)?pen[ií]nsula', re.I)
+# C-211-22: «24 a 48 horas en toda España (no fines de semana ni festivos)»: les hores són laborables i es compten amb el cap de setmana
+NO_WEEKEND = re.compile(r'(?:\bno|\bsin|except\w*|salvo|excluid\w*|excluyendo|excluding|not\s+including|hors)\s+(?:(?:se\s+incluyen|incluye|los|en|contar|las?|les)\s+){0,3}(?:s[áa]bados|fines?\s+de\s+semana|festivos|caps?\s+de\s+setmana|weekends?|week-ends?)|'
+                        r'de\s+lunes\s+a\s+viernes|de\s+dilluns\s+a\s+divendres|monday\s+to\s+friday', re.I)
 # C-197-02: el punt d'una abreviatura («max.», «ca.», «z. B.», «approx.») no tanca la frase del termini
 ABBR = re.compile(r'\b(?:max|min|ca|approx|aprox|env|bzw|inkl|zzgl|evtl|ggf|z\.\s?B|u\.\s?a|d\.\s?h|resp|vgl|max\s+ca)\.', re.I)
 
@@ -102,6 +135,21 @@ def spain_zones(text: str) -> set[str]:
     return {m.group(1) for m in ZONE_DEF.finditer(text) if SPAIN.search(m.group(2))}
 
 
+def is_ideal(days: int | None) -> bool:
+    """Args: dies naturals del cas pitjor, o None. Returns: si arriba a l'Hospitalet en ≤72 h (ideal de D-211-02)."""
+    return days is not None and days <= IDEAL_DAYS
+
+
+def tighten(check: dict[str, Any]) -> dict[str, Any]:
+    """Args: criteri S11 desat amb el límit antic (6 dies). Returns: el mateix criteri amb el límit vigent. Només pot endurir: un PASS amb un
+    termini desat superior passa a UNKNOWN (l'expedient antic no desa si hi havia una opció exprés més ràpida) i cal reavaluar la custòdia."""
+    days = check.get('term_days_max')
+    if check.get('status') != 'PASS' or (days is not None and days <= LIMIT_DAYS):
+        return check
+    why = f'termini desat de {days} dies naturals, més de {LIMIT_DAYS}' if days is not None else 'PASS desat sense termini mesurat'
+    return {**check, 'status': 'UNKNOWN', 'missing_field': 'S11.termini_entrega_espanya', 'reason': f"{RULE}: {why}; {check.get('reason') or ''}"}
+
+
 def calendar_days(n: int, business: bool) -> int:
     """Args: dies i si són laborables. Returns: màxim de dies naturals que poden ocupar (cas pitjor, §4.1)."""
     return n + 2 * math.ceil(n / 5) if business else n
@@ -114,8 +162,10 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
     zones = spain_zones(text)
     for m in TERM.finditer(text):
         lo, hi = int(m.group(1)), int(m.group(2) or m.group(1))
-        if hi < lo or hi == 0 or hi > 90:
+        if hi < lo or hi == 0 or hi > (240 if m.group('hour') else 90):  # C-211-16: «96 hours», «120 horas»
             continue
+        if m.group('hour') and re.fullmatch(r'hrs?|h', m.group('hour').strip(), re.I) and (hi % 24 or lo % 24):
+            continue  # C-211-18: «10-14 h» és un horari d'obertura, no un termini
         # la frase on és el termini: el destí, la paraula d'entrega i qualsevol esment de devolució s'han de trobar dins seu
         window = text[max(0, m.start() - 150):m.start()]
         masked = ABBR.sub(lambda a: a.group(0).replace('.', ' '), window)
@@ -132,12 +182,13 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
         near = before[-60:]
         # C-197-02: «(innerhalb von max. 48 Stunden) verschickt»: el verb d'expedició després del termini també el fa termini de preparació
         after_handling = bool(HANDLING_AFTER.search(text[m.end():m.end() + 40]))
-        if not (DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near) or after_handling):
+        in_spain = bool(IN_PENINSULA.match(text, m.end()))
+        if not (in_spain or DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near) or after_handling):
             continue
-        if RETURN.search(before + text[m.start():m.end() + 12]):
+        if RETURN.search(before + text[m.start():m.end() + 12]) or RETURN_AFTER.match(text, m.end()):
             continue
         unit = m.group('week') or m.group('hour') or m.group('day')
-        business = bool(m.group('day') or m.group('hour')) and bool(BUSINESS.search(unit))
+        business = bool(m.group('day') or m.group('hour')) and bool(BUSINESS.search(unit) or (m.group('hour') and (HOUR_BUSINESS_AFTER.match(text, m.end()) or NO_WEEKEND.search(text[m.end():m.end() + 90]))))
         n_days = math.ceil(hi / 24) if m.group('hour') else hi
         days = hi * 7 if m.group('week') else calendar_days(n_days, business) if m.group('hour') and business else n_days if m.group('hour') else calendar_days(hi, business)
         hd, dl = [x.start() for x in HANDLING.finditer(near)], [x.start() for x in DELIVERY.finditer(near)]
@@ -168,7 +219,7 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
             dest = 'SPAIN' if zref[-1].group(1) in zones else 'OTHER_COUNTRY'
         out.append({'days_max': days, 'declared': m.group(0), 'business': business, 'n_hi': hi if m.group('day') else n_days if m.group('hour') and business else None,
                     'destination': dest, 'express': bool(EXPRESS.search(re.split(r'[,(]', before)[-1])),
-                    'handling': is_handling,
+                    'handling': is_handling, 'peninsula': in_peninsula(before, text[m.end():]),
                     'excerpt': text[max(0, m.start() - 80):m.end() + 20].strip()})
     return out
 
@@ -179,7 +230,9 @@ def evaluate(text: str, home: re.Pattern[str] | None = None, domestic_is_spain: 
     veredicte S11 del termini (PASS, FAIL o UNKNOWN), motiu, dies naturals màxims, si cal exprés (cost a P07) i terminis trobats."""
     terms = extract_terms(text, home)
     if domestic_is_spain:
-        terms = [{**t, 'destination': 'SPAIN'} if t['destination'] in ('DOMESTIC', 'GENERIC') else t for t in terms]
+        terms = [{**t, 'destination': 'SPAIN'} if t['destination'] in ('DOMESTIC', 'GENERIC') or t['peninsula'] else t for t in terms]
+        if any(t['peninsula'] and not t['handling'] and not t['express'] for t in terms):  # C-211-23
+            terms = [t if t['peninsula'] or t['handling'] or t['express'] or t['destination'] != 'SPAIN' else {**t, 'destination': 'OTHER_ZONE'} for t in terms]
     hand = [t for t in terms if t['handling'] and t['destination'] not in ('DOMESTIC', 'NON_EU', 'OTHER_COUNTRY')]
     nxt = HANDLING_NEXT.search(text)
     if nxt:
@@ -200,14 +253,14 @@ def evaluate(text: str, home: re.Pattern[str] | None = None, domestic_is_spain: 
     base = {'terms': terms, 'limit_days': LIMIT_DAYS, 'handling_days': handling, 'destination_level': level}
     if standard and max(standard) <= LIMIT_DAYS:
         return {**base, 'status': 'PASS', 'days_max': max(standard), 'express_required': False,
-                'reason': f'D-111-01: termini a Espanya ≤{LIMIT_DAYS} dies naturals (cas pitjor {max(standard)})'}
+                'reason': f'{RULE}: termini a Espanya ≤{LIMIT_DAYS} dies naturals (cas pitjor {max(standard)})'}
     if express and min(express) <= LIMIT_DAYS:
         return {**base, 'status': 'PASS', 'days_max': min(express), 'express_required': True,
-                'reason': f'D-111-01: només amb enviament exprés ≤{LIMIT_DAYS} dies naturals (cas pitjor {min(express)}); el cost entra a P07'}
+                'reason': f'{RULE}: només amb enviament exprés ≤{LIMIT_DAYS} dies naturals (cas pitjor {min(express)}); el cost entra a P07'}
     if standard or express:
         worst = max(standard or express)
         return {**base, 'status': 'FAIL', 'days_max': worst, 'express_required': False,
-                'reason': f'D-111-01: termini a Espanya de fins a {worst} dies naturals, més de {LIMIT_DAYS}'}
+                'reason': f'{RULE}: termini a Espanya de fins a {worst} dies naturals, més de {LIMIT_DAYS}'}
     found = sorted({t['destination'] for t in terms})
     return {**base, 'status': 'UNKNOWN', 'days_max': None, 'express_required': False, 'missing_field': 'S11.termini_entrega_espanya',
             'reason': 'termini d’entrega a Espanya no declarat' + (f' (només terminis {", ".join(found)})' if found else '')}

@@ -46,17 +46,18 @@ CONTRACT = 'RLF-FITXA-COLLECT/1.0'
 UA = 'RLF-CI/1.0 (READY LIKE FREDDY supplier verification; read-only; github.com/FIGUEBARCELONA)'
 MAXB = 4 * 1024 * 1024
 LOOPBACK = ('127.0.0.1', '::1', 'localhost')
-PRODUCT_HINT = re.compile(r'/(products?|produkt|artikel|item|p|shop|vintage)/[^/?#]+', re.I)
+PRODUCT_HINT = re.compile(r'/(products?|product-page|produkt(?:er|y)?|produits?|productos?|prodott[oi]|produtos?|tuote|termek|vare|artikel|item|p|shop|vintage)'
+                          r'/[^/?#]+', re.I)  # C-211-14: també en les altres llengües de la UE i les fitxes de Wix
 GIFT_HINT = re.compile(r'gift[\s_-]?card|gift[\s_-]?voucher|voucher|gutschein|geschenk|cadeau|carte[\s_-]?cadeau|tarjeta[\s_-]?regalo|lahjakortti|presentkort|gavekort', re.I)  # C-194-07
 # E-08 (§3.3.12 esmenat, D-075-01, D-111-02): la prova de compra pública és a la fitxa; cap ruta de cistella, compte ni pagament.
 FORBIDDEN_PATH = re.compile(r'/(?:cart|basket|warenkorb|panier|carrito|carrello|winkelwagen|kosz\w*|ko[sš]ik|checkout|kasse|caisse|'
                             r'account|konto|login|log-in|signin|sign-in|register|anmelden|registrier\w*|mon-compte|mi-cuenta|'
                             r'my-account|customer/account|wishlist)(?:[/?#.]|$)', re.I)
 _TERMS_BASE = {
-    'impressum': r'impressum|imprint|legal[-_ ]?notice|mentions[-_ ]?l[ée]gales|note[-_ ]?legali|informazioni[-_ ]?legali|aviso[-_ ]?legal|legal',
-    'agb': r'agb|terms|conditions|geschaeftsbedingungen|geschäftsbedingungen|\bcgv\b|cgv|cgu|condizioni|t[ée]rminos',
-    'versand': r'versand|shipping|lieferung|delivery|livraison|exp[ée]dition|spedizion|consegna|env[ií]o',
-    'widerruf': r'widerruf|returns?|rueckgabe|rückgabe|retoure|retour|r[ée]tractation|recesso|\bresi\b|\breso\b|devoluci',
+    'impressum': r'impressum|imprint|legal[-_ ]?notice|mentions[-_ ]?l[ée]gales|note[-_ ]?legali|informazioni[-_ ]?legali|av[ií]s(?:o)?[-_ ]?legal|legal',
+    'agb': r'agb|terms|conditions|geschaeftsbedingungen|geschäftsbedingungen|\bcgv\b|cgv|cgu|condizioni|t[ée]rminos|condiciones|condicions|termes[-_ ]i[-_ ]condicions',  # C-211-20: castellà i català
+    'versand': r'versand|shipping|lieferung|delivery|livraison|exp[ée]dition|spedizion|consegna|env[ií]o|enviament',
+    'widerruf': r'widerruf|returns?|rueckgabe|rückgabe|retoure|retour|r[ée]tractation|recesso|\bresi\b|\breso\b|devoluci|desist[ie]mi?ent|\bcambios\b',
     'zahlung': r'zahlung|payment|paiement|pagament|pago|modalit[àa]',
     # C-189-03 (lot 189): les preguntes freqüents sovint declaren destins i terminis d'enviament que la botiga no posa enlloc més
     'faq': r'\bfaq\b|preguntas[-_ ]?frecuentes|questions[-_ ]?fr[ée]quentes|h[äa]ufige[-_ ]?fragen|domande[-_ ]?frequenti|\bhelp\b|\baide\b|ayuda|hilfe',
@@ -79,7 +80,7 @@ TERMS = {k: re.compile(_TERMS_BASE[k] + '|' + _TERMS_EU[k], re.I) for k in _TERM
 EXTRA = {'impressum': ('/policies/legal-notice', '/impressum'), 'agb': ('/policies/terms-of-service', '/agb'),
          'versand': ('/policies/shipping-policy', '/versand'), 'widerruf': ('/policies/refund-policy', '/widerruf'),
          'zahlung': ('/pages/zahlungsarten', '/zahlungsarten'), 'faq': ('/pages/faq', '/faq')}
-SITEMAP_PAGE_KINDS = ('versand', 'widerruf', 'faq')  # C-189-03: si l'inici no hi enllaça, es busquen al sitemap de pàgines
+SITEMAP_PAGE_KINDS = ('versand', 'widerruf', 'faq', 'agb', 'impressum')  # C-189-03: si l'inici no hi enllaça, es busquen al sitemap de pàgines (C-211-20: també condicions i avís legal)
 BRANDS = ('fred perry', 'stone island', 'lacoste', 'ben sherman', 'lonsdale', 'sergio tacchini', 'fila', 'diadora', 'lyle & scott',
           'c.p. company', 'cp company')
 HOME_SIGNALS = ('second hand', 'secondhand', 'gebraucht', 'vintage', 'pre-loved', 'preloved', 'fred perry', 'warenkorb', 'cart', 'kasse',
@@ -135,6 +136,12 @@ def scheme_for(netloc: str, policy: Policy) -> str:
     return 'http' if policy.allow_loopback_http and is_loopback(netloc) else 'https'
 
 
+def _own_scheme(url: str, netloc: str, scheme: str) -> str:
+    """C-211-20: un enllaç antic «http://» al mateix domini es demana amb l'esquema permès. Returns: l'adreça corregida o la mateixa."""
+    u = urllib.parse.urlsplit(url)
+    return u._replace(scheme=scheme).geturl() if u.scheme == 'http' and u.netloc.lower() == netloc.lower() else url
+
+
 def url_allowed(url: str, netloc: str, policy: Policy) -> str | None:
     """Comprova una URL abans de demanar-la. Returns: None si es pot demanar, o el motiu del refús."""
     u = urllib.parse.urlsplit(url)
@@ -156,16 +163,28 @@ class Links(HTMLParser):
         self.jsonld: list[str] = []
         self.forms: list[str] = []
         self.text: list[str] = []
+        self.props: dict[str, str] = {}
+        self.h1: list[int] = []
         self._ld = False
         self._buf: list[str] = []
+        self._a = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         """Registra enllaços, l'inici d'un bloc JSON-LD i els formularis o botons de compra (mai s'envien)."""
         a = dict(attrs)
         if tag == 'a' and a.get('href'):
             self.links.append((str(a['href']), a.get('title') or ''))
+            self._a = True
         if tag == 'script' and (a.get('type') or '').lower() == 'application/ld+json':
             self._ld, self._buf = True, []
+        # C-211-14: fets de la fitxa escrits a l'HTML (Open Graph, product:* i microdades), el primer valor de cada propietat
+        prop = (a.get('property') or a.get('itemprop') or (a.get('name') if tag == 'meta' else '') or '').lower()
+        if prop:
+            self.props.setdefault(prop, (a.get('content') or a.get('href') or a.get('src') or '').strip())
+        if (a.get('itemtype') or '').lower().endswith('schema.org/product'):
+            self.props['itemtype:product'] = '1'
+        if tag == 'h1':
+            self.h1.append(len(self.text))
         if tag == 'form':
             self.forms.append(a.get('action') or '')
         values = ' '.join(str(v) for v in a.values() if v)
@@ -173,7 +192,9 @@ class Links(HTMLParser):
             self.forms.append('BUTTON:' + values[:120])
 
     def handle_endtag(self, tag: str) -> None:
-        """Tanca el bloc JSON-LD en curs."""
+        """Tanca el bloc JSON-LD o l'enllaç en curs."""
+        if tag == 'a':
+            self._a = False
         if tag == 'script' and self._ld:
             self._ld = False
             self.jsonld.append(''.join(self._buf))
@@ -182,7 +203,12 @@ class Links(HTMLParser):
         """Acumula el JSON-LD o el text visible (fins a 4.000 fragments)."""
         if self._ld:
             self._buf.append(data)
-        elif len(self.text) < 4000:
+            return
+        if self._a and data.strip():  # C-211-20: el text visible de l'enllaç també diu quina pàgina és («Condiciones de compra»)
+            href, seen = self.links[-1]
+            if len(seen) < 80:
+                self.links[-1] = (href, f'{seen} {data.strip()}'.strip()[:120])
+        if len(self.text) < 4000:
             self.text.append(data)
 
 
@@ -359,11 +385,25 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
         p.feed(home[1].decode('utf-8', 'replace'))
         rec['pages']['home'] = home[0]['sha256']
         base = home[0]['final_url']
-        links = [(urllib.parse.urljoin(base, href).split('#')[0], t) for href, t in p.links]
+        final = urllib.parse.urlsplit(base).netloc.lower()
+        if final != netloc.lower() and final.removeprefix('www.') == netloc.lower().removeprefix('www.'):
+            # C-211-17: la botiga respon al mateix domini amb o sense «www.» i els seus enllaços i sitemap hi apunten; es continua al
+            # domini que ella fa servir, amb els robots d'aquell domini (si no es poden llegir, s'atura)
+            netloc = final
+            if urllib.parse.urlsplit(item['final_url']).netloc.lower() != final:
+                r = get(f'{scheme}://{netloc}/robots.txt', 'robots')
+                rp = urllib.robotparser.RobotFileParser()
+                if r is None or r[0]['http'] not in (200, 404, 410):
+                    rec['robots'] = 'ROBOTS_NETWORK_ERROR' if r is None else f"ROBOTS_HTTP_{r[0]['http']}"
+                    return
+                rp.parse(r[1].decode('utf-8', 'replace').splitlines() if r[0]['http'] == 200 else [])
+            rec['host_final'] = final
+        links = [(_own_scheme(urllib.parse.urljoin(base, href).split('#')[0], netloc, scheme), t) for href, t in p.links]
         links = [(u, t) for u, t in links if urllib.parse.urlsplit(u).netloc.lower() == netloc.lower()]
         site_pages: list[str] | None = None
         for name, rx in TERMS.items():
-            matched = [u for u, t in links if rx.search(u) or rx.search(t)]
+            # C-211-20: primer les adreces que ho diuen; després el text curt d'un enllaç que no és cap fitxa
+            matched = [u for u, _ in links if rx.search(u)] or [u for u, t in links if len(t) <= 60 and rx.search(t) and not PRODUCT_HINT.search(urllib.parse.urlsplit(u).path)]
             for u in matched:  # un enllaç de política que porta a la cistella, al checkout o al compte es refusa i queda registrat
                 if FORBIDDEN_PATH.search(urllib.parse.urlsplit(u).path or '/'):
                     rec['requests'].append({'url': u, 'kind': name, 'skipped': 'E08_NO_CART_ACCOUNT_PAYMENT'})
@@ -484,6 +524,32 @@ def _locs(body: bytes) -> list[str]:
     return [e.text.strip() for e in root.iter() if e.tag.endswith('loc') and e.text]
 
 
+PRICE_TEXT = re.compile(r'(?P<c1>€|EUR|£|PLN|DKK|SEK|CZK|RON|HUF)\s?(?P<p1>\d[\d.,\u00a0]*)|(?P<p2>\d[\d.,\u00a0]*)\s?(?P<c2>€|EUR|PLN|zł|DKK|SEK|kr\b|Kč|lei\b|RON|Ft\b|HUF)')
+
+
+def html_card(p: Links) -> dict[str, Any] | None:
+    """C-211-14: fitxa d'una peça sense JSON-LD (botigues fetes amb eines petites). Returns: els mateixos camps que el JSON-LD llegits de
+    l'HTML, amb `html_card` = la prova usada, o None si la pàgina no es presenta com a producte. Prova: `og:type` product, microdades de
+    producte, o un sol <h1> amb botó de compra i un preu a continuació."""
+    get = p.props.get
+    basis = ('OG_PRODUCT' if get('og:type', '').lower().startswith('product') else 'MICRODATA' if get('itemtype:product')
+             else 'CART_AND_PRICE' if len(p.h1) == 1 and p.forms else None)
+    if basis is None:
+        return None
+    price = get('product:price:amount') or get('og:price:amount') or get('price')
+    currency = get('product:price:currency') or get('og:price:currency') or get('pricecurrency')
+    if not (price and currency):
+        m = PRICE_TEXT.search(' '.join(p.text[p.h1[0]:p.h1[0] + 400])) if len(p.h1) == 1 else None
+        price, currency = (m['p1'] or m['p2'], m['c1'] or m['c2']) if m else (None, None)
+    if basis == 'CART_AND_PRICE' and not price:
+        return None
+    name = get('og:title') or (next((t.strip() for t in p.text[p.h1[0]:] if t.strip()), '') if p.h1 else '')
+    stock = f"{get('product:availability', '')} {get('og:availability', '')} {get('availability', '')}".lower().replace(' ', '')
+    return {'html_card': basis, 'name': name[:200] or None, 'price': price, 'currency': currency, 'image': get('og:image') or get('image') or None,
+            'description_len': len(get('og:description') or get('description') or ''),
+            'availability': 'InStock' if 'instock' in stock else 'OutOfStock' if 'outofstock' in stock or 'oos' in stock else None}
+
+
 def product_info(url: str, sha: str | None, body: bytes) -> dict[str, Any]:
     """Returns: dades de la fitxa (JSON-LD Product, senyals de compra llegits —mai activats— i marques esmentades)."""
     pp = Links()
@@ -501,6 +567,8 @@ def product_info(url: str, sha: str | None, body: bytes) -> dict[str, Any]:
         info.update(name=o.get('name'), brand=brand.get('name') if isinstance(brand, dict) else brand, price=off.get('price'),
                     currency=off.get('priceCurrency'), availability=off.get('availability'), image=img if isinstance(img, str) else None,
                     description_len=len(str(o.get('description') or '')), condition=off.get('itemCondition'))
+    elif card := html_card(pp):
+        info.update(card)
     txt = ' '.join(pp.text).lower()
     info['brand_mentions'] = sorted({b for b in BRANDS if b in txt})
     return info

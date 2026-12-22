@@ -12,8 +12,8 @@ l'arbre i comprova que cada pàgina té el SHA-256 del seu nom (adreçament per 
   · N-09 (lot 127): S06 per estoc actiu a nivell de botiga (D-111-03), S10 per pagament amb protecció del comprador — targeta,
     PayPal, Apple Pay o Google Pay — i compra immediata amb l'enllaç de compra de la fitxa (D-111-02), i bloc de fitxa
     S04/S05/S07/S08/S09 (`fitxa_block`, D-111-04);
-  · N-10 (lot 128): S11 PASS només si, a més d'enviar a Espanya, el termini d'entrega declarat per a Espanya és ≤6 dies naturals
-    en el cas pitjor (`tools/s11_termini.py`, D-111-01); >6 dies és FAIL; sense termini declarat, UNKNOWN amb el camp exacte.
+  · N-10 (lot 128): S11 PASS només si, a més d'enviar a Espanya, el termini d'entrega declarat per a Espanya és ≤4 dies naturals
+    en el cas pitjor (`tools/s11_termini.py`, D-111-01 i D-211-02); >4 dies és FAIL; sense termini declarat, UNKNOWN amb el camp exacte.
   · C-187-01 (lot 187): país d'una botiga amb TLD genèric inferit de l'avís legal (`infer_country`). Les custòdies del runner
     porten també una còpia plana de les pàgines públiques (D-187-01, Nivell 6;
     `docs/source-register/RLF_DECISIO_NIVELL6_D-187-01.md`), que és la que llegeix aquesta eina.
@@ -490,7 +490,7 @@ def og_photo(page: str) -> str | None:
 
 def domestic_over_six(texts: list[tuple[str, str]], home: re.Pattern[str] | None) -> dict[str, Any] | None:
     """C-198-03: Args: pàgines (sha, text) de la botiga i patró del seu país. Returns: el primer termini declarat per al propi
-    país (no exprés, no de preparació) de més de 6 dies naturals, o None. Si el lliurament dins del país ja supera 6 dies, el
+    país (no exprés, no de preparació) de més de 4 dies naturals, o None. Si el lliurament dins del país ja supera 4 dies, el
     termini estàndard del transportista cap a Espanya (D-189-02) no és el cas pitjor de la botiga."""
     if home is None:
         return None
@@ -688,7 +688,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
     # C-109-04: una pàgina on els Product JSON-LD són elements d'un ItemList (llistat; p. ex. okkasiounsbuttik.lu/de/shop/article//,
     # 6 productes amb URL #item-N) o diversos Product independents no és la URL pròpia d'una peça. Les variants d'un ProductGroup
     # (hasVariant, p. ex. Shopify) sí ho són.
-    prods = [p for p in r.get('products', []) if p.get('jsonld_products') and not GIFT.search(f"{p.get('url', '')} {p.get('name') or ''}")
+    prods = [p for p in r.get('products', []) if (p.get('jsonld_products') or p.get('html_card')) and not GIFT.search(f"{p.get('url', '')} {p.get('name') or ''}")
              and not (p['jsonld_products'] > 1 and _is_listing(col.page(p.get('sha256'))))]
     prod = next((p for p in prods if 'InStock' in str(p.get('availability'))), prods[0] if prods else None)
     imp = col.text(pg.get('impressum'))
@@ -737,7 +737,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
                                                 'ni a les fitxes (§3.3.20 S03, abast D-111-05)', [s for s in (pg.get('home'), prod['sha256']) if s])
         if not any(p in host for p in EXCLUDED_PLATFORMS) and prod.get('cart_signals'):
             checks['S04_OWN_WEBSITE'] = ev(prod['sha256'], 'PASS', 'fitxa i enllaç de compra al domini propi')
-        checks['S05_INDIVIDUAL_PRODUCT_URL'] = ev(prod['sha256'], 'PASS', 'JSON-LD Product a URL pròpia')
+        checks['S05_INDIVIDUAL_PRODUCT_URL'] = ev(prod['sha256'], 'PASS', f"C-211-14: fitxa de producte a URL pròpia ({prod['html_card']})" if prod.get('html_card') else 'JSON-LD Product a URL pròpia')
         og = None if prod.get('image') else og_photo((col.page(prod['sha256']) or b'').decode('utf-8', 'replace'))
         checks['S07_REAL_THIRD_PARTY_PHOTO'] = (ev(prod['sha256'], 'PASS', 'D-075-01: fotos de l’article a la fitxa pròpia') if prod.get('image') else
                                                 ev(prod['sha256'], 'PASS', 'D-075-01 (C-198-04): foto de l’article a la fitxa pròpia (og:image, sense imatge al JSON-LD)')
@@ -798,7 +798,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         elif dom:
             checks['S11_TERMS_LOGISTICS'] = ev(ver_sha, 'FAIL', f'àrea de lliurament declarada que no inclou Espanya: «{_excerpt(ver, dom)}»')
         elif es:
-            # N-10 (D-111-01): a més del destí, el termini d'entrega a Espanya declarat ha de ser ≤6 dies naturals (cas pitjor)
+            # N-10 (D-111-01): a més del destí, el termini d'entrega a Espanya declarat ha de ser ≤4 dies naturals (cas pitjor)
             home = re.compile(COUNTRYWORD[country], re.I) if country in COUNTRYWORD else None
             term = s11t.evaluate(ver, home, domestic_is_spain=spanish)
             where = (f'botiga establerta a Espanya, enviament domèstic (C-189-05): «{_excerpt(ver, es)}»' if spanish
@@ -808,11 +808,11 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
                 c = ev(ver_sha, term['status'], f"{term['reason']}; {where}")
                 if c['status'] == term['status']:
                     c.update({'term_days_max': term['days_max'], 'express_required': term['express_required'],
-                              'term_excerpt': best['excerpt'] if best else None, 'rule': 'D-111-01'})
+                              'term_excerpt': best['excerpt'] if best else None, 'rule': s11t.RULE})
                 checks['S11_TERMS_LOGISTICS'] = c
             else:
                 checks['S11_TERMS_LOGISTICS'] = {**unk(f"{where}; {term['reason']}", [ver_sha]), 'missing_field': term['missing_field'],
-                                                 'rule': 'D-111-01', 'handling_days': term['handling_days']}
+                                                 'rule': s11t.RULE, 'handling_days': term['handling_days']}
         else:
             checks['S11_TERMS_LOGISTICS'] = unk(f'enviament a Espanya no confirmat a la {ver_from}', [ver_sha, pg.get('agb')])
     s11 = checks.get('S11_TERMS_LOGISTICS')
@@ -824,29 +824,30 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             txt = SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', col.text(sha))))
             m = ships_near(txt)
             home = re.compile(COUNTRYWORD[country], re.I) if country in COUNTRYWORD else None
-            if not m and spain_ok:
+            es_shop = country == 'ES'  # C-211-21: el termini d'una botiga d'Espanya pot ser només a l'inici o a les preguntes («Envíos 48/72h»)
+            if not m and (spain_ok or es_shop):
                 # C-194-04: Espanya ja confirmada a les condicions sense termini: el termini d'una taula d'una altra pàgina
                 # (p. ex. «EUROPE ZONE 1 … 2 à 3 jours» amb Espagne a la definició de la zona 1) també compta
-                term = s11t.evaluate(txt, home)
+                term = s11t.evaluate(txt, home, domestic_is_spain=es_shop)
                 if term['status'] in ('PASS', 'FAIL') and term['destination_level'] in ('SPAIN', 'EU'):
                     best = next((x for x in term['terms'] if x['destination'] == term['destination_level'] and not x['handling']), None)
-                    c = ev(sha, term['status'], f"{term['reason']}; termini en una altra pàgina de la botiga (C-194-04): «{best['excerpt'] if best else ''}»; {s11['reason']}")
+                    c = ev(sha, term['status'], f"{term['reason']}; termini en una altra pàgina de la botiga (C-194-04): «{best['excerpt'] if best else ''}»" + (f"; {s11['reason']}" if s11 else ''))
                     if c['status'] == term['status']:
-                        c.update({'term_days_max': term['days_max'], 'express_required': term['express_required'], 'rule': 'D-111-01'})
+                        c.update({'term_days_max': term['days_max'], 'express_required': term['express_required'], 'rule': s11t.RULE})
                         checks['S11_TERMS_LOGISTICS'] = c
                         break
                 continue
             if not m:
                 continue
             win = txt[max(0, m.start() - 600):m.end() + 600]
-            term = s11t.evaluate(win, home)
+            term = s11t.evaluate(win, home, domestic_is_spain=es_shop)
             where = f"enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «{_excerpt(txt, m)}»"
             if term['status'] in ('PASS', 'FAIL'):
                 c = ev(sha, term['status'], f"{term['reason']}; {where}")
                 if c['status'] == term['status']:
-                    c.update({'term_days_max': term['days_max'], 'express_required': term['express_required'], 'rule': 'D-111-01'})
+                    c.update({'term_days_max': term['days_max'], 'express_required': term['express_required'], 'rule': s11t.RULE})
             else:
-                c = {**unk(f"{where}; {term['reason']}", [sha]), 'missing_field': term['missing_field'], 'rule': 'D-111-01',
+                c = {**unk(f"{where}; {term['reason']}", [sha]), 'missing_field': term['missing_field'], 'rule': s11t.RULE,
                      'handling_days': term['handling_days']}
             checks['S11_TERMS_LOGISTICS'] = c
             break
@@ -862,7 +863,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         dd = None if slow else s11c.deduce(carriers, texts, country, s11.get('handling_days') or 0)
         if slow:
             checks['S11_TERMS_LOGISTICS'] = {**s11, 'reason': f"{s11['reason']}; C-198-03: la botiga declara per al seu país fins a "
-                                             f"{slow['days_max']} dies naturals («{slow['excerpt']}»), més de 6: no s'aplica D-189-02",
+                                             f"{slow['days_max']} dies naturals («{slow['excerpt']}»), més de {s11t.LIMIT_DAYS}: no s'aplica D-189-02",
                                              'domestic_term_sha256': slow['sha256']}
         if dd and dd['status'] == 'PASS':
             c = ev(dd['evidence_sha256'], 'PASS', f"{dd['reason']}; {s11['reason']}")

@@ -2,8 +2,8 @@
 `docs/source-register/RLF_DECISIO_NIVELL6_D-189-02.md`).
 
 Quan una botiga confirma l'enviament a Espanya però no declara cap termini, el titular va decidir (2026-12-14) que es pot acceptar
-el termini públic estàndard del transportista que la botiga declara, des del país d'origen de la botiga cap a Espanya, si és ≤6
-dies naturals (D-111-01). Regles:
+el termini públic estàndard del transportista que la botiga declara, des del país d'origen de la botiga cap a Espanya, si és ≤4
+dies naturals (96 h, D-211-02). Regles:
 
 1. **Llista tancada.** Només compten les entrades de `data/governance/s11_transportistes.json` marcades `usable` i amb cada font
    capturada amb SHA-256 (R14: sense captura, cap PASS).
