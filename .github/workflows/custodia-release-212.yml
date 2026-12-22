@@ -1,0 +1,32 @@
+name: "Custody branches copied to release assets (lot 212)"
+on:
+  push:
+    branches: [qa/custodia-release-212]
+    paths: ['scripts/custrel/**', '.github/workflows/custodia-release-212.yml']
+permissions:
+  contents: write
+concurrency: {group: custodia-release-212}
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GH_REPO: ${{ github.repository }}
+  TAG: custodia-p02-lot212
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {batches: "${{ steps.b.outputs.b }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --prerelease --title "Custody bundles P-02 (lot 212)" --notes "Git bundles of the custody branches, one JSON manifest per bundle with commits and SHA-256."
+      - id: b
+        run: echo "b=$(python3 -c "import json;print(json.dumps(sorted(json.load(open('scripts/custrel/batches.json')))[:1]))")" >> "$GITHUB_OUTPUT"
+  pack:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: {batch: "${{ fromJson(needs.plan.outputs.batches) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/custrel/pack.sh ${{ matrix.batch }} "$TAG"
