@@ -1,0 +1,217 @@
+{
+"run": "eval-p06-206-50977458182-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "637a9c3d30686f0bfeb53fad8f602c966dabc0a7f6df783615f469ab9e4d4f31",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "6c5b0bfe7441fc0d41d1c9a23c62fa990590b4cbf03560e9b502d9fe1fbd6292",
+"tools/s11_termini.py": "8426dad3842b8474ba8ebf9ec82de315cbd181061677eff8627a404dd2c1ed1d",
+"tools/s11_transportista.py": "75b8bfd9767646ba5eba76e1230f197c23f718cb5526175d7e67ef71d8edfcf7",
+"tools/p05_dedup.py": "00c7023d6485963a25ecc9f6c2216712cf10e4d14667d458ee166c18040c532e",
+"data/governance/s11_transportistes.json": "7d5aad06a5816596c0a72198e056259003d97dfa9e800eab5265570d2b035219"
+},
+"hosts": 1,
+"decisions": {
+"HOLD": 1
+},
+"pass_checks_distribution": {
+"3": 1
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"PASS": 1
+},
+"dossiers": [
+{
+"host": "thestonecollector.es",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 3,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://thestonecollector.es/policies/legal-notice",
+"evidence_sha256": "20ec791f4f17c892a0d9aef1b2d3df9b0fbf2817d5c5aa7cc24646e155421a4c",
+"observed_at_utc": "2026-12-22T05:05:06.197695+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://thestonecollector.es/policies/legal-notice",
+"evidence_sha256": "20ec791f4f17c892a0d9aef1b2d3df9b0fbf2817d5c5aa7cc24646e155421a4c",
+"observed_at_utc": "2026-12-22T05:05:06.197695+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://thestonecollector.es/policies/shipping-policy",
+"evidence_sha256": "7ce0daf5887c3686879eb548f81e5ded0252cd9f3f0ccb996af1a7f7e9cdcd88",
+"observed_at_utc": "2026-12-22T05:05:48.219370+00:00",
+"reason": "D-211-02: termini a Espanya ≤4 dies naturals (cas pitjor 4); botiga establerta a Espanya, enviament domèstic (C-189-05): «Política de envío – The Stone Collector Ir directamente al contenido NAVIDAD & REYES · DEVOLUCION»",
+"term_days_max": 4,
+"rule": "D-211-02"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"0106e050c8e09b8afc5d95eb8f7d5f0bf301bc90f8f88d6f248b11fe0cf05648",
+"a3fedabfb2a48f6fb5106d0f6eb5eb43dad0af452b62aa30c9d09fda6c83b919"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0106e050c8e09b8afc5d95eb8f7d5f0bf301bc90f8f88d6f248b11fe0cf05648",
+"126f944c91632dc9cfce8b1864bc4792f96c6e47c122a190210fc15e8ff5b9cc",
+"16313f51e3c1c87683eed412c2857a5e2d7f4cd55fba017ddf5f761cd1c84dcc",
+"20ec791f4f17c892a0d9aef1b2d3df9b0fbf2817d5c5aa7cc24646e155421a4c",
+"42cf4ca79586978635e1ae86a59c59465e04a17e72ab2a5f087c4102cad6692a",
+"5f5b12f43e041668b8b3ce5661e3ad25069454f2453550d362a6b755a1756039",
+"762a4d7f80d9ad7ca0e24eb1ab25df21ff9a18a31309704d4421199695b49185",
+"7ce0daf5887c3686879eb548f81e5ded0252cd9f3f0ccb996af1a7f7e9cdcd88",
+"a3fedabfb2a48f6fb5106d0f6eb5eb43dad0af452b62aa30c9d09fda6c83b919",
+"bdede9a7132d61b7b268955c7f3b19ced35f4ef3138319d10f74846acc07a35b"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0106e050c8e09b8afc5d95eb8f7d5f0bf301bc90f8f88d6f248b11fe0cf05648",
+"126f944c91632dc9cfce8b1864bc4792f96c6e47c122a190210fc15e8ff5b9cc",
+"16313f51e3c1c87683eed412c2857a5e2d7f4cd55fba017ddf5f761cd1c84dcc",
+"20ec791f4f17c892a0d9aef1b2d3df9b0fbf2817d5c5aa7cc24646e155421a4c",
+"42cf4ca79586978635e1ae86a59c59465e04a17e72ab2a5f087c4102cad6692a",
+"5f5b12f43e041668b8b3ce5661e3ad25069454f2453550d362a6b755a1756039",
+"762a4d7f80d9ad7ca0e24eb1ab25df21ff9a18a31309704d4421199695b49185",
+"7ce0daf5887c3686879eb548f81e5ded0252cd9f3f0ccb996af1a7f7e9cdcd88",
+"a3fedabfb2a48f6fb5106d0f6eb5eb43dad0af452b62aa30c9d09fda6c83b919",
+"bdede9a7132d61b7b268955c7f3b19ced35f4ef3138319d10f74846acc07a35b"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0106e050c8e09b8afc5d95eb8f7d5f0bf301bc90f8f88d6f248b11fe0cf05648",
+"126f944c91632dc9cfce8b1864bc4792f96c6e47c122a190210fc15e8ff5b9cc",
+"16313f51e3c1c87683eed412c2857a5e2d7f4cd55fba017ddf5f761cd1c84dcc",
+"20ec791f4f17c892a0d9aef1b2d3df9b0fbf2817d5c5aa7cc24646e155421a4c",
+"42cf4ca79586978635e1ae86a59c59465e04a17e72ab2a5f087c4102cad6692a",
+"5f5b12f43e041668b8b3ce5661e3ad25069454f2453550d362a6b755a1756039",
+"762a4d7f80d9ad7ca0e24eb1ab25df21ff9a18a31309704d4421199695b49185",
+"7ce0daf5887c3686879eb548f81e5ded0252cd9f3f0ccb996af1a7f7e9cdcd88",
+"a3fedabfb2a48f6fb5106d0f6eb5eb43dad0af452b62aa30c9d09fda6c83b919",
+"bdede9a7132d61b7b268955c7f3b19ced35f4ef3138319d10f74846acc07a35b"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0106e050c8e09b8afc5d95eb8f7d5f0bf301bc90f8f88d6f248b11fe0cf05648",
+"126f944c91632dc9cfce8b1864bc4792f96c6e47c122a190210fc15e8ff5b9cc",
+"16313f51e3c1c87683eed412c2857a5e2d7f4cd55fba017ddf5f761cd1c84dcc",
+"20ec791f4f17c892a0d9aef1b2d3df9b0fbf2817d5c5aa7cc24646e155421a4c",
+"42cf4ca79586978635e1ae86a59c59465e04a17e72ab2a5f087c4102cad6692a",
+"5f5b12f43e041668b8b3ce5661e3ad25069454f2453550d362a6b755a1756039",
+"762a4d7f80d9ad7ca0e24eb1ab25df21ff9a18a31309704d4421199695b49185",
+"7ce0daf5887c3686879eb548f81e5ded0252cd9f3f0ccb996af1a7f7e9cdcd88",
+"a3fedabfb2a48f6fb5106d0f6eb5eb43dad0af452b62aa30c9d09fda6c83b919",
+"bdede9a7132d61b7b268955c7f3b19ced35f4ef3138319d10f74846acc07a35b"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0106e050c8e09b8afc5d95eb8f7d5f0bf301bc90f8f88d6f248b11fe0cf05648",
+"126f944c91632dc9cfce8b1864bc4792f96c6e47c122a190210fc15e8ff5b9cc",
+"16313f51e3c1c87683eed412c2857a5e2d7f4cd55fba017ddf5f761cd1c84dcc",
+"20ec791f4f17c892a0d9aef1b2d3df9b0fbf2817d5c5aa7cc24646e155421a4c",
+"42cf4ca79586978635e1ae86a59c59465e04a17e72ab2a5f087c4102cad6692a",
+"5f5b12f43e041668b8b3ce5661e3ad25069454f2453550d362a6b755a1756039",
+"762a4d7f80d9ad7ca0e24eb1ab25df21ff9a18a31309704d4421199695b49185",
+"7ce0daf5887c3686879eb548f81e5ded0252cd9f3f0ccb996af1a7f7e9cdcd88",
+"a3fedabfb2a48f6fb5106d0f6eb5eb43dad0af452b62aa30c9d09fda6c83b919",
+"bdede9a7132d61b7b268955c7f3b19ced35f4ef3138319d10f74846acc07a35b"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0106e050c8e09b8afc5d95eb8f7d5f0bf301bc90f8f88d6f248b11fe0cf05648",
+"126f944c91632dc9cfce8b1864bc4792f96c6e47c122a190210fc15e8ff5b9cc",
+"16313f51e3c1c87683eed412c2857a5e2d7f4cd55fba017ddf5f761cd1c84dcc",
+"20ec791f4f17c892a0d9aef1b2d3df9b0fbf2817d5c5aa7cc24646e155421a4c",
+"42cf4ca79586978635e1ae86a59c59465e04a17e72ab2a5f087c4102cad6692a",
+"5f5b12f43e041668b8b3ce5661e3ad25069454f2453550d362a6b755a1756039",
+"762a4d7f80d9ad7ca0e24eb1ab25df21ff9a18a31309704d4421199695b49185",
+"7ce0daf5887c3686879eb548f81e5ded0252cd9f3f0ccb996af1a7f7e9cdcd88",
+"a3fedabfb2a48f6fb5106d0f6eb5eb43dad0af452b62aa30c9d09fda6c83b919",
+"bdede9a7132d61b7b268955c7f3b19ced35f4ef3138319d10f74846acc07a35b"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0106e050c8e09b8afc5d95eb8f7d5f0bf301bc90f8f88d6f248b11fe0cf05648",
+"126f944c91632dc9cfce8b1864bc4792f96c6e47c122a190210fc15e8ff5b9cc",
+"16313f51e3c1c87683eed412c2857a5e2d7f4cd55fba017ddf5f761cd1c84dcc",
+"20ec791f4f17c892a0d9aef1b2d3df9b0fbf2817d5c5aa7cc24646e155421a4c",
+"42cf4ca79586978635e1ae86a59c59465e04a17e72ab2a5f087c4102cad6692a",
+"5f5b12f43e041668b8b3ce5661e3ad25069454f2453550d362a6b755a1756039",
+"762a4d7f80d9ad7ca0e24eb1ab25df21ff9a18a31309704d4421199695b49185",
+"7ce0daf5887c3686879eb548f81e5ded0252cd9f3f0ccb996af1a7f7e9cdcd88",
+"a3fedabfb2a48f6fb5106d0f6eb5eb43dad0af452b62aa30c9d09fda6c83b919",
+"bdede9a7132d61b7b268955c7f3b19ced35f4ef3138319d10f74846acc07a35b"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0106e050c8e09b8afc5d95eb8f7d5f0bf301bc90f8f88d6f248b11fe0cf05648",
+"126f944c91632dc9cfce8b1864bc4792f96c6e47c122a190210fc15e8ff5b9cc",
+"16313f51e3c1c87683eed412c2857a5e2d7f4cd55fba017ddf5f761cd1c84dcc",
+"20ec791f4f17c892a0d9aef1b2d3df9b0fbf2817d5c5aa7cc24646e155421a4c",
+"42cf4ca79586978635e1ae86a59c59465e04a17e72ab2a5f087c4102cad6692a",
+"5f5b12f43e041668b8b3ce5661e3ad25069454f2453550d362a6b755a1756039",
+"762a4d7f80d9ad7ca0e24eb1ab25df21ff9a18a31309704d4421199695b49185",
+"7ce0daf5887c3686879eb548f81e5ded0252cd9f3f0ccb996af1a7f7e9cdcd88",
+"a3fedabfb2a48f6fb5106d0f6eb5eb43dad0af452b62aa30c9d09fda6c83b919",
+"bdede9a7132d61b7b268955c7f3b19ced35f4ef3138319d10f74846acc07a35b"
+]
+}
+},
+"ids": {
+"ES:J70913793": {
+"literal": "NIF: J70913793",
+"pages": [
+"20ec791f4f17c892a0d9aef1b2d3df9b0fbf2817d5c5aa7cc24646e155421a4c"
+],
+"context": "samos las siguientes valoraciones: CONDICIONES DE LAS PRENDAS: 10/10: Impecable 9/10: Perfecto estado 8/10: Usado 7/10: Puede contener pequeños signos de uso 6/10: Desgastado Independientemente de la condición de la prenda, siempre se mencionaras los defectos mas específicos. The Stone Collector SC NIF: J70913793 Dirección: Avenida Emilio Lemos nº2, Sevilla 41020 Correo electrónico: nfo@thestonecollector.es Marcas registradas The Stone Collector no es distribuidor autorizado ni está afiliado a Stone Island, C.P. Company ni a ninguna otra marca mencionada en este sitio web. Todas las marcas, logotipos y nomb"
+}
+}
+}
+]
+}

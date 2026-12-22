@@ -1,0 +1,34 @@
+[
+ {
+  "key": "ES:J70913793",
+  "ms": "ES",
+  "number": "J70913793",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/J70913793",
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T05:09:35Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_J70913793.json",
+  "sha256": "be3e55ec5b0865c4d667d6c08f141fedc9b43ce90fb7576b09baebc7220495b6"
+ },
+ {
+  "key": "ES:J70913793",
+  "kind": "APPROXIMATE",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+   "countryCode": "ES",
+   "vatNumber": "J70913793",
+   "traderName": "THE STONE COLLECTOR SC",
+   "traderStreet": "AVENIDA EMILIO LEMOS 2",
+   "traderPostalCode": "41020",
+   "traderCity": "SEVILLA",
+   "traderCompanyType": ""
+  },
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T05:09:40Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_J70913793_approx0.json",
+  "sha256": "6407526d626b482dc61d44533fdbb6b71721cca0723ce262c6531358b8ad8b38"
+ }
+]
