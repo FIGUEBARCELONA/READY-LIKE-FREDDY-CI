@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q pillow==11.3.0
       - run: cd scripts/kbfotos && python3 test_codes.py
-      - run: mkdir -p data out && python3 scripts/kbfotos/collect_arxiu.py scripts/kbfotos/arxiu12_${{ matrix.part }}.json data scripts/kbfotos/codis.json | tee out/summary.json
+      - run: mkdir -p data out && python3 scripts/kbfotos/collect_arxiu.py scripts/kbfotos/arxiu13_${{ matrix.part }}.json data scripts/kbfotos/codis.json | tee out/summary.json
       - name: "Persist: photos encrypted, inventory as facts"
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
