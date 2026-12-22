@@ -8,8 +8,16 @@ cd "$KIT"
 mkdir -p out_data
 (cd scripts/p06s && python3 -m tools.fitxes_recollida ../n29/hosts.json --out ../../out_data/collect_n29_c0.tar \
    --run-id "n29-diari-${GITHUB_RUN_ID}-c0" --workers 1 --min-gap 20 | tee ../../out_data/summary.json) || true
+python3 scripts/n29/offers.py out_data/collect_n29_c0.tar out_data/ofertes out_fotos | tee out_data/ofertes_summary.json || true
+(cd out_data && [ -d ofertes ] && tar -cf ofertes.tar ofertes && rm -r ofertes) || true
 set -e
 mkdir -p out/plain
+# Photos never go plain to this public repository: encrypted to the photo custody key only.
+if [ -d out_fotos ] && [ -n "$(ls -A out_fotos)" ]; then
+  tar -cf fotos.tar out_fotos
+  openssl cms -encrypt -binary -aes-256-gcm -in fotos.tar -outform DER -out out/fotos_ofertes.tar.cms scripts/n29/recipient_fotos.crt
+  sha256sum fotos.tar > out/fotos_plain_sha256.txt; rm fotos.tar
+fi
 tar -C out_data -cf run.tar .
 openssl cms -encrypt -binary -aes-256-gcm -in run.tar -outform DER -out run.tar.cms scripts/n29/recipient.crt
 sha256sum run.tar | tee out/plain_sha256.txt
