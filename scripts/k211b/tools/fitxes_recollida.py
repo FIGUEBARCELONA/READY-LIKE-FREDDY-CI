@@ -340,6 +340,7 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
 
     def get(url: str, kind: str) -> tuple[dict[str, Any], bytes] | None:
         """Una petició GET governada (host, esquema, E-08, robots, separació, 401/403/429). Returns: (registre, cos) o None."""
+        url = same_site(ascii_url(url), netloc)
         why = url_allowed(url, netloc, policy)
         if why is not None:
             rec['requests'].append({'url': url, 'kind': kind, 'skipped': why})
@@ -449,10 +450,6 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
             if not fetch(prods, policy.max_products):
                 fetch(home_prods, policy.max_home_products)
 
-        # C-211-34: Shopify limita les fitxes (429) quan el mateix client ja ha demanat les pàgines de política; la fitxa es demana primer
-        first = b'cdn.shopify.com' in home[1] or b'/cdn/shop/' in home[1]
-        if first:
-            products()
         site_pages: list[str] | None = None
         for name, rx in TERMS.items():
             # C-211-20: primer les adreces que ho diuen; després el text curt d'un enllaç que no és cap fitxa
@@ -471,12 +468,25 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
                 if g and g[0]['http'] == 200:
                     rec['pages'][name], rec[name + '_url'] = g[0]['sha256'], cand
                     break
-        if not first:
-            products()
+        products()
         hometxt = ' '.join(p.text).lower()
         rec['home_signals'] = {k: (k in hometxt) for k in HOME_SIGNALS}
     except _Stop:
         return
+
+
+def ascii_url(url: str) -> str:
+    """C-211-35. Args: adreça tal com la publica la botiga («/diseño-nº5»). Returns: la mateixa amb els caràcters no ASCII codificats (RFC 3986);
+    el que ja venia codificat no es toca."""
+    return re.sub(r'[^\x00-\x7f]+', lambda m: urllib.parse.quote(m.group(0)), url)
+
+
+def same_site(url: str, netloc: str) -> str:
+    """C-211-36. Args: adreça i domini de la recollida. Returns: la mateixa adreça al domini de la recollida si només en difereix pel «www.»
+    (robots.txt i sitemaps que anuncien «www.botiga.pt» quan la botiga respon a «botiga.pt»); si no, sense canvis."""
+    u = urllib.parse.urlsplit(url)
+    same = u.netloc.lower() != netloc.lower() and u.netloc.lower().removeprefix('www.') == netloc.lower().removeprefix('www.')
+    return u._replace(netloc=netloc).geturl() if same else url
 
 
 def is_product_path(path: str) -> bool:
@@ -518,7 +528,8 @@ def _sitemap_products(rp: urllib.robotparser.RobotFileParser, scheme: str, netlo
         if not prods and listed:
             # C-211-33: el sitemap de productes de la botiga ja diu què és fitxa encara que l'adreça no ho digui («/polo-verd-clar-lacoste/»);
             # s'hi salten l'inici i la portada de la botiga
-            prods = [x for x in locs if not x.endswith('.xml') and not SHOP_FRONT.fullmatch(urllib.parse.urlsplit(x).path)]
+            # (WooCommerce hi posa sempre primer la pàgina de la botiga, amb qualsevol nom: «/tots-els-productes/»)
+            prods = [x for x in (locs[1:] if len(locs) > 1 else locs) if not x.endswith('.xml') and not SHOP_FRONT.fullmatch(urllib.parse.urlsplit(x).path)]
         prods = [x for x in prods if not GIFT_HINT.search(x)] or prods
         if prods:
             # C-194-03: el sitemap de Shopify llista primer les fitxes més antigues (sovint esgotades) i la mostra de
@@ -574,6 +585,16 @@ def _locs(body: bytes) -> list[str]:
     return [e.text.strip() for e in root.iter() if e.tag.endswith('loc') and e.text]
 
 
+# C-211-39: obrir, tancar o editar la cistella de la capçalera («cart-drawer», «navbar-cart», «mini-cart») no és comprar aquesta peça
+CART_CHROME = re.compile(r'drawer|toggle|navbar|notification|mini-?cart|header|delete|remove|close|/cart/?$|/cart/change|/cart/update|/(?:carrito|cistella|panier|carrello|warenkorb)/?$', re.I)
+ADD_TO_CART = re.compile(r'add[-_ ]?to[-_ ]?(?:cart|basket|bag)|cart/add|\baddtocart|cart_button|ajouter|a[ñn]adir|afegi|aggiungi|hinzuf|in\s+den\s+warenkorb|comprar|buy', re.I)
+
+
+def buys_this(signal: str) -> bool:
+    """Args: acció d'un formulari o text d'un botó. Returns: True si serveix per comprar la peça de la pàgina."""
+    return bool(ADD_TO_CART.search(signal)) or not CART_CHROME.search(signal)
+
+
 PRICE_TEXT = re.compile(r'(?P<c1>€|EUR|£|PLN|DKK|SEK|CZK|RON|HUF)\s?(?P<p1>\d[\d.,\u00a0]*)|(?P<p2>\d[\d.,\u00a0]*)\s?(?P<c2>€|EUR|PLN|zł|DKK|SEK|kr\b|Kč|lei\b|RON|Ft\b|HUF)')
 
 
@@ -583,7 +604,7 @@ def html_card(p: Links) -> dict[str, Any] | None:
     producte, o un sol <h1> amb botó de compra i un preu a continuació."""
     get = p.props.get
     basis = ('OG_PRODUCT' if get('og:type', '').lower().startswith('product') else 'MICRODATA' if get('itemtype:product')
-             else 'CART_AND_PRICE' if len(p.h1) == 1 and p.forms else None)
+             else 'CART_AND_PRICE' if len(p.h1) == 1 and any(buys_this(f) for f in p.forms) else None)
     if basis is None:
         return None
     price = get('product:price:amount') or get('og:price:amount') or get('price')
@@ -606,7 +627,7 @@ def product_info(url: str, sha: str | None, body: bytes) -> dict[str, Any]:
     pp.feed(body.decode('utf-8', 'replace'))
     lp = ld_products(pp.jsonld)
     info: dict[str, Any] = {'url': url, 'sha256': sha, 'jsonld_products': len(lp),
-                            'cart_signals': [f for f in pp.forms if re.search(r'cart|warenkorb|basket|checkout|kasse', f, re.I)][:5]}
+                            'cart_signals': sorted((f for f in pp.forms if re.search(r'cart|warenkorb|basket|checkout|kasse', f, re.I)), key=lambda f: not buys_this(f))[:5]}
     if lp:
         o = lp[0]
         off = o.get('offers')

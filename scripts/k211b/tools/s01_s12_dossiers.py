@@ -37,6 +37,7 @@ from typing import Any
 
 from projects.rlf_suppliers_eu27.supplier_eligibility import EXCLUDED_PLATFORMS, evaluate_supplier
 from shared.rlf_core.exit_contract import make_result
+from tools import fitxes_recollida as frc
 from tools import s11_termini as s11t
 from tools import s11_transportista as s11c
 
@@ -480,7 +481,7 @@ PAY_WORD = re.compile(r'pa(?:y|iement|go|gamento|gament)\w*|zahl\w*|betal\w*|p[�
 
 
 # C-198-04: una fitxa de Shopify sense «image» al JSON-LD però amb og:image d'un fitxer del producte de la mateixa botiga té foto
-OG_IMAGE = re.compile(r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\'](?:https?:)?//[^/"\']+(/[^"\'?]*/(?:products|files)/[^"\'?]+)', re.I)
+OG_IMAGE = re.compile(r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\'](?:https?:)?//[^/"\']+(/[^"\'?]*/(?:products|files|uploads)/[^"\'?]+)', re.I)
 
 
 LD_JSON = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.I | re.S)
@@ -507,7 +508,13 @@ def og_photo(page: str) -> str | None:
         return None
     name = m.group(1).rsplit('/', 1)[-1]
     body = re.sub(r'<meta[^>]*>', ' ', page)
-    return m.group(1) if name and name in body else None
+    if re.search(r'logo|favicon|placeholder|default|banner', name, re.I):
+        return None
+    if name and name in body:
+        return m.group(1)
+    # C-211-37: WordPress mostra la foto en mides retallades («foto-600x750.jpg») o en un altre format («foto.jpg.webp», «foto.webp»)
+    stem = re.sub(r'(?:-\d{2,4}x\d{2,4}|-scaled)?\.[a-z]{3,4}(?:\?.*)?$', '', name, flags=re.I)
+    return m.group(1) if len(stem) >= 8 and re.search(re.escape(stem) + r'(?:-\d{2,4}x\d{2,4}|-scaled)?\.(?:jpe?g|png|webp|avif)', body, re.I) else None
 
 
 def domestic_over_six(texts: list[tuple[str, str]], home: re.Pattern[str] | None) -> dict[str, Any] | None:
@@ -767,7 +774,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         described = prod.get('description_len', 0) > 0 or bool(group_description((col.page(prod['sha256']) or b'').decode('utf-8', 'replace')))
         checks['S08_TEXT_AND_ATTRIBUTES'] = (ev(prod['sha256'], 'PASS', 'D-075-01: nom, preu, moneda i descripció a la fitxa')
                                              if prod.get('price') and prod.get('currency') and described else unk('falta informació a la fitxa', [prod['sha256']]))
-        has_cart = any(CART.search(s) for s in prod.get('cart_signals', []))
+        has_cart = any(CART.search(s) and frc.buys_this(s) for s in prod.get('cart_signals', []))
         checks['S09_ADD_TO_CART'] = ev(prod['sha256'], 'PASS', 'enllaç/botó de compra a la fitxa (no activat)') if has_cart else unk('sense enllaç de compra reconegut', [prod['sha256']])
         # Lot 104: també les icones de pagament de la fitxa o de la pàgina de pagament (alt/title/aria-label «Visa», «Mastercard»…).
         # D-111-02 (N-09): targeta, PayPal o un moneder amb targeta; la compra immediata és l'enllaç de compra de la fitxa (has_cart):

@@ -48,6 +48,11 @@ def _shipping_context(text: str, m: re.Match[str]) -> bool:
     return bool(s11t.DELIVERY.search(win)) and not s11t.RETURN.search(win)
 
 
+_ISLES = r'(?:azores|a[çc]ores|madeira|canarias|canary\s+islands|ceuta|melilla|baleares|corsica|corse|sardegna|sicilia)'
+FROM_ISLANDS = re.compile(r'(?:ships?|shipped|send|sent|dispatch\w*|envi\w+|expedi\w+|sped\w+)\s+(?:\w+\s+){0,3}?(?:from|desde|des\s+de|a\s+partir\s+d\w+|da|dalla|depuis)\s+(?:the\s+|las?\s+|los\s+|les\s+|a\s+|os\s+)?' + _ISLES + r'\b|'
+                          r'\b9[5-9]\d{2}-\d{3}\b|\b9[0-4]\d{2}-\d{3}\b(?=[^.]{0,40}(?:madeira|funchal))|\b(?:35|38|51|52)\d{3}\b(?=[^.]{0,60}(?:palma|tenerife|canari|ceuta|melilla))', re.I)
+
+
 def deduce(carriers: list[dict[str, Any]], texts: list[tuple[str, str]], origin: str, handling_days: int = 0) -> dict[str, Any] | None:
     """Args: entrades de `load`, parelles (sha de la pàgina, text) de la botiga, país d'origen acreditat i dies de preparació
     declarats. Returns: veredicte deduït (PASS o UNKNOWN amb motiu) o None si la botiga no esmenta cap transportista conegut."""
@@ -60,6 +65,10 @@ def deduce(carriers: list[dict[str, Any]], texts: list[tuple[str, str]], origin:
                 mentioned[cid] = (c, sha, txt[max(0, m.start() - 80):m.end() + 80].strip())
     if not mentioned:
         return None
+    isle = next(((sha, m.group(0)) for sha, txt in texts if (m := FROM_ISLANDS.search(txt or ''))), None)
+    if isle:  # C-211-40: el termini públic del transportista és el de la sortida continental; des de les illes és molt més llarg
+        return {'status': 'UNKNOWN', 'rule': 'D-189-02', 'carrier': next(iter(mentioned)), 'evidence_sha256': isle[0],
+                'reason': f'D-189-02: la botiga envia des d’unes illes o ciutats autònomes («{isle[1]}»): el termini continental del transportista no hi val'}
     names = {cid.rsplit('_', 1)[0] for cid in mentioned}
     chosen = []
     for name in sorted(names):

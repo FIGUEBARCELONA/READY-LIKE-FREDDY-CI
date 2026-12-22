@@ -52,6 +52,8 @@ RETURN = re.compile(r'widerruf|rückgabe|rücksend|retour|return|devoluci|desist
                     r'returrätt|ånger|fortryd|palautu|peruuttam|tagastam|atteik|grąžin|elállás|retur|odustan|odstop|отказ|επιστροφ', re.I)
 # C-211-27: «Envío gratis desde 50 € · Cambios en tienda en 14 días» (capçalera de la botiga) és un termini de canvi, no d'entrega
 EXCHANGE = re.compile(r'\bc[aà]mbi(?:os?|ar|ala|alo)\b|\bcanvi(?:s|ar)?\b|\btroc[ao]s?\b|\bumtausch\w*|\bexchanges?\b|\b[ée]changes?\b|\bomruil\w*', re.I)
+# C-211-38: «debe notificarnos el error antes de 24 horas»: termini perquè el client avisi, no d'entrega
+NOTIFY = re.compile(r'\b(?:notific\w*|comunic\w*|avis(?:ar|e|arnos|ad)\w*|reclam\w*|inform(?:ar|e)nos|contact(?:ar|e)\w*|responde\w*|contesta\w*|reservar\w*|pagar|abonar|cancelar\w*|notify|report|inform\s+us)\b[^.;!?]{0,60}$', re.I)
 HANDLING = re.compile(r'bearbeitung|versandbereit|verschickt\s+innerhalb|versand\s+innerhalb|dispatch|processing|handling|ships?\s+within|'
                       r'préparation|exp[ée]di\w*\s+sous|traitement|preparaci|se\s+env[ií]a\s+en|spedit\w*\s+entro|elaborazion|'
                       r'leaves?\s+(?:us|our\s+(?:warehouse|workshop|studio|shop))\s+within|sent\s+out\s+within|'
@@ -102,6 +104,8 @@ NO_WEEKEND = re.compile(r'(?:\bno|\bsin|except\w*|salvo|excluid\w*|excluyendo|ex
 WORKING_DAYS_ONLY = re.compile(r'(?:entregas?|env[ií]os?|repartos?|lliuraments?|enviaments?)\b[^.;!?\d]{0,60}?\bse\s+(?:realizan?|efect[uú]an?|hacen?|fan|reparten|entregan)\s+'
                                r'(?:s[oó]lo\s+|[uú]nicamente\s+|solamente\s+|siempre\s+)?en\s+(?:d[ií]as|dies)\s+(?:laborab?les|h[aá]biles|feiners)|'
                                r'(?:no\s+(?:se\s+)?(?:realiza\w*|hace\w*|efect[uú]a\w*|entrega\w*|reparte\w*))\s+(?:entregas?|env[ií]os?|repartos?)?\s*(?:en|los|las)?\s*(?:fines?\s+de\s+semana|festivos|s[aá]bados)', re.I)
+DECIMAL = re.compile(r'(?<=\d)[.,](?=\d)')
+PRICE = re.compile(r'€|\beur\b|£|\$|\bfree\b|gratis|gratuit', re.I)
 # C-197-02: el punt d'una abreviatura («max.», «ca.», «z. B.», «approx.») no tanca la frase del termini
 ABBR = re.compile(r'\b(?:max|min|ca|approx|aprox|env|bzw|inkl|zzgl|evtl|ggf|z\.\s?B|u\.\s?a|d\.\s?h|resp|vgl|max\s+ca)\.', re.I)
 
@@ -194,13 +198,19 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None, working_only: 
             question = window[qcut + 1:qpos]
             if DELIVERY.search(question):
                 before = question + ' ' + window[qpos + 1:]
+        # C-211-41: fila d'una llista de tarifes («Spain: €9.99; free from €80. 6–10 business days»): el termini obre frase i el destí és abans
+        row = ''
+        if not before.strip():
+            row = re.split(r'\b(?:days?|d[ií]as?|dias|jours|giorni|tage|hours?|horas?|hores)\b', DECIMAL.sub(' ', window), flags=re.I)[-1]
+            row = row if PRICE.search(row) and any(p.search(row) for p in (SPAIN, EUROPE, WORLD)) else ''
+            before = row or before
         near = before[-60:]
         # C-197-02: «(innerhalb von max. 48 Stunden) verschickt»: el verb d'expedició després del termini també el fa termini de preparació
         after_handling = bool(HANDLING_AFTER.search(text[m.end():m.end() + 40]))
         in_spain = bool(IN_PENINSULA.match(text, m.end()))
-        if not (in_spain or DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near) or after_handling):
+        if not (row or in_spain or DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near) or after_handling):
             continue
-        if RETURN.search(before + text[m.start():m.end() + 12]) or _exchange_window(near) or RETURN_AFTER.match(text, m.end()):
+        if RETURN.search(before + text[m.start():m.end() + 12]) or _exchange_window(near) or NOTIFY.search(near) or RETURN_AFTER.match(text, m.end()):
             continue
         unit = m.group('week') or m.group('hour') or m.group('day')
         business = bool(m.group('day') or m.group('hour')) and bool(working_only or BUSINESS.search(unit) or (m.group('hour') and (HOUR_BUSINESS_AFTER.match(text, m.end()) or NO_WEEKEND.search(text[m.end():m.end() + 90]))))
