@@ -82,6 +82,8 @@ TERMS = {k: re.compile('|'.join(x[k] for x in (_TERMS_BASE, _TERMS_EU) if k in x
 EXTRA = {'impressum': ('/policies/legal-notice', '/impressum'), 'agb': ('/policies/terms-of-service', '/agb'),
          'versand': ('/policies/shipping-policy', '/versand'), 'widerruf': ('/policies/refund-policy', '/widerruf'),
          'zahlung': ('/pages/zahlungsarten', '/zahlungsarten'), 'faq': ('/pages/faq', '/faq')}
+GERMAN_PATHS = frozenset({'/impressum', '/agb', '/versand', '/widerruf', '/pages/zahlungsarten', '/zahlungsarten'})
+_LANG = re.compile(rb'<html[^>]*\blang=["\']?([a-z]{2})', re.I)
 SITEMAP_PAGE_KINDS = ('versand', 'widerruf', 'faq', 'agb', 'impressum', 'about')  # C-189-03: si l'inici no hi enllaça, es busquen al sitemap de pàgines (C-211-20: també condicions i avís legal)
 BRANDS = ('fred perry', 'stone island', 'lacoste', 'ben sherman', 'lonsdale', 'sergio tacchini', 'fila', 'diadora', 'lyle & scott',
           'c.p. company', 'cp company')
@@ -215,7 +217,8 @@ class Links(HTMLParser):
 
 
 def ld_products(blobs: list[str]) -> list[dict[str, Any]]:
-    """Returns: objectes JSON-LD de tipus Product (a qualsevol nivell) de la pàgina."""
+    """Returns: objectes JSON-LD de tipus Product (a qualsevol nivell) de la pàgina. C-211-29: la variant d'un ProductGroup que no porta
+    descripció pren la del grup (a Shopify la descripció i la marca són al grup i les talles, a les variants)."""
     out: list[dict[str, Any]] = []
 
     def walk(o: Any) -> None:
@@ -224,6 +227,9 @@ def ld_products(blobs: list[str]) -> list[dict[str, Any]]:
             t = o.get('@type')
             if 'Product' in (t if isinstance(t, list) else [t]):
                 out.append(o)
+            if 'ProductGroup' in (t if isinstance(t, list) else [t]) and isinstance(o.get('hasVariant'), list):
+                shared = {k: o[k] for k in ('description', 'brand') if o.get(k)}
+                o = {**o, 'hasVariant': [{**shared, **v} if isinstance(v, dict) else v for v in o['hasVariant']]}
             for v in o.values():
                 walk(v)
         elif isinstance(o, list):
@@ -327,6 +333,8 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
     scheme = scheme_for(netloc, policy)
     rp = urllib.robotparser.RobotFileParser()
 
+    fetched: dict[str, tuple[dict[str, Any], bytes]] = {}
+
     def get(url: str, kind: str) -> tuple[dict[str, Any], bytes] | None:
         """Una petició GET governada (host, esquema, E-08, robots, separació, 401/403/429). Returns: (registre, cos) o None."""
         why = url_allowed(url, netloc, policy)
@@ -336,6 +344,8 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
         if kind != 'robots' and not rp.can_fetch('RLF-CI', url):
             rec['requests'].append({'url': url, 'kind': kind, 'skipped': 'ROBOTS_DISALLOW'})
             return None
+        if url in fetched:  # C-211-28: el sitemap o una pàgina que serveix per a dos usos es demana una sola vegada
+            return {**fetched[url][0], 'kind': kind}, fetched[url][1]
         for attempt in (1, 2):
             pacer.wait()
             try:
@@ -359,6 +369,8 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
         if st in (401, 403, 429):
             rec['parked'] = f'HTTP_{st}'
             raise _Stop
+        if st == 200:
+            fetched[url] = (item, body)
         return item, body
 
     try:
@@ -414,7 +426,7 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
                 if site_pages is None:
                     site_pages = _sitemap_pages(rp, scheme, netloc, get)
                 matched = [u for u in site_pages if rx.search(urllib.parse.urlsplit(u).path) and not FORBIDDEN_PATH.search(urllib.parse.urlsplit(u).path or '/')]
-            cands = matched[:1] or [f'{scheme}://{netloc}{x}' for x in EXTRA.get(name, ())]
+            cands = matched[:1] or [f'{scheme}://{netloc}{x}' for x in guess_paths(name, home[1], netloc)]
             for cand in cands:
                 g = get(cand, name)
                 if g and g[0]['http'] == 200:
@@ -453,6 +465,16 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
         rec['home_signals'] = {k: (k in hometxt) for k in HOME_SIGNALS}
     except _Stop:
         return
+
+
+def guess_paths(kind: str, home: bytes, netloc: str) -> tuple[str, ...]:
+    """C-211-28. Args: tipus de pàgina, bytes de l'inici i domini. Returns: adreces habituals que val la pena provar si la botiga no hi enllaça.
+    `/policies/…` i `/pages/…` només existeixen a Shopify, i les paraules alemanyes només en una botiga en alemany o sense llengua declarada:
+    en 109 botigues, 6,6 de cada 14 peticions per botiga eren 404 previsibles i acostaven el 429 de les fitxes."""
+    m = _LANG.search(home[:20000])
+    german = netloc.lower().rsplit('.', 1)[-1] in ('de', 'at', 'ch') or not m or m.group(1).lower() == b'de'
+    shopify = b'cdn.shopify.com' in home or b'/cdn/shop/' in home
+    return tuple(x for x in EXTRA.get(kind, ()) if (german or x not in GERMAN_PATHS) and (shopify or not x.startswith(('/policies/', '/pages/'))))
 
 
 def _sitemap_products(rp: urllib.robotparser.RobotFileParser, scheme: str, netloc: str,

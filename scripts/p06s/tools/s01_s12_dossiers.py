@@ -295,7 +295,8 @@ SECTION_HEAD = {
     'versand': re.compile(_HEAD + r'(?:livraisons?|exp[ée]dition|lieferung\w*|versand\w*|shipping|delivery|env[ií]os?|entregas?|'
                           r'spedizion[ei]|consegna|verzending|levering|bezorging|wysy[łl]ka|dostawa)\b', re.I),
     'widerruf': re.compile(_HEAD + r'(?:droit\s+de\s+)?(?:r[ée]tractation|widerruf\w*|desistimiento|recesso|withdrawal|right\s+of\s+withdrawal|'
-                           r'herroeping\w*|odst[ąa]pieni\w*|returns?)\b', re.I),
+                           r'herroeping\w*|odst[ąa]pieni\w*|returns?|'
+                           r'devoluci[óo]n(?:es)?|devolu[çc][õo]es|devolu[çc][ãa]o|resi\b)\b', re.I),  # C-211-31: «8. DEVOLUCIONES»
 }
 NEXT_HEAD = re.compile(r'(?:\bARTICLE|\bArticle|\bArt\.|\bArtikel|\bArt[íi]culo|\bArticolo|§)\s*\d{1,2}\b|\b\d{1,2}[.)]\s+[A-ZÀ-ÝÄÖÜ][a-zà-ÿäöüß]')
 
@@ -480,6 +481,22 @@ PAY_WORD = re.compile(r'pa(?:y|iement|go|gamento|gament)\w*|zahl\w*|betal\w*|p[�
 
 # C-198-04: una fitxa de Shopify sense «image» al JSON-LD però amb og:image d'un fitxer del producte de la mateixa botiga té foto
 OG_IMAGE = re.compile(r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\'](?:https?:)?//[^/"\']+(/[^"\'?]*/(?:products|files)/[^"\'?]+)', re.I)
+
+
+LD_JSON = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.I | re.S)
+
+
+def group_description(page: str) -> str:
+    """C-211-29. Args: HTML de la fitxa. Returns: la descripció del ProductGroup de la fitxa (a Shopify la variant no la repeteix), o ''."""
+    for blob in LD_JSON.findall(page):
+        try:
+            o = json.loads(blob)
+        except ValueError:
+            continue
+        for x in o if isinstance(o, list) else [o]:
+            if isinstance(x, dict) and x.get('@type') == 'ProductGroup' and str(x.get('description') or '').strip():
+                return str(x['description']).strip()
+    return ''
 
 
 def og_photo(page: str) -> str | None:
@@ -747,8 +764,9 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         checks['S07_REAL_THIRD_PARTY_PHOTO'] = (ev(prod['sha256'], 'PASS', 'D-075-01: fotos de l’article a la fitxa pròpia') if prod.get('image') else
                                                 ev(prod['sha256'], 'PASS', 'D-075-01 (C-198-04): foto de l’article a la fitxa pròpia (og:image, sense imatge al JSON-LD)')
                                                 if og else unk('fitxa sense fotografia', [prod['sha256']]))
+        described = prod.get('description_len', 0) > 0 or bool(group_description((col.page(prod['sha256']) or b'').decode('utf-8', 'replace')))
         checks['S08_TEXT_AND_ATTRIBUTES'] = (ev(prod['sha256'], 'PASS', 'D-075-01: nom, preu, moneda i descripció a la fitxa')
-                                             if prod.get('price') and prod.get('currency') and prod.get('description_len', 0) > 0 else unk('falta informació a la fitxa', [prod['sha256']]))
+                                             if prod.get('price') and prod.get('currency') and described else unk('falta informació a la fitxa', [prod['sha256']]))
         has_cart = any(CART.search(s) for s in prod.get('cart_signals', []))
         checks['S09_ADD_TO_CART'] = ev(prod['sha256'], 'PASS', 'enllaç/botó de compra a la fitxa (no activat)') if has_cart else unk('sense enllaç de compra reconegut', [prod['sha256']])
         # Lot 104: també les icones de pagament de la fitxa o de la pàgina de pagament (alt/title/aria-label «Visa», «Mastercard»…).
@@ -788,6 +806,8 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         sec = terms_section(agb_text, 'versand')
         if sec:
             ver, ver_sha, ver_from = SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', sec))), pg['agb'], 'article de lliurament de les condicions (C-189-02)'
+    # C-211-32: la botiga pot dir en qualsevol pàgina de condicions que només entrega en dies laborables
+    wd_only = any(s11t.WORKING_DAYS_ONLY.search(col.text(pg[k])) for k in ('versand', 'agb', 'faq', 'home', 'about') if pg.get(k) and col.page(pg[k]) is not None)
     has_withdrawal = bool(pg.get('widerruf')) or bool(pg.get('agb') and terms_section(agb_text, 'widerruf'))
     if pg.get('agb') and has_withdrawal and ver:
         area = DELIVERY_AREA.search(ver)
@@ -805,7 +825,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         elif es:
             # N-10 (D-111-01): a més del destí, el termini d'entrega a Espanya declarat ha de ser ≤4 dies naturals (cas pitjor)
             home = re.compile(COUNTRYWORD[country], re.I) if country in COUNTRYWORD else None
-            term = s11t.evaluate(ver, home, domestic_is_spain=spanish)
+            term = s11t.evaluate(ver, home, domestic_is_spain=spanish, working_only=wd_only)
             where = (f'botiga establerta a Espanya, enviament domèstic (C-189-05): «{_excerpt(ver, es)}»' if spanish
                      else f'enviament a Espanya o a tota la UE: «{_excerpt(ver, es)}»')
             best = next((x for x in term['terms'] if x['destination'] == term['destination_level'] and not x['handling']), None)
@@ -833,7 +853,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             if not m and (spain_ok or es_shop):
                 # C-194-04: Espanya ja confirmada a les condicions sense termini: el termini d'una taula d'una altra pàgina
                 # (p. ex. «EUROPE ZONE 1 … 2 à 3 jours» amb Espagne a la definició de la zona 1) també compta
-                term = s11t.evaluate(txt, home, domestic_is_spain=es_shop)
+                term = s11t.evaluate(txt, home, domestic_is_spain=es_shop, working_only=wd_only)
                 if term['status'] in ('PASS', 'FAIL') and term['destination_level'] in ('SPAIN', 'EU'):
                     best = next((x for x in term['terms'] if x['destination'] == term['destination_level'] and not x['handling']), None)
                     c = ev(sha, term['status'], f"{term['reason']}; termini en una altra pàgina de la botiga (C-194-04): «{best['excerpt'] if best else ''}»" + (f"; {s11['reason']}" if s11 else ''))
@@ -845,7 +865,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             if not m:
                 continue
             win = txt[max(0, m.start() - 600):m.end() + 600]
-            term = s11t.evaluate(win, home, domestic_is_spain=es_shop)
+            term = s11t.evaluate(win, home, domestic_is_spain=es_shop, working_only=wd_only)
             where = f"enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «{_excerpt(txt, m)}»"
             if term['status'] in ('PASS', 'FAIL'):
                 c = ev(sha, term['status'], f"{term['reason']}; {where}")
