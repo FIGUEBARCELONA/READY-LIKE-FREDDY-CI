@@ -1,0 +1,33 @@
+name: "Official history pages (Common Crawl) and public museum records 1952-2007 (lot 211)"
+on:
+  push:
+    branches: [qa/kb-historia-211]
+    paths: ['scripts/kbhist/**', '.github/workflows/kb-historia-211.yml']
+permissions:
+  contents: write
+concurrency: {group: kb-historia-211}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: {part: [0]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/kbhist/fetch.py scripts/kbhist/pages_${{ matrix.part }}.json data
+      - run: mkdir -p data/museus && python3 scripts/kbhist/museus.py data/museus
+        continue-on-error: true
+      - name: Encrypt and persist custody
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir out && tar -C data -cf pages.tar .
+          sha256sum pages.tar > out/plain_sha256.txt
+          openssl cms -encrypt -binary -stream -aes-256-cbc -in pages.tar -outform DER -out pages.tar.cms scripts/kbhist/recipient.crt
+          split -b 45m -d -a 3 pages.tar.cms out/pages.tar.cms.part-
+          cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "kb-historia run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-historia-211-r${{ github.run_number }}-c${{ matrix.part }}
