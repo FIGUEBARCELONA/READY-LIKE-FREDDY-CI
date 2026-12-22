@@ -1,0 +1,1347 @@
+
+<!DOCTYPE html>
+<html lang="de-AT" id="291166">
+<head>
+<meta charset="UTF-8">
+<title>GLS Austria Regellaufzeiten f&#252;r den Paketversand innerhalb Europas | GLS-Paketdienst</title>
+<link rel="alternate" hreflang="en-AT" href="https://gls-group.com/AT/en/standard-delivery-time/" />
+<link rel="alternate" hreflang="de-AT" href="https://gls-group.com/AT/de/regellaufzeiten/" />
+<link rel="alternate" hreflang="x-default" href="https://www.gls-group.com/" />
+<link rel="icon" href="https://gls-group.eu/favicon.ico" type="image/x-icon" />
+<link rel="shortcut icon" href="https://gls-group.eu/favicon.ico" type="image/x-icon" />
+<link rel="canonical" href="https://gls-group.com/AT/de/regellaufzeiten/" />
+<meta name="description" content="Versender können ihre Pakete mit GLS Austria in zahlreiche europäische Länder verschicken - wichtige Märkte werden in der Regel in 24 bis 48 Stunden bedient.">
+<meta name="robots" content="index,follow">
+<meta property="og:image" content="/AT/media/images/2021/2021_Photo-ebike_SEO_SOCIAL_OPENGRAPH.jpg">
+<meta property="twitter:image" content="/AT/media/images/2021/2021_Photo-ebike_SEO_SOCIAL_TWITTER.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="publish:time" content="1797579948509">
+<link rel="preload" as="font" href="/media/gls_group_resources/gls_group_assets/gls_group_newsongls_web_bold_woff2.woff2" crossorigin="anonymous">
+<link rel="preload" as="font" href="/media/gls_group_resources/gls_group_assets/gls_group_newsongls_web_regular_woff2.woff2" crossorigin="anonymous">
+<link rel="preload" as="font" href="/media/gls_group_resources/gls_group_assets/gls_group_newsongls_web_italic_woff2.woff2" crossorigin="anonymous">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('consent', 'default', {
+'ad_user_data': 'denied',
+'ad_personalization': 'denied',
+'ad_storage': 'denied',
+'analytics_storage': 'denied'
+});
+</script>
+<meta name="viewport" content="initial-scale=1.0, shrink-to-fit=no, width=device-width">
+<link rel="stylesheet" href="/media/gls_group_resources/gls_group_vendor_css.css?1797579948509" media="all">
+<link rel="stylesheet" href="/media/gls_group_resources/gls_group_main_css.css?1797579948509" media="all">
+<link rel="stylesheet" href="/media/gls_group_resources/gls_group_app_css.css?1797579948509" media="all">
+<script src="/media/gls_group_resources/gls_group_runtime_js.js?1797579948509"></script>
+<script>
+var isIE = window.eval("/*@cc_on!@*/false") || window.navigator.msPointerEnabled !== undefined;
+if(isIE) {
+var request = new XMLHttpRequest();
+request.open('GET', '/media/gls_group_resources/gls_group_polyfills_js.js?1797579948509', false);
+request.send(null);
+if (request.status === 200) {
+window.eval(request.responseText);
+}
+}
+</script>
+<script src="/media/gls_group_resources/gls_group_common_js.js?1797579948509" defer></script>
+<script src="/media/gls_group_resources/gls_group_vendor_js.js?1797579948509" defer></script>
+<script src="/media/gls_group_resources/gls_group_core_js.js?1797579948509" defer></script>
+<script src="/media/gls_group_resources/gls_group_app_js.js?1797579948509" defer></script>
+<script>
+window.addEventListener('load', () => {
+const locationFinders = document.querySelectorAll('.container_search-location');
+if(locationFinders){
+locationFinders.forEach(locationFinder => {
+const inputLocation = locationFinder.querySelector('.form-control_package-search');
+const buttonSearch = locationFinder.querySelector('.btn-search');
+if(inputLocation && buttonSearch){
+buttonSearch.addEventListener('click', () => {
+if(inputLocation.value.length > 0){
+localStorage.setItem('glsLocationFinderQuery', `${inputLocation.value}, AT`);
+}
+})
+}
+})
+}
+const locationFinderQuery = localStorage.getItem('glsLocationFinderQuery');
+const mapInputSearch = document.querySelector('#glsXbpPseMap #glsXbpPseAddressSearch');
+if(locationFinderQuery && locationFinderQuery.length > 0 && mapInputSearch){
+mapInputSearch.value = locationFinderQuery;
+mapInputSearch.dispatchEvent(new Event('input'));
+setTimeout(() => {
+setTimeout(() => {
+const mapInputSearchResultContainer = document.querySelector('#glsXbpPseMap #glsXbpPseSearchBox #glsXbpPseAddressResultContainer');
+if (mapInputSearchResultContainer) {
+const firstResult = mapInputSearchResultContainer.querySelector('.search-result-option');
+if (firstResult) {
+firstResult.click();
+}
+}
+}, 500);
+}, 500);
+}
+})
+</script>
+<script>
+/* M21 Track and Trace - Script used to get match on URL query parameters and auto fill first input (Tracking Number) with it */
+const queryParams = new URLSearchParams(window.location.search);
+const match = queryParams.get('match');
+if (match) {
+window.addEventListener('DOMContentLoaded', () => {
+const trackAndTraceSearchModules = document.querySelectorAll('.card_search .searchfield');
+trackAndTraceSearchModules.forEach(trackAndTraceSearchModule => {
+const moduleInputs = trackAndTraceSearchModule.querySelector('.form-control_package-search');
+moduleInputs.value = match;
+});
+})
+}
+</script>
+<script src="/media/gls_group_resources/smartsearch/smartsearch.bundle.js"></script>
+<script>
+const debounce = (func, delay) => {
+let debounceTimer;
+return function() {
+const context = this;
+const args = arguments;
+clearTimeout(debounceTimer);
+debounceTimer = setTimeout(() => func.apply(context, args), delay);
+};
+};
+window.addEventListener('DOMContentLoaded', () => {
+const SMARTSEARCH_MODAL_BODY = document.querySelector("#smartsearch-modal .modal-body");
+const SMARTSEARCH_MODAL_LOAD_MORE_BUTTON = document.querySelector("#smartsearch-modal .modal-body .load-more");
+const SMARTSEARCH_MODAL_SEARCH_BAR = document.querySelector("#smartsearch-modal .smartsearch-input-container .smartsearch-modal-searchbar");
+const SMARTSEARCH_MODAL_SEARCH_BAR_LABEL = document.querySelector("#smartsearch-modal .smartsearch-input-container .searchbar-label");
+const SMARTSEARCH_MODAL_SEARCH_RESULT_CONTAINER = document.querySelector("#smartsearch-modal .modal-body #search-result-container");
+const SMARTSEARCH_MODAL_LOADER_BAR = document.querySelector("#smartsearch-modal .modal-body #loader-container");
+let LOAD_MORE_PAGE_SIZE = 5;
+const host = "https://gls-search-api.e-spirit.cloud";
+const DK_CAREER_PROJECT_ID = 89973;
+const DE_CAREER_PROJECT_ID = 298016;
+let preparedSearch = ``;
+if (285963 === DK_CAREER_PROJECT_ID){
+preparedSearch = `SearchGLS_DK_CAREER`;
+} else if(285963 === DE_CAREER_PROJECT_ID){
+preparedSearch = `SearchGLS_DE_CAREER`;
+} else {
+preparedSearch = `SearchGLS_AT`;
+}
+const MIME_TYPES = {
+HTML: ["text/html"],
+}
+const SmartSearchOptions = {
+customParams: [{
+haupia_start: 0,
+}, {
+haupia_rows: LOAD_MORE_PAGE_SIZE
+},
+{
+[`facet.filter.mime_type`]: MIME_TYPES.HTML
+},
+{
+[`facet.filter.language`]: 'de',
+},
+],
+};
+const fsss = new SmartSearch(host, preparedSearch);
+const PLACEHOLDER_MESSAGES = {
+DESKTOP: {
+MODAL_INPUT_PLACEHOLDER: "Sagen Sie uns, was Sie suchen und wir liefern, was zählt :)",
+MODAL_INPUT_HINT: "* Geben Sie bitte zumindest 3 Zeichen ein, um Ihre Suche fortzusetzen"
+},
+MOBILE: {
+MODAL_INPUT_PLACEHOLDER: "Sagen Sie uns, was Sie suchen :)",
+MODAL_INPUT_HINT: "* Geben Sie bitte zumindest 3 Zeichen ein"
+},
+LOAD_MORE: "load more"
+}
+const handlePlaceholderMessagesByResolution = () => {
+const windowWidth = window.innerWidth;
+SMARTSEARCH_MODAL_LOAD_MORE_BUTTON.innerHTML = PLACEHOLDER_MESSAGES.LOAD_MORE;
+if (windowWidth > 575.98) {
+SMARTSEARCH_MODAL_SEARCH_BAR.placeholder = PLACEHOLDER_MESSAGES.DESKTOP.MODAL_INPUT_PLACEHOLDER;
+SMARTSEARCH_MODAL_SEARCH_BAR_LABEL.innerHTML = PLACEHOLDER_MESSAGES.DESKTOP.MODAL_INPUT_HINT;
+} else {
+SMARTSEARCH_MODAL_SEARCH_BAR.placeholder = PLACEHOLDER_MESSAGES.MOBILE.MODAL_INPUT_PLACEHOLDER;
+SMARTSEARCH_MODAL_SEARCH_BAR_LABEL.innerHTML = PLACEHOLDER_MESSAGES.MOBILE.MODAL_INPUT_HINT;
+}
+}
+handlePlaceholderMessagesByResolution();
+function renderSearchResults(page) {
+const pageRenderer = fsss.getPageRenderer(page);
+pageRenderer.searchResultTemplate.templateFunction = (data, highlighting) => {
+const windowWidth = window.innerWidth;
+let truncateHighlight = "";
+if (windowWidth < 575.98) {
+truncateHighlight = highlighting.content && !!highlighting.content.length && highlighting.content[0].length > 100 ? `${highlighting.content[0].substring(0, 100)}...` : highlighting.content;
+} else {
+truncateHighlight = highlighting.content && !!highlighting.content.length && highlighting.content[0].length > 300 ? `${highlighting.content[0].substring(0, 300)}...` : highlighting.content;
+}
+const template = `
+<a href="${data.link}" target="_blank" data-analytics="click" data-analytics-action="Click" data-analytics-category="search-choice">
+<h6>${data.title}</h6>
+${highlighting.content != undefined ? `<p>${truncateHighlight}</p>`: ""}
+</a>`
+return template;
+}
+const languageFacet = page.getFacet('language');
+if (languageFacet) { renderFacetFilter(page) }
+if (page.responseData.numRows == 0) {
+SMARTSEARCH_MODAL_SEARCH_RESULT_CONTAINER.innerHTML = "No results found!";
+} else {
+pageRenderer.renderSearchResultsToHTMLElement(SMARTSEARCH_MODAL_SEARCH_RESULT_CONTAINER);
+const resultsItems = SMARTSEARCH_MODAL_SEARCH_RESULT_CONTAINER.querySelectorAll('.smart-search-search-results .smart-search-search-result');
+if (resultsItems.length > 5) {
+const elementToScrollIndex = resultsItems.length - 6;
+const elementToScroll = resultsItems[elementToScrollIndex];
+SMARTSEARCH_MODAL_BODY.scrollTo({ top: elementToScroll.getBoundingClientRect().top - elementToScroll.clientHeight + 30, behavior: 'smooth' });
+}
+}
+}
+function renderFacetFilter(page) {
+const languageFacet = page.getFacet('language');
+const filter = document.querySelector('#smarsearch-modal-facet-filter');
+const resultStatus = document.querySelector('.result-status');
+const totalResults = languageFacet.data.counts.reduce((sum, language) => sum + language.count, 0);
+let resultByLanguage = '';
+languageFacet.data.counts.map((language, index) => {
+if (`en` === language.value) {
+if(index !== languageFacet.data.counts.length - 1) {
+resultByLanguage += `${language.count} English` + ", ";
+} else {
+resultByLanguage += `${language.count} English.`;
+}
+}
+if (`de` === language.value) {
+if(index !== languageFacet.data.counts.length - 1) {
+resultByLanguage += `${language.count} Deutsch` + ", ";
+} else {
+resultByLanguage += `${language.count} Deutsch.`;
+}
+}
+})
+resultStatus.innerHTML = `${totalResults} search result for ${SMARTSEARCH_MODAL_SEARCH_BAR.value}: ${resultByLanguage}`;
+if (filter.classList.contains('d-none')) {
+filter.classList.remove('d-none');
+}
+filter.innerHTML = '';
+const resultsCount = document.createElement('legend');
+resultsCount.innerHTML = `Search result for <b>${SMARTSEARCH_MODAL_SEARCH_BAR.value}</b>: `;
+filter.appendChild(resultsCount);
+languageFacet.data.counts.map((language) => {
+let lang = language.value.toUpperCase();
+if (`en` === language.value) {
+lang = `English`
+}
+if (`de` === language.value) {
+lang = `Deutsch`
+}
+const languageCheckbox = `
+<div class="form-radio">
+<input id="radio-${language.value}" class="form-radio-input" type="radio" value="${language.value}" ${SmartSearchOptions.customParams[3][`facet.filter.language`] === language.value ? 'checked' : ''}>
+<label class="form-radio-label" for="radio-${language.value}">${lang} (${language.count})</label>
+</div>
+`;
+filter.insertAdjacentHTML('beforeend', languageCheckbox);
+});
+const facetCheckboxes = document.querySelectorAll('#smarsearch-modal-facet-filter .form-radio .form-radio-input');
+facetCheckboxes.forEach((facetCheckbox) => {
+facetCheckbox.addEventListener('input', (event) => {
+LOAD_MORE_PAGE_SIZE = 5;
+SmartSearchOptions.customParams[1].haupia_rows = LOAD_MORE_PAGE_SIZE;
+if (event.target.checked) {
+searchPageByQueryByFilter(SMARTSEARCH_MODAL_SEARCH_BAR.value, event.target.value);
+} else {
+searchPageByQueryByFilter(SMARTSEARCH_MODAL_SEARCH_BAR.value);
+}
+});
+});
+}
+const searchPageByQueryByFilter = (searchQuery, languageFacetFilter) => {
+if (languageFacetFilter) {
+SmartSearchOptions.customParams[3][`facet.filter.language`] = languageFacetFilter;
+}
+SMARTSEARCH_MODAL_LOAD_MORE_BUTTON.classList.add("d-none");
+SMARTSEARCH_MODAL_SEARCH_RESULT_CONTAINER.replaceChildren();
+if (!SMARTSEARCH_MODAL_SEARCH_RESULT_CONTAINER.classList.contains("d-none")) {
+SMARTSEARCH_MODAL_SEARCH_RESULT_CONTAINER.classList.add("d-none")
+}
+SMARTSEARCH_MODAL_LOADER_BAR.classList.remove("d-none");
+fsss.search(searchQuery, ...SmartSearchOptions.customParams).then(page => {
+SMARTSEARCH_MODAL_LOADER_BAR.classList.add("d-none");
+SMARTSEARCH_MODAL_SEARCH_RESULT_CONTAINER.classList.remove("d-none");
+if (page.responseData.numRows > LOAD_MORE_PAGE_SIZE) {
+SMARTSEARCH_MODAL_LOAD_MORE_BUTTON.classList.remove("d-none");
+}
+renderSearchResults(page);
+}).catch(error => {
+SMARTSEARCH_MODAL_SEARCH_RESULT_CONTAINER.innerHTML = "No results found!";
+console.error(`${error} on search page...`);
+});
+}
+if (SMARTSEARCH_MODAL_SEARCH_BAR) {
+SMARTSEARCH_MODAL_SEARCH_BAR.addEventListener("input", debounce(async function(event) {
+LOAD_MORE_PAGE_SIZE = 5;
+SmartSearchOptions.customParams[1].haupia_rows = LOAD_MORE_PAGE_SIZE;
+if (event.target.value.length !== 0 && event.target.value.length >= 3) {
+SMARTSEARCH_MODAL_SEARCH_BAR_LABEL.classList.add("d-none");
+if (SMARTSEARCH_MODAL_BODY.classList.contains("d-none")) {
+SMARTSEARCH_MODAL_BODY.classList.remove("d-none");
+}
+searchPageByQueryByFilter(event.target.value);
+}
+if (event.target.value.length !== 0 && event.target.value.length < 3) {
+SMARTSEARCH_MODAL_SEARCH_BAR_LABEL.classList.remove("d-none");
+}
+}, 500));
+}
+// Select the node that will be observed for mutations
+const targetNode = document.getElementById('smartsearch-modal');
+// Options for the observer (which mutations to observe)
+const config = { attributes: true, childList: false, subtree: false };
+// Callback function to execute when mutations are observed
+const callback = (mutationList, observer) => {
+for (const mutation of mutationList) {
+if (mutation.attributeName === 'class' && !mutation.target.classList.contains('show')) {
+SMARTSEARCH_MODAL_BODY.classList.add("d-none");
+SMARTSEARCH_MODAL_SEARCH_BAR.value = "";
+SMARTSEARCH_MODAL_SEARCH_BAR_LABEL.classList.add("d-none");
+SMARTSEARCH_MODAL_LOAD_MORE_BUTTON.classList.add("d-none");
+SMARTSEARCH_MODAL_SEARCH_RESULT_CONTAINER.classList.add("d-none");
+SMARTSEARCH_MODAL_SEARCH_RESULT_CONTAINER.replaceChildren();
+}
+}
+};
+// Create an observer instance linked to the callback function
+const observer = new MutationObserver(callback);
+// Start observing the target node for configured mutations
+observer.observe(targetNode, config);
+if (SMARTSEARCH_MODAL_LOAD_MORE_BUTTON) {
+SMARTSEARCH_MODAL_LOAD_MORE_BUTTON.addEventListener("click", (event) => {
+LOAD_MORE_PAGE_SIZE += 5;
+SmartSearchOptions.customParams[1].haupia_rows = LOAD_MORE_PAGE_SIZE;
+searchPageByQueryByFilter(SMARTSEARCH_MODAL_SEARCH_BAR.value);
+})
+}
+});
+</script>
+<script type="text/javascript" data-cmp-ab="1"
+src="https://cdn.consentmanager.net/delivery/autoblocking/8c67ee39f284a.js"
+data-cmp-host="a.delivery.consentmanager.net" data-cmp-cdn="cdn.consentmanager.net" data-cmp-codesrc="0">
+</script>
+<!-- gls_group_gca_piano_analytics: start -->
+<script type="text/plain" class="cmplazyload" data-cmp-vendor="s3186">
+window.pdl = window.pdl || {};
+window.pdl.requireConsent = 'v2';
+window.pdl.consent = {};
+window.pdl.consent.products = ["PA"];
+</script>
+<script type="text/plain" data-cmp-src="https://tag.aticdn.net/piano-analytics.js" class="cmplazyload" data-cmp-vendor="s3186"></script>
+<script type="text/plain" class="cmplazyload" data-cmp-vendor="s3186">
+setTimeout(() => {
+if ('pa' in window) {
+window.pa.setConfigurations({
+'site': 643022,
+'collectDomain': "wbxqmfl.pa-cd.com",
+'addEventURL': true,
+'campaignPrefix': ["at_", "utm_"],
+});
+document.dispatchEvent(new CustomEvent('pianoAnalyticsScriptReady'));
+}
+}, 100);
+</script>
+<!-- gls_group_gca_piano_analytics: end -->
+<meta name="facebook-domain-verification" content="u46kxuuzkrzpwwk6aywf0hq24mnw96" />
+<link rel="alternate" hreflang="de-DE" href="https://www.gls-pakete.de/" />
+<link rel="alternate" hreflang="en-DE" href="https://www.gls-pakete.de/en/" />
+</head>
+<body class="body" id="contentwrapper">
+<!-- gls_group_gca_site_wide_alert: start -->
+<!-- gls_group_gca_site_wide_alert: end -->
+<!-- 286577 (gls_group_gca_header): start -->
+<header role="banner">
+<div class="ce_header_desktop fixed-top">
+<div class="container">
+<div class="ce_page_header">
+<a href="/AT/de/home/"
+class="gls-logo"
+data-analytics="click"
+data-analytics-action="Click"
+data-analytics-category="Header - Logo"
+aria-label="GLS Logo">
+<gls-logo></gls-logo>
+</a>
+<ul class="meta_navigation">
+<li class="search desktop">
+<button class="search-button" data-toggle="modal" type="button" data-target="#smartsearch-modal" aria-label="Search Desktop">
+<icon-search></icon-search>
+</button>
+</li>
+<li>
+<a href="#modal_country_switch" data-toggle="modal" class="region" aria-label="Österreich" data-analytics="click" data-analytics-action="Click" data-analytics-category="Header - Country Switch">
+<icon-globe></icon-globe>
+<span class="caption">&#214;sterreich</span>
+</a>
+</li>
+<li class="languages">
+<a href="/AT/en/standard-delivery-time/" data-analytics="click" data-analytics-action="Click" data-analytics-category="Header - Language Switch" > EN </a>
+<a href="/AT/de/regellaufzeiten/" class="active" data-analytics="click" data-analytics-action="Click" data-analytics-category="Header - Language Switch" > DE </a>
+</li>
+<li>
+<a href="/AT/de/faq/" data-analytics="click" data-analytics-action="Click" data-analytics-category="Header - Meta Link" > FAQ </a>
+</li>
+<li>
+<a href="https://www.gls-one.at/" data-analytics="click" data-analytics-action="Click" data-analytics-category="Header - Meta Link" > GLS-ONE </a>
+</li>
+<li>
+<a href="#mdl_wilh005" data-toggle="modal" class="user-login" aria-label="Login" data-analytics="click" data-analytics-action="Overlay" data-analytics-category="Header - Link">
+<icon-user-login></icon-user-login>
+<span class="caption js-login-holder">Login</span>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- (gls_group_header_navigation_desktop): start -->
+<nav class="ce_desktop_navigation fixed-top" role="navigation" aria-label="Primary Navigation">
+<div class="container">
+<ul class="level_1">
+<li class="subnav" data-mm-id="286596">
+<a class="color-black level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Pakete versenden </span> </a>
+<div id="ce_mmenu_item_286596" class="ce_mmenu">
+<div class="container">
+<ul class="level_2">
+<li class="subnav">
+<a href="/AT/de/pakete-versenden/geschaeftskunden/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Gesch&#228;ftskunden </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/pakete-versenden/geschaeftskunden/versand-national/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Paketversand national </span> </a>
+</li>
+<li>
+<a href="/AT/de/internationaler-paketversand/" class="level_3 level_3_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Paketversand international </span> </a>
+</li>
+<li>
+<a href="/AT/de/pakete-versenden/geschaeftskunden/versand-express/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Paketversand Express </span> </a>
+</li>
+<li>
+<a href="/AT/de/pakete-versenden/geschaeftskunden/geschaeftskunde-werden/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Gesch&#228;ftskunde werden </span> </a>
+</li>
+<li>
+<a href="/AT/de/pakete-versenden/out-of-home-zustellung/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Out-of-Home-Zustellung </span> </a>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/pakete-versenden/privatkunden/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Privatkunden </span> </a>
+<ul class="level_3">
+<li>
+<a href="https://www.gls-one.at/de" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS-ONE </span> </a>
+</li>
+<li>
+<a href="/AT/de/paket-shop-suche" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Paket Shop Suche </span> </a>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/pakete-versenden/versandinfos/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Versandinfos </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/pakete-versenden/versendinfos/versandsysteme-anbindungen/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Versandsysteme &#38; Anbindungen </span> </a>
+</li>
+<li>
+<a href="/AT/de/pakete-versenden/versandinfos/verpackungstipps/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Verpackungstipps </span> </a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</li>
+<li class="subnav" data-mm-id="286602">
+<a href="/AT/de/pakete-empfangen/" class="level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Pakete empfangen </span> </a>
+<div id="ce_mmenu_item_286602" class="ce_mmenu">
+<div class="container">
+<ul class="level_2">
+<li class="subnav">
+<a href="/AT/de/pakete-empfangen/paket-umleiten/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Paket umleiten </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/pakete-empfangen/paket-umleiten/flexdeliveryservice/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> FlexDeliveryService </span> </a>
+</li>
+<li>
+<a href="/AT/de/pakete-empfangen/paketshops-paketboxen/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> PaketShops &#38; PaketBoxen </span> </a>
+</li>
+</ul>
+</li>
+<li class="l2_no_subnav">
+<a href="/AT/de/pakete-empfangen/retoure/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Retoure </span> </a>
+</li>
+<li class="l2_no_subnav">
+<a href="/AT/de/pakete-empfangen/abstellerlaubnis/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Abstellerlaubnis </span> </a>
+</li>
+<li class="l2_no_subnav">
+<a href="/AT/de/faq" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> FAQ </span> </a>
+</li>
+</ul>
+</div>
+</div>
+</li>
+<li class="subnav" data-mm-id="286632">
+<a class="color-black level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS Points </span> </a>
+<div id="ce_mmenu_item_286632" class="ce_mmenu">
+<div class="container">
+<ul class="level_2">
+<li class="l2_no_subnav">
+<a href="/AT/de/paket-shop-suche/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS Point Suche </span> </a>
+</li>
+<li class="l2_no_subnav">
+<a href="/AT/de/paket-shops/versandpreise/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Versandpreise </span> </a>
+</li>
+<li class="l2_no_subnav">
+<a href="/AT/de/paketshop-betreiber-bewerbung/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> PaketShop-Partner werden </span> </a>
+</li>
+<li class="l2_no_subnav">
+<a href="/AT/de/mein-wunsch-paketshop/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Mein Wunsch PaketShop </span> </a>
+</li>
+</ul>
+</div>
+</div>
+</li>
+<li class="subnav" data-mm-id="286620">
+<a href="/AT/de/newsroom/" class="level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Newsroom </span> </a>
+<div id="ce_mmenu_item_286620" class="ce_mmenu">
+<div class="container">
+<ul class="level_2">
+<li class="subnav">
+<a href="/AT/de/gls-informiert/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS informiert </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/press/gls-informs/security-advice/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Sicherheitshinweis </span> </a>
+</li>
+</ul>
+</li>
+<li class="l2_no_subnav">
+<a href="/AT/de/press/latest-news/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Latest News </span> </a>
+</li>
+<li class="subnav">
+<a href="/AT/de/newsroom/press-room/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Press Room </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/newsroom/press-room/presse%C2%ADmitteilungen/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Presse&#173;mitteilungen </span> </a>
+</li>
+<li>
+<a href="/AT/de/presse-downloads/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Presse Downloads </span> </a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</li>
+<li class="subnav" data-mm-id="404423">
+<a href="/AT/de/karriere/" class="level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Karriere </span> </a>
+<div id="ce_mmenu_item_404423" class="ce_mmenu">
+<div class="container">
+<ul class="level_2">
+<li class="subnav">
+<a href="/AT/de/karriere/gls-als-arbeitgeber/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS als Arbeitgeber </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/karriere/wert-benefits/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Werte &#38; Benefits </span> </a>
+</li>
+</ul>
+</li>
+<li class="l2_no_subnav">
+<a href="/AT/de/karriere/ausbildung/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Ausbildung </span> </a>
+</li>
+<li class="l2_no_subnav">
+<a href="/AT/de/karriere/stellenangebote/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Stellenangebote </span> </a>
+</li>
+</ul>
+</div>
+</div>
+</li>
+<li class="subnav" data-mm-id="286626">
+<a href="/AT/de/ueber-uns/" class="level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> &#220;ber uns </span> </a>
+<div id="ce_mmenu_item_286626" class="ce_mmenu">
+<div class="container">
+<ul class="level_2">
+<li class="subnav">
+<a href="/AT/de/ueber-uns/unsere-fakten/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Fakten </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/ueber-uns/unsere-historie/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Historie </span> </a>
+</li>
+<li>
+<a href="/AT/de/ueber-uns/compliance/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Compliance </span> </a>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/ueber-uns/nachhaltigkeit/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Verantwortung </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/ueber-uns/nachhaltigkeit/umwelt/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Umwelt </span> </a>
+</li>
+<li>
+<a href="/AT/de/uber-uns/nachhaltigkeit/soziale-nachhaltigkeit/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Soziale Nachhaltigkeit </span> </a>
+</li>
+<li>
+<a href="/AT/de/ueber-uns/nachhaltigkeit/governance/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Governance </span> </a>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/ueber-uns/unsere-partner/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Partner </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/ueber-uns/unsere-transportpartner/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Transportpartner </span> </a>
+</li>
+<li>
+<a href="/AT/de/transport-partner-werden/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS-Transportpartner werden </span> </a>
+</li>
+<li>
+<a href="/AT/de/uber-us/unsere-partner/unsere-paketshop-partner/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere PaketShop-Partner </span> </a>
+</li>
+</ul>
+</li>
+<li class="l2_no_subnav">
+<a href="/AT/de/gls-sponsoring/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Sponsorships </span> </a>
+</li>
+</ul>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</nav>
+<!-- (gls_group_header_navigation_desktop): end -->
+<div class="ce_header_mobile fixed-top">
+<div class="fixed-bar">
+<button type="button" class="burger-menu collapsed" data-analytics="Click" data-analytics-category="Navigation - Burger">
+<span class="sr-only">Umschalten der Navigation</span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+<a href="/AT/de/home/"
+class="gls-logo"
+data-analytics="click"
+data-analytics-action="Click"
+data-analytics-category="Header - Logo"
+aria-label="GLS Logo">
+<gls-logo></gls-logo>
+</a>
+<ul class="meta_navigation">
+<li>
+<button class="search-button" data-toggle="modal" type="button" data-target="#smartsearch-modal" aria-label="Search Mobile">
+<icon-search></icon-search>
+</button>
+</li>
+<li>
+<a href="#mdl_wilh005" data-toggle="modal" class="user-login" aria-label="Login" data-analytics="click" data-analytics-action="Overlay" data-analytics-category="Header - Link">
+<icon-user-login></icon-user-login>
+<span class="caption js-login-holder">Login</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="navWrapper">
+<div class="meta_navigation">
+<ul>
+<li class="country-switch">
+<a href="#modal_country_switch" data-toggle="modal" class="region" aria-label="Österreich" data-analytics="click" data-analytics-action="Click" data-analytics-category="Header - Country Switch">
+<icon-globe></icon-globe>
+<span class="caption">&#214;sterreich</span>
+</a>
+</li>
+<li class="languages">
+<a href="#modal_language_switch" data-toggle="modal" aria-label="DE" data-analytics="click" data-analytics-action="Click" data-analytics-category="Header - Language Switch">
+<icon-languages></icon-languages>
+<span class="caption">DE</span>
+</a>
+</li>
+<li>
+<a href="/AT/de/faq/" data-analytics="click" data-analytics-action="Click" data-analytics-category="Header - Meta Link" > FAQ </a></li>
+<li>
+<a href="https://www.gls-one.at/" data-analytics="click" data-analytics-action="Click" data-analytics-category="Header - Meta Link" > GLS-ONE </a></li>
+</ul>
+</div>
+<!-- (gls_group_header_navigation_mobile): start -->
+<nav class="ce_mobile_navigation" role="navigation" aria-label="Mobile Navigation Menu">
+<ul class="level_1">
+<li class="subnav">
+<a class="color-black level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Pakete versenden </span> </a>
+<ul class="level_2">
+<li class="subnav">
+<a href="/AT/de/pakete-versenden/geschaeftskunden/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Gesch&#228;ftskunden </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/pakete-versenden/geschaeftskunden/versand-national/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Paketversand national </span> </a>
+</li>
+<li>
+<a href="/AT/de/internationaler-paketversand/" class="level_3 level_3_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Paketversand international </span> </a>
+</li>
+<li>
+<a href="/AT/de/pakete-versenden/geschaeftskunden/versand-express/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Paketversand Express </span> </a>
+</li>
+<li>
+<a href="/AT/de/pakete-versenden/geschaeftskunden/geschaeftskunde-werden/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Gesch&#228;ftskunde werden </span> </a>
+</li>
+<li>
+<a href="/AT/de/pakete-versenden/out-of-home-zustellung/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Out-of-Home-Zustellung </span> </a>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/pakete-versenden/privatkunden/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Privatkunden </span> </a>
+<ul class="level_3">
+<li>
+<a href="https://www.gls-one.at/de" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS-ONE </span> </a>
+</li>
+<li>
+<a href="/AT/de/paket-shop-suche" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Paket Shop Suche </span> </a>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/pakete-versenden/versandinfos/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Versandinfos </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/pakete-versenden/versendinfos/versandsysteme-anbindungen/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Versandsysteme &#38; Anbindungen </span> </a>
+</li>
+<li>
+<a href="/AT/de/pakete-versenden/versandinfos/verpackungstipps/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Verpackungstipps </span> </a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/pakete-empfangen/" class="level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Pakete empfangen </span> </a>
+<ul class="level_2">
+<li class="subnav">
+<a href="/AT/de/pakete-empfangen/paket-umleiten/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Paket umleiten </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/pakete-empfangen/paket-umleiten/flexdeliveryservice/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> FlexDeliveryService </span> </a>
+</li>
+<li>
+<a href="/AT/de/pakete-empfangen/paketshops-paketboxen/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> PaketShops &#38; PaketBoxen </span> </a>
+</li>
+</ul>
+</li>
+<li>
+<a href="/AT/de/pakete-empfangen/retoure/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Retoure </span> </a>
+</li>
+<li>
+<a href="/AT/de/pakete-empfangen/abstellerlaubnis/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Abstellerlaubnis </span> </a>
+</li>
+<li>
+<a href="/AT/de/faq" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> FAQ </span> </a>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a class="color-black level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS Points </span> </a>
+<ul class="level_2">
+<li>
+<a href="/AT/de/paket-shop-suche/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS Point Suche </span> </a>
+</li>
+<li>
+<a href="/AT/de/paket-shops/versandpreise/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Versandpreise </span> </a>
+</li>
+<li>
+<a href="/AT/de/paketshop-betreiber-bewerbung/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> PaketShop-Partner werden </span> </a>
+</li>
+<li>
+<a href="/AT/de/mein-wunsch-paketshop/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Mein Wunsch PaketShop </span> </a>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/newsroom/" class="level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Newsroom </span> </a>
+<ul class="level_2">
+<li class="subnav">
+<a href="/AT/de/gls-informiert/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS informiert </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/press/gls-informs/security-advice/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Sicherheitshinweis </span> </a>
+</li>
+</ul>
+</li>
+<li>
+<a href="/AT/de/press/latest-news/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Latest News </span> </a>
+</li>
+<li class="subnav">
+<a href="/AT/de/newsroom/press-room/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Press Room </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/newsroom/press-room/presse%C2%ADmitteilungen/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Presse&#173;mitteilungen </span> </a>
+</li>
+<li>
+<a href="/AT/de/presse-downloads/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Presse Downloads </span> </a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/karriere/" class="level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Karriere </span> </a>
+<ul class="level_2">
+<li class="subnav">
+<a href="/AT/de/karriere/gls-als-arbeitgeber/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS als Arbeitgeber </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/karriere/wert-benefits/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Werte &#38; Benefits </span> </a>
+</li>
+</ul>
+</li>
+<li>
+<a href="/AT/de/karriere/ausbildung/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Ausbildung </span> </a>
+</li>
+<li>
+<a href="/AT/de/karriere/stellenangebote/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Stellenangebote </span> </a>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/ueber-uns/" class="level_1 level_1_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> &#220;ber uns </span> </a>
+<ul class="level_2">
+<li class="subnav">
+<a href="/AT/de/ueber-uns/unsere-fakten/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Fakten </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/ueber-uns/unsere-historie/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Historie </span> </a>
+</li>
+<li>
+<a href="/AT/de/ueber-uns/compliance/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Compliance </span> </a>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/ueber-uns/nachhaltigkeit/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Verantwortung </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/ueber-uns/nachhaltigkeit/umwelt/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Umwelt </span> </a>
+</li>
+<li>
+<a href="/AT/de/uber-uns/nachhaltigkeit/soziale-nachhaltigkeit/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Soziale Nachhaltigkeit </span> </a>
+</li>
+<li>
+<a href="/AT/de/ueber-uns/nachhaltigkeit/governance/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Governance </span> </a>
+</li>
+</ul>
+</li>
+<li class="subnav">
+<a href="/AT/de/ueber-uns/unsere-partner/" class="level_2 level_2_with_subnav" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Partner </span> </a>
+<ul class="level_3">
+<li>
+<a href="/AT/de/ueber-uns/unsere-transportpartner/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Transportpartner </span> </a>
+</li>
+<li>
+<a href="/AT/de/transport-partner-werden/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> GLS-Transportpartner werden </span> </a>
+</li>
+<li>
+<a href="/AT/de/uber-us/unsere-partner/unsere-paketshop-partner/" class="level_3" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere PaketShop-Partner </span> </a>
+</li>
+</ul>
+</li>
+<li>
+<a href="/AT/de/gls-sponsoring/" class="level_2" data-analytics="click" data-analytics-action="Click" data-analytics-category="Navigation" > <span class="caption"> Unsere Sponsorships </span> </a>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+<!-- (gls_group_header_navigation_mobile): end -->
+</div>
+</div>
+</header>
+<!-- 286577 (gls_group_gca_header): end -->
+<main role="main">
+<a id="gls_group_module_41_headline" name="gls_group_module_41_headline"></a>
+<!-- 1694449 (gls_group_module_41_headline): start -->
+<div class="container ce_lead_text pb-55px">
+<div class="row justify-content-center">
+<div class="col-12" >
+<h1 class="headline">Regellauf&#173;zeiten</h1>
+<div class="subline subline_small">
+<p></p><p>Versender k&#246;nnen mit GLS ihre Pakete in zahlreiche europ&#228;ische L&#228;nder verschicken. Dank des umfangreichen Netzes bietet GLS einen schnellen europaweiten Versand zu attraktiven Preisen und hoher Qualit&#228;t. In allen wichtigen M&#228;rkten kommen die Pakete in der Regel in 24 bis 48 Stunden an. Sendungen in weiter entfernte L&#228;nder haben l&#228;ngere Regellaufzeiten.</p><p>Die Regellaufzeit betr&#228;gt innerhalb &#214;sterreichs 24 Stunden.</p><p><b>Internationale Regellaufzeiten in
+<span class="context " tabindex="0" aria-describdeby="ct-2664298" aria-label="Zustellung auf dem Festland. Längere Laufzeiten bei Zustellung auf Inseln oder in Gebiete, die von GLS über ein anderes Land beliefert werden (Exklaven), sind möglich."> Versandtagen ab Österreich <span class="context-tooltip" id="ct-2664298" role="tooltip">Zustellung auf dem Festland. Längere Laufzeiten bei Zustellung auf Inseln oder in Gebiete, die von GLS über ein anderes Land beliefert werden (Exklaven), sind möglich.</span> </span>:</b></p>
+</div>
+</div>
+</div>
+</div>
+<!-- 1694449 (gls_group_module_41_headline): end --><a id="gls_group_module_17_table" name="gls_group_module_17_table"></a>
+<!-- 1694450 (gls_group_module_17_table): start -->
+<div class="container pb-55px" >
+<section class="table-overflow-auto">
+<table class="data_table"><thead><tr><th class="text-left" colspan="1"><b>Land</b></th><th class="text-left" colspan="1"><b>Tage</b></th></tr></thead><tr><td class="text-left" colspan="1">Albanien</td><td class="text-left" colspan="1">4-8</td></tr><tr><td class="text-left" colspan="1">Andorra</td><td class="text-left" colspan="1">6-7</td></tr><tr><td class="text-left" colspan="1">Belgien</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">Bosnien und Herzegovina</td><td class="text-left" colspan="1">3-4</td></tr><tr><td class="text-left" colspan="1">Bulgarien</td><td class="text-left" colspan="1">3</td></tr><tr><td class="text-left" colspan="1">D&#228;nemark</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">Deutschland</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">Estland</td><td class="text-left" colspan="1">4-5</td></tr><tr><td class="text-left" colspan="1">Finnland</td><td class="text-left" colspan="1">4-6</td></tr><tr><td class="text-left" colspan="1">Frankreich</td><td class="text-left" colspan="1">2-3</td></tr><tr><td class="text-left" colspan="1">Griechenland</td><td class="text-left" colspan="1">4-5</td></tr><tr><td class="text-left" colspan="1">Gro&#223;britannien</td><td class="text-left" colspan="1">3-5</td></tr><tr><td class="text-left" colspan="1">Irland</td><td class="text-left" colspan="1">4</td></tr><tr><td class="text-left" colspan="1">Island</td><td class="text-left" colspan="1">3-4</td></tr><tr><td class="text-left" colspan="1">Italien</td><td class="text-left" colspan="1">2-3</td></tr><tr><td class="text-left" colspan="1">Kosovo</td><td class="text-left" colspan="1">5-7</td></tr><tr><td class="text-left" colspan="1">Kroatien</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">Lettland</td><td class="text-left" colspan="1">4-5</td></tr><tr><td class="text-left" colspan="1">Liechtenstein</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">Litauen</td><td class="text-left" colspan="1">4</td></tr><tr><td class="text-left" colspan="1">Luxemburg</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">Malta</td><td class="text-left" colspan="1">4</td></tr><tr><td class="text-left" colspan="1">Mazedonien</td><td class="text-left" colspan="1">4-7</td></tr><tr><td class="text-left" colspan="1">Montenegro</td><td class="text-left" colspan="1">4-7</td></tr><tr><td class="text-left" colspan="1">Niederlande</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">Norwegen</td><td class="text-left" colspan="1">3-6</td></tr><tr><td class="text-left" colspan="1">Polen</td><td class="text-left" colspan="1">3</td></tr><tr><td class="text-left" colspan="1">Portugal</td><td class="text-left" colspan="1">4-5</td></tr><tr><td class="text-left" colspan="1">Rum&#228;nien</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">San Marino</td><td class="text-left" colspan="1">3</td></tr><tr><td class="text-left" colspan="1">Schweden</td><td class="text-left" colspan="1">3-5</td></tr><tr><td class="text-left" colspan="1">Schweiz</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">Serbien</td><td class="text-left" colspan="1">3-4</td></tr><tr><td class="text-left" colspan="1">Slowakei</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">Slowenien</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">Spanien</td><td class="text-left" colspan="1">4-6</td></tr><tr><td class="text-left" colspan="1">Ungarn</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">Tschechien</td><td class="text-left" colspan="1">2</td></tr><tr><td class="text-left" colspan="1">T&#252;rkei</td><td class="text-left" colspan="1">4-5</td></tr><tr><td class="text-left" colspan="1">Vatikan</td><td class="text-left" colspan="1">3</td></tr><tr><td class="text-left" colspan="1">Zypern</td><td class="text-left" colspan="1">5</td></tr></table>
+</section>
+</div>
+<!-- 1694450 (gls_group_module_17_table): end -->
+</main>
+<aside>
+<!-- gls_group_gca_sticky: start -->
+<!-- gls_group_gca_sticky: end -->
+<!-- gls_group_gca_back_to_top: start -->
+<div id="top_link" class="top-link to-top">
+<a href="#contentwrapper" title="" class="shadow p-0 localscroll" data-analytics="click" data-analytics-action="Click" data-analytics-category="Back to Top">
+<img src="/media/gls_group_resources/gls_group_assets/gls_group_arrow_top_blue_svg.svg" alt="Go to Top" class="icon_48x48" />
+</a>
+</div>
+<!-- gls_group_gca_back_to_top: end -->
+<!-- gls_group_gca_overlays: start -->
+<div class="modal fade modal_language_switch" id="modal_language_switch" tabindex="-1" role="dialog" data-open-tag="">
+<div class="modal-dialog modal-lg" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<h2 class="modal-title">Please choose your language</h2>
+<button type="button" class="close" data-dismiss="modal" aria-label="Schließen" data-analytics="click" data-analytics-action="Close" data-analytics-category="M25 Overlay Language">
+<span aria-hidden="true">&times;</span>
+</button>
+</div>
+<div class="modal-body">
+<ul>
+<li>
+<a href="/AT/de/regellaufzeiten/" class="active" data-analytics="click" data-analytics-action="Click" data-analytics-category="M25 Overlay Languages" > DE </a>
+</li>
+<li>
+<a href="/AT/en/standard-delivery-time/" data-analytics="click" data-analytics-action="Click" data-analytics-category="M25 Overlay Languages" > EN </a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><a id="gls_group_wilh005" name="gls_group_wilh005"></a>
+<!-- 293609 (gls_group_wilh005): start -->
+<div class="modal js-login" id="mdl_wilh005" tabindex="-1" role="dialog" aria-hidden="true" data-open-tag="login">
+<div class="modal-dialog modal-sm" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Login</h5>
+<button type="button" class="close" data-dismiss="modal" aria-label="Schließen">
+<span aria-hidden="true">&times;</span>
+</button>
+</div>
+<div class="modal-body">
+<div class="col-auto d-flex flex-column p-3">
+<a href="/authenticate?locale=de-AT&allowed_locales=en-AT,de-AT" class="product_button default_product_button" data-analytics="click" data-analytics-action="Click" data-analytics-category="Login - Product Button" > YourGLS </a>
+<a href="https://gls-one.at/de" class="product_button default_product_button" data-analytics="click" data-analytics-action="Click" data-analytics-category="Login - Product Button" > GLS-ONE </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 293609 (gls_group_wilh005): end --><a id="wilh001___login_handling_1" name="wilh001___login_handling_1"></a>
+<!-- 287321 (gls_group_wilh001): start -->
+<div class="modal js-login" id="mdl_wilh001" tabindex="-1" role="dialog" aria-labelledby="mdl_wilh001" aria-hidden="true" data-open-tag="login">
+<div class="modal-dialog modal-sm" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<button type="button" class="close" data-dismiss="modal" aria-label="Schließen">
+<span aria-hidden="true">&times;</span>
+</button>
+</div>
+<div class="modal-body">
+<wdg-wilh001 data-widget-id="wilh001" data-modal-selector="#mdl_wilh001" data-login-trigger-selector=".js-login-holder" class="widget wilh001">
+<div class="js-widget-placeholder">
+<div class="ph-item ph-row">
+<div class="ph-col-6 big"></div>
+<div class="ph-col-12 big"></div>
+<div class="ph-col-12 big"></div>
+<div class="ph-col-8 empty"></div>
+<div class="ph-col-4 big"></div>
+</div>
+</div>
+</wdg-wilh001>
+<script src="/media/gls_group_resources/gls_group_wilh001_js.js?1797579948509" defer></script>
+<script>
+document.addEventListener('gls.api.registered', function () {
+window.GLS.api.registerPrefix('RSLG', '/app/service/open/rest/AT/de/');
+window.GLS.api.registerEndpoint('rslg002', '/app/service/closed/rest/AT/de/rslg002');
+});
+</script>
+<script data-name="login" data-widget-id="wilh001" type="text/x-mustache-template">
+<form name="wilh001">
+<fieldset{{#submitting}} class="loading" disabled{{/submitting}}>
+<h5 class="form-chapter">GLS-ONE Login</h5>
+<div class="">
+<p>
+<a href="https://gls-one.at/de" target="_blank" rel="noopener noreferrer" class="btn btn-primary external-url" data-analytics="click" data-analytics-action="Click" data-analytics-category="Button Link Primary" > GLS-ONE </a></p>
+</div>
+<h5 class="form-chapter">YourGLS login</h5>
+{{#errorMessage}}
+<div class="message-box-forms danger-message" role="alert">
+<div class="icon">
+<icon-exclamation></icon-exclamation>
+</div>
+<div class="content">
+<p>{{&.}}</p>
+</div>
+</div>
+{{/errorMessage}}
+<div class="form-group form-group_with_feedback">
+<label id="label-wilh001_login_username_label" for="wilh001_login_username_input" class=""> <span class="sr-only"> Benutzername * </span> </label>
+<input type="text" id="wilh001_login_username_input" name="username" value="{{data.username}}" class="form-control" required aria-required="true" placeholder="Benutzername" autocomplete="username" />
+<div role="alert" id="wilh001_login_username_feedback_mandatory" class="feedback invalid-value-missing">Bitte eingeben.</div>
+</div>
+<div class="form-group form-group_with_feedback">
+<label id="label-wilh001_login_password_label" for="wilh001_login_password_input" class=""> <span class="sr-only"> Passwort * </span> </label>
+<input type="password" id="wilh001_login_password_input" name="password" value="{{data.password}}" class="form-control" required aria-required="true" placeholder="Passwort" autocomplete="current-password" />
+<div role="alert" id="wilh001_login_password_feedback_mandatory" class="feedback invalid-value-missing">Bitte eingeben.</div>
+</div>
+<div class="row">
+<div class="col-6 mt-1 login-form-links">
+<a href="/AT/de/forgot-password.html/" class="discreet" data-analytics="click" data-analytics-action="Click" data-analytics-category="Link" > Passwort vergessen? </a>
+</div>
+<div class="col-6 text-right">
+<button type="submit" id="wilh001_login_submit" class="btn btn-primary" data-analytics="click" data-analytics-action="Click" data-analytics-category="Login">YourGLS</button>
+</div>
+</div>
+</fieldset>
+</form>
+</script>
+<script data-name="menu" data-widget-id="wilh001" type="text/x-mustache-template">
+<h4 class="modal-title" >{{system}}</h4>
+{{#YourGLS}}
+<div class="pl-2 ce_text">
+<p><ul><li>
+<a href="/app/service/closed/page/AT/de/wipp003" class="pl-2 ce_text" data-analytics="click" data-analytics-action="Click" data-analytics-category="Inline Link" > Paketversand </a></li></ul></p>
+</div>
+{{/YourGLS}}
+{{#EasyStart}}
+<div class="pl-2 ce_text">
+</div>
+{{/EasyStart}}
+<div class="form-row">
+<div class="col-12 text-right">
+<div class="form-group m-0">
+<button type="button" id="wilh001_menu_logout" class="btn btn-primary w-100 w-md-auto js-logout" data-analytics="click" data-analytics-action="Click" data-analytics-category="Logout">Logout</button>
+</div>
+</div>
+</div>
+</script>
+</div>
+</div>
+</div>
+</div>
+<!-- 287321 (gls_group_wilh001): end -->
+<!-- gls_group_gca_overlays: end -->
+<!-- 286587 (gls_group_gca_country_switch): start -->
+<div class="modal fade modal_country_switch" id="modal_country_switch" tabindex="-1" role="dialog" data-open-tag="countrySwitch" aria-label="Country Switch">
+<div class="modal-dialog modal-lg" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<h2 class="modal-title">Wählen Sie eine GLS-Website aus</h2>
+<button type="button" class="close" data-dismiss="modal" aria-label="Schließen" data-analytics="click" data-analytics-action="Close" data-analytics-category="Country Switch Overlay">
+<span aria-hidden="true">&times;</span>
+</button>
+</div>
+<div class="modal-body">
+<div class="modal-content" id="country-filter">
+<icon-search></icon-search>
+<div class="form-group">
+<input
+is="cmp-country-switch-filter"
+class="form-control"
+id="country_filter"
+placeholder="Finden Sie eine GLS-Website"
+label="Finden Sie eine GLS-Website"
+type="text"
+/>
+</div>
+</div>
+<p class="country-switch-heading">Global</p>
+<ul>
+<li>
+<a href="/GROUP/en/home/" class="group" title="Gruppe" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Gruppe</a>
+</li>
+</ul>
+<p class="country-switch-heading">Europa und Naher Osten</p>
+<ul>
+<li>
+<a href="/ES/es/home/" class="ad" title="Andorra" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Andorra</a>
+</li>
+<li>
+<a href="/BE/vl/home/" class="be" title="Belgien" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Belgien</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=bulgaria" class="bg" title="Bulgarien" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Bulgarien</a>
+</li>
+<li>
+<a href="/DK/da/home/" class="dk" title="D&#228;nemark" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">D&#228;nemark</a>
+</li>
+<li>
+<a href="/DE/de/home/" class="de" title="Deutschland" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Deutschland</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=estonia" class="ee" title="Estland" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Estland</a>
+</li>
+<li>
+<a href="/FI/fi/home/" class="fi" title="Finnland" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Finnland</a>
+</li>
+<li>
+<a href="/FR/fr/home/" class="fr" title="Frankreich" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Frankreich</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=greece" class="gr" title="Griechenland" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Griechenland</a>
+</li>
+<li>
+<a href="/IE/en/home/" class="ie" title="Irland" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Irland</a>
+</li>
+<li>
+<a href="/IT/it/home/" class="it" title="Italien" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Italien</a>
+</li>
+<li>
+<a href="/HR/hr/home/" class="hr" title="Kroatien" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Kroatien</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=latvia" class="lv" title="Lettland" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Lettland</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=liechtenstein" class="li" title="Liechtenstein" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Liechtenstein</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=lithuania" class="lt" title="Litauen" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Litauen</a>
+</li>
+<li>
+<a href="/LU/de/home/" class="lu" title="Luxemburg" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Luxemburg</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=malta" class="mt" title="Malta" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Malta</a>
+</li>
+<li>
+<a href="/FR/fr/home/" class="mc" title="Monaco" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Monaco</a>
+</li>
+<li>
+<a href="/NL/nl/home/" class="nl" title="Niederlande" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Niederlande</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=norway" class="no" title="Norwegen" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Norwegen</a>
+</li>
+<li>
+<a href="/AT/de/home/" class="at active" title="&#214;sterreich" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">&#214;sterreich</a>
+</li>
+<li>
+<a href="/PL/pl/home/" class="pl" title="Polen" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Polen</a>
+</li>
+<li>
+<a href="/PT/pt/home/" class="pt" title="Portugal" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Portugal</a>
+</li>
+<li>
+<a href="/RO/ro/home/" class="ro" title="Rum&#228;nien" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Rum&#228;nien</a>
+</li>
+<li>
+<a href="/IT/it/home/" class="sm" title="San Marino" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">San Marino</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=sweden" class="se" title="Schweden" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Schweden</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=switzerland" class="ch" title="Schweiz" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Schweiz</a>
+</li>
+<li>
+<a href="/RS/sr/home/" class="rs" title="Serbien" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Serbien</a>
+</li>
+<li>
+<a href="/SK/sk/home/" class="sk" title="Slowakei" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Slowakei</a>
+</li>
+<li>
+<a href="/SI/sl/home/" class="si" title="Slowenien" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Slowenien</a>
+</li>
+<li>
+<a href="/ES/es/home/" class="es" title="Spanien" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Spanien</a>
+</li>
+<li>
+<a href="/CZ/cs/home/" class="cz" title="Tschechien" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Tschechien</a>
+</li>
+<li>
+<a href="/TR/tr/home/" class="tr" title="T&#252;rkei" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">T&#252;rkei</a>
+</li>
+<li>
+<a href="/HU/hu/home/" class="hu" title="Ungarn" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Ungarn</a>
+</li>
+<li>
+<a href="/IT/it/home/" class="va" title="Vatikanstadt" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Vatikanstadt</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=unitedkingdom" class="gb" title="Vereinigtes K&#246;nigreich" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Vereinigtes K&#246;nigreich</a>
+</li>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=cyprus" class="cy" title="Zypern" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Zypern</a>
+</li>
+</ul>
+<p class="country-switch-heading">Nordamerika</p>
+<ul>
+<li>
+<a href="/CA/en/home/" class="ca" title="Kanada" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">Kanada</a>
+</li>
+<li>
+<a href="/US/en/home/" class="us" title="USA" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">USA</a>
+</li>
+</ul>
+<p class="country-switch-heading">Asien</p>
+<ul>
+<li>
+<a href="/GROUP/en/gls-partners/?partner=china" class="cn" title="China" data-analytics="click" data-analytics-action="Click" data-analytics-category="Country Switch Link">China</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- 286587 (gls_group_gca_country_switch): end -->
+<div class="modal fade" id="smartsearch-modal" tabindex="-1" role="dialog" aria-label="Smart Search">
+<div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<icon-search></icon-search>
+<div class="smartsearch-input-container">
+<input id="smartsearch-label" class="smartsearch-modal-searchbar form-control" type="text" autocomplete="off" />
+<span class="result-status sr-only" role="status"></span>
+<label class="searchbar-label d-none" for="smartsearch-label"></label>
+</div>
+<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+<span aria-hidden="true">&times;</span>
+</button>
+</div>
+<div class="modal-body d-none">
+<div id="search-result-container" class="d-none"></div>
+<div id="loader-container" class="d-none">
+<div class="spinner-border text-primary" role="status">
+<span class="sr-only"></span>
+</div>
+</div>
+<div class="text-center mt-3">
+<button type="button" class="load-more btn btn-secondary d-none"></button>
+</div>
+<fieldset id="smarsearch-modal-facet-filter" class="d-none"></fieldset>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- gls_group_gca_analytics: start -->
+<!-- gls_group_analytics_facebook: start -->
+<script type="text/javascript"> !function(f,b,e,v,n,t,s) {if(f.fbq)return;n=f.fbq=function(){n.callMethod? n.callMethod.apply(n,arguments):n.queue.push(arguments)}; if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0'; n.queue=[];t=b.createElement(e);t.async=!0; t.src=v;s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s)}(window, document,'script', 'https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '587443344746666'); fbq('track', 'PageView'); </script> <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=587443344746666&ev=PageView&noscript=1"/></noscript>
+<!-- gls_group_analytics_facebook: end -->
+<!-- gls_group_analytics_linkedin: start -->
+<script type="text/javascript"> _linkedin_partner_id = "6294778"; window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || []; window._linkedin_data_partner_ids.push(_linkedin_partner_id); (function(){var s = document.getElementsByTagName("script")[0]; var b = document.createElement("script"); b.type = "text/javascript";b.async = true; b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js"; s.parentNode.insertBefore(b, s);})(); </script> <noscript> <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=6294778&fmt=gif" /> </noscript>
+<!-- gls_group_analytics_linkedin: end -->
+<!-- gls_group_gca_analytics: end -->
+<script>document.addEventListener('gls.locale.registered', function() { window.GLS.locale.load('de_AT', { days: [ "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" ], daysShort: [ "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" ], daysMin: [ "S", "M", "T", "W", "T", "F", "S" ], months: [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" ], monthsShort: [ "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ], datePickerTodayText: "Today", datePickerMonthsTitle: "Months", datePickerClearText: "Clear", datePickerDateFormat: "dd/mm/yyyy", weekStart: 0, dateFormat: "DD/MM/YYYY", dateTimeFormat: "DD/MM/YYYY HH:mm" }); });</script>
+<!-- 286588 (gls_group_gca_footer): start -->
+<footer role="contentinfo">
+<div class="container">
+<div class="top-illustration">
+<svg class="desktop" width="1059" height="34" viewBox="0 0 1059 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1007.46 0l12.75 12.75 4.25 4.25-4.25 4.25L1007.46 34l-4.25-4.25 9.75-9.75H0v-6h1012.96l-9.75-9.75 4.25-4.25z" fill="#fff" />
+<circle cx="1045" cy="16" transform="rotate(-180 1045 16)" fill="#FFD100" r="14" />
+</svg>
+</div>
+<ul class="sitemap" aria-label="Sitemap">
+<li class="sitemap-item">
+<h2>
+<a class="first-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Link" > GLS Austria </a></h2>
+<ul>
+<li><h3>
+<a href="/AT/de/ueber-uns/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > &#220;ber uns </a>
+</h3></li>
+<li><h3>
+<a href="/AT/de/karriere/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > Karriere </a>
+</h3></li>
+<li><h3>
+<a href="/AT/de/newsroom/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > Newsroom </a>
+</h3></li>
+</ul>
+</li>
+<li class="sitemap-item">
+<h2>
+<a class="first-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Link" > Quick links </a></h2>
+<ul>
+<li><h3>
+<a href="/AT/de/pakete-versenden/geschaeftskunden/geschaeftskunde-werden/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > Gesch&#228;ftskunde werden </a>
+</h3></li>
+<li><h3>
+<a href="/AT/de/paket-verfolgen/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > Sendungsverfolgung </a>
+</h3></li>
+<li><h3>
+<a href="/AT/de/paket-shop-suche/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > GLS Point Suche </a>
+</h3></li>
+</ul>
+</li>
+<li class="sitemap-item">
+<h2>
+<a class="first-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Link" > Hilfe &#38; FAQ </a></h2>
+<ul>
+<li><h3>
+<a href="/AT/de/faq/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > FAQ Service Center </a>
+</h3></li>
+<li><h3>
+<a href="/AT/de/contact-form/empfaenger-kontaktformular/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > Empf&#228;nger-Kontaktformular </a>
+</h3></li>
+<li><h3>
+<a href="/AT/de/regellaufzeiten/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > Regellaufzeiten </a>
+</h3></li>
+</ul>
+</li>
+<li class="sitemap-item">
+<h2>
+<a href="https://www.gls-one.at/de" class="first-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="navigation-footer" > GLS-ONE </a></h2>
+<ul>
+<li><h3>
+<a href="/AT/de/kundeninformation/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > Kundeninformation </a>
+</h3></li>
+<li><h3>
+<a href="/AT/de/faq/gls-one/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > FAQ GLS-ONE </a>
+</h3></li>
+</ul>
+</li>
+<li class="sitemap-item">
+<h2>
+<a class="first-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Link" > Service </a></h2>
+<ul>
+<li><h3>
+<a href="/AT/de/glossar/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > Glossar </a>
+</h3></li>
+<li><h3>
+<a href="/AT/de/downloads/" class="footer-link second-level" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Sitemap Link" > Downloads </a>
+</h3></li>
+</ul>
+</li>
+</ul>
+<ul class="social-media" aria-label="Social Media">
+<li><a href="https://www.linkedin.com/company/gls-austria-gmbh/" target="_blank" rel="noopener noreferrer" title="GLS Austria LinkedIn" data-analytics="click" data-analytics-action="LinkedIn" data-analytics-category="link-social-media" > <img src="/media/gls_group_resources/gls_group_assets/gls_group_icons_social_linkedin_svg.svg" alt="LinkedIn link" /> </a></li>
+<li><a href="https://www.kununu.com/at/glsaustria" target="_blank" rel="noopener noreferrer" title="Kununu" data-analytics="click" data-analytics-action="Kununu" data-analytics-category="link-social-media" > <img src="/media/gls_group_resources/gls_group_assets/gls_group_icons_social_kununu_svg.svg" alt="Kununu link" /> </a></li>
+<li><a href="https://www.instagram.com/glsaustria" target="_blank" rel="noopener noreferrer" title="Instagram" data-analytics="click" data-analytics-action="Instagram" data-analytics-category="link-social-media" > <img src="/media/gls_group_resources/gls_group_assets/gls_group_icons_social_instagram_svg.svg" alt="Instagram link" /> </a></li>
+</ul>
+<ul class="meta-navigation">
+<li>
+<a href="/AT/de/cookie-einstellungen/" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Horizontal Link" > Cookie-Richtlinien </a></li>
+<li>
+<a href="/AT/de/datenschutz/" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Horizontal Link" > Datenschutz </a></li>
+<li>
+<a href="/AT/de/barrierefreiheitserklaerung/" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Horizontal Link" > Barrierefreiheitserkl&#228;rung </a></li>
+<li>
+<a href="/AT/de/bgb/" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Horizontal Link" > BGB </a></li>
+<li>
+<a href="/AT/de/impressum/" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Horizontal Link" > Impressum </a></li>
+<li>
+<a href="/AT/de/haftungsausschluss/" data-analytics="click" data-analytics-action="Click" data-analytics-category="Footer - Horizontal Link" > Haftungsausschluss </a></li>
+</ul>
+</div>
+<div class="bottom-illustration">
+<svg class="desktop" width="1626" height="100" viewBox="0 0 1626 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M34 14h159.21a20 20 0 0120 20v43a20 20 0 0020 20H1626" stroke="#fff" stroke-width="6" />
+<circle cx="14" cy="14" transform="rotate(-180 14 14)" fill="#00C2F0" r="14" />
+</svg>
+</div>
+</footer>
+<!-- 286588 (gls_group_gca_footer): end -->
+</body>
+</html>
