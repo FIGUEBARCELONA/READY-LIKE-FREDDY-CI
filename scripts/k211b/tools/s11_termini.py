@@ -49,6 +49,8 @@ DELIVERY = re.compile(r'liefer|zustell|versand|geliefert|laufzeit|sendung|ankomm
 STANDARD = re.compile(r'standard|normal|regular|klassisch|economy|économique|est[aá]ndar|ordinari', re.I)
 RETURN = re.compile(r'widerruf|rückgabe|rücksend|retour|return|devoluci|desistim|reso\b|recesso|herroep|zwrot|odstąp|vrácen|odstoup|'
                     r'returrätt|ånger|fortryd|palautu|peruuttam|tagastam|atteik|grąžin|elállás|retur|odustan|odstop|отказ|επιστροφ', re.I)
+# C-211-27: «Envío gratis desde 50 € · Cambios en tienda en 14 días» (capçalera de la botiga) és un termini de canvi, no d'entrega
+EXCHANGE = re.compile(r'\bc[aà]mbi(?:os?|ar|ala|alo)\b|\bcanvi(?:s|ar)?\b|\btroc[ao]s?\b|\bumtausch\w*|\bexchanges?\b|\b[ée]changes?\b|\bomruil\w*', re.I)
 HANDLING = re.compile(r'bearbeitung|versandbereit|verschickt\s+innerhalb|versand\s+innerhalb|dispatch|processing|handling|ships?\s+within|'
                       r'préparation|exp[ée]di\w*\s+sous|traitement|preparaci|se\s+env[ií]a\s+en|spedit\w*\s+entro|elaborazion|'
                       r'leaves?\s+(?:us|our\s+(?:warehouse|workshop|studio|shop))\s+within|sent\s+out\s+within|'
@@ -155,6 +157,12 @@ def calendar_days(n: int, business: bool) -> int:
     return n + 2 * math.ceil(n / 5) if business else n
 
 
+def _exchange_window(near: str) -> bool:
+    """C-211-27. Args: text just abans del termini. Returns: si l'última paraula que el governa és un canvi i no una entrega o una preparació."""
+    last = max((x.start() for x in EXCHANGE.finditer(near)), default=-1)
+    return last >= 0 and last > max((x.start() for p in (DELIVERY, HANDLING) for x in p.finditer(near)), default=-1)
+
+
 def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[str, Any]]:
     """Args: text de la política d'enviament i, opcionalment, patró del país de la botiga. Returns: terminis declarats amb el màxim en
     dies naturals, el destí (APPLICABLE, DOMESTIC o GENERIC), si és exprés o temps de preparació, i l'extracte."""
@@ -185,7 +193,7 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None) -> list[dict[s
         in_spain = bool(IN_PENINSULA.match(text, m.end()))
         if not (in_spain or DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near) or after_handling):
             continue
-        if RETURN.search(before + text[m.start():m.end() + 12]) or RETURN_AFTER.match(text, m.end()):
+        if RETURN.search(before + text[m.start():m.end() + 12]) or _exchange_window(near) or RETURN_AFTER.match(text, m.end()):
             continue
         unit = m.group('week') or m.group('hour') or m.group('day')
         business = bool(m.group('day') or m.group('hour')) and bool(BUSINESS.search(unit) or (m.group('hour') and (HOUR_BUSINESS_AFTER.match(text, m.end()) or NO_WEEKEND.search(text[m.end():m.end() + 90]))))
