@@ -1,0 +1,98 @@
+[
+ {
+  "key": "ES:B09952045",
+  "ms": "ES",
+  "number": "B09952045",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/B09952045",
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T07:05:36Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_B09952045.json",
+  "sha256": "68e4ebe17cd552f351e729a6554b0d1a960f35c30d1aa9943226acd8c6616099"
+ },
+ {
+  "key": "ES:B09952045",
+  "kind": "APPROXIMATE",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+   "countryCode": "ES",
+   "vatNumber": "B09952045",
+   "traderName": "VINTAGE JACARANDA SL",
+   "traderStreet": "CALLE CORREDERA ALTA DE SAN PABLO 18",
+   "traderPostalCode": "28004",
+   "traderCity": "MADRID",
+   "traderCompanyType": ""
+  },
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T07:05:41Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_B09952045_approx0.json",
+  "sha256": "2c43c429b3315a4119271c89586d3b352e6442893237f14d9ced26daf0b5f161"
+ },
+ {
+  "key": "ES:23910703H",
+  "ms": "ES",
+  "number": "23910703H",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/23910703H",
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T07:05:46Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_23910703H.json",
+  "sha256": "16c6a05710620fed7409c27bc2df1d8ff2f2dfadb2af407607f07cf90dfa7552"
+ },
+ {
+  "key": "ES:23910703H",
+  "kind": "APPROXIMATE",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+   "countryCode": "ES",
+   "vatNumber": "23910703H",
+   "traderName": "MALDONADO GATICA GUSTAVO ANDRES",
+   "traderStreet": "AVENIDA XATIVA 48",
+   "traderPostalCode": "03820",
+   "traderCity": "COCENTAINA",
+   "traderCompanyType": ""
+  },
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T07:05:52Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_23910703H_approx1.json",
+  "sha256": "2d86c8a762bdd5e7d652a6c6620448709c57d8f257aaa55c9ee8f0ec9d63558a"
+ },
+ {
+  "key": "ES:45314616Q",
+  "ms": "ES",
+  "number": "45314616Q",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/45314616Q",
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T07:05:58Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_45314616Q.json",
+  "sha256": "36336130464fbb76a90387aacd2dc9ad5cda2fc558e3d338643cdbbe2771268a"
+ },
+ {
+  "key": "ES:45314616Q",
+  "kind": "APPROXIMATE",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+   "countryCode": "ES",
+   "vatNumber": "45314616Q",
+   "traderName": "CALVO MURIANA PABLO JAVIER",
+   "traderStreet": "CALLE CRUZ 5",
+   "traderPostalCode": "18002",
+   "traderCity": "GRANADA",
+   "traderCompanyType": ""
+  },
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T07:06:03Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_45314616Q_approx2.json",
+  "sha256": "815c5722ce6a1194ef4c982d198b2514f0f072c2266921af6ee0e01c5c9bfc4c"
+ }
+]
