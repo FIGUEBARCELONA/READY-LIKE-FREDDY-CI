@@ -1,0 +1,550 @@
+{
+"run": "eval-p06-206-50992213654-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "f7d15bdb0acbd787de19711d1652cb736db449ad671311261e6fe97a076bab28",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "a1cefdabbdfa0f1cf0ff24424392408efae4c84a9fdc220104758d622125f35d",
+"tools/s11_termini.py": "3c81c96cd412bf4d47f3fa089a0b4a0fca04c91abfe1405daf44fb676d668a74",
+"tools/s11_transportista.py": "ac0684af657023605ef65a6bd62842eb0c0c00860669ca4a59dfef4ea86c66f8",
+"tools/p05_dedup.py": "00c7023d6485963a25ecc9f6c2216712cf10e4d14667d458ee166c18040c532e",
+"data/governance/s11_transportistes.json": "7d5aad06a5816596c0a72198e056259003d97dfa9e800eab5265570d2b035219"
+},
+"hosts": 5,
+"decisions": {
+"HOLD": 5
+},
+"pass_checks_distribution": {
+"0": 3,
+"8": 2
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"UNKNOWN": 5
+},
+"dossiers": [
+{
+"host": "trioletvintage.es",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+}
+},
+"ids": {}
+},
+{
+"host": "laperxa.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+}
+},
+"ids": {}
+},
+{
+"host": "flamavintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+}
+},
+"ids": {}
+},
+{
+"host": "impalavintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 8,
+"decision": "HOLD",
+"reasons": [
+"S01_LEGAL_ID_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"e10ae63ce50e566ed01f1b4a2ab7adc348204f1e49c61825290dbd95714f82cd"
+]
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://impalavintage.com:443/pages/aviso-legal/",
+"evidence_sha256": "e10ae63ce50e566ed01f1b4a2ab7adc348204f1e49c61825290dbd95714f82cd",
+"observed_at_utc": "2026-12-22T06:40:19.616280+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://impalavintage.com/collections/all/products/champion-grey-zipper-sweatshirt-86925",
+"evidence_sha256": "78f1f931f10e92670ea3544d05e07c30115c1d892bcff91911c71fa9f965d3c9",
+"observed_at_utc": "2026-12-22T06:43:26.691322+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://impalavintage.com/collections/all/products/champion-grey-zipper-sweatshirt-86925",
+"evidence_sha256": "78f1f931f10e92670ea3544d05e07c30115c1d892bcff91911c71fa9f965d3c9",
+"observed_at_utc": "2026-12-22T06:43:26.691322+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://impalavintage.com/collections/all/products/champion-grey-zipper-sweatshirt-86925",
+"evidence_sha256": "78f1f931f10e92670ea3544d05e07c30115c1d892bcff91911c71fa9f965d3c9",
+"observed_at_utc": "2026-12-22T06:43:26.691322+00:00",
+"reason": "C-211-14: fitxa de producte a URL pròpia (OG_PRODUCT)"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://impalavintage.com/collections/all/products/champion-grey-zipper-sweatshirt-86925",
+"evidence_sha256": "78f1f931f10e92670ea3544d05e07c30115c1d892bcff91911c71fa9f965d3c9",
+"observed_at_utc": "2026-12-22T06:43:26.691322+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://impalavintage.com/collections/all/products/champion-grey-zipper-sweatshirt-86925",
+"evidence_sha256": "78f1f931f10e92670ea3544d05e07c30115c1d892bcff91911c71fa9f965d3c9",
+"observed_at_utc": "2026-12-22T06:43:26.691322+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://impalavintage.com/collections/all/products/champion-grey-zipper-sweatshirt-86925",
+"evidence_sha256": "78f1f931f10e92670ea3544d05e07c30115c1d892bcff91911c71fa9f965d3c9",
+"observed_at_utc": "2026-12-22T06:43:26.691322+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://impalavintage.com/collections/all/products/champion-grey-zipper-sweatshirt-86925",
+"evidence_sha256": "78f1f931f10e92670ea3544d05e07c30115c1d892bcff91911c71fa9f965d3c9",
+"observed_at_utc": "2026-12-22T06:43:26.691322+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "cap peça amb estoc actiu observada a la botiga",
+"examined_sha256": [
+"78f1f931f10e92670ea3544d05e07c30115c1d892bcff91911c71fa9f965d3c9",
+"32252864514b1cd1726714df661d0592c790ddab24d28faa47deb077d97a3d62",
+"9521c7edfbd5337e5c2fb8fc31023f5b0c6e2f5d8714b54912c743001f6a41d1",
+"93613602cfb3690af1d0b51784c17f1b4e0c48dfc605fdeb89245eaf1612e7ba",
+"d4b87e9882adcd8cf21b9053d9221aa8e765e14150222e5523cac3dc54de3bd2",
+"4a1d8c5c1db06565c9d434d1c35316d0ac42d2ebfb824c351e06bb666728cf8d",
+"554ec7eb6cad33b268584cec90c2feb1689ee72aaea650ab94e8eb1c300f6579",
+"9a70e711ec3283f018671884b97b58dbb1107b8724822fc63e5e7e510f39c306",
+"d66da7c9d8412a5b429b64774a7cc80b9282f33247ccf3318e11c1726afa2b58",
+"90af4f747dfab429ffa204d382e08f460f595e788a5ed6bff7082ad69c8a7931",
+"3d3b929706134323120b5c97e5460440f3f447b0c1a3394da56e77733135527b",
+"cb817a588559b918d689eabf69549307320ee0d1026ff755ed9acc7d37c3c33c"
+]
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "condicions amb restricció possible: «spider» (a la segona passada d’auditoria interna de l’agent, D-111-11)",
+"examined_sha256": [
+"2999dab1df41210e90be8315bd432e2dac7b47f64247685345bbca8884f1abc5"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"09fcaf73a8ebbf102c3ff194941ead7ab9110c041d74f1e5cc319c0a03563e17",
+"2999dab1df41210e90be8315bd432e2dac7b47f64247685345bbca8884f1abc5",
+"32252864514b1cd1726714df661d0592c790ddab24d28faa47deb077d97a3d62",
+"3d3b929706134323120b5c97e5460440f3f447b0c1a3394da56e77733135527b",
+"4a1d8c5c1db06565c9d434d1c35316d0ac42d2ebfb824c351e06bb666728cf8d",
+"554ec7eb6cad33b268584cec90c2feb1689ee72aaea650ab94e8eb1c300f6579",
+"78f1f931f10e92670ea3544d05e07c30115c1d892bcff91911c71fa9f965d3c9",
+"88efe329763203193d27568668b4820fa86793c78448b62fc5de71f8d58250d3",
+"90af4f747dfab429ffa204d382e08f460f595e788a5ed6bff7082ad69c8a7931",
+"93613602cfb3690af1d0b51784c17f1b4e0c48dfc605fdeb89245eaf1612e7ba",
+"9521c7edfbd5337e5c2fb8fc31023f5b0c6e2f5d8714b54912c743001f6a41d1",
+"9a70e711ec3283f018671884b97b58dbb1107b8724822fc63e5e7e510f39c306",
+"a0d67b3bf9fc76447b6776d4c940a94a9bf5365215f290543eef7478aea8db0a",
+"bd070be434ce96fc8ed824c36959b33f2a5cefb5ac3de815e2f8ccdcca9924d7",
+"cb817a588559b918d689eabf69549307320ee0d1026ff755ed9acc7d37c3c33c",
+"d4b87e9882adcd8cf21b9053d9221aa8e765e14150222e5523cac3dc54de3bd2",
+"d66da7c9d8412a5b429b64774a7cc80b9282f33247ccf3318e11c1726afa2b58",
+"e10ae63ce50e566ed01f1b4a2ab7adc348204f1e49c61825290dbd95714f82cd",
+"f61b1c4bf687642cb9e0d3662a927ec2f2ee14b1d3dd3b3eec443f208c4831d9"
+]
+}
+},
+"ids": {
+"ES:77191671Z": {
+"literal": "NIF 77191671z",
+"pages": [
+"e10ae63ce50e566ed01f1b4a2ab7adc348204f1e49c61825290dbd95714f82cd",
+"2999dab1df41210e90be8315bd432e2dac7b47f64247685345bbca8884f1abc5",
+"f61b1c4bf687642cb9e0d3662a927ec2f2ee14b1d3dd3b3eec443f208c4831d9"
+],
+"context": "holesale Compra al por mayor en wholesale.impalavintage.com Aviso Legal En cumplimiento de la Ley Orgánica 15/1999, de Protección de Datos de Carácter Personal, se informa al titular de los datos que los mismos van a ser incorporados a un fichero automatizado, titularidad de Sergio García Pozo, con NIF 77191671z y actividad CNAE 4751. Autorizando expresamente a este el tratamiento de dichos datos con el fin de poder atender y resolver las solicitudes de consulta remitidas, así como informarle de otros servicios ofrecidos por IMPALA VINTAGE, con domicilio fiscal en Calle Escritor Antonio Ramos 9, 29013, Mál"
+}
+}
+},
+{
+"host": "peninsulavintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 8,
+"decision": "HOLD",
+"reasons": [
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"6122440b40f10f42fa2722c688fce19eb093c9802b5b6b536830c5520225750c"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "adreça no reconeguda",
+"examined_sha256": [
+"6122440b40f10f42fa2722c688fce19eb093c9802b5b6b536830c5520225750c"
+]
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/preguntas-frecuentes/",
+"evidence_sha256": "ddb27e5b4f9bdf84be3391a2bf662e087f8816a781433365b3914340a3e62266",
+"observed_at_utc": "2026-12-22T06:42:13.904238+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «r el pedido antes. TALLAS ¿Cómo se cual es mi talla? Al ser todos los productos de segunda mano, solo hay una talla de cada prenda. En todos los productos especificamos las me»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "45c578a9875441fa554310bc57f407b52e497c217e6a0e36b55e3c2b8ac6b117",
+"observed_at_utc": "2026-12-22T06:43:42.674154+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "45c578a9875441fa554310bc57f407b52e497c217e6a0e36b55e3c2b8ac6b117",
+"observed_at_utc": "2026-12-22T06:43:42.674154+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "45c578a9875441fa554310bc57f407b52e497c217e6a0e36b55e3c2b8ac6b117",
+"observed_at_utc": "2026-12-22T06:43:42.674154+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "45c578a9875441fa554310bc57f407b52e497c217e6a0e36b55e3c2b8ac6b117",
+"observed_at_utc": "2026-12-22T06:43:42.674154+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "45c578a9875441fa554310bc57f407b52e497c217e6a0e36b55e3c2b8ac6b117",
+"observed_at_utc": "2026-12-22T06:43:42.674154+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/preguntas-frecuentes/",
+"evidence_sha256": "ddb27e5b4f9bdf84be3391a2bf662e087f8816a781433365b3914340a3e62266",
+"observed_at_utc": "2026-12-22T06:42:13.904238+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («tarjeta» a les preguntes freqüents (C-189-04)) i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "45c578a9875441fa554310bc57f407b52e497c217e6a0e36b55e3c2b8ac6b117",
+"observed_at_utc": "2026-12-22T06:43:42.674154+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"d1f409fc6ef6f260a96cac97b760fd0313311d2adb31d029c456ae0a7a528f67"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0fd45e7a624d5dab3ff7883d1d1e94e5e9b22b8be9ffc0a30188606ebfc17ba1",
+"45c578a9875441fa554310bc57f407b52e497c217e6a0e36b55e3c2b8ac6b117",
+"6122440b40f10f42fa2722c688fce19eb093c9802b5b6b536830c5520225750c",
+"7bbd98c204d53416f576e5584b20ae6174d62ce5760e47a9b5c3ccc5c0e8251a",
+"97a928f1073e0a1e40c7ea1154e3504fea6778023ad187290d873a544c1c0fb9",
+"b438cf27eed132a31552acbb688bc04d6ed2f033af6600e4c255e55b000cfcb1",
+"c31edd30f049b3d7d9ba785a967c52ffa6c6ca403dbe526b4bdb44533bc88807",
+"c4ba260251f6d52d9afafbfcd7f15d5d47d5ba6aec189e6a57a9bcecc1920609",
+"c69396fa890e750a7eecefee7eb4a328f577a27a10d80c87f0af8aea64ddb79c",
+"d1f409fc6ef6f260a96cac97b760fd0313311d2adb31d029c456ae0a7a528f67",
+"da5bc7468635a44470ceabdcb08cfc7fedc26e494ade4f5b2799369f7ca6b301",
+"ddb27e5b4f9bdf84be3391a2bf662e087f8816a781433365b3914340a3e62266"
+]
+}
+},
+"ids": {
+"ES:53312782R": {
+"literal": "NIF: 53312782R",
+"pages": [
+"6122440b40f10f42fa2722c688fce19eb093c9802b5b6b536830c5520225750c"
+],
+"context": "cimiento de los usuarios dichas obligaciones, entendiéndose como suficiente con la publicación en el sitio web de PENINSULA VINTAGE CLOTHING DATOS IDENTIFICATIVOS Nombre de dominio: www.peninsulavintage.com Nombre comercial: PENINSULA VINTAGE CLOTHING Denominación social: PENINSULA VINTAGE CLOTHING NIF: 53312782R Domicilio social: Calle Mártires 7 Teléfono: # Email: info@peninsulavintage.com DERECHOS DE PROPIEDAD INTELECTUAL E INDUSTRIAL El sitio web, incluyendo a título enunciativo pero no limitativo su programación, edición, compilación y demás elementos necesarios para su funcionamiento, los diseños, log"
+}
+}
+}
+]
+}
