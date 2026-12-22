@@ -1,0 +1,331 @@
+{
+"run": "eval-p06-206-51010740268-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "41726dadadbec76e467b5500cab61a9f403eecef9ed52a07ee00b0ea08c73668",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "509a316d136068a6a05477d448a8319b39c8776ec9b3c46a61809e9f312fb28f",
+"tools/s11_termini.py": "3c81c96cd412bf4d47f3fa089a0b4a0fca04c91abfe1405daf44fb676d668a74",
+"tools/s11_transportista.py": "ac0684af657023605ef65a6bd62842eb0c0c00860669ca4a59dfef4ea86c66f8",
+"tools/p05_dedup.py": "00c7023d6485963a25ecc9f6c2216712cf10e4d14667d458ee166c18040c532e",
+"data/governance/s11_transportistes.json": "7d5aad06a5816596c0a72198e056259003d97dfa9e800eab5265570d2b035219"
+},
+"hosts": 2,
+"decisions": {
+"HOLD": 2
+},
+"pass_checks_distribution": {
+"3": 1,
+"10": 1
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"PASS": 1,
+"UNKNOWN": 1
+},
+"dossiers": [
+{
+"host": "www.selectovintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 3,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://www.selectovintage.com/policies/legal-notice",
+"evidence_sha256": "6622e1f8bc89fdedcd83d7ffea20298b7b953f8795b40556688cef47994aea70",
+"observed_at_utc": "2026-12-22T08:29:16.389923+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://www.selectovintage.com/policies/legal-notice",
+"evidence_sha256": "6622e1f8bc89fdedcd83d7ffea20298b7b953f8795b40556688cef47994aea70",
+"observed_at_utc": "2026-12-22T08:29:16.389923+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://www.selectovintage.com/policies/shipping-policy",
+"evidence_sha256": "f1953e40b00191fa63d9a944d123b9a2128934c813ea4665028bca5116d8e1fe",
+"observed_at_utc": "2026-12-22T08:29:57.962250+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 2); botiga establerta a Espanya, enviament domèstic (C-189-05): «S M L XL/XL+ DEPORTE DEPORTE DEPORTE XS S M L XL/XL+ Iniciar sesión País/región España | EUR €  lbard y Jan Mayen EUR € Ucrania UAH ₴ Idioma Español Español English I»",
+"term_days_max": 2,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"640f36c7f7e0d3618cf97a67652dc0233d1611b5fdf75c14d4eb281f4aa67fab"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"443491d4f94806ead0ad3011725282a09561ed9fbb45fcc46ca3eb416083b088",
+"640f36c7f7e0d3618cf97a67652dc0233d1611b5fdf75c14d4eb281f4aa67fab",
+"6622e1f8bc89fdedcd83d7ffea20298b7b953f8795b40556688cef47994aea70",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e57511528fe7643a5327d87957a4c03179651b001e7b6d17a07851a129f78821",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a",
+"f1953e40b00191fa63d9a944d123b9a2128934c813ea4665028bca5116d8e1fe"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"443491d4f94806ead0ad3011725282a09561ed9fbb45fcc46ca3eb416083b088",
+"640f36c7f7e0d3618cf97a67652dc0233d1611b5fdf75c14d4eb281f4aa67fab",
+"6622e1f8bc89fdedcd83d7ffea20298b7b953f8795b40556688cef47994aea70",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e57511528fe7643a5327d87957a4c03179651b001e7b6d17a07851a129f78821",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a",
+"f1953e40b00191fa63d9a944d123b9a2128934c813ea4665028bca5116d8e1fe"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"443491d4f94806ead0ad3011725282a09561ed9fbb45fcc46ca3eb416083b088",
+"640f36c7f7e0d3618cf97a67652dc0233d1611b5fdf75c14d4eb281f4aa67fab",
+"6622e1f8bc89fdedcd83d7ffea20298b7b953f8795b40556688cef47994aea70",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e57511528fe7643a5327d87957a4c03179651b001e7b6d17a07851a129f78821",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a",
+"f1953e40b00191fa63d9a944d123b9a2128934c813ea4665028bca5116d8e1fe"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"443491d4f94806ead0ad3011725282a09561ed9fbb45fcc46ca3eb416083b088",
+"640f36c7f7e0d3618cf97a67652dc0233d1611b5fdf75c14d4eb281f4aa67fab",
+"6622e1f8bc89fdedcd83d7ffea20298b7b953f8795b40556688cef47994aea70",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e57511528fe7643a5327d87957a4c03179651b001e7b6d17a07851a129f78821",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a",
+"f1953e40b00191fa63d9a944d123b9a2128934c813ea4665028bca5116d8e1fe"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"443491d4f94806ead0ad3011725282a09561ed9fbb45fcc46ca3eb416083b088",
+"640f36c7f7e0d3618cf97a67652dc0233d1611b5fdf75c14d4eb281f4aa67fab",
+"6622e1f8bc89fdedcd83d7ffea20298b7b953f8795b40556688cef47994aea70",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e57511528fe7643a5327d87957a4c03179651b001e7b6d17a07851a129f78821",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a",
+"f1953e40b00191fa63d9a944d123b9a2128934c813ea4665028bca5116d8e1fe"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"443491d4f94806ead0ad3011725282a09561ed9fbb45fcc46ca3eb416083b088",
+"640f36c7f7e0d3618cf97a67652dc0233d1611b5fdf75c14d4eb281f4aa67fab",
+"6622e1f8bc89fdedcd83d7ffea20298b7b953f8795b40556688cef47994aea70",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e57511528fe7643a5327d87957a4c03179651b001e7b6d17a07851a129f78821",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a",
+"f1953e40b00191fa63d9a944d123b9a2128934c813ea4665028bca5116d8e1fe"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"443491d4f94806ead0ad3011725282a09561ed9fbb45fcc46ca3eb416083b088",
+"640f36c7f7e0d3618cf97a67652dc0233d1611b5fdf75c14d4eb281f4aa67fab",
+"6622e1f8bc89fdedcd83d7ffea20298b7b953f8795b40556688cef47994aea70",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e57511528fe7643a5327d87957a4c03179651b001e7b6d17a07851a129f78821",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a",
+"f1953e40b00191fa63d9a944d123b9a2128934c813ea4665028bca5116d8e1fe"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"443491d4f94806ead0ad3011725282a09561ed9fbb45fcc46ca3eb416083b088",
+"640f36c7f7e0d3618cf97a67652dc0233d1611b5fdf75c14d4eb281f4aa67fab",
+"6622e1f8bc89fdedcd83d7ffea20298b7b953f8795b40556688cef47994aea70",
+"6e80c77a243a1d75e3d1b3d365db831776baaad2a68f6cf4e693b08815e63136",
+"ce65e22e09de2ef6671e3db11e1f813ead0b2dbdbf3f0fce51880ce6836c475f",
+"e57511528fe7643a5327d87957a4c03179651b001e7b6d17a07851a129f78821",
+"e82df7b25f0a53959e1cdaa44dc024ec467d6422f67611c94d0fa4dad187ba0a",
+"f1953e40b00191fa63d9a944d123b9a2128934c813ea4665028bca5116d8e1fe"
+]
+}
+},
+"ids": {
+"ES:33571849Z": {
+"literal": "CIF: 33571849Z",
+"pages": [
+"6622e1f8bc89fdedcd83d7ffea20298b7b953f8795b40556688cef47994aea70"
+],
+"context": "arrito Artículo agregado a tu carrito Ver carrito Pagar pedido Seguir comprando Instagram TikTok Mystery Box disponible ahora. Descubre sorpresas increíbles en cada caja. Aviso legal LEY DE LOS SERVICIOS DE LA SOCIEDAD DE LA INFORMACIÓN (LSSI) GUAYAQUIL MARTINEZ HUGO, responsable del sitio web, con CIF: 33571849Z, en adelante RESPONSABLE, pone a disposición de los usuarios el presente documento, con el que pretende dar cumplimiento a las obligaciones dispuestas en la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSICE), así como informar a todos los "
+}
+}
+},
+{
+"host": "actitudvintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 10,
+"decision": "HOLD",
+"reasons": [
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://actitudvintage.com/aviso-legal/",
+"evidence_sha256": "a50c7a750eb5890605188feb2e1cf5856c7ec1ca4fd9cd4a0e5ad0b51c9eff24",
+"observed_at_utc": "2026-12-22T08:29:23.857532+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://actitudvintage.com/aviso-legal/",
+"evidence_sha256": "a50c7a750eb5890605188feb2e1cf5856c7ec1ca4fd9cd4a0e5ad0b51c9eff24",
+"observed_at_utc": "2026-12-22T08:29:23.857532+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://actitudvintage.com/producto/gabardina-camdem-burberry-vintage-modelo-5-xl/",
+"evidence_sha256": "bbfe365c53a1ffd72b238d45e7c4a69b9e93999a6c9ff4a367414223af089918",
+"observed_at_utc": "2026-12-22T08:35:53.184693+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://actitudvintage.com/producto/gabardina-camdem-burberry-vintage-modelo-5-xl/",
+"evidence_sha256": "bbfe365c53a1ffd72b238d45e7c4a69b9e93999a6c9ff4a367414223af089918",
+"observed_at_utc": "2026-12-22T08:35:53.184693+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://actitudvintage.com/producto/gabardina-camdem-burberry-vintage-modelo-5-xl/",
+"evidence_sha256": "bbfe365c53a1ffd72b238d45e7c4a69b9e93999a6c9ff4a367414223af089918",
+"observed_at_utc": "2026-12-22T08:35:53.184693+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://actitudvintage.com/producto/gabardina-camdem-burberry-vintage-modelo-5-xl/",
+"evidence_sha256": "bbfe365c53a1ffd72b238d45e7c4a69b9e93999a6c9ff4a367414223af089918",
+"observed_at_utc": "2026-12-22T08:35:53.184693+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://actitudvintage.com/producto/gabardina-camdem-burberry-vintage-modelo-5-xl/",
+"evidence_sha256": "bbfe365c53a1ffd72b238d45e7c4a69b9e93999a6c9ff4a367414223af089918",
+"observed_at_utc": "2026-12-22T08:35:53.184693+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://actitudvintage.com/producto/gabardina-camdem-burberry-vintage-modelo-5-xl/",
+"evidence_sha256": "bbfe365c53a1ffd72b238d45e7c4a69b9e93999a6c9ff4a367414223af089918",
+"observed_at_utc": "2026-12-22T08:35:53.184693+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "pagament amb protecció del comprador no indicat a la fitxa ni a la pàgina de pagament",
+"examined_sha256": [
+"bbfe365c53a1ffd72b238d45e7c4a69b9e93999a6c9ff4a367414223af089918",
+"8289f2ae8d2b704d0ed04cd1e733841cb5706e434e4148a23e6b9200977f81ab"
+]
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://actitudvintage.com/producto/gabardina-camdem-burberry-vintage-modelo-5-xl/",
+"evidence_sha256": "bbfe365c53a1ffd72b238d45e7c4a69b9e93999a6c9ff4a367414223af089918",
+"observed_at_utc": "2026-12-22T08:35:53.184693+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://actitudvintage.com/aviso-legal/",
+"evidence_sha256": "a50c7a750eb5890605188feb2e1cf5856c7ec1ca4fd9cd4a0e5ad0b51c9eff24",
+"observed_at_utc": "2026-12-22T08:29:23.857532+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"02f93929d2f104b1be79bdc40c3d300de91230d24eaeb73b33a968991d6f6e43",
+"051e4554170075d363887750202cb0dc254a8c4e75ebcc10e7d4f00d0503b83d",
+"059ce15a5bfb1c0f77395ecf7563b553145498d1f8cfd3e5f56263907b3980c3",
+"204d29c076a44a75a7fffc20f6d9e600523bd26e23c3aeeba8c37795bcaf9f5f",
+"251a01bf3aa018296d2c5e61408687362edf47786db4ff97971d284e74ce75ed",
+"4bfe77b204ea44c1310164874a0815f463d481827bd7a1bcb7eefb785cc80149",
+"5314e53df73b1899a9700f47a2dfd976d8c43c2ceb32404e6b660f2d1150b42f",
+"6a1045a24eb7bdc82ba3622df81d9716d98762ab65d1c79c7cc880d9aa3535b6",
+"6f924f12acd9876b16add93d9937f4ae30c3ca24120f85845b08f585fb44c865",
+"8289f2ae8d2b704d0ed04cd1e733841cb5706e434e4148a23e6b9200977f81ab",
+"8c0e5f3cc4cda6a8590254ca73adf6069d66032211cd9e43ab2aedbd75100f33",
+"95d84cd151ae4e1a7a6b58a4595cbedb8d84ce602e2f8afe7704b0ac03e0c636",
+"a50c7a750eb5890605188feb2e1cf5856c7ec1ca4fd9cd4a0e5ad0b51c9eff24",
+"bbfe365c53a1ffd72b238d45e7c4a69b9e93999a6c9ff4a367414223af089918",
+"d2cf9d895276093cefd9e838e4a3682712ef3b990952cab20e516b5bd4db8da1",
+"e4af3885559572e4edd6dcbbdfe67b9d7c3fe14b16ae0547879b896fe66d680a",
+"eebfa47bd72bda5f18838540ad983a8022bc651839672162254f591670ee2240",
+"f0894429b67f3b6a1d2defba818b5932635c0376f8a5ffbf5879383ce9127e01",
+"fb102223d19cac074cc2dc34b67c78417850239d3a9eae0ce87eab1caf0ed16c"
+]
+}
+},
+"ids": {
+"ES:53494299W": {
+"literal": "CIF 53494299W",
+"pages": [
+"a50c7a750eb5890605188feb2e1cf5856c7ec1ca4fd9cd4a0e5ad0b51c9eff24",
+"5314e53df73b1899a9700f47a2dfd976d8c43c2ceb32404e6b660f2d1150b42f"
+],
+"context": "ación establecidas al efecto por MELODIE RODRIGUEZ VEGA. Protección de datos De conformidad con lo establecido en la normativa vigente en Protección de Datos de Carácter Personal, le informamos que sus datos serán incorporados al sistema de tratamiento titularidad de MELODIE RODRIGUEZ VEGA con CIF 53494299W y domicilio social sito en GERARDO DIEGO, 9 28750, SAN AGUSTIN DEL GUADALIX (MADRID), con la finalidad de poder facilitar, agilizar y cumplir los compromisos establecidos entre ambas partes. En cumplimiento con la normativa vigente, MELODIE RODRIGUEZ VEGA informa que los datos serán conservados du"
+}
+}
+}
+]
+}
