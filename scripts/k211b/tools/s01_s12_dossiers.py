@@ -270,6 +270,11 @@ WEB_ADDRESS = re.compile(r'(?:https?://|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:eu|c
 DELIVERY_AREA = re.compile(r"(?:wir\s+(?:liefern|versenden)|Lieferung\s+erfolgt|liefern\s+wir|versenden\s+wir)\s+(?:\w+\s+){0,4}?(?:nur\s+|ausschließlich\s+)?innerhalb\s+(?:Deutschlands|Österreichs)" + _MORE
                            + r"|(?:nous\s+livrons|nous\s+exp[ée]dions|\blivre)\s+(?:\w+\s+){0,3}?en\s+France\b" + _MORE
                            + r"|(?:enviamos|realizamos\s+env[ií]os)\s+(?:\w+\s+){0,4}?(?:a|en)\s+(?:toda\s+)?(?:Alemania|Francia|Italia)\b" + _MORE, re.I)
+# C-211-24: la fórmula de protecció de dades («incorporados a un fichero automatizado», «tratamiento automatizado de datos») parla de les dades
+# del client, no de l'accés a la web: no és una restricció. Es treu del text abans de buscar-hi una prohibició.
+DATA_FILE = re.compile(r'\b(?:ficheros?|fitxers?|ficheiros?|archivos?|arxius?|soportes?|bases?\s+de\s+datos|bases?\s+de\s+dades|bases?\s+de\s+dados|registros?)\s+(?:\w+\s+){0,2}?(?:no\s+)?'
+                       r'(?:semi)?automati[tz]a\w*|\b(?:tratamientos?|tractaments?|tratamentos?|trattament[oi]|decisi(?:ones|ón|ons|ó)|decis(?:ões|ão)|decision[ei])\s+(?:\w+\s+){0,2}?(?:no\s+|não\s+)?'
+                       r'(?:semi)?automati[tz]\w*(?:\s+(?:o|y|i|e|ou)\s+(?:no|não|non)\s+automati[tz]\w*)?', re.I)
 PROHIBIT = re.compile(r'crawl\w*|scrap\w*|data[- ]?mining|\bbots?\b|spider|automatisierte?n?\s+(?:Abfrage|Zugriff|Programm|System)\w*|automated\s+(?:access|means|queries|systems)|extraction automatis\w*|acceso automatizado|accesso automatizzato|'
                      r'\brobot\w*|geautomatiseerd\w*|automatyczn\w*|automatick\w*|automatiser\w*\s+(?:åtkomst|adgang|insamling)|automaattis\w*|'
                      r'automatizad\w*|automatizat\w*|automatikus\w*|αυτοματοποιημ\w*', re.I)
@@ -721,7 +726,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         checks['S03_SECOND_HAND'] = ev(prod['sha256'], 'PASS', 'fitxa amb senyal de segona mà') if ('Used' in str(prod.get('condition')) or second_hand_fashion_term(ptxt)) else unk('fitxa sense senyal de segona mà', [prod['sha256']])
         if checks['S03_SECOND_HAND']['status'] != 'PASS':  # «second hand works» (drets d'autor) no és una botiga de segona mà
             # C-189-04 (repesca): la botiga declara que ven segona mà (inici, condicions o preguntes freqüents), amb terme inequívoc
-            for kind in ('home', 'agb', 'faq'):
+            for kind in ('home', 'agb', 'faq', 'about'):  # C-211-25: també «Sobre nosotros»
                 t3 = col.text(pg.get(kind)) if pg.get(kind) else ''
                 m3 = next((x for x in SECOND_SHOP.finditer(t3) if not NEGATION.search(t3[max(0, x.start() - 40):x.start()])
                            and not re.match(r'\s*works?\b', t3[x.end():x.end() + 8], re.I) and not shop_clause(t3, x)), None)
@@ -819,7 +824,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
     spain_ok = bool(s11 and s11['status'] == 'UNKNOWN' and s11.get('missing_field') == 'S11.termini_entrega_espanya')
     if pg.get('agb') and has_withdrawal and (s11 is None or spain_ok or (s11['status'] == 'UNKNOWN' and 'rule' not in s11 and 'contradicció' not in s11['reason'])):
         # C-189-03: sense declaració a la política, les preguntes freqüents, l'inici i les fitxes de la mateixa botiga (en aquest ordre)
-        others = [pg.get('faq'), pg.get('home')] + [p.get('sha256') for p in r.get('products', [])]
+        others = [pg.get('faq'), pg.get('home')] + ([pg.get('agb')] if country == 'ES' else []) + [p.get('sha256') for p in r.get('products', [])]
         for sha in [x for x in dict.fromkeys(others) if x and col.page(x) is not None]:
             txt = SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', col.text(sha))))
             m = ships_near(txt)
@@ -891,7 +896,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             checks['S11_TERMS_LOGISTICS'] = ev(pg['agb'], 'FAIL', f'C-191-01: les condicions limiten el lliurament al país de la botiga: «{_excerpt(at, dm)}»')
     agb = col.text(pg.get('agb'))
     if r.get('robots') in ('ROBOTS_RULE', 'ROBOTS_ABSENT') and agb and prod is not None:
-        hit = PROHIBIT.search(agb)
+        hit = PROHIBIT.search(DATA_FILE.sub(' ', agb))
         checks['S12_PUBLIC_MONITORING_ALLOWED'] = (unk('condicions amb restricció possible: «' + hit.group(0) + '» (a la segona passada d’auditoria interna de l’agent, D-111-11)', [pg['agb']]) if hit
                                                    else ev(pg['agb'], 'PASS', f"robots {r.get('robots')} permet la fitxa; condicions sense prohibició d’accés automatitzat"))
     else:
