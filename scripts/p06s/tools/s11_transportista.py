@@ -2,8 +2,8 @@
 `docs/source-register/RLF_DECISIO_NIVELL6_D-189-02.md`).
 
 Quan una botiga confirma l'enviament a Espanya però no declara cap termini, el titular va decidir (2026-12-14) que es pot acceptar
-el termini públic estàndard del transportista que la botiga declara, des del país d'origen de la botiga cap a Espanya, si és ≤4
-dies naturals (96 h, D-211-02). Regles:
+el termini públic estàndard del transportista que la botiga declara, des del país d'origen de la botiga cap a Espanya, si és ≤5
+dies laborables (D-211-03). Regles:
 
 1. **Llista tancada.** Només compten les entrades de `data/governance/s11_transportistes.json` marcades `usable` i amb cada font
    capturada amb SHA-256 (R14: sense captura, cap PASS).
@@ -85,6 +85,6 @@ def deduce(carriers: list[dict[str, Any]], texts: list[tuple[str, str]], origin:
             'evidence_sha256': hit[1], 'carrier_excerpt': hit[2]}
     if days <= s11t.LIMIT_DAYS:
         return {**base, 'status': 'PASS',
-                'reason': f"D-189-02: transportista declarat {entry['id']} ({entry['declared']}) des de {origin}: cas pitjor {days} dies naturals ≤{s11t.LIMIT_DAYS}"}
+                'reason': f"D-189-02: transportista declarat {entry['id']} ({entry['declared']}) des de {origin}: cas pitjor {days} dies naturals, dins de {s11t.LIMIT_TEXT}"}
     return {**base, 'status': 'UNKNOWN',
-            'reason': f"D-189-02: transportista declarat {entry['id']} ({entry['declared']}) des de {origin}: cas pitjor {days} dies naturals, més de {s11t.LIMIT_DAYS}"}
+            'reason': f"D-189-02: transportista declarat {entry['id']} ({entry['declared']}) des de {origin}: cas pitjor {days} dies naturals, més de {s11t.LIMIT_TEXT}"}
