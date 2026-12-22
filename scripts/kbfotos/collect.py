@@ -104,8 +104,30 @@ def key(url):
     return re.sub(r'(_\d*x\d*|-\d+x\d+)(?=(@2x)?\.\w+$)', '', p)
 
 
+def attrs(tag):
+    """Attributes of one HTML tag, any order and quote."""
+    return {k.lower(): html.unescape(a or b) for k, a, b in re.findall(r'([\w:-]+)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')', tag)}
+
+
+def by_style_code(page, body):
+    """Photos in the page whose file name or alt text carries the style code of the page's own SKU (style-colour in the URL)."""
+    m = re.search(r'(?<![a-z0-9])([a-z]{1,3}\d{2,5})[-_ ]?([0-9a-z]{3})(?![a-z0-9])', urllib.parse.unquote(page.lower()).rsplit('/', 1)[-1])
+    if not m:
+        return []
+    code, out = m[1], []
+    for tag in re.findall(r'<(?:img|a|source)\b[^>]+>', body, re.I):
+        a = attrs(tag)
+        urls = [a[k] for k in ('data-zoom-image', 'data-large', 'data-src', 'data-original', 'data-lazy', 'href', 'src') if a.get(k)]
+        for k in ('data-srcset', 'srcset'):
+            urls += [c.split()[0] for c in a.get(k, '').split(', ') if c.split()][-1:]
+        urls = [u for u in urls if re.search(r'\.(jpe?g|png|webp)(\?|$)', u, re.I)]
+        text = a.get('alt', '') + ' ' + a.get('title', '')
+        out += [u for u in urls[:1] if code in (text + u.rsplit('/', 1)[-1]).lower()]
+    return out
+
+
 def image_urls(page, body, prods, client):
-    """Product photo URLs only: Shopify product JSON, JSON-LD, WooCommerce gallery, then og:image."""
+    """Product photo URLs only: Shopify product JSON, JSON-LD, WooCommerce gallery, then og:image or photos named with the style code."""
     found = []
     if 'cdn.shopify.com' in body or '/cdn/shop/' in body:
         try:
@@ -120,7 +142,10 @@ def image_urls(page, body, prods, client):
             found += [i] if isinstance(i, str) else []
     found += [html.unescape(u) for u in re.findall(r'data-large_image="([^"]+)"', body)]
     if not found:
-        found += [html.unescape(u) for u in re.findall(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', body)]
+        metas = [attrs(t) for t in re.findall(r'<meta\b[^>]+>', body, re.I)]
+        found += by_style_code(page, body)
+        found += [a['content'] for a in metas if a.get('content') and (a.get('property') or a.get('name') or a.get('itemprop') or '').lower()
+                  in ('og:image', 'og:image:secure_url', 'twitter:image', 'image')]
     seen, out = set(), []
     for u in found:
         u = urllib.parse.urljoin(page, u.strip())
