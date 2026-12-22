@@ -9,16 +9,17 @@ concurrency: {group: ccfp-212}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       max-parallel: 4
-      matrix: {nth: ['2018-47', '2019-22', '2019-47', '2020-24', '2020-50', '2021-21', '2021-49', '2022-27', '2022-49', '2023-23', '2023-50', '2024-26', '2024-51', '2025-26']}
+      matrix: {nth: ['2020-50', '2021-21', '2021-49', '2022-27', '2022-49', '2023-23', '2023-50', '2024-26', '2024-51', '2025-26', '2018-47', '2019-22', '2019-47', '2020-24']}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q duckdb
       - run: cd scripts/ccidx && python3 fp_urls.py CC-MAIN-${{ matrix.nth }} ../../urls_nth${{ matrix.nth }}.json
       - name: Persist facts
+        if: always()
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
