@@ -1,0 +1,34 @@
+[
+ {
+  "key": "ES:43574476X",
+  "ms": "ES",
+  "number": "43574476X",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/43574476X",
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T04:42:02Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_43574476X.json",
+  "sha256": "a078a0dfbf5a415d643b02281e267e0422246978c26b49fad5c11fb21695cb41"
+ },
+ {
+  "key": "ES:43574476X",
+  "kind": "APPROXIMATE",
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+   "countryCode": "ES",
+   "vatNumber": "43574476X",
+   "traderName": "CHORRERO SOLER JENNIFER",
+   "traderStreet": "CALLE CUBELLAS 1",
+   "traderPostalCode": "08031",
+   "traderCity": "BARCELONA",
+   "traderCompanyType": ""
+  },
+  "robots": "ROBOTS_RULE",
+  "at_utc": "2026-12-22T04:42:08Z",
+  "status": 200,
+  "attempts": 1,
+  "file": "ES_43574476X_approx0.json",
+  "sha256": "818b8ea79c1bc1e7c9184eb423051045157cdc75249bec00e66683b49cde5569"
+ }
+]
