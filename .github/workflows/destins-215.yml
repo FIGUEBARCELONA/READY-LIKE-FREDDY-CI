@@ -19,8 +19,9 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir out && cp out_data/destins.json out/ && tar -C out_data -cf run.tar .
-          openssl cms -encrypt -binary -aes-256-gcm -in run.tar -outform DER -out out/run.tar.cms scripts/n29/recipient.crt
-          sha256sum run.tar > out/plain_sha256.txt && cd out && sha256sum * > SHA256SUMS.txt
+          gzip -6 -n run.tar && openssl cms -encrypt -binary -aes-256-gcm -in run.tar.gz -outform DER -out run.tar.gz.cms scripts/n29/recipient.crt
+          split -b 90m -d -a 3 run.tar.gz.cms out/run.tar.gz.cms.part-
+          sha256sum run.tar.gz > out/plain_sha256.txt && cd out && sha256sum * > SHA256SUMS.txt
           git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
           git add -A && git commit -q -m "Countries served, run ${{ github.run_id }}"
           git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/destins-215-r${{ github.run_number }}
