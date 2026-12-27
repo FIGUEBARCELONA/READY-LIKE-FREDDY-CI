@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 3
       matrix:
         include:
           - {chunk: 0, hosts: "../hf2/hosts_0.json"}
@@ -23,11 +23,6 @@ jobs:
           - {chunk: 3, hosts: "../hf2/hosts_3.json"}
           - {chunk: 4, hosts: "../hf2/hosts_4.json"}
           - {chunk: 5, hosts: "../hf2/hosts_5.json"}
-          - {chunk: 6, hosts: "../hf2/hosts_6.json"}
-          - {chunk: 7, hosts: "../hf2/hosts_7.json"}
-          - {chunk: 8, hosts: "../hf2/hosts_8.json"}
-          - {chunk: 9, hosts: "../hf2/hosts_9.json"}
-          - {chunk: 10, hosts: "../hf2/hosts_10.json"}
     steps:
       - uses: actions/checkout@v4
       - name: S01-S12 collection (GET only, robots fail-closed, >= 6 s per domain, no cart, checkout or account)
