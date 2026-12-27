@@ -18,7 +18,7 @@ def body_of(member):
     return body
 
 
-def get(url, span=None, tries=6):
+def get(url, span=None, tries=9):
     """Args: address and byte range. Returns: bytes; b'' for 404; None when the server does not answer after waiting longer each time."""
     for n in range(tries):
         try:
@@ -31,6 +31,6 @@ def get(url, span=None, tries=6):
             wait = 20 * 2 ** n
         except Exception as e:
             print('retry', url[:90], str(e)[:90], flush=True)
-            wait = 15 * (n + 1)
+            wait = min(30 * 2 ** n, 600)  # refused or cut: the server is busy, so give it time instead of insisting
         time.sleep(wait)
     return None
