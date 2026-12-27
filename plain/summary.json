@@ -1,0 +1,25 @@
+{
+ "status": "SUCCESS",
+ "reason": null,
+ "data": {
+  "run": "p02-f2-215-52139423233-c7",
+  "hosts": 20,
+  "custody": "../../out_data/collect_206_c7.tar",
+  "custody_sha256": "b742948b2fc9e7efdabdb1419dd2a49d9222bc764f2778b50a7e40af26e7b796",
+  "pages": 116,
+  "robots": {
+   "DNS_NXDOMAIN": 3,
+   "ROBOTS_ABSENT": 1,
+   "ROBOTS_RULE": 13,
+   "ROBOTS_UNREADABLE_AFTER_RETRY": 3
+  },
+  "with_product": 7,
+  "parked": 1,
+  "requests": 155,
+  "refused_e08": 2,
+  "lanes": 19,
+  "largest_lane": 2,
+  "collector_errors": 0
+ },
+ "meta": null
+}
