@@ -12,12 +12,11 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      max-parallel: 2
-      matrix: {group: [1]}  # group 0 was read in run 2; the index server refused group 1 there
+      matrix: {group: [0, 1, 2, 3]}
     steps:
       - uses: actions/checkout@v4
       - run: cd scripts/oficials && python3 test_oficials.py
-      - run: cd scripts/oficials && python3 index.py ${{ matrix.group }} 2 ../../index_${{ matrix.group }}.json
+      - run: pip install -q duckdb && cd scripts/oficials && python3 cols.py ${{ matrix.group }} 4 ../../index_${{ matrix.group }}.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'index-${{ matrix.group }}', path: 'index_*.json', retention-days: 14}

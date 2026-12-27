@@ -5,6 +5,7 @@ import re
 import tempfile
 
 import arxiu
+import cols
 import fetch
 import index
 
@@ -29,4 +30,10 @@ with tempfile.TemporaryDirectory() as d:
     assert [k for k, _ in fetch.order(got)] == ['fredperry.jp/shop/g/gM12-4525626751991', 'fredperry.jp/shop/c/c10']
 page = b'<h1>x</h1>'
 assert arxiu.body_of(gzip.compress(b'WARC/1.0\r\n\r\nHTTP/1.1 200 OK\r\nA: b\r\n\r\n' + page + b'\r\n\r\n')) == page
+files = [('a', 'c'), ('d', 'jp,f'), ('jp,fred', 'jp,fredperry)/m'), ('jp,fredperry)/n', 'jp,fredperry,shop)/z'), ('jp,g', 'z')]
+asked = []
+def bound(i): asked.append(i); return files[i]
+assert cols.holders(5, bound, 'jp,fredperry)', 'jp,fredperry-') == [2, 3] and cols.holders(5, bound, 'jp,fredq', 'jp,fredr') == [] and cols.holders(5, bound, 'b', 'bb') == [0]
+assert cols.holders(5, lambda i: None if i == 2 else files[i], 'b', 'c') is None and cols.holders(5, lambda i: files[::-1][i], 'b', 'c') is None
+assert cols.surt('fredperry.co.jp') == 'jp,co,fredperry' and 'jp,fredperry)' < 'jp,fredperry,shop)' < 'jp,fredperry-' and not 'jp,fredperry)' <= 'jp,fredperry-x)' < 'jp,fredperry-'
 print('ok')
