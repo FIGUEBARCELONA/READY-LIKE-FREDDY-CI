@@ -2,9 +2,11 @@
 coordinates of the index (never from the shop), and only the product photos it names are asked for, live, with the same rules as
 collect.py: GET only, robots.txt fail-closed per image host, 401/403/429 parks the host, paced per host, the brand's own site and
 marketplaces are never contacted. The inventory keeps the archive file, offset, length, capture time and digest of every page.
+With EXTRA.json a page that names one style and the whole official name of one of its colours also counts, and pieces that already have a front
+view are left out.
 With CODES.json (official style -> colour codes of the KB) the photos of a page are asked for only when its own product data name exactly one
 of those codes (`page_codes`, with the text where each was read).
-Usage: collect_arxiu.py ITEMS.json OUT_DIR [CODES.json]   (ITEMS: list of {page, at, file, offset, length, digest})"""
+Usage: collect_arxiu.py ITEMS.json OUT_DIR [CODES.json [EXTRA.json]]   (ITEMS: list of {page, at, file, offset, length, digest})"""
 import base64
 import concurrent.futures as cf
 import gzip
@@ -87,7 +89,14 @@ def urls(page, body, prods):
     return out[:k.MAX_IMAGES]
 
 
-CODES = {}
+CODES, NAMES, HAVE = {}, {}, set()
+
+
+def plain(s):
+    """A colour name without case, separators or double spaces."""
+    return ' '.join(re.sub(r'[^a-z0-9]+', ' ', s.lower()).split())
+
+
 FIELD = re.compile(r'(?<![A-Z0-9])([A-Z]{1,3}\d{2,5})(?:[^A-Z0-9]{0,3}([A-Z0-9]{3})(?![A-Z0-9]))?')
 
 
@@ -141,6 +150,12 @@ def page_codes(body, prods, images, colour):
     if not found and len(styles) == 1 and lead and lead[1] in CODES[next(iter(styles))]:  # style in one field, colour code in the colour field
         style = next(iter(styles))
         found[f'{style}-{lead[1]}'] = f'{styles[style]} | colour: {colour[:40]}'
+    if not found and len(styles) == 1 and NAMES:  # one official style and the official name of one of its colours, whole
+        style = next(iter(styles))
+        said = {plain(colour)} | {plain(re.split(r'\s[-–|]\s|\sin\s', t)[-1]) for n, t in product_texts(body, prods, images) if n in ('jsonld.name', 'h1')}
+        hits = {NAMES[style][x] for x in said if x in NAMES.get(style, {})}
+        if len(hits) == 1:
+            found[f'{style}-{hits.pop()}'] = f'{styles[style]} | official colour name: {" / ".join(sorted(said - {""}))[:80]}'
     return found, styles
 
 
@@ -168,6 +183,9 @@ def read_page(it):
                 row.update(page_codes=sorted(found), code_evidence=found, styles=styles)
                 if len(found) != 1:
                     row['status'] = 'AMBIGUOUS_CODE' if found else 'STYLE_ONLY' if styles else 'NO_CODE'
+                    named = []
+                elif set(found) <= HAVE:  # the KB already has a front view of this piece: its photos are not asked for
+                    row['status'] = 'HAS_FRONT'
                     named = []
             row['images'] = [{'url': u} for u in named]
     except Exception as e:
@@ -206,6 +224,10 @@ def main():
     items, out = json.load(open(sys.argv[1])), Path(sys.argv[2])
     if len(sys.argv) > 3:
         CODES.update({s: set(v) for s, v in json.load(open(sys.argv[3])).items()})
+    if len(sys.argv) > 4:  # {"names": {style: {official colour name: code}}, "have": [codes with a front view]}
+        extra = json.load(open(sys.argv[4]))
+        NAMES.update(extra['names'])
+        HAVE.update(extra['have'])
     photos = out / 'photos'
     photos.mkdir(parents=True, exist_ok=True)
     with cf.ThreadPoolExecutor(3) as ex:

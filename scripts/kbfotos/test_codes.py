@@ -18,4 +18,11 @@ assert codes('<h1>Fred Perry jumper</h1><p>Style code: <b>K7211 644</b></p>') ==
 assert codes('<h1>Fred Perry</h1>', ['https://x.example/img/fred_perry_m3600_102_1.jpg']) == ['M3600-102']
 assert codes(LD % 'M3600-102' + '<h1>M3600-C73</h1>') == ['M3600-102', 'M3600-C73']  # contradictory: no photo is asked for
 assert codes(LD % 'M36001029') == []
+a.NAMES.update({'M3600': {'racing red': 'C73', 'navy white white': '238'}})
+assert codes(LD % 'M3600', colour='Racing Red') == ['M3600-C73']
+assert codes(LD % 'M3600', colour='Navy / White / White') == ['M3600-238']
+assert codes(LD % 'M3600', colour='Racing Red / Navy') == []  # part of a name is not the name
+assert codes('<h1>Fred Perry M3600 Polo - Racing Red</h1>') == ['M3600-C73']
+assert codes('<h1>Fred Perry M3600 Polo Racing Red Navy</h1>') == []
+assert codes(LD % 'M3600-102', colour='Racing Red') == ['M3600-102']  # a written code always wins
 print('codes ok')
