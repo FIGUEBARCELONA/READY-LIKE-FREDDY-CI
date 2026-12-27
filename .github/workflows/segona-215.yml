@@ -41,6 +41,7 @@ jobs:
           - {chunk: 21, hosts: "../h215/hosts_21.json"}
           - {chunk: 22, hosts: "../h215/hosts_22.json"}
           - {chunk: 23, hosts: "../h215/hosts_23.json"}
+          - {chunk: 24, hosts: "../h215/hosts_24.json"}
     steps:
       - uses: actions/checkout@v4
       - name: S01-S12 collection (GET only, robots fail-closed, >= 6 s per domain, no cart, checkout or account)
