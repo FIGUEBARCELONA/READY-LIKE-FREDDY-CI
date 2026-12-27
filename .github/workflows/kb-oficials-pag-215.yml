@@ -1,0 +1,32 @@
+name: "Product pages of the official country sites (Japan and United States) in the public web archive (lot 215)"
+on:
+  push:
+    branches: [qa/kb-oficials-pag-215]
+    paths: ['scripts/oficials/**', '.github/workflows/kb-oficials-pag-215.yml']
+permissions:
+  contents: write
+concurrency: {group: kb-oficials-pag-215}
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd scripts/oficials && python3 test_oficials.py
+      - run: mkdir -p data && cd scripts/oficials && python3 fetch.py ${{ matrix.part }} 4 ../../data peces.json
+      - name: Encrypt and persist custody
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir out && tar -C data -cf pages.tar . && sha256sum pages.tar > out/plain_sha256.txt
+          openssl cms -encrypt -binary -stream -aes-256-cbc -in pages.tar -outform DER -out pages.tar.cms scripts/oficials/recipient.crt
+          split -b 90m -d -a 3 pages.tar.cms out/pages.tar.cms.part-
+          cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "kb-oficials pages run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-oficials-pag-215-r${{ github.run_number }}-c${{ matrix.part }}
