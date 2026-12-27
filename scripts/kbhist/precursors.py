@@ -57,10 +57,12 @@ def one(base, paths):
     return run
 
 
-SOURCES = {'bbc': one('http://news.bbc.co.uk', ['/2/hi/uk_news/magazine/8126053.stm']),
-           'independent': one('https://www.independent.co.uk', ['/life-style/fashion/everyone-for-tennis-fred-perry-celebrates-60-years-as-a-sportswear-icon-8207561.html']),
-           'make': one('https://makemagazine.co.uk', ['/issue/issue-7-the-british-issue/icons-the-fred-perry-shirt/']),
-           'fmd': one('https://www.fashionmodeldirectory.com', ['/brands/fred-perry/'])}
+SOURCES = {'philstar': one('https://philstar.com', ['/fashion-and-beauty/2006/09/13/357877/fred-perry-turns-over-new-leaf']),
+           'tennismajors': one('https://www.tennismajors.com', ['/atp/may-18-1909-the-day-fred-perry-was-born-248144.html']),
+           'sirgordonbennett': one('https://sirgordonbennett.com', ['/blogs/iconic-britain/fred-perry-the-nonconformist-uniform']),
+           'masonandsons': one('https://masonandsons.com', ['/blogs/style/introducing-fred-perry-champion-of-culture']),
+           'fabrik': one('https://fabrikbrands.com', ['/branding-matters/brand-stories/the-fred-perry-brand/']),
+           'nwe': one('https://www.newworldencyclopedia.org', ['/entry/Fred_Perry'])}
 
 
 def safe(n):
@@ -71,7 +73,7 @@ def safe(n):
         return n, {'stop': f'ERROR {type(e).__name__}: {e}', 'requests': []}
 
 
-with cf.ThreadPoolExecutor(4) as ex:
+with cf.ThreadPoolExecutor(6) as ex:
     res = dict(ex.map(safe, SOURCES))
 (OUT / 'report.json').write_text(json.dumps(res, indent=1))
 print({n: (r['stop'], sum(q.get('http') == 200 for q in r['requests']), len(r['requests'])) for n, r in res.items()})
