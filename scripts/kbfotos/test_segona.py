@@ -32,4 +32,13 @@ with tempfile.TemporaryDirectory() as d:
     assert row['status'] == 'NO_PHOTO' and row['images'] == [{'url': 'https://cdn.example/a.jpg'}] and len(list(Path(d).iterdir())) == 1, row
     row = s.read_piece({'page': 'https://x.example/products/polo', 'at': '', 'file': 'w2', 'offset': 0, 'length': 0, 'digest': ''}, Path(d))
     assert row['status'] == 'NOT_FRED_PERRY' and len(list(Path(d).iterdir())) == 1
+    class Shop:
+        def get(self, url, pause):
+            assert pause >= 3.0
+            if url.endswith('/closed'):
+                raise k.Parked('ROBOTS')
+            return url, bodies['w1'], 'text/html'
+    row = s.read_piece({'page': 'https://x.example/products/fred-perry-90s'}, Path(d), Shop())
+    assert row['status'] == 'NO_PHOTO' and row['archive'] is None, row
+    assert s.read_piece({'page': 'https://x.example/products/closed'}, Path(d), Shop())['status'] == 'PARKED:ROBOTS'
 print('segona ok')

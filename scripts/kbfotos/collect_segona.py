@@ -1,5 +1,6 @@
-"""Second-hand Fred Perry pieces that a shop had on sale once (lot 215): the page is read from the public Common Crawl archive, never from the
-shop, and kept whole for the governed reader; only the photos it names are asked for, live, with the rules of collect.py.
+"""Second-hand Fred Perry pieces that a shop had on sale once (lot 215): the page is read from the public Common Crawl archive, or from the shop
+itself when it still publishes it (items without `file`), one page at a time and with the rules of collect.py (robots, pauses, a refusal ends the
+visit). It is kept whole for the governed reader; the photos it names are asked for, live, with the same rules.
 The page bodies and the photos travel encrypted; the inventory holds facts only (address, archive coordinates, digests, photo addresses).
 A collection, a search page or an article is not a piece: the page must describe one product.
 Usage: collect_segona.py ITEMS.json OUT_DIR   (ITEMS: list of {page, at, file, offset, length, digest})"""
@@ -11,6 +12,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 from collections import defaultdict
 from pathlib import Path
@@ -39,13 +41,15 @@ def is_piece(page, body, prods):
     return len({str(p.get('name')) for p in prods}) == 1 or (not prods and bool(ONE_PRODUCT.search(body)))
 
 
-def read_piece(it, pages):
-    """Facts of one archived page, its body saved in PAGES, and the photo addresses it names."""
+def read_piece(it, pages, client=None):
+    """Facts of one page (archived, or live when CLIENT is given), its body saved in PAGES, and the photo addresses it names."""
     row = {'host': urllib.parse.urlsplit(it['page']).netloc.lower(), 'page': it['page'], 'at_utc': a.now(), 'images': [],
-           'archive': {f: it[f] for f in ('at', 'file', 'offset', 'length', 'digest')}}
+           'archive': None if client else {f: it[f] for f in ('at', 'file', 'offset', 'length', 'digest')}}
     try:
-        raw, ok = a.member(it)
-        row['archive']['digest_ok'] = ok
+        if client:
+            raw = client.get(it['page'], 3.0)[1]
+        else:
+            raw, row['archive']['digest_ok'] = a.member(it)
         body = raw.decode('utf-8', 'replace')
         prods = k.products(body)
         title = re.search(r'<title[^>]*>(.*?)</title>', body, re.S | re.I)
@@ -61,9 +65,19 @@ def read_piece(it, pages):
             if states_period(it['page'], name, prods):
                 row['images'] = [{'url': u} for u in a.urls(it['page'], body, prods)]
                 row['status'] = 'NO_PHOTO'
+    except k.Parked as e:
+        row['status'] = f'PARKED:{e}'
+    except urllib.error.HTTPError as e:
+        row['status'] = f'HTTP_{e.code}'
     except Exception as e:
-        row['status'] = f'ARCHIVE:{type(e).__name__}'
+        row['status'] = f"{'LIVE' if client else 'ARCHIVE'}:{type(e).__name__}"
     return row
+
+
+def read_shop(items, pages):
+    """All the pages that one shop still publishes, one after another."""
+    client = k.Client()
+    return [read_piece(it, pages, client) for it in items]
 
 
 def main():
@@ -72,8 +86,14 @@ def main():
     photos, pages = out / 'photos', out / 'pages'
     for d in (photos, pages):
         d.mkdir(parents=True, exist_ok=True)
+    live = defaultdict(list)
+    for it in items:
+        if 'file' not in it:
+            live[urllib.parse.urlsplit(it['page']).netloc.lower()].append(it)
     with cf.ThreadPoolExecutor(3) as ex:
-        rows = list(ex.map(lambda it: read_piece(it, pages), items))
+        rows = list(ex.map(lambda it: read_piece(it, pages), [it for it in items if 'file' in it]))
+    with cf.ThreadPoolExecutor(12) as ex:
+        rows += [r for part in ex.map(lambda some: read_shop(some, pages), live.values()) for r in part]
     by, t0 = defaultdict(list), time.monotonic()
     for n in range(k.MAX_IMAGES):
         for r in rows:
