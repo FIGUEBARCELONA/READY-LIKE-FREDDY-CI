@@ -1,34 +1,34 @@
-name: "KB photos from public shop pages, with inventory read from the public archive when the page is gone (lot 212)"
+name: "KB: Fred Perry pieces from before 2010 that second-hand shops had on sale, read from the public archive (lot 215)"
 on:
   push:
-    branches: [qa/kb-fotos-212]
-    paths: ['scripts/kbfotos/**', '.github/workflows/kb-fotos-212.yml']
+    branches: [qa/kb-segona-215]
+    paths: ['scripts/kbfotos/**', '.github/workflows/kb-segona-215.yml']
 permissions:
   contents: write
-concurrency: {group: kb-fotos-212}
+concurrency: {group: kb-segona-215}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 200
     strategy:
       fail-fast: false
       matrix: {part: [0, 1, 2, 3, 4, 5]}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pillow==11.3.0
-      - run: cd scripts/kbfotos && python3 test_codes.py
-      - run: mkdir -p data out && python3 scripts/kbfotos/collect_arxiu.py scripts/kbfotos/arxiu17_${{ matrix.part }}.json data | tee out/summary.json
+      - run: cd scripts/kbfotos && python3 test_segona.py
+      - run: mkdir -p data out && python3 scripts/kbfotos/collect_segona.py scripts/kbfotos/segona_${{ matrix.part }}.json data | tee out/summary.json
       - name: "Persist: photos encrypted, inventory as facts"
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           cp data/inventory.json out/
-          tar -C data -cf photos.tar photos inventory.json
+          tar -C data -cf photos.tar photos pages inventory.json
           sha256sum photos.tar > out/plain_sha256.txt
           openssl cms -encrypt -binary -stream -aes-256-cbc -in photos.tar -outform DER -out photos.tar.cms scripts/kbfotos/recipient.crt
           split -b 45m -d -a 3 photos.tar.cms out/photos.tar.cms.part-
           cd out && sha256sum * > SHA256SUMS.txt
           git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
           git add -A && git commit -q -m "KB photos custody (encrypted) and inventory, run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-fotos-212-r${{ github.run_number }}-c${{ matrix.part }}
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-segona-215-r${{ github.run_number }}-c${{ matrix.part }}
