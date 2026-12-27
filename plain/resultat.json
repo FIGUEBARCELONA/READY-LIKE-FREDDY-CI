@@ -1,0 +1,135 @@
+{
+"run": "eval-p06-206-52161116245-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "fb25566b3f08c649dd0418af90c27e5e332ac9510a4603132ebaad82b7fede06",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "022e54ea69e4559603b515cd468a23830f5ef744d5f2c98a7ad505b4c6189055",
+"tools/s11_termini.py": "3c88cdfc4013508947eab202ad376cd456978695f83d7d16187a35c13a208bb1",
+"tools/s11_transportista.py": "ac0684af657023605ef65a6bd62842eb0c0c00860669ca4a59dfef4ea86c66f8",
+"tools/p05_dedup.py": "94c5e51a2daf185bf6ea9560a49d894e03387e6d1f50a703fde107cd12e42052",
+"data/governance/s11_transportistes.json": "afc6c9d2b0f88b8a0827846a9b5a6b8145a398db1a047dbe9353d6b323f437b5"
+},
+"hosts": 1,
+"decisions": {
+"HOLD": 1
+},
+"pass_checks_distribution": {
+"12": 1
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"PASS": 1
+},
+"dossiers": [
+{
+"host": "laperxa.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 12,
+"decision": "HOLD",
+"reasons": [
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/aviso-legal/",
+"evidence_sha256": "acccf1fc05f6868064585d6aabf584de359dea0c8e7c72951716980c4db67ff4",
+"observed_at_utc": "2026-12-27T20:05:27.783132+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/aviso-legal/",
+"evidence_sha256": "acccf1fc05f6868064585d6aabf584de359dea0c8e7c72951716980c4db67ff4",
+"observed_at_utc": "2026-12-27T20:05:27.783132+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/faq/",
+"evidence_sha256": "5ef80da2a945b1697073c41403cf2b5de5709ecaab07f90f86f6ff2f585e01a3",
+"observed_at_utc": "2026-12-27T20:07:27.057045+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «sigues teniendo dudas, pulsa aquí . ¿Qué diferencia hay entre la ropa de la web de segunda mano y la vintage? Toda la ropa que encontrarás en la web es de segunda mano. Está e»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/producto/dope-gorra-snapback/",
+"evidence_sha256": "6f6b5370b69a242768bec2cc0d3e9fd19599502082a1dfb4a95c43daa1825e5c",
+"observed_at_utc": "2026-12-27T20:09:05.166736+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/producto/dope-gorra-snapback/",
+"evidence_sha256": "6f6b5370b69a242768bec2cc0d3e9fd19599502082a1dfb4a95c43daa1825e5c",
+"observed_at_utc": "2026-12-27T20:09:05.166736+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/producto/dope-gorra-snapback/",
+"evidence_sha256": "6f6b5370b69a242768bec2cc0d3e9fd19599502082a1dfb4a95c43daa1825e5c",
+"observed_at_utc": "2026-12-27T20:09:05.166736+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/producto/dope-gorra-snapback/",
+"evidence_sha256": "6f6b5370b69a242768bec2cc0d3e9fd19599502082a1dfb4a95c43daa1825e5c",
+"observed_at_utc": "2026-12-27T20:09:05.166736+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/producto/dope-gorra-snapback/",
+"evidence_sha256": "6f6b5370b69a242768bec2cc0d3e9fd19599502082a1dfb4a95c43daa1825e5c",
+"observed_at_utc": "2026-12-27T20:09:05.166736+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/condiciones-de-venta/",
+"evidence_sha256": "72902812552bc3b10e1be5bbc5b70d752cdebb8e623d88812046f4aed8806fbf",
+"observed_at_utc": "2026-12-27T20:05:51.646494+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («tarjeta» a les condicions (C-189-04)) i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/producto/dope-gorra-snapback/",
+"evidence_sha256": "6f6b5370b69a242768bec2cc0d3e9fd19599502082a1dfb4a95c43daa1825e5c",
+"observed_at_utc": "2026-12-27T20:09:05.166736+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/faq/",
+"evidence_sha256": "5ef80da2a945b1697073c41403cf2b5de5709ecaab07f90f86f6ff2f585e01a3",
+"observed_at_utc": "2026-12-27T20:07:27.057045+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 2); termini en una altra pàgina de la botiga (C-194-04): «iempo tardará mi pedido en llegar a casa? Entregamos los pedidos en un plazo de 24 a 48 horas en Península (ese e»",
+"term_days_max": 2,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://laperxa.com/condiciones-de-venta/",
+"evidence_sha256": "72902812552bc3b10e1be5bbc5b70d752cdebb8e623d88812046f4aed8806fbf",
+"observed_at_utc": "2026-12-27T20:05:51.646494+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"ES:23910703H": {
+"literal": "NIF: 23910703H",
+"pages": [
+"acccf1fc05f6868064585d6aabf584de359dea0c8e7c72951716980c4db67ff4",
+"21481adfe77fd52f091e7ac4fea03bf5333b70f65560912f3615d00cc481b5d0"
+],
+"context": "gal - La perxa | Moda circular y sostenible 0 Vintage Outlet Vintage Outlet 0 Aviso legal Titularidad Denominación social: Gustavo Andrés Maldonado Gatica Nombre comercial: La Perxa Domicilio social: Av. Xàtiva, 48 BJ, 03820 Cocentaina, Alacant Email: info@laperxa.com Nombre de dominio: laperxa.com NIF: 23910703H Objeto El prestador, responsable del sitio web, pone a disposición de los usuarios el presente documento con el que pretende dar cumplimiento a las obligaciones dispuestas en la Ley 34/2002, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), así como informar a todo"
+}
+}
+}
+]
+}
