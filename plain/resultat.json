@@ -1,0 +1,3411 @@
+{
+"run": "eval-segona-215-52135428552-c11",
+"tar": "collect_206_c11.tar",
+"tar_sha256": "b68da7a7b1cca2031a0a3271d6a9b4b6e8b4abb5a6e271a74be66df6ee6e48e3",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "8b56452ec0eefa1ee70c6db2e96455a38ef51153c8745747f2cb6d3b6b85a490",
+"tools/s11_termini.py": "3c81c96cd412bf4d47f3fa089a0b4a0fca04c91abfe1405daf44fb676d668a74",
+"tools/s11_transportista.py": "ac0684af657023605ef65a6bd62842eb0c0c00860669ca4a59dfef4ea86c66f8",
+"tools/p05_dedup.py": "94c5e51a2daf185bf6ea9560a49d894e03387e6d1f50a703fde107cd12e42052",
+"data/governance/s11_transportistes.json": "afc6c9d2b0f88b8a0827846a9b5a6b8145a398db1a047dbe9353d6b323f437b5"
+},
+"hosts": 24,
+"decisions": {
+"HOLD": 21,
+"REJECT": 3
+},
+"pass_checks_distribution": {
+"0": 17,
+"2": 3,
+"7": 2,
+"9": 1,
+"11": 1
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"UNKNOWN": 22,
+"FAIL": 1,
+"PASS": 1
+},
+"dossiers": [
+{
+"host": "www.celusso.at",
+"country": "AT",
+"country_inferred": null,
+"pass_checks": 11,
+"decision": "HOLD",
+"reasons": [
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://www.celusso.at/impressum/",
+"evidence_sha256": "b51f53bc702bcb23bc53f25e357dc3aa99159d4d412c6f3a731765e52ecae0b1",
+"observed_at_utc": "2026-12-27T17:32:25.138971+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://www.celusso.at/impressum/",
+"evidence_sha256": "b51f53bc702bcb23bc53f25e357dc3aa99159d4d412c6f3a731765e52ecae0b1",
+"observed_at_utc": "2026-12-27T17:32:25.138971+00:00",
+"reason": "adreça a AT a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://www.celusso.at/produkt/100er-paket-ses-imagotag-vusion-2-6-bwr-gl440-elektronische-regaletiketten-3-farbig-edg2-0260-a/",
+"evidence_sha256": "ec0d200db240ca5a0f5967fbc14ce35093df7157d5fb3611da7882fb056b196a",
+"observed_at_utc": "2026-12-27T17:35:49.352159+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://www.celusso.at/produkt/100er-paket-ses-imagotag-vusion-2-6-bwr-gl440-elektronische-regaletiketten-3-farbig-edg2-0260-a/",
+"evidence_sha256": "ec0d200db240ca5a0f5967fbc14ce35093df7157d5fb3611da7882fb056b196a",
+"observed_at_utc": "2026-12-27T17:35:49.352159+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://www.celusso.at/produkt/100er-paket-ses-imagotag-vusion-2-6-bwr-gl440-elektronische-regaletiketten-3-farbig-edg2-0260-a/",
+"evidence_sha256": "ec0d200db240ca5a0f5967fbc14ce35093df7157d5fb3611da7882fb056b196a",
+"observed_at_utc": "2026-12-27T17:35:49.352159+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://www.celusso.at/produkt/100er-paket-ses-imagotag-vusion-2-6-bwr-gl440-elektronische-regaletiketten-3-farbig-edg2-0260-a/",
+"evidence_sha256": "ec0d200db240ca5a0f5967fbc14ce35093df7157d5fb3611da7882fb056b196a",
+"observed_at_utc": "2026-12-27T17:35:49.352159+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://www.celusso.at/produkt/100er-paket-ses-imagotag-vusion-2-6-bwr-gl440-elektronische-regaletiketten-3-farbig-edg2-0260-a/",
+"evidence_sha256": "ec0d200db240ca5a0f5967fbc14ce35093df7157d5fb3611da7882fb056b196a",
+"observed_at_utc": "2026-12-27T17:35:49.352159+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://www.celusso.at/produkt/100er-paket-ses-imagotag-vusion-2-6-bwr-gl440-elektronische-regaletiketten-3-farbig-edg2-0260-a/",
+"evidence_sha256": "ec0d200db240ca5a0f5967fbc14ce35093df7157d5fb3611da7882fb056b196a",
+"observed_at_utc": "2026-12-27T17:35:49.352159+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://www.celusso.at/zahlung-versand/",
+"evidence_sha256": "9999d73162bb95ff489c6d6f2ab32d21292754a0a97fffa152cc5174522dbf38",
+"observed_at_utc": "2026-12-27T17:33:11.495036+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («Google Pay») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://www.celusso.at/produkt/100er-paket-ses-imagotag-vusion-2-6-bwr-gl440-elektronische-regaletiketten-3-farbig-edg2-0260-a/",
+"evidence_sha256": "ec0d200db240ca5a0f5967fbc14ce35093df7157d5fb3611da7882fb056b196a",
+"observed_at_utc": "2026-12-27T17:35:49.352159+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya no confirmat a la política d’enviament",
+"examined_sha256": [
+"9999d73162bb95ff489c6d6f2ab32d21292754a0a97fffa152cc5174522dbf38",
+"ee1f1637cbcb1c13cdbe976e45401b4a0fcacf201f87b3ffeef2f3a84f42156a"
+]
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://www.celusso.at/agb/",
+"evidence_sha256": "ee1f1637cbcb1c13cdbe976e45401b4a0fcacf201f87b3ffeef2f3a84f42156a",
+"observed_at_utc": "2026-12-27T17:32:48.224987+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"AT:VAT:U74491089": {
+"literal": "ATU74491089",
+"pages": [
+"b51f53bc702bcb23bc53f25e357dc3aa99159d4d412c6f3a731765e52ecae0b1"
+],
+"context": ", § 63 GewO sowie Offenlegung gemäß § 25 MedienG Diensteanbieter und Medieninhaber Barnabás Cser Geschäftsbezeichnung / Onlineshop: Celusso Mautstraße 48, Tür 1 4655 Vorchdorf Österreich Telefon: +43 660 6914697 E-Mail: info@celusso.at Website: www.celusso.at Unternehmens- und Gewerbedaten UID-Nr.: ATU74491089 GLN: 9110019757541 GISA-Zahl Handel: 39537928 GISA-Zahl Computer-Service: 39537898 Gewerbeberechtigung Handel: Handelsgewerbe mit Ausnahme der reglementierten Handelsgewerbe und Handelsagent. Weitere Gewerbeberechtigung: Austausch von Standardindustriekomponenten von Personalcomputern unter Ausschl"
+}
+}
+},
+{
+"host": "peninsulavintage.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "patrons d’avís legal no definits per a ",
+"examined_sha256": [
+"0275b21f7611f7ae0f2c8aabe3e4cfffde55a323cdd7a42158ff5b41d8c74535"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "patrons d’adreça no definits per a ",
+"examined_sha256": [
+"0275b21f7611f7ae0f2c8aabe3e4cfffde55a323cdd7a42158ff5b41d8c74535"
+]
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/preguntas-frecuentes/",
+"evidence_sha256": "81249cfe3ac4f7dfd42ba36c543dbc77198dd83f26a5e96736a8022e1b3e7130",
+"observed_at_utc": "2026-12-27T17:34:10.338165+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «r el pedido antes. TALLAS ¿Cómo se cual es mi talla? Al ser todos los productos de segunda mano, solo hay una talla de cada prenda. En todos los productos especificamos las me»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "2c6c66eb0c7a2b8c8ccd026863b563954ea98f0da8dbfce085086e55504f74e6",
+"observed_at_utc": "2026-12-27T17:35:37.785997+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "2c6c66eb0c7a2b8c8ccd026863b563954ea98f0da8dbfce085086e55504f74e6",
+"observed_at_utc": "2026-12-27T17:35:37.785997+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "2c6c66eb0c7a2b8c8ccd026863b563954ea98f0da8dbfce085086e55504f74e6",
+"observed_at_utc": "2026-12-27T17:35:37.785997+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "2c6c66eb0c7a2b8c8ccd026863b563954ea98f0da8dbfce085086e55504f74e6",
+"observed_at_utc": "2026-12-27T17:35:37.785997+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "2c6c66eb0c7a2b8c8ccd026863b563954ea98f0da8dbfce085086e55504f74e6",
+"observed_at_utc": "2026-12-27T17:35:37.785997+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/preguntas-frecuentes/",
+"evidence_sha256": "81249cfe3ac4f7dfd42ba36c543dbc77198dd83f26a5e96736a8022e1b3e7130",
+"observed_at_utc": "2026-12-27T17:34:10.338165+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («tarjeta» a les preguntes freqüents (C-189-04)) i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/product/anillo-medusa/",
+"evidence_sha256": "2c6c66eb0c7a2b8c8ccd026863b563954ea98f0da8dbfce085086e55504f74e6",
+"observed_at_utc": "2026-12-27T17:35:37.785997+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://peninsulavintage.com/aviso-legal/",
+"evidence_sha256": "0275b21f7611f7ae0f2c8aabe3e4cfffde55a323cdd7a42158ff5b41d8c74535",
+"observed_at_utc": "2026-12-27T17:33:04.782002+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0275b21f7611f7ae0f2c8aabe3e4cfffde55a323cdd7a42158ff5b41d8c74535",
+"0d166fb2ffbd710a116cd4adb57d1a75194ce2ef3d2681ffdbc534d143f6bc80",
+"2c6c66eb0c7a2b8c8ccd026863b563954ea98f0da8dbfce085086e55504f74e6",
+"37bccec5db012e0718fdc7bb9ecf0e9f0e500674f7420e7bfff4723642ddbdc4",
+"4ccab6a60c2d5db9b954e4bd8ffa2bb83ca37a96ed8e07f57ed3656bf8013f2e",
+"5b81eb3531ed8c73b89a459f81bc8acaa54e5a22d279650fd9c58c7401d1b3ba",
+"734e0ead5e174fdebf56c0fa41cfea688d705a77d1b0160408b12ca504d01ef0",
+"81249cfe3ac4f7dfd42ba36c543dbc77198dd83f26a5e96736a8022e1b3e7130",
+"a6207906113e7916fb5cbb05548a1ee89b6acf44c7333bcc39d4a27532a5c3b5",
+"a67dca6f7c5689fa53ac34ecf095fcda388c46f0f177766a5434bde2fde2b566",
+"c35340103f18c1fedd7a4140c5c7020501b49209dad76adcbf8077b1fb234091",
+"d1f409fc6ef6f260a96cac97b760fd0313311d2adb31d029c456ae0a7a528f67"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "offbeatmilan.com",
+"country": "IT",
+"country_inferred": {
+"country": "IT",
+"evidence_sha256": "cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba",
+"rule": "C-215-18"
+},
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1951234dd4acd4eeafbd209fe24af353bd49bbc5fa3a4a4a7a597370b2f33008",
+"1f02b6fc6e1031e47704937ca04c14d0fb5d19349a323e7b35274e255050f7f5",
+"6ebf352304bee211c577246e32e56711b224b6834912426ebda1c12031b77e58",
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5",
+"cbe144ac22f1094725e91bf28f1df87a77dd1ca10f81951bb3efb84463eab8e7",
+"cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1951234dd4acd4eeafbd209fe24af353bd49bbc5fa3a4a4a7a597370b2f33008",
+"1f02b6fc6e1031e47704937ca04c14d0fb5d19349a323e7b35274e255050f7f5",
+"6ebf352304bee211c577246e32e56711b224b6834912426ebda1c12031b77e58",
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5",
+"cbe144ac22f1094725e91bf28f1df87a77dd1ca10f81951bb3efb84463eab8e7",
+"cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1951234dd4acd4eeafbd209fe24af353bd49bbc5fa3a4a4a7a597370b2f33008",
+"1f02b6fc6e1031e47704937ca04c14d0fb5d19349a323e7b35274e255050f7f5",
+"6ebf352304bee211c577246e32e56711b224b6834912426ebda1c12031b77e58",
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5",
+"cbe144ac22f1094725e91bf28f1df87a77dd1ca10f81951bb3efb84463eab8e7",
+"cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1951234dd4acd4eeafbd209fe24af353bd49bbc5fa3a4a4a7a597370b2f33008",
+"1f02b6fc6e1031e47704937ca04c14d0fb5d19349a323e7b35274e255050f7f5",
+"6ebf352304bee211c577246e32e56711b224b6834912426ebda1c12031b77e58",
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5",
+"cbe144ac22f1094725e91bf28f1df87a77dd1ca10f81951bb3efb84463eab8e7",
+"cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1951234dd4acd4eeafbd209fe24af353bd49bbc5fa3a4a4a7a597370b2f33008",
+"1f02b6fc6e1031e47704937ca04c14d0fb5d19349a323e7b35274e255050f7f5",
+"6ebf352304bee211c577246e32e56711b224b6834912426ebda1c12031b77e58",
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5",
+"cbe144ac22f1094725e91bf28f1df87a77dd1ca10f81951bb3efb84463eab8e7",
+"cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1951234dd4acd4eeafbd209fe24af353bd49bbc5fa3a4a4a7a597370b2f33008",
+"1f02b6fc6e1031e47704937ca04c14d0fb5d19349a323e7b35274e255050f7f5",
+"6ebf352304bee211c577246e32e56711b224b6834912426ebda1c12031b77e58",
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5",
+"cbe144ac22f1094725e91bf28f1df87a77dd1ca10f81951bb3efb84463eab8e7",
+"cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1951234dd4acd4eeafbd209fe24af353bd49bbc5fa3a4a4a7a597370b2f33008",
+"1f02b6fc6e1031e47704937ca04c14d0fb5d19349a323e7b35274e255050f7f5",
+"6ebf352304bee211c577246e32e56711b224b6834912426ebda1c12031b77e58",
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5",
+"cbe144ac22f1094725e91bf28f1df87a77dd1ca10f81951bb3efb84463eab8e7",
+"cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1951234dd4acd4eeafbd209fe24af353bd49bbc5fa3a4a4a7a597370b2f33008",
+"1f02b6fc6e1031e47704937ca04c14d0fb5d19349a323e7b35274e255050f7f5",
+"6ebf352304bee211c577246e32e56711b224b6834912426ebda1c12031b77e58",
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5",
+"cbe144ac22f1094725e91bf28f1df87a77dd1ca10f81951bb3efb84463eab8e7",
+"cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1951234dd4acd4eeafbd209fe24af353bd49bbc5fa3a4a4a7a597370b2f33008",
+"1f02b6fc6e1031e47704937ca04c14d0fb5d19349a323e7b35274e255050f7f5",
+"6ebf352304bee211c577246e32e56711b224b6834912426ebda1c12031b77e58",
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5",
+"cbe144ac22f1094725e91bf28f1df87a77dd1ca10f81951bb3efb84463eab8e7",
+"cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1951234dd4acd4eeafbd209fe24af353bd49bbc5fa3a4a4a7a597370b2f33008",
+"1f02b6fc6e1031e47704937ca04c14d0fb5d19349a323e7b35274e255050f7f5",
+"6ebf352304bee211c577246e32e56711b224b6834912426ebda1c12031b77e58",
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5",
+"cbe144ac22f1094725e91bf28f1df87a77dd1ca10f81951bb3efb84463eab8e7",
+"cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1951234dd4acd4eeafbd209fe24af353bd49bbc5fa3a4a4a7a597370b2f33008",
+"1f02b6fc6e1031e47704937ca04c14d0fb5d19349a323e7b35274e255050f7f5",
+"6ebf352304bee211c577246e32e56711b224b6834912426ebda1c12031b77e58",
+"8c47966054a6a7275722f6a7bc3ad2169bfb50c6bdf8cfc64c73814d01f247a5",
+"cbe144ac22f1094725e91bf28f1df87a77dd1ca10f81951bb3efb84463eab8e7",
+"cc663fa51136f0e73e7cedfcfb11363f2f9fb2201cb844a3c7404051035eedba"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "retronia.de",
+"country": "",
+"country_inferred": null,
+"pass_checks": 7,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "patrons d’avís legal no definits per a ",
+"examined_sha256": [
+"dbfe133395fe56767a09e62486e0df75282853c3776cc150ce17f1c205e63060"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "patrons d’adreça no definits per a ",
+"examined_sha256": [
+"dbfe133395fe56767a09e62486e0df75282853c3776cc150ce17f1c205e63060"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"cbb0969384b7315968ba38a5756e9d6000e060841ec762ed57a58ad861660e12"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://retronia.de/p/oberhemd-bellevue-cremebeige.html",
+"evidence_sha256": "cbb0969384b7315968ba38a5756e9d6000e060841ec762ed57a58ad861660e12",
+"observed_at_utc": "2026-12-27T17:35:12.917957+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://retronia.de/p/oberhemd-bellevue-cremebeige.html",
+"evidence_sha256": "cbb0969384b7315968ba38a5756e9d6000e060841ec762ed57a58ad861660e12",
+"observed_at_utc": "2026-12-27T17:35:12.917957+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://retronia.de/p/oberhemd-bellevue-cremebeige.html",
+"evidence_sha256": "cbb0969384b7315968ba38a5756e9d6000e060841ec762ed57a58ad861660e12",
+"observed_at_utc": "2026-12-27T17:35:12.917957+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://retronia.de/p/oberhemd-bellevue-cremebeige.html",
+"evidence_sha256": "cbb0969384b7315968ba38a5756e9d6000e060841ec762ed57a58ad861660e12",
+"observed_at_utc": "2026-12-27T17:35:12.917957+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://retronia.de/p/oberhemd-bellevue-cremebeige.html",
+"evidence_sha256": "cbb0969384b7315968ba38a5756e9d6000e060841ec762ed57a58ad861660e12",
+"observed_at_utc": "2026-12-27T17:35:12.917957+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://retronia.de/p/oberhemd-bellevue-cremebeige.html",
+"evidence_sha256": "cbb0969384b7315968ba38a5756e9d6000e060841ec762ed57a58ad861660e12",
+"observed_at_utc": "2026-12-27T17:35:12.917957+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («Kreditkarte») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "cap peça amb estoc actiu observada a la botiga",
+"examined_sha256": [
+"cbb0969384b7315968ba38a5756e9d6000e060841ec762ed57a58ad861660e12",
+"97aa294407bcfb0b1a7f149964f61ba4fe07f25acbe0f291d610b0587dc4a9f5",
+"fb8869398598e932d1d7bf4e3691111c08b104e83ccfab73d2fd05902410b93f",
+"5870522e9179c229c997b8952389b474360e3b316c335932b2b7e99237928add",
+"296877b9c009cb873ce6b34ba15c0e7fa73fd77012f0dc433dbfa41e178f8009",
+"a53af58ca19358519229779de41a969924aa6c5111f93b4b522f8f3cfa97dc27",
+"b32b61465ec25275cd103932e4e5c544ef64128ff08dec0995aeda1310d211b8",
+"849c6f41e4082581d21366c7ac6869b03b2d36ec024d099a9134f360621b1529",
+"e20cf88f5625278f1f4c9bedd858952024c7eccce400feb2e5b47e84fa229f87",
+"e95764828d01b2f640aa25a527bedaba80dcd0cea5cc6d68b59360c02686183d",
+"2591e66d0983fbd9c9dde820eab242f68770b646b14e9892d376be158fa70d1c",
+"915e06f1f4001ae32cdfaa72d8cb09ad192a3fcc167b8facc73c88d8745f73dd"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "FAIL",
+"evidence_url": "https://retronia.de/shop-service/versand-und-zahlungsbedingungen/",
+"evidence_sha256": "3a1d777c66e0adbd2dfd82fc622b2a9bbb0eda2fbf185844daab370464a60c46",
+"observed_at_utc": "2026-12-27T17:33:26.380551+00:00",
+"reason": "C-211-44: la política d’enviament té una llista tancada de països sense Espanya: «gelten folgende Bedingungen: Die Lieferung erfolgt im Inland (Deutschland) und in die nachstehenden Länder : Australien, Japan, Kanada, Liechtenstein, Neuseeland, Niederlande, Norwegen, Österreich, Schweiz. Versandkosten (inklusive gesetzliche Mehrwertsteuer) Lieferungen im Inland (De»"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://retronia.de/shop-service/kontakt/",
+"evidence_sha256": "dbfe133395fe56767a09e62486e0df75282853c3776cc150ce17f1c205e63060",
+"observed_at_utc": "2026-12-27T17:32:22.570308+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {}
+},
+{
+"host": "prelovedrevolution.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 7,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "patrons d’avís legal no definits per a ",
+"examined_sha256": [
+"ff30af93f27d040fc7f74b9f37b317e4ec270eeecc184164f54a9c10cf900ff7"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "patrons d’adreça no definits per a ",
+"examined_sha256": [
+"ff30af93f27d040fc7f74b9f37b317e4ec270eeecc184164f54a9c10cf900ff7"
+]
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://www.prelovedrevolution.com/produkt/max-co-sportlicher-baumwollblazer/",
+"evidence_sha256": "dc80840d20fb5ed87740ec6516a02827116ff37ed8f2e72a1750a1b0b368fb22",
+"observed_at_utc": "2026-12-27T17:39:05.255484+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://www.prelovedrevolution.com/produkt/max-co-sportlicher-baumwollblazer/",
+"evidence_sha256": "dc80840d20fb5ed87740ec6516a02827116ff37ed8f2e72a1750a1b0b368fb22",
+"observed_at_utc": "2026-12-27T17:39:05.255484+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://www.prelovedrevolution.com/produkt/max-co-sportlicher-baumwollblazer/",
+"evidence_sha256": "dc80840d20fb5ed87740ec6516a02827116ff37ed8f2e72a1750a1b0b368fb22",
+"observed_at_utc": "2026-12-27T17:39:05.255484+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "fitxa sense fotografia",
+"examined_sha256": [
+"dc80840d20fb5ed87740ec6516a02827116ff37ed8f2e72a1750a1b0b368fb22"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://www.prelovedrevolution.com/produkt/max-co-sportlicher-baumwollblazer/",
+"evidence_sha256": "dc80840d20fb5ed87740ec6516a02827116ff37ed8f2e72a1750a1b0b368fb22",
+"observed_at_utc": "2026-12-27T17:39:05.255484+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://www.prelovedrevolution.com/produkt/max-co-sportlicher-baumwollblazer/",
+"evidence_sha256": "dc80840d20fb5ed87740ec6516a02827116ff37ed8f2e72a1750a1b0b368fb22",
+"observed_at_utc": "2026-12-27T17:39:05.255484+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "pagament amb protecció del comprador no indicat a la fitxa ni a la pàgina de pagament",
+"examined_sha256": [
+"dc80840d20fb5ed87740ec6516a02827116ff37ed8f2e72a1750a1b0b368fb22"
+]
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://www.prelovedrevolution.com/produkt/max-co-sportlicher-baumwollblazer/",
+"evidence_sha256": "dc80840d20fb5ed87740ec6516a02827116ff37ed8f2e72a1750a1b0b368fb22",
+"observed_at_utc": "2026-12-27T17:39:05.255484+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://www.prelovedrevolution.com/agb/",
+"evidence_sha256": "dcec0d0ad81592e4d3c0853260cf8eafb61614364e1953c0ea85ee4d75c1cf62",
+"observed_at_utc": "2026-12-27T17:32:58.670726+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0b061f8096b3cd7af1dfcd3dd53fa58de5389d287de87c1c3d4e2c062066e3f9",
+"1478641d8830dc5df9dc45eb98186f6cc5fb748ca0c441169a9bece4c9a2ed31",
+"2855a315ddb84fcfbf225b7d87050d1114bc559e46b4a49f8d37c54e570d349e",
+"5da88da2b7810595bb9213fe34518ceb70585a8838a4d4390af49178357ce271",
+"87911c5a2efbce212fa9d323bf406feab065477f4e202507ba08ca454efd575b",
+"88dd95ee6a6da478bc5882a47c42971a72b03eefda2c855ae86eb1f3df348076",
+"9900f20a7d8d0a5d49c9becc777c9081b4a10391c28b4284356d747462c1b9b6",
+"a73aa2b8e78a9deeeb06deb7fa5d2ee00816576a70e9090d3072018ac90bc8f5",
+"a9f94c2a70ef8548dc203655eb9e6047a00e59ae2ce1b35dbc43f25954026370",
+"afd3a74f69b90755007ec86a5512bddb37b58d6194ad62ccd73548abb854cf52",
+"dc80840d20fb5ed87740ec6516a02827116ff37ed8f2e72a1750a1b0b368fb22",
+"dcec0d0ad81592e4d3c0853260cf8eafb61614364e1953c0ea85ee4d75c1cf62",
+"e4ad47bba1c88f5bc8a9708e8e23fe3e2d5b6777b7a4ed4f6996437be6541275",
+"fd97a27c213849668b90a0612aa7d086996474800aae8ce03c6c2658643c3cda",
+"ff30af93f27d040fc7f74b9f37b317e4ec270eeecc184164f54a9c10cf900ff7"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "ninetyvintage.com",
+"country": "DE",
+"country_inferred": null,
+"pass_checks": 2,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S01_LEGAL_ID_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"97cd9c591e240f8fb207d886c3b7e03fb2e7f00d533e5533df28f661b32012a2"
+]
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://www.ninetyvintage.com/policies/legal-notice",
+"evidence_sha256": "97cd9c591e240f8fb207d886c3b7e03fb2e7f00d533e5533df28f661b32012a2",
+"observed_at_utc": "2026-12-27T17:38:29.863252+00:00",
+"reason": "adreça a DE a l’avís legal"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://www.ninetyvintage.com/policies/shipping-policy",
+"evidence_sha256": "0b359772e6c1cd137865b09061e835a461b60fc8c079c79d3ad5c7a43bc82cd1",
+"observed_at_utc": "2026-12-27T17:39:11.243309+00:00",
+"reason": "D-189-02: transportista declarat DHL_DE (3-4 Werktage) des de DE: cas pitjor 6 dies naturals, dins de 5 dies laborables; la botiga ven a Espanya (selector de país) i hi té enviament configurat (C-215-17); termini d’entrega a Espanya no declarat",
+"rule": "D-189-02",
+"carrier": "DHL_DE",
+"term_days_max": 6
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"999fbefea6755e756185b7657ccdba2e70850e5a16fc425f818ef8604daa1412",
+"a62940df7698b695a0b5711be44a87d69d3671eb1044c6e96e467cbd5bc44b51"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0b359772e6c1cd137865b09061e835a461b60fc8c079c79d3ad5c7a43bc82cd1",
+"1dccf2c493dd121a657ae468ccdfab83da0f808ac36a8627c37bcf1962af2ec8",
+"3e21c07b626b00b6724cef1fd3eea7aa3236d0cb81118dcb4f38634c19cdaf4d",
+"51fa4d3ca2c57951cd1b02d5a30306d4f07aef690986ec41fb1822300aa358c2",
+"53a7ac6756605c61294abc3c77c4bb0538f8e22171d224e765196733c286c896",
+"78d9071569a4bb3e247b33174e7df382d8bfa30ed40fd7ad138b0439b4e74ed6",
+"82ef90478a02bd134059c5a9409538dee15a60a854b42e413962371a9f60b873",
+"87c5c0bb9596ead943652fd1b715cd736599fe5691c9d66cb497e75c01a16545",
+"97cd9c591e240f8fb207d886c3b7e03fb2e7f00d533e5533df28f661b32012a2",
+"999fbefea6755e756185b7657ccdba2e70850e5a16fc425f818ef8604daa1412",
+"a62940df7698b695a0b5711be44a87d69d3671eb1044c6e96e467cbd5bc44b51",
+"b07e991bbf8f94df8b52a3e3f3b15c23ae197f099cf42c244eb82a6abec5692a"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0b359772e6c1cd137865b09061e835a461b60fc8c079c79d3ad5c7a43bc82cd1",
+"1dccf2c493dd121a657ae468ccdfab83da0f808ac36a8627c37bcf1962af2ec8",
+"3e21c07b626b00b6724cef1fd3eea7aa3236d0cb81118dcb4f38634c19cdaf4d",
+"51fa4d3ca2c57951cd1b02d5a30306d4f07aef690986ec41fb1822300aa358c2",
+"53a7ac6756605c61294abc3c77c4bb0538f8e22171d224e765196733c286c896",
+"78d9071569a4bb3e247b33174e7df382d8bfa30ed40fd7ad138b0439b4e74ed6",
+"82ef90478a02bd134059c5a9409538dee15a60a854b42e413962371a9f60b873",
+"87c5c0bb9596ead943652fd1b715cd736599fe5691c9d66cb497e75c01a16545",
+"97cd9c591e240f8fb207d886c3b7e03fb2e7f00d533e5533df28f661b32012a2",
+"999fbefea6755e756185b7657ccdba2e70850e5a16fc425f818ef8604daa1412",
+"a62940df7698b695a0b5711be44a87d69d3671eb1044c6e96e467cbd5bc44b51",
+"b07e991bbf8f94df8b52a3e3f3b15c23ae197f099cf42c244eb82a6abec5692a"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0b359772e6c1cd137865b09061e835a461b60fc8c079c79d3ad5c7a43bc82cd1",
+"1dccf2c493dd121a657ae468ccdfab83da0f808ac36a8627c37bcf1962af2ec8",
+"3e21c07b626b00b6724cef1fd3eea7aa3236d0cb81118dcb4f38634c19cdaf4d",
+"51fa4d3ca2c57951cd1b02d5a30306d4f07aef690986ec41fb1822300aa358c2",
+"53a7ac6756605c61294abc3c77c4bb0538f8e22171d224e765196733c286c896",
+"78d9071569a4bb3e247b33174e7df382d8bfa30ed40fd7ad138b0439b4e74ed6",
+"82ef90478a02bd134059c5a9409538dee15a60a854b42e413962371a9f60b873",
+"87c5c0bb9596ead943652fd1b715cd736599fe5691c9d66cb497e75c01a16545",
+"97cd9c591e240f8fb207d886c3b7e03fb2e7f00d533e5533df28f661b32012a2",
+"999fbefea6755e756185b7657ccdba2e70850e5a16fc425f818ef8604daa1412",
+"a62940df7698b695a0b5711be44a87d69d3671eb1044c6e96e467cbd5bc44b51",
+"b07e991bbf8f94df8b52a3e3f3b15c23ae197f099cf42c244eb82a6abec5692a"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0b359772e6c1cd137865b09061e835a461b60fc8c079c79d3ad5c7a43bc82cd1",
+"1dccf2c493dd121a657ae468ccdfab83da0f808ac36a8627c37bcf1962af2ec8",
+"3e21c07b626b00b6724cef1fd3eea7aa3236d0cb81118dcb4f38634c19cdaf4d",
+"51fa4d3ca2c57951cd1b02d5a30306d4f07aef690986ec41fb1822300aa358c2",
+"53a7ac6756605c61294abc3c77c4bb0538f8e22171d224e765196733c286c896",
+"78d9071569a4bb3e247b33174e7df382d8bfa30ed40fd7ad138b0439b4e74ed6",
+"82ef90478a02bd134059c5a9409538dee15a60a854b42e413962371a9f60b873",
+"87c5c0bb9596ead943652fd1b715cd736599fe5691c9d66cb497e75c01a16545",
+"97cd9c591e240f8fb207d886c3b7e03fb2e7f00d533e5533df28f661b32012a2",
+"999fbefea6755e756185b7657ccdba2e70850e5a16fc425f818ef8604daa1412",
+"a62940df7698b695a0b5711be44a87d69d3671eb1044c6e96e467cbd5bc44b51",
+"b07e991bbf8f94df8b52a3e3f3b15c23ae197f099cf42c244eb82a6abec5692a"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0b359772e6c1cd137865b09061e835a461b60fc8c079c79d3ad5c7a43bc82cd1",
+"1dccf2c493dd121a657ae468ccdfab83da0f808ac36a8627c37bcf1962af2ec8",
+"3e21c07b626b00b6724cef1fd3eea7aa3236d0cb81118dcb4f38634c19cdaf4d",
+"51fa4d3ca2c57951cd1b02d5a30306d4f07aef690986ec41fb1822300aa358c2",
+"53a7ac6756605c61294abc3c77c4bb0538f8e22171d224e765196733c286c896",
+"78d9071569a4bb3e247b33174e7df382d8bfa30ed40fd7ad138b0439b4e74ed6",
+"82ef90478a02bd134059c5a9409538dee15a60a854b42e413962371a9f60b873",
+"87c5c0bb9596ead943652fd1b715cd736599fe5691c9d66cb497e75c01a16545",
+"97cd9c591e240f8fb207d886c3b7e03fb2e7f00d533e5533df28f661b32012a2",
+"999fbefea6755e756185b7657ccdba2e70850e5a16fc425f818ef8604daa1412",
+"a62940df7698b695a0b5711be44a87d69d3671eb1044c6e96e467cbd5bc44b51",
+"b07e991bbf8f94df8b52a3e3f3b15c23ae197f099cf42c244eb82a6abec5692a"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0b359772e6c1cd137865b09061e835a461b60fc8c079c79d3ad5c7a43bc82cd1",
+"1dccf2c493dd121a657ae468ccdfab83da0f808ac36a8627c37bcf1962af2ec8",
+"3e21c07b626b00b6724cef1fd3eea7aa3236d0cb81118dcb4f38634c19cdaf4d",
+"51fa4d3ca2c57951cd1b02d5a30306d4f07aef690986ec41fb1822300aa358c2",
+"53a7ac6756605c61294abc3c77c4bb0538f8e22171d224e765196733c286c896",
+"78d9071569a4bb3e247b33174e7df382d8bfa30ed40fd7ad138b0439b4e74ed6",
+"82ef90478a02bd134059c5a9409538dee15a60a854b42e413962371a9f60b873",
+"87c5c0bb9596ead943652fd1b715cd736599fe5691c9d66cb497e75c01a16545",
+"97cd9c591e240f8fb207d886c3b7e03fb2e7f00d533e5533df28f661b32012a2",
+"999fbefea6755e756185b7657ccdba2e70850e5a16fc425f818ef8604daa1412",
+"a62940df7698b695a0b5711be44a87d69d3671eb1044c6e96e467cbd5bc44b51",
+"b07e991bbf8f94df8b52a3e3f3b15c23ae197f099cf42c244eb82a6abec5692a"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0b359772e6c1cd137865b09061e835a461b60fc8c079c79d3ad5c7a43bc82cd1",
+"1dccf2c493dd121a657ae468ccdfab83da0f808ac36a8627c37bcf1962af2ec8",
+"3e21c07b626b00b6724cef1fd3eea7aa3236d0cb81118dcb4f38634c19cdaf4d",
+"51fa4d3ca2c57951cd1b02d5a30306d4f07aef690986ec41fb1822300aa358c2",
+"53a7ac6756605c61294abc3c77c4bb0538f8e22171d224e765196733c286c896",
+"78d9071569a4bb3e247b33174e7df382d8bfa30ed40fd7ad138b0439b4e74ed6",
+"82ef90478a02bd134059c5a9409538dee15a60a854b42e413962371a9f60b873",
+"87c5c0bb9596ead943652fd1b715cd736599fe5691c9d66cb497e75c01a16545",
+"97cd9c591e240f8fb207d886c3b7e03fb2e7f00d533e5533df28f661b32012a2",
+"999fbefea6755e756185b7657ccdba2e70850e5a16fc425f818ef8604daa1412",
+"a62940df7698b695a0b5711be44a87d69d3671eb1044c6e96e467cbd5bc44b51",
+"b07e991bbf8f94df8b52a3e3f3b15c23ae197f099cf42c244eb82a6abec5692a"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0b359772e6c1cd137865b09061e835a461b60fc8c079c79d3ad5c7a43bc82cd1",
+"1dccf2c493dd121a657ae468ccdfab83da0f808ac36a8627c37bcf1962af2ec8",
+"3e21c07b626b00b6724cef1fd3eea7aa3236d0cb81118dcb4f38634c19cdaf4d",
+"51fa4d3ca2c57951cd1b02d5a30306d4f07aef690986ec41fb1822300aa358c2",
+"53a7ac6756605c61294abc3c77c4bb0538f8e22171d224e765196733c286c896",
+"78d9071569a4bb3e247b33174e7df382d8bfa30ed40fd7ad138b0439b4e74ed6",
+"82ef90478a02bd134059c5a9409538dee15a60a854b42e413962371a9f60b873",
+"87c5c0bb9596ead943652fd1b715cd736599fe5691c9d66cb497e75c01a16545",
+"97cd9c591e240f8fb207d886c3b7e03fb2e7f00d533e5533df28f661b32012a2",
+"999fbefea6755e756185b7657ccdba2e70850e5a16fc425f818ef8604daa1412",
+"a62940df7698b695a0b5711be44a87d69d3671eb1044c6e96e467cbd5bc44b51",
+"b07e991bbf8f94df8b52a3e3f3b15c23ae197f099cf42c244eb82a6abec5692a"
+]
+}
+},
+"ids": {
+"DE:VAT:406871707": {
+"literal": "DE406871707",
+"pages": [
+"97cd9c591e240f8fb207d886c3b7e03fb2e7f00d533e5533df28f661b32012a2"
+],
+"context": "gital Services Act). Provider ninetyvintage Simon Püschel Peterstraße 36 20355 Hamburg Germany Represented by Simon Püschel Contact E-mail: ninetyvintage@gmx.net Instagram: @ninetyvintage VAT identification number VAT identification number pursuant to § 27a of the German Value Added Tax Act (UStG): DE406871707 Margin scheme We apply the margin scheme for second-hand goods pursuant to § 25a UStG. Value added tax is therefore not shown separately on our invoices. Consumer dispute resolution We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board"
+}
+}
+},
+{
+"host": "www.rare-rags.de",
+"country": "DE",
+"country_inferred": null,
+"pass_checks": 2,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://www.rare-rags.de/policies/terms-of-service",
+"evidence_sha256": "1271c44f34bc5063e8b28f7448dbef6aa3cc7d1929a45ec31e401ec45efe8174",
+"observed_at_utc": "2026-12-27T17:32:40.528137+00:00",
+"reason": "C-189-04: forma jurídica/identificador i adreça a les condicions generals: «berweisung erfolgt die Zahlungsabwicklung über den Zahlungsdienstleister Sofort GmbH (Theresienhöhe 12, 80339 München, Deutschland; „SOFORT“). Die Sofort GmbH ist e»"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://www.rare-rags.de/policies/terms-of-service",
+"evidence_sha256": "1271c44f34bc5063e8b28f7448dbef6aa3cc7d1929a45ec31e401ec45efe8174",
+"observed_at_utc": "2026-12-27T17:32:40.528137+00:00",
+"reason": "C-189-04: adreça a DE a les condicions generals"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya o a tota la UE: «gram TikTok WhatsApp Versand Zahlung und Versand Liefergebiet und Versandkosten Innerhalb der Europäischen Union liefern wir nach Deutschland, Österreich, Italien, Frankreich und in die Nieder»; termini d’entrega a Espanya no declarat (només terminis DOMESTIC, NON_EU)",
+"examined_sha256": [
+"ef4e977ad028f90b9cdbb98e09a604eed207ee2ca46a7ff4f39688ceff125cb5"
+],
+"missing_field": "S11.termini_entrega_espanya",
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"f05f48262b91b6b84376858b0b33492b9398ad9a949ee5dedaf5ebceaf9f98b5",
+"1271c44f34bc5063e8b28f7448dbef6aa3cc7d1929a45ec31e401ec45efe8174"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1271c44f34bc5063e8b28f7448dbef6aa3cc7d1929a45ec31e401ec45efe8174",
+"588ddbdad732070a9b5c10edd4ed67f56d2aa9023678d089f16f24af0712b486",
+"88192b7f187408b499a0413c5fb06286abd883c256ed4fb0d061e3f45e4ef681",
+"91f08409519a824b1c5e36f687fedc7346ccbd7713bbbab8ce212911b9c03247",
+"948d790525fa2dccdfcf9e8e80f829c56ca72ccc5a4fab8b171a0bd7155dd26c",
+"b0426d0631849eab014a2a8f4d1104c878dfe109497dc53a04ef059ef7f277d9",
+"c3e28ccbbbe64728601b93d31fe06ef5a04e144900c0ad5f33474f144d69cea4",
+"d9b8c4abbce4b85084f4c560b87fee399dde13c8bd0167ef2950cb51a8ebb88e",
+"ed4cce33b05294b0007d0938885c4d86a6ecda2b4f5812e5e11d91df4f5ce0cb",
+"ef4e977ad028f90b9cdbb98e09a604eed207ee2ca46a7ff4f39688ceff125cb5",
+"f05f48262b91b6b84376858b0b33492b9398ad9a949ee5dedaf5ebceaf9f98b5"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1271c44f34bc5063e8b28f7448dbef6aa3cc7d1929a45ec31e401ec45efe8174",
+"588ddbdad732070a9b5c10edd4ed67f56d2aa9023678d089f16f24af0712b486",
+"88192b7f187408b499a0413c5fb06286abd883c256ed4fb0d061e3f45e4ef681",
+"91f08409519a824b1c5e36f687fedc7346ccbd7713bbbab8ce212911b9c03247",
+"948d790525fa2dccdfcf9e8e80f829c56ca72ccc5a4fab8b171a0bd7155dd26c",
+"b0426d0631849eab014a2a8f4d1104c878dfe109497dc53a04ef059ef7f277d9",
+"c3e28ccbbbe64728601b93d31fe06ef5a04e144900c0ad5f33474f144d69cea4",
+"d9b8c4abbce4b85084f4c560b87fee399dde13c8bd0167ef2950cb51a8ebb88e",
+"ed4cce33b05294b0007d0938885c4d86a6ecda2b4f5812e5e11d91df4f5ce0cb",
+"ef4e977ad028f90b9cdbb98e09a604eed207ee2ca46a7ff4f39688ceff125cb5",
+"f05f48262b91b6b84376858b0b33492b9398ad9a949ee5dedaf5ebceaf9f98b5"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1271c44f34bc5063e8b28f7448dbef6aa3cc7d1929a45ec31e401ec45efe8174",
+"588ddbdad732070a9b5c10edd4ed67f56d2aa9023678d089f16f24af0712b486",
+"88192b7f187408b499a0413c5fb06286abd883c256ed4fb0d061e3f45e4ef681",
+"91f08409519a824b1c5e36f687fedc7346ccbd7713bbbab8ce212911b9c03247",
+"948d790525fa2dccdfcf9e8e80f829c56ca72ccc5a4fab8b171a0bd7155dd26c",
+"b0426d0631849eab014a2a8f4d1104c878dfe109497dc53a04ef059ef7f277d9",
+"c3e28ccbbbe64728601b93d31fe06ef5a04e144900c0ad5f33474f144d69cea4",
+"d9b8c4abbce4b85084f4c560b87fee399dde13c8bd0167ef2950cb51a8ebb88e",
+"ed4cce33b05294b0007d0938885c4d86a6ecda2b4f5812e5e11d91df4f5ce0cb",
+"ef4e977ad028f90b9cdbb98e09a604eed207ee2ca46a7ff4f39688ceff125cb5",
+"f05f48262b91b6b84376858b0b33492b9398ad9a949ee5dedaf5ebceaf9f98b5"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1271c44f34bc5063e8b28f7448dbef6aa3cc7d1929a45ec31e401ec45efe8174",
+"588ddbdad732070a9b5c10edd4ed67f56d2aa9023678d089f16f24af0712b486",
+"88192b7f187408b499a0413c5fb06286abd883c256ed4fb0d061e3f45e4ef681",
+"91f08409519a824b1c5e36f687fedc7346ccbd7713bbbab8ce212911b9c03247",
+"948d790525fa2dccdfcf9e8e80f829c56ca72ccc5a4fab8b171a0bd7155dd26c",
+"b0426d0631849eab014a2a8f4d1104c878dfe109497dc53a04ef059ef7f277d9",
+"c3e28ccbbbe64728601b93d31fe06ef5a04e144900c0ad5f33474f144d69cea4",
+"d9b8c4abbce4b85084f4c560b87fee399dde13c8bd0167ef2950cb51a8ebb88e",
+"ed4cce33b05294b0007d0938885c4d86a6ecda2b4f5812e5e11d91df4f5ce0cb",
+"ef4e977ad028f90b9cdbb98e09a604eed207ee2ca46a7ff4f39688ceff125cb5",
+"f05f48262b91b6b84376858b0b33492b9398ad9a949ee5dedaf5ebceaf9f98b5"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1271c44f34bc5063e8b28f7448dbef6aa3cc7d1929a45ec31e401ec45efe8174",
+"588ddbdad732070a9b5c10edd4ed67f56d2aa9023678d089f16f24af0712b486",
+"88192b7f187408b499a0413c5fb06286abd883c256ed4fb0d061e3f45e4ef681",
+"91f08409519a824b1c5e36f687fedc7346ccbd7713bbbab8ce212911b9c03247",
+"948d790525fa2dccdfcf9e8e80f829c56ca72ccc5a4fab8b171a0bd7155dd26c",
+"b0426d0631849eab014a2a8f4d1104c878dfe109497dc53a04ef059ef7f277d9",
+"c3e28ccbbbe64728601b93d31fe06ef5a04e144900c0ad5f33474f144d69cea4",
+"d9b8c4abbce4b85084f4c560b87fee399dde13c8bd0167ef2950cb51a8ebb88e",
+"ed4cce33b05294b0007d0938885c4d86a6ecda2b4f5812e5e11d91df4f5ce0cb",
+"ef4e977ad028f90b9cdbb98e09a604eed207ee2ca46a7ff4f39688ceff125cb5",
+"f05f48262b91b6b84376858b0b33492b9398ad9a949ee5dedaf5ebceaf9f98b5"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1271c44f34bc5063e8b28f7448dbef6aa3cc7d1929a45ec31e401ec45efe8174",
+"588ddbdad732070a9b5c10edd4ed67f56d2aa9023678d089f16f24af0712b486",
+"88192b7f187408b499a0413c5fb06286abd883c256ed4fb0d061e3f45e4ef681",
+"91f08409519a824b1c5e36f687fedc7346ccbd7713bbbab8ce212911b9c03247",
+"948d790525fa2dccdfcf9e8e80f829c56ca72ccc5a4fab8b171a0bd7155dd26c",
+"b0426d0631849eab014a2a8f4d1104c878dfe109497dc53a04ef059ef7f277d9",
+"c3e28ccbbbe64728601b93d31fe06ef5a04e144900c0ad5f33474f144d69cea4",
+"d9b8c4abbce4b85084f4c560b87fee399dde13c8bd0167ef2950cb51a8ebb88e",
+"ed4cce33b05294b0007d0938885c4d86a6ecda2b4f5812e5e11d91df4f5ce0cb",
+"ef4e977ad028f90b9cdbb98e09a604eed207ee2ca46a7ff4f39688ceff125cb5",
+"f05f48262b91b6b84376858b0b33492b9398ad9a949ee5dedaf5ebceaf9f98b5"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1271c44f34bc5063e8b28f7448dbef6aa3cc7d1929a45ec31e401ec45efe8174",
+"588ddbdad732070a9b5c10edd4ed67f56d2aa9023678d089f16f24af0712b486",
+"88192b7f187408b499a0413c5fb06286abd883c256ed4fb0d061e3f45e4ef681",
+"91f08409519a824b1c5e36f687fedc7346ccbd7713bbbab8ce212911b9c03247",
+"948d790525fa2dccdfcf9e8e80f829c56ca72ccc5a4fab8b171a0bd7155dd26c",
+"b0426d0631849eab014a2a8f4d1104c878dfe109497dc53a04ef059ef7f277d9",
+"c3e28ccbbbe64728601b93d31fe06ef5a04e144900c0ad5f33474f144d69cea4",
+"d9b8c4abbce4b85084f4c560b87fee399dde13c8bd0167ef2950cb51a8ebb88e",
+"ed4cce33b05294b0007d0938885c4d86a6ecda2b4f5812e5e11d91df4f5ce0cb",
+"ef4e977ad028f90b9cdbb98e09a604eed207ee2ca46a7ff4f39688ceff125cb5",
+"f05f48262b91b6b84376858b0b33492b9398ad9a949ee5dedaf5ebceaf9f98b5"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1271c44f34bc5063e8b28f7448dbef6aa3cc7d1929a45ec31e401ec45efe8174",
+"588ddbdad732070a9b5c10edd4ed67f56d2aa9023678d089f16f24af0712b486",
+"88192b7f187408b499a0413c5fb06286abd883c256ed4fb0d061e3f45e4ef681",
+"91f08409519a824b1c5e36f687fedc7346ccbd7713bbbab8ce212911b9c03247",
+"948d790525fa2dccdfcf9e8e80f829c56ca72ccc5a4fab8b171a0bd7155dd26c",
+"b0426d0631849eab014a2a8f4d1104c878dfe109497dc53a04ef059ef7f277d9",
+"c3e28ccbbbe64728601b93d31fe06ef5a04e144900c0ad5f33474f144d69cea4",
+"d9b8c4abbce4b85084f4c560b87fee399dde13c8bd0167ef2950cb51a8ebb88e",
+"ed4cce33b05294b0007d0938885c4d86a6ecda2b4f5812e5e11d91df4f5ce0cb",
+"ef4e977ad028f90b9cdbb98e09a604eed207ee2ca46a7ff4f39688ceff125cb5",
+"f05f48262b91b6b84376858b0b33492b9398ad9a949ee5dedaf5ebceaf9f98b5"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "bhdvintage.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "patrons d’avís legal no definits per a ",
+"examined_sha256": [
+"8ad1b572a5bec5c06466e4ce770f97393813ba62305769fcf8e7fe82549e2ba7"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "patrons d’adreça no definits per a ",
+"examined_sha256": [
+"8ad1b572a5bec5c06466e4ce770f97393813ba62305769fcf8e7fe82549e2ba7"
+]
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"96bc8fcced316e778791b4b36452d2284389fcc2f6329bfb39636ffc79ba4d37"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0aad2bed9cd35bda7319c7b0d63f20650ffac3cc4e50167d57267710e3e2e088",
+"123b25643853921367387de114b5f810ff3fff66ceeff42ac0c781d2c9cbbfc5",
+"554c7ce58fc548d33b3df803ac00b517ad51ef4da3d1e2f68da7b7898b0feb9a",
+"5c54a7515d0a80e39b8e098455b986890747b8762f0fdd12511630290c4af6f2",
+"89abc7da0e8a9eacd0eae17987fd4a0ea1fad022615ef2e830cc468339733560",
+"8ad1b572a5bec5c06466e4ce770f97393813ba62305769fcf8e7fe82549e2ba7",
+"96bc8fcced316e778791b4b36452d2284389fcc2f6329bfb39636ffc79ba4d37"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0aad2bed9cd35bda7319c7b0d63f20650ffac3cc4e50167d57267710e3e2e088",
+"123b25643853921367387de114b5f810ff3fff66ceeff42ac0c781d2c9cbbfc5",
+"554c7ce58fc548d33b3df803ac00b517ad51ef4da3d1e2f68da7b7898b0feb9a",
+"5c54a7515d0a80e39b8e098455b986890747b8762f0fdd12511630290c4af6f2",
+"89abc7da0e8a9eacd0eae17987fd4a0ea1fad022615ef2e830cc468339733560",
+"8ad1b572a5bec5c06466e4ce770f97393813ba62305769fcf8e7fe82549e2ba7",
+"96bc8fcced316e778791b4b36452d2284389fcc2f6329bfb39636ffc79ba4d37"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0aad2bed9cd35bda7319c7b0d63f20650ffac3cc4e50167d57267710e3e2e088",
+"123b25643853921367387de114b5f810ff3fff66ceeff42ac0c781d2c9cbbfc5",
+"554c7ce58fc548d33b3df803ac00b517ad51ef4da3d1e2f68da7b7898b0feb9a",
+"5c54a7515d0a80e39b8e098455b986890747b8762f0fdd12511630290c4af6f2",
+"89abc7da0e8a9eacd0eae17987fd4a0ea1fad022615ef2e830cc468339733560",
+"8ad1b572a5bec5c06466e4ce770f97393813ba62305769fcf8e7fe82549e2ba7",
+"96bc8fcced316e778791b4b36452d2284389fcc2f6329bfb39636ffc79ba4d37"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0aad2bed9cd35bda7319c7b0d63f20650ffac3cc4e50167d57267710e3e2e088",
+"123b25643853921367387de114b5f810ff3fff66ceeff42ac0c781d2c9cbbfc5",
+"554c7ce58fc548d33b3df803ac00b517ad51ef4da3d1e2f68da7b7898b0feb9a",
+"5c54a7515d0a80e39b8e098455b986890747b8762f0fdd12511630290c4af6f2",
+"89abc7da0e8a9eacd0eae17987fd4a0ea1fad022615ef2e830cc468339733560",
+"8ad1b572a5bec5c06466e4ce770f97393813ba62305769fcf8e7fe82549e2ba7",
+"96bc8fcced316e778791b4b36452d2284389fcc2f6329bfb39636ffc79ba4d37"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0aad2bed9cd35bda7319c7b0d63f20650ffac3cc4e50167d57267710e3e2e088",
+"123b25643853921367387de114b5f810ff3fff66ceeff42ac0c781d2c9cbbfc5",
+"554c7ce58fc548d33b3df803ac00b517ad51ef4da3d1e2f68da7b7898b0feb9a",
+"5c54a7515d0a80e39b8e098455b986890747b8762f0fdd12511630290c4af6f2",
+"89abc7da0e8a9eacd0eae17987fd4a0ea1fad022615ef2e830cc468339733560",
+"8ad1b572a5bec5c06466e4ce770f97393813ba62305769fcf8e7fe82549e2ba7",
+"96bc8fcced316e778791b4b36452d2284389fcc2f6329bfb39636ffc79ba4d37"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0aad2bed9cd35bda7319c7b0d63f20650ffac3cc4e50167d57267710e3e2e088",
+"123b25643853921367387de114b5f810ff3fff66ceeff42ac0c781d2c9cbbfc5",
+"554c7ce58fc548d33b3df803ac00b517ad51ef4da3d1e2f68da7b7898b0feb9a",
+"5c54a7515d0a80e39b8e098455b986890747b8762f0fdd12511630290c4af6f2",
+"89abc7da0e8a9eacd0eae17987fd4a0ea1fad022615ef2e830cc468339733560",
+"8ad1b572a5bec5c06466e4ce770f97393813ba62305769fcf8e7fe82549e2ba7",
+"96bc8fcced316e778791b4b36452d2284389fcc2f6329bfb39636ffc79ba4d37"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0aad2bed9cd35bda7319c7b0d63f20650ffac3cc4e50167d57267710e3e2e088",
+"123b25643853921367387de114b5f810ff3fff66ceeff42ac0c781d2c9cbbfc5",
+"554c7ce58fc548d33b3df803ac00b517ad51ef4da3d1e2f68da7b7898b0feb9a",
+"5c54a7515d0a80e39b8e098455b986890747b8762f0fdd12511630290c4af6f2",
+"89abc7da0e8a9eacd0eae17987fd4a0ea1fad022615ef2e830cc468339733560",
+"8ad1b572a5bec5c06466e4ce770f97393813ba62305769fcf8e7fe82549e2ba7",
+"96bc8fcced316e778791b4b36452d2284389fcc2f6329bfb39636ffc79ba4d37"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0aad2bed9cd35bda7319c7b0d63f20650ffac3cc4e50167d57267710e3e2e088",
+"123b25643853921367387de114b5f810ff3fff66ceeff42ac0c781d2c9cbbfc5",
+"554c7ce58fc548d33b3df803ac00b517ad51ef4da3d1e2f68da7b7898b0feb9a",
+"5c54a7515d0a80e39b8e098455b986890747b8762f0fdd12511630290c4af6f2",
+"89abc7da0e8a9eacd0eae17987fd4a0ea1fad022615ef2e830cc468339733560",
+"8ad1b572a5bec5c06466e4ce770f97393813ba62305769fcf8e7fe82549e2ba7",
+"96bc8fcced316e778791b4b36452d2284389fcc2f6329bfb39636ffc79ba4d37"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0aad2bed9cd35bda7319c7b0d63f20650ffac3cc4e50167d57267710e3e2e088",
+"123b25643853921367387de114b5f810ff3fff66ceeff42ac0c781d2c9cbbfc5",
+"554c7ce58fc548d33b3df803ac00b517ad51ef4da3d1e2f68da7b7898b0feb9a",
+"5c54a7515d0a80e39b8e098455b986890747b8762f0fdd12511630290c4af6f2",
+"89abc7da0e8a9eacd0eae17987fd4a0ea1fad022615ef2e830cc468339733560",
+"8ad1b572a5bec5c06466e4ce770f97393813ba62305769fcf8e7fe82549e2ba7",
+"96bc8fcced316e778791b4b36452d2284389fcc2f6329bfb39636ffc79ba4d37"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "cercleboutique.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "emeraldislesports.com",
+"country": "GB",
+"country_inferred": {
+"country": "GB",
+"evidence_sha256": "6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"rule": "C-215-18"
+},
+"pass_checks": 0,
+"decision": "REJECT",
+"reasons": [
+"S02_UNITED_KINGDOM_EXCLUDED"
+],
+"checks": {
+"S02_EU": {
+"status": "FAIL",
+"evidence_url": "https://emeraldislesports.com/meta.json",
+"evidence_sha256": "6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"observed_at_utc": "2026-12-27T17:48:47.944929+00:00",
+"reason": "C-215-18: el sistema de la botiga declara que és a GB, fora de la UE",
+"rule": "C-215-18"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"10750cd6912b8e2441f088e4fbee53dfbbf6b0de08374538f86a9c2c65d55be3"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"10750cd6912b8e2441f088e4fbee53dfbbf6b0de08374538f86a9c2c65d55be3",
+"186750c78a93550e7ec81dd765308ba06fbbbe1ae10f8797f957f140e399ada0",
+"1bdc052aae0be5c23646f34303c3f0e5779a9098f2c9facc378759f20744d189",
+"6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"71222040dd4dde54dba02b8a94983abebe19e15c20dff8f7c145c69b28e7385a",
+"8bc4e3f111610a489a9591c47f36fcda2e86cc74c3375de1afbd2601ebc1517b",
+"b3629cbe00fb6fbd9dd1588fb33f4d2e0badc9b88a5ca4591371255011c004b1"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"10750cd6912b8e2441f088e4fbee53dfbbf6b0de08374538f86a9c2c65d55be3",
+"186750c78a93550e7ec81dd765308ba06fbbbe1ae10f8797f957f140e399ada0",
+"1bdc052aae0be5c23646f34303c3f0e5779a9098f2c9facc378759f20744d189",
+"6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"71222040dd4dde54dba02b8a94983abebe19e15c20dff8f7c145c69b28e7385a",
+"8bc4e3f111610a489a9591c47f36fcda2e86cc74c3375de1afbd2601ebc1517b",
+"b3629cbe00fb6fbd9dd1588fb33f4d2e0badc9b88a5ca4591371255011c004b1"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"10750cd6912b8e2441f088e4fbee53dfbbf6b0de08374538f86a9c2c65d55be3",
+"186750c78a93550e7ec81dd765308ba06fbbbe1ae10f8797f957f140e399ada0",
+"1bdc052aae0be5c23646f34303c3f0e5779a9098f2c9facc378759f20744d189",
+"6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"71222040dd4dde54dba02b8a94983abebe19e15c20dff8f7c145c69b28e7385a",
+"8bc4e3f111610a489a9591c47f36fcda2e86cc74c3375de1afbd2601ebc1517b",
+"b3629cbe00fb6fbd9dd1588fb33f4d2e0badc9b88a5ca4591371255011c004b1"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"10750cd6912b8e2441f088e4fbee53dfbbf6b0de08374538f86a9c2c65d55be3",
+"186750c78a93550e7ec81dd765308ba06fbbbe1ae10f8797f957f140e399ada0",
+"1bdc052aae0be5c23646f34303c3f0e5779a9098f2c9facc378759f20744d189",
+"6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"71222040dd4dde54dba02b8a94983abebe19e15c20dff8f7c145c69b28e7385a",
+"8bc4e3f111610a489a9591c47f36fcda2e86cc74c3375de1afbd2601ebc1517b",
+"b3629cbe00fb6fbd9dd1588fb33f4d2e0badc9b88a5ca4591371255011c004b1"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"10750cd6912b8e2441f088e4fbee53dfbbf6b0de08374538f86a9c2c65d55be3",
+"186750c78a93550e7ec81dd765308ba06fbbbe1ae10f8797f957f140e399ada0",
+"1bdc052aae0be5c23646f34303c3f0e5779a9098f2c9facc378759f20744d189",
+"6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"71222040dd4dde54dba02b8a94983abebe19e15c20dff8f7c145c69b28e7385a",
+"8bc4e3f111610a489a9591c47f36fcda2e86cc74c3375de1afbd2601ebc1517b",
+"b3629cbe00fb6fbd9dd1588fb33f4d2e0badc9b88a5ca4591371255011c004b1"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"10750cd6912b8e2441f088e4fbee53dfbbf6b0de08374538f86a9c2c65d55be3",
+"186750c78a93550e7ec81dd765308ba06fbbbe1ae10f8797f957f140e399ada0",
+"1bdc052aae0be5c23646f34303c3f0e5779a9098f2c9facc378759f20744d189",
+"6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"71222040dd4dde54dba02b8a94983abebe19e15c20dff8f7c145c69b28e7385a",
+"8bc4e3f111610a489a9591c47f36fcda2e86cc74c3375de1afbd2601ebc1517b",
+"b3629cbe00fb6fbd9dd1588fb33f4d2e0badc9b88a5ca4591371255011c004b1"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"10750cd6912b8e2441f088e4fbee53dfbbf6b0de08374538f86a9c2c65d55be3",
+"186750c78a93550e7ec81dd765308ba06fbbbe1ae10f8797f957f140e399ada0",
+"1bdc052aae0be5c23646f34303c3f0e5779a9098f2c9facc378759f20744d189",
+"6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"71222040dd4dde54dba02b8a94983abebe19e15c20dff8f7c145c69b28e7385a",
+"8bc4e3f111610a489a9591c47f36fcda2e86cc74c3375de1afbd2601ebc1517b",
+"b3629cbe00fb6fbd9dd1588fb33f4d2e0badc9b88a5ca4591371255011c004b1"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"10750cd6912b8e2441f088e4fbee53dfbbf6b0de08374538f86a9c2c65d55be3",
+"186750c78a93550e7ec81dd765308ba06fbbbe1ae10f8797f957f140e399ada0",
+"1bdc052aae0be5c23646f34303c3f0e5779a9098f2c9facc378759f20744d189",
+"6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"71222040dd4dde54dba02b8a94983abebe19e15c20dff8f7c145c69b28e7385a",
+"8bc4e3f111610a489a9591c47f36fcda2e86cc74c3375de1afbd2601ebc1517b",
+"b3629cbe00fb6fbd9dd1588fb33f4d2e0badc9b88a5ca4591371255011c004b1"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"10750cd6912b8e2441f088e4fbee53dfbbf6b0de08374538f86a9c2c65d55be3",
+"186750c78a93550e7ec81dd765308ba06fbbbe1ae10f8797f957f140e399ada0",
+"1bdc052aae0be5c23646f34303c3f0e5779a9098f2c9facc378759f20744d189",
+"6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"71222040dd4dde54dba02b8a94983abebe19e15c20dff8f7c145c69b28e7385a",
+"8bc4e3f111610a489a9591c47f36fcda2e86cc74c3375de1afbd2601ebc1517b",
+"b3629cbe00fb6fbd9dd1588fb33f4d2e0badc9b88a5ca4591371255011c004b1"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"10750cd6912b8e2441f088e4fbee53dfbbf6b0de08374538f86a9c2c65d55be3",
+"186750c78a93550e7ec81dd765308ba06fbbbe1ae10f8797f957f140e399ada0",
+"1bdc052aae0be5c23646f34303c3f0e5779a9098f2c9facc378759f20744d189",
+"6fbd2dac2b3a43f4c2c8f5022a7aa6ad10d419c55acc38d2ee9cbbe2d32f02dd",
+"71222040dd4dde54dba02b8a94983abebe19e15c20dff8f7c145c69b28e7385a",
+"8bc4e3f111610a489a9591c47f36fcda2e86cc74c3375de1afbd2601ebc1517b",
+"b3629cbe00fb6fbd9dd1588fb33f4d2e0badc9b88a5ca4591371255011c004b1"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "galeriaodziezy.pl",
+"country": "PL",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"83f493a5c1c31640641dae45a727dff36bf7be8792f8f61313ad9eddeb6d480e"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "adreça no reconeguda",
+"examined_sha256": [
+"83f493a5c1c31640641dae45a727dff36bf7be8792f8f61313ad9eddeb6d480e"
+]
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"be4c1ebba2a87876f76928a96098c4222b346b4a94746d820bdf1462c9392374",
+"db155a72a902db5ae4ac47d780fee9286a5c79e39a1d7bf824254c753acf94d6"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"83f493a5c1c31640641dae45a727dff36bf7be8792f8f61313ad9eddeb6d480e",
+"952db177c37831753bfbc1ff23949f7dbcea8835a418c7da2267ee8277f03d6e",
+"abafc14fb9b847649db9a334baea9b647a291f3a88b951c05994fa65071f7943",
+"bd68625cc8a84b9f7d5b79a3469d4dea03a1747e19b10babada1c7aa8b60d7e1",
+"be4c1ebba2a87876f76928a96098c4222b346b4a94746d820bdf1462c9392374",
+"db155a72a902db5ae4ac47d780fee9286a5c79e39a1d7bf824254c753acf94d6",
+"e8acac38b9cb7c1976cf615e677f8e3330e7a7e5eab2f8e2b4301a2f3e2c903b"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"83f493a5c1c31640641dae45a727dff36bf7be8792f8f61313ad9eddeb6d480e",
+"952db177c37831753bfbc1ff23949f7dbcea8835a418c7da2267ee8277f03d6e",
+"abafc14fb9b847649db9a334baea9b647a291f3a88b951c05994fa65071f7943",
+"bd68625cc8a84b9f7d5b79a3469d4dea03a1747e19b10babada1c7aa8b60d7e1",
+"be4c1ebba2a87876f76928a96098c4222b346b4a94746d820bdf1462c9392374",
+"db155a72a902db5ae4ac47d780fee9286a5c79e39a1d7bf824254c753acf94d6",
+"e8acac38b9cb7c1976cf615e677f8e3330e7a7e5eab2f8e2b4301a2f3e2c903b"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"83f493a5c1c31640641dae45a727dff36bf7be8792f8f61313ad9eddeb6d480e",
+"952db177c37831753bfbc1ff23949f7dbcea8835a418c7da2267ee8277f03d6e",
+"abafc14fb9b847649db9a334baea9b647a291f3a88b951c05994fa65071f7943",
+"bd68625cc8a84b9f7d5b79a3469d4dea03a1747e19b10babada1c7aa8b60d7e1",
+"be4c1ebba2a87876f76928a96098c4222b346b4a94746d820bdf1462c9392374",
+"db155a72a902db5ae4ac47d780fee9286a5c79e39a1d7bf824254c753acf94d6",
+"e8acac38b9cb7c1976cf615e677f8e3330e7a7e5eab2f8e2b4301a2f3e2c903b"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"83f493a5c1c31640641dae45a727dff36bf7be8792f8f61313ad9eddeb6d480e",
+"952db177c37831753bfbc1ff23949f7dbcea8835a418c7da2267ee8277f03d6e",
+"abafc14fb9b847649db9a334baea9b647a291f3a88b951c05994fa65071f7943",
+"bd68625cc8a84b9f7d5b79a3469d4dea03a1747e19b10babada1c7aa8b60d7e1",
+"be4c1ebba2a87876f76928a96098c4222b346b4a94746d820bdf1462c9392374",
+"db155a72a902db5ae4ac47d780fee9286a5c79e39a1d7bf824254c753acf94d6",
+"e8acac38b9cb7c1976cf615e677f8e3330e7a7e5eab2f8e2b4301a2f3e2c903b"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"83f493a5c1c31640641dae45a727dff36bf7be8792f8f61313ad9eddeb6d480e",
+"952db177c37831753bfbc1ff23949f7dbcea8835a418c7da2267ee8277f03d6e",
+"abafc14fb9b847649db9a334baea9b647a291f3a88b951c05994fa65071f7943",
+"bd68625cc8a84b9f7d5b79a3469d4dea03a1747e19b10babada1c7aa8b60d7e1",
+"be4c1ebba2a87876f76928a96098c4222b346b4a94746d820bdf1462c9392374",
+"db155a72a902db5ae4ac47d780fee9286a5c79e39a1d7bf824254c753acf94d6",
+"e8acac38b9cb7c1976cf615e677f8e3330e7a7e5eab2f8e2b4301a2f3e2c903b"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"83f493a5c1c31640641dae45a727dff36bf7be8792f8f61313ad9eddeb6d480e",
+"952db177c37831753bfbc1ff23949f7dbcea8835a418c7da2267ee8277f03d6e",
+"abafc14fb9b847649db9a334baea9b647a291f3a88b951c05994fa65071f7943",
+"bd68625cc8a84b9f7d5b79a3469d4dea03a1747e19b10babada1c7aa8b60d7e1",
+"be4c1ebba2a87876f76928a96098c4222b346b4a94746d820bdf1462c9392374",
+"db155a72a902db5ae4ac47d780fee9286a5c79e39a1d7bf824254c753acf94d6",
+"e8acac38b9cb7c1976cf615e677f8e3330e7a7e5eab2f8e2b4301a2f3e2c903b"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"83f493a5c1c31640641dae45a727dff36bf7be8792f8f61313ad9eddeb6d480e",
+"952db177c37831753bfbc1ff23949f7dbcea8835a418c7da2267ee8277f03d6e",
+"abafc14fb9b847649db9a334baea9b647a291f3a88b951c05994fa65071f7943",
+"bd68625cc8a84b9f7d5b79a3469d4dea03a1747e19b10babada1c7aa8b60d7e1",
+"be4c1ebba2a87876f76928a96098c4222b346b4a94746d820bdf1462c9392374",
+"db155a72a902db5ae4ac47d780fee9286a5c79e39a1d7bf824254c753acf94d6",
+"e8acac38b9cb7c1976cf615e677f8e3330e7a7e5eab2f8e2b4301a2f3e2c903b"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"83f493a5c1c31640641dae45a727dff36bf7be8792f8f61313ad9eddeb6d480e",
+"952db177c37831753bfbc1ff23949f7dbcea8835a418c7da2267ee8277f03d6e",
+"abafc14fb9b847649db9a334baea9b647a291f3a88b951c05994fa65071f7943",
+"bd68625cc8a84b9f7d5b79a3469d4dea03a1747e19b10babada1c7aa8b60d7e1",
+"be4c1ebba2a87876f76928a96098c4222b346b4a94746d820bdf1462c9392374",
+"db155a72a902db5ae4ac47d780fee9286a5c79e39a1d7bf824254c753acf94d6",
+"e8acac38b9cb7c1976cf615e677f8e3330e7a7e5eab2f8e2b4301a2f3e2c903b"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"83f493a5c1c31640641dae45a727dff36bf7be8792f8f61313ad9eddeb6d480e",
+"952db177c37831753bfbc1ff23949f7dbcea8835a418c7da2267ee8277f03d6e",
+"abafc14fb9b847649db9a334baea9b647a291f3a88b951c05994fa65071f7943",
+"bd68625cc8a84b9f7d5b79a3469d4dea03a1747e19b10babada1c7aa8b60d7e1",
+"be4c1ebba2a87876f76928a96098c4222b346b4a94746d820bdf1462c9392374",
+"db155a72a902db5ae4ac47d780fee9286a5c79e39a1d7bf824254c753acf94d6",
+"e8acac38b9cb7c1976cf615e677f8e3330e7a7e5eab2f8e2b4301a2f3e2c903b"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "kilogarm.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"be2b66a77a18e533bd01be1401413626f9bddd203a4566f8b83426483d5475ec"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "londonworks.com",
+"country": "GB",
+"country_inferred": {
+"country": "GB",
+"evidence_sha256": "ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6",
+"rule": "C-215-18"
+},
+"pass_checks": 0,
+"decision": "REJECT",
+"reasons": [
+"S02_UNITED_KINGDOM_EXCLUDED"
+],
+"checks": {
+"S02_EU": {
+"status": "FAIL",
+"evidence_url": "https://londonworks.com/meta.json",
+"evidence_sha256": "ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6",
+"observed_at_utc": "2026-12-27T17:54:58.642695+00:00",
+"reason": "C-215-18: el sistema de la botiga declara que és a GB, fora de la UE",
+"rule": "C-215-18"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "C-215-17: la botiga té enviament a Espanya configurat però no consta que hi vengui (selector de país de l’inici)",
+"examined_sha256": [
+"c826757feec627e30cdd538a79403b632b5e6171e5fecdd7ae9464d0776e8051",
+"ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6"
+],
+"missing_field": "S11.espanya_pais_de_venda"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"bb0f38b8764d40640fe5daa58da32055a5edb09613df7a0261cdcb70423f8632",
+"cf25e06d4e256ade9bae3b4d445c832ba9b71bc17d6f1835bfa760ccc736c2a7"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"06ba1abfeeff134879f1cc97c450dbdba6ea5f2b6d9b7bf185554d9ac5b5f022",
+"6168af9b750b996a64e6b123a2a921df1934c266f27a6fc2eebb0e7484681585",
+"a7652728b680091fafeb7322904fc0e63de1136dd1109344deca937ea9c074d2",
+"a796f0dd98ee4391adec51a1efe54c56634dbead88ffdda3ad27de9fc7b9c523",
+"b127d087efd8b13de30e8b0d681f326faefc260aff1858da993e49de65ccc931",
+"ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6",
+"bb0f38b8764d40640fe5daa58da32055a5edb09613df7a0261cdcb70423f8632",
+"be0bf663a5f455a19c177525943822f4e21a8906946c7bc2890bb43b49ccc266",
+"c826757feec627e30cdd538a79403b632b5e6171e5fecdd7ae9464d0776e8051",
+"cf25e06d4e256ade9bae3b4d445c832ba9b71bc17d6f1835bfa760ccc736c2a7",
+"fc65cf1e6f4ef23cad8cf2e55fad02637178accab606a2af6f5cc132877801b1"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"06ba1abfeeff134879f1cc97c450dbdba6ea5f2b6d9b7bf185554d9ac5b5f022",
+"6168af9b750b996a64e6b123a2a921df1934c266f27a6fc2eebb0e7484681585",
+"a7652728b680091fafeb7322904fc0e63de1136dd1109344deca937ea9c074d2",
+"a796f0dd98ee4391adec51a1efe54c56634dbead88ffdda3ad27de9fc7b9c523",
+"b127d087efd8b13de30e8b0d681f326faefc260aff1858da993e49de65ccc931",
+"ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6",
+"bb0f38b8764d40640fe5daa58da32055a5edb09613df7a0261cdcb70423f8632",
+"be0bf663a5f455a19c177525943822f4e21a8906946c7bc2890bb43b49ccc266",
+"c826757feec627e30cdd538a79403b632b5e6171e5fecdd7ae9464d0776e8051",
+"cf25e06d4e256ade9bae3b4d445c832ba9b71bc17d6f1835bfa760ccc736c2a7",
+"fc65cf1e6f4ef23cad8cf2e55fad02637178accab606a2af6f5cc132877801b1"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"06ba1abfeeff134879f1cc97c450dbdba6ea5f2b6d9b7bf185554d9ac5b5f022",
+"6168af9b750b996a64e6b123a2a921df1934c266f27a6fc2eebb0e7484681585",
+"a7652728b680091fafeb7322904fc0e63de1136dd1109344deca937ea9c074d2",
+"a796f0dd98ee4391adec51a1efe54c56634dbead88ffdda3ad27de9fc7b9c523",
+"b127d087efd8b13de30e8b0d681f326faefc260aff1858da993e49de65ccc931",
+"ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6",
+"bb0f38b8764d40640fe5daa58da32055a5edb09613df7a0261cdcb70423f8632",
+"be0bf663a5f455a19c177525943822f4e21a8906946c7bc2890bb43b49ccc266",
+"c826757feec627e30cdd538a79403b632b5e6171e5fecdd7ae9464d0776e8051",
+"cf25e06d4e256ade9bae3b4d445c832ba9b71bc17d6f1835bfa760ccc736c2a7",
+"fc65cf1e6f4ef23cad8cf2e55fad02637178accab606a2af6f5cc132877801b1"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"06ba1abfeeff134879f1cc97c450dbdba6ea5f2b6d9b7bf185554d9ac5b5f022",
+"6168af9b750b996a64e6b123a2a921df1934c266f27a6fc2eebb0e7484681585",
+"a7652728b680091fafeb7322904fc0e63de1136dd1109344deca937ea9c074d2",
+"a796f0dd98ee4391adec51a1efe54c56634dbead88ffdda3ad27de9fc7b9c523",
+"b127d087efd8b13de30e8b0d681f326faefc260aff1858da993e49de65ccc931",
+"ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6",
+"bb0f38b8764d40640fe5daa58da32055a5edb09613df7a0261cdcb70423f8632",
+"be0bf663a5f455a19c177525943822f4e21a8906946c7bc2890bb43b49ccc266",
+"c826757feec627e30cdd538a79403b632b5e6171e5fecdd7ae9464d0776e8051",
+"cf25e06d4e256ade9bae3b4d445c832ba9b71bc17d6f1835bfa760ccc736c2a7",
+"fc65cf1e6f4ef23cad8cf2e55fad02637178accab606a2af6f5cc132877801b1"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"06ba1abfeeff134879f1cc97c450dbdba6ea5f2b6d9b7bf185554d9ac5b5f022",
+"6168af9b750b996a64e6b123a2a921df1934c266f27a6fc2eebb0e7484681585",
+"a7652728b680091fafeb7322904fc0e63de1136dd1109344deca937ea9c074d2",
+"a796f0dd98ee4391adec51a1efe54c56634dbead88ffdda3ad27de9fc7b9c523",
+"b127d087efd8b13de30e8b0d681f326faefc260aff1858da993e49de65ccc931",
+"ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6",
+"bb0f38b8764d40640fe5daa58da32055a5edb09613df7a0261cdcb70423f8632",
+"be0bf663a5f455a19c177525943822f4e21a8906946c7bc2890bb43b49ccc266",
+"c826757feec627e30cdd538a79403b632b5e6171e5fecdd7ae9464d0776e8051",
+"cf25e06d4e256ade9bae3b4d445c832ba9b71bc17d6f1835bfa760ccc736c2a7",
+"fc65cf1e6f4ef23cad8cf2e55fad02637178accab606a2af6f5cc132877801b1"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"06ba1abfeeff134879f1cc97c450dbdba6ea5f2b6d9b7bf185554d9ac5b5f022",
+"6168af9b750b996a64e6b123a2a921df1934c266f27a6fc2eebb0e7484681585",
+"a7652728b680091fafeb7322904fc0e63de1136dd1109344deca937ea9c074d2",
+"a796f0dd98ee4391adec51a1efe54c56634dbead88ffdda3ad27de9fc7b9c523",
+"b127d087efd8b13de30e8b0d681f326faefc260aff1858da993e49de65ccc931",
+"ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6",
+"bb0f38b8764d40640fe5daa58da32055a5edb09613df7a0261cdcb70423f8632",
+"be0bf663a5f455a19c177525943822f4e21a8906946c7bc2890bb43b49ccc266",
+"c826757feec627e30cdd538a79403b632b5e6171e5fecdd7ae9464d0776e8051",
+"cf25e06d4e256ade9bae3b4d445c832ba9b71bc17d6f1835bfa760ccc736c2a7",
+"fc65cf1e6f4ef23cad8cf2e55fad02637178accab606a2af6f5cc132877801b1"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"06ba1abfeeff134879f1cc97c450dbdba6ea5f2b6d9b7bf185554d9ac5b5f022",
+"6168af9b750b996a64e6b123a2a921df1934c266f27a6fc2eebb0e7484681585",
+"a7652728b680091fafeb7322904fc0e63de1136dd1109344deca937ea9c074d2",
+"a796f0dd98ee4391adec51a1efe54c56634dbead88ffdda3ad27de9fc7b9c523",
+"b127d087efd8b13de30e8b0d681f326faefc260aff1858da993e49de65ccc931",
+"ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6",
+"bb0f38b8764d40640fe5daa58da32055a5edb09613df7a0261cdcb70423f8632",
+"be0bf663a5f455a19c177525943822f4e21a8906946c7bc2890bb43b49ccc266",
+"c826757feec627e30cdd538a79403b632b5e6171e5fecdd7ae9464d0776e8051",
+"cf25e06d4e256ade9bae3b4d445c832ba9b71bc17d6f1835bfa760ccc736c2a7",
+"fc65cf1e6f4ef23cad8cf2e55fad02637178accab606a2af6f5cc132877801b1"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"06ba1abfeeff134879f1cc97c450dbdba6ea5f2b6d9b7bf185554d9ac5b5f022",
+"6168af9b750b996a64e6b123a2a921df1934c266f27a6fc2eebb0e7484681585",
+"a7652728b680091fafeb7322904fc0e63de1136dd1109344deca937ea9c074d2",
+"a796f0dd98ee4391adec51a1efe54c56634dbead88ffdda3ad27de9fc7b9c523",
+"b127d087efd8b13de30e8b0d681f326faefc260aff1858da993e49de65ccc931",
+"ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6",
+"bb0f38b8764d40640fe5daa58da32055a5edb09613df7a0261cdcb70423f8632",
+"be0bf663a5f455a19c177525943822f4e21a8906946c7bc2890bb43b49ccc266",
+"c826757feec627e30cdd538a79403b632b5e6171e5fecdd7ae9464d0776e8051",
+"cf25e06d4e256ade9bae3b4d445c832ba9b71bc17d6f1835bfa760ccc736c2a7",
+"fc65cf1e6f4ef23cad8cf2e55fad02637178accab606a2af6f5cc132877801b1"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"06ba1abfeeff134879f1cc97c450dbdba6ea5f2b6d9b7bf185554d9ac5b5f022",
+"6168af9b750b996a64e6b123a2a921df1934c266f27a6fc2eebb0e7484681585",
+"a7652728b680091fafeb7322904fc0e63de1136dd1109344deca937ea9c074d2",
+"a796f0dd98ee4391adec51a1efe54c56634dbead88ffdda3ad27de9fc7b9c523",
+"b127d087efd8b13de30e8b0d681f326faefc260aff1858da993e49de65ccc931",
+"ba649ac1618fe9163f3355ff13bffd6e253ee97939ec93d4b06400ff0f9dd3d6",
+"bb0f38b8764d40640fe5daa58da32055a5edb09613df7a0261cdcb70423f8632",
+"be0bf663a5f455a19c177525943822f4e21a8906946c7bc2890bb43b49ccc266",
+"c826757feec627e30cdd538a79403b632b5e6171e5fecdd7ae9464d0776e8051",
+"cf25e06d4e256ade9bae3b4d445c832ba9b71bc17d6f1835bfa760ccc736c2a7",
+"fc65cf1e6f4ef23cad8cf2e55fad02637178accab606a2af6f5cc132877801b1"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "morewant-vintage.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "cap peça amb estoc actiu observada a la botiga",
+"examined_sha256": [
+"77ae1d0fd173a5748b262ea807983562e2d83649e163c3af75de8a4380e76d2d",
+"000acaf4269a62f991c74c3cb69248ec8ecd15553c7b60291ea44628530d318b",
+"96b698045b0bc4dbbf82dd7cc9d7a14330ad5f89e761185ef3f348534553ad85",
+"e724ce4969ab2c3fe06e3d4b3d818c8b008591552bbd66e4d7925a59c6c348ac",
+"88d9af6259887de75cc896ece29d3429008b889321972c42c71dcb6faacea673",
+"1462a09c19cbbd8a073d48ce6a296f7f8680c1b3e0b2d98b249a0d4861cce367",
+"06561f07ed511d5d8e720cbbd8b52e79cb70d26f0a30865ab07814838fea6897",
+"41f845e01861c9de70a612763d3723b824eee3836fdb176295d65d53320e3be5",
+"8aaff4c0b0a307cdfc6aa10ccf89f64e72d721324260af0c7cf7d93185f36e80",
+"e30cd19a81d2b39d7d79623f2a1712890098f2e222b971ea120e0412617bbd0e",
+"f3d9dcac04eee762d3af6c3f0bd0930a7c4118eb6ede0a09d03d3050b1e6d8e3",
+"031f57bff30fe6bacdfd4edc7ea6e0901c02da191ac80f049a11f17056add639"
+]
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"4f0dc410a0d80b0ca77f4b5b586ad307810ab4ea44185aa7053d68bdefbb7f84"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"000acaf4269a62f991c74c3cb69248ec8ecd15553c7b60291ea44628530d318b",
+"029cc62ce0915a40af219e4192a5ece87451bcb85e8e274409761f2a563b6211",
+"031f57bff30fe6bacdfd4edc7ea6e0901c02da191ac80f049a11f17056add639",
+"06561f07ed511d5d8e720cbbd8b52e79cb70d26f0a30865ab07814838fea6897",
+"1462a09c19cbbd8a073d48ce6a296f7f8680c1b3e0b2d98b249a0d4861cce367",
+"1af586ec3cc77fbcf77ba9b86c21c8dd6b16da9772a3959ba86893659a922709",
+"2e7fd79c6cb42433b7d439bb989e401c90223163a9c420bb3abd437dd3474f01",
+"3dc67cc5e7c357fecf77d4a3fcc0ca5be06e4c2019819f6a774bca555297bebd",
+"41f845e01861c9de70a612763d3723b824eee3836fdb176295d65d53320e3be5",
+"4f0dc410a0d80b0ca77f4b5b586ad307810ab4ea44185aa7053d68bdefbb7f84",
+"77946d5b71dc52e3115e166628792c8cc3a98ceaeec68e5e5965a0ff02138432",
+"77ae1d0fd173a5748b262ea807983562e2d83649e163c3af75de8a4380e76d2d",
+"88d9af6259887de75cc896ece29d3429008b889321972c42c71dcb6faacea673",
+"8aaff4c0b0a307cdfc6aa10ccf89f64e72d721324260af0c7cf7d93185f36e80",
+"96b698045b0bc4dbbf82dd7cc9d7a14330ad5f89e761185ef3f348534553ad85",
+"cfe6f4665f089594488660c709e1c496f4819b6acd6efb8933a677560015755c",
+"e30cd19a81d2b39d7d79623f2a1712890098f2e222b971ea120e0412617bbd0e",
+"e724ce4969ab2c3fe06e3d4b3d818c8b008591552bbd66e4d7925a59c6c348ac",
+"f3d9dcac04eee762d3af6c3f0bd0930a7c4118eb6ede0a09d03d3050b1e6d8e3"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"000acaf4269a62f991c74c3cb69248ec8ecd15553c7b60291ea44628530d318b",
+"029cc62ce0915a40af219e4192a5ece87451bcb85e8e274409761f2a563b6211",
+"031f57bff30fe6bacdfd4edc7ea6e0901c02da191ac80f049a11f17056add639",
+"06561f07ed511d5d8e720cbbd8b52e79cb70d26f0a30865ab07814838fea6897",
+"1462a09c19cbbd8a073d48ce6a296f7f8680c1b3e0b2d98b249a0d4861cce367",
+"1af586ec3cc77fbcf77ba9b86c21c8dd6b16da9772a3959ba86893659a922709",
+"2e7fd79c6cb42433b7d439bb989e401c90223163a9c420bb3abd437dd3474f01",
+"3dc67cc5e7c357fecf77d4a3fcc0ca5be06e4c2019819f6a774bca555297bebd",
+"41f845e01861c9de70a612763d3723b824eee3836fdb176295d65d53320e3be5",
+"4f0dc410a0d80b0ca77f4b5b586ad307810ab4ea44185aa7053d68bdefbb7f84",
+"77946d5b71dc52e3115e166628792c8cc3a98ceaeec68e5e5965a0ff02138432",
+"77ae1d0fd173a5748b262ea807983562e2d83649e163c3af75de8a4380e76d2d",
+"88d9af6259887de75cc896ece29d3429008b889321972c42c71dcb6faacea673",
+"8aaff4c0b0a307cdfc6aa10ccf89f64e72d721324260af0c7cf7d93185f36e80",
+"96b698045b0bc4dbbf82dd7cc9d7a14330ad5f89e761185ef3f348534553ad85",
+"cfe6f4665f089594488660c709e1c496f4819b6acd6efb8933a677560015755c",
+"e30cd19a81d2b39d7d79623f2a1712890098f2e222b971ea120e0412617bbd0e",
+"e724ce4969ab2c3fe06e3d4b3d818c8b008591552bbd66e4d7925a59c6c348ac",
+"f3d9dcac04eee762d3af6c3f0bd0930a7c4118eb6ede0a09d03d3050b1e6d8e3"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"000acaf4269a62f991c74c3cb69248ec8ecd15553c7b60291ea44628530d318b",
+"029cc62ce0915a40af219e4192a5ece87451bcb85e8e274409761f2a563b6211",
+"031f57bff30fe6bacdfd4edc7ea6e0901c02da191ac80f049a11f17056add639",
+"06561f07ed511d5d8e720cbbd8b52e79cb70d26f0a30865ab07814838fea6897",
+"1462a09c19cbbd8a073d48ce6a296f7f8680c1b3e0b2d98b249a0d4861cce367",
+"1af586ec3cc77fbcf77ba9b86c21c8dd6b16da9772a3959ba86893659a922709",
+"2e7fd79c6cb42433b7d439bb989e401c90223163a9c420bb3abd437dd3474f01",
+"3dc67cc5e7c357fecf77d4a3fcc0ca5be06e4c2019819f6a774bca555297bebd",
+"41f845e01861c9de70a612763d3723b824eee3836fdb176295d65d53320e3be5",
+"4f0dc410a0d80b0ca77f4b5b586ad307810ab4ea44185aa7053d68bdefbb7f84",
+"77946d5b71dc52e3115e166628792c8cc3a98ceaeec68e5e5965a0ff02138432",
+"77ae1d0fd173a5748b262ea807983562e2d83649e163c3af75de8a4380e76d2d",
+"88d9af6259887de75cc896ece29d3429008b889321972c42c71dcb6faacea673",
+"8aaff4c0b0a307cdfc6aa10ccf89f64e72d721324260af0c7cf7d93185f36e80",
+"96b698045b0bc4dbbf82dd7cc9d7a14330ad5f89e761185ef3f348534553ad85",
+"cfe6f4665f089594488660c709e1c496f4819b6acd6efb8933a677560015755c",
+"e30cd19a81d2b39d7d79623f2a1712890098f2e222b971ea120e0412617bbd0e",
+"e724ce4969ab2c3fe06e3d4b3d818c8b008591552bbd66e4d7925a59c6c348ac",
+"f3d9dcac04eee762d3af6c3f0bd0930a7c4118eb6ede0a09d03d3050b1e6d8e3"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"000acaf4269a62f991c74c3cb69248ec8ecd15553c7b60291ea44628530d318b",
+"029cc62ce0915a40af219e4192a5ece87451bcb85e8e274409761f2a563b6211",
+"031f57bff30fe6bacdfd4edc7ea6e0901c02da191ac80f049a11f17056add639",
+"06561f07ed511d5d8e720cbbd8b52e79cb70d26f0a30865ab07814838fea6897",
+"1462a09c19cbbd8a073d48ce6a296f7f8680c1b3e0b2d98b249a0d4861cce367",
+"1af586ec3cc77fbcf77ba9b86c21c8dd6b16da9772a3959ba86893659a922709",
+"2e7fd79c6cb42433b7d439bb989e401c90223163a9c420bb3abd437dd3474f01",
+"3dc67cc5e7c357fecf77d4a3fcc0ca5be06e4c2019819f6a774bca555297bebd",
+"41f845e01861c9de70a612763d3723b824eee3836fdb176295d65d53320e3be5",
+"4f0dc410a0d80b0ca77f4b5b586ad307810ab4ea44185aa7053d68bdefbb7f84",
+"77946d5b71dc52e3115e166628792c8cc3a98ceaeec68e5e5965a0ff02138432",
+"77ae1d0fd173a5748b262ea807983562e2d83649e163c3af75de8a4380e76d2d",
+"88d9af6259887de75cc896ece29d3429008b889321972c42c71dcb6faacea673",
+"8aaff4c0b0a307cdfc6aa10ccf89f64e72d721324260af0c7cf7d93185f36e80",
+"96b698045b0bc4dbbf82dd7cc9d7a14330ad5f89e761185ef3f348534553ad85",
+"cfe6f4665f089594488660c709e1c496f4819b6acd6efb8933a677560015755c",
+"e30cd19a81d2b39d7d79623f2a1712890098f2e222b971ea120e0412617bbd0e",
+"e724ce4969ab2c3fe06e3d4b3d818c8b008591552bbd66e4d7925a59c6c348ac",
+"f3d9dcac04eee762d3af6c3f0bd0930a7c4118eb6ede0a09d03d3050b1e6d8e3"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"000acaf4269a62f991c74c3cb69248ec8ecd15553c7b60291ea44628530d318b",
+"029cc62ce0915a40af219e4192a5ece87451bcb85e8e274409761f2a563b6211",
+"031f57bff30fe6bacdfd4edc7ea6e0901c02da191ac80f049a11f17056add639",
+"06561f07ed511d5d8e720cbbd8b52e79cb70d26f0a30865ab07814838fea6897",
+"1462a09c19cbbd8a073d48ce6a296f7f8680c1b3e0b2d98b249a0d4861cce367",
+"1af586ec3cc77fbcf77ba9b86c21c8dd6b16da9772a3959ba86893659a922709",
+"2e7fd79c6cb42433b7d439bb989e401c90223163a9c420bb3abd437dd3474f01",
+"3dc67cc5e7c357fecf77d4a3fcc0ca5be06e4c2019819f6a774bca555297bebd",
+"41f845e01861c9de70a612763d3723b824eee3836fdb176295d65d53320e3be5",
+"4f0dc410a0d80b0ca77f4b5b586ad307810ab4ea44185aa7053d68bdefbb7f84",
+"77946d5b71dc52e3115e166628792c8cc3a98ceaeec68e5e5965a0ff02138432",
+"77ae1d0fd173a5748b262ea807983562e2d83649e163c3af75de8a4380e76d2d",
+"88d9af6259887de75cc896ece29d3429008b889321972c42c71dcb6faacea673",
+"8aaff4c0b0a307cdfc6aa10ccf89f64e72d721324260af0c7cf7d93185f36e80",
+"96b698045b0bc4dbbf82dd7cc9d7a14330ad5f89e761185ef3f348534553ad85",
+"cfe6f4665f089594488660c709e1c496f4819b6acd6efb8933a677560015755c",
+"e30cd19a81d2b39d7d79623f2a1712890098f2e222b971ea120e0412617bbd0e",
+"e724ce4969ab2c3fe06e3d4b3d818c8b008591552bbd66e4d7925a59c6c348ac",
+"f3d9dcac04eee762d3af6c3f0bd0930a7c4118eb6ede0a09d03d3050b1e6d8e3"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"000acaf4269a62f991c74c3cb69248ec8ecd15553c7b60291ea44628530d318b",
+"029cc62ce0915a40af219e4192a5ece87451bcb85e8e274409761f2a563b6211",
+"031f57bff30fe6bacdfd4edc7ea6e0901c02da191ac80f049a11f17056add639",
+"06561f07ed511d5d8e720cbbd8b52e79cb70d26f0a30865ab07814838fea6897",
+"1462a09c19cbbd8a073d48ce6a296f7f8680c1b3e0b2d98b249a0d4861cce367",
+"1af586ec3cc77fbcf77ba9b86c21c8dd6b16da9772a3959ba86893659a922709",
+"2e7fd79c6cb42433b7d439bb989e401c90223163a9c420bb3abd437dd3474f01",
+"3dc67cc5e7c357fecf77d4a3fcc0ca5be06e4c2019819f6a774bca555297bebd",
+"41f845e01861c9de70a612763d3723b824eee3836fdb176295d65d53320e3be5",
+"4f0dc410a0d80b0ca77f4b5b586ad307810ab4ea44185aa7053d68bdefbb7f84",
+"77946d5b71dc52e3115e166628792c8cc3a98ceaeec68e5e5965a0ff02138432",
+"77ae1d0fd173a5748b262ea807983562e2d83649e163c3af75de8a4380e76d2d",
+"88d9af6259887de75cc896ece29d3429008b889321972c42c71dcb6faacea673",
+"8aaff4c0b0a307cdfc6aa10ccf89f64e72d721324260af0c7cf7d93185f36e80",
+"96b698045b0bc4dbbf82dd7cc9d7a14330ad5f89e761185ef3f348534553ad85",
+"cfe6f4665f089594488660c709e1c496f4819b6acd6efb8933a677560015755c",
+"e30cd19a81d2b39d7d79623f2a1712890098f2e222b971ea120e0412617bbd0e",
+"e724ce4969ab2c3fe06e3d4b3d818c8b008591552bbd66e4d7925a59c6c348ac",
+"f3d9dcac04eee762d3af6c3f0bd0930a7c4118eb6ede0a09d03d3050b1e6d8e3"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"000acaf4269a62f991c74c3cb69248ec8ecd15553c7b60291ea44628530d318b",
+"029cc62ce0915a40af219e4192a5ece87451bcb85e8e274409761f2a563b6211",
+"031f57bff30fe6bacdfd4edc7ea6e0901c02da191ac80f049a11f17056add639",
+"06561f07ed511d5d8e720cbbd8b52e79cb70d26f0a30865ab07814838fea6897",
+"1462a09c19cbbd8a073d48ce6a296f7f8680c1b3e0b2d98b249a0d4861cce367",
+"1af586ec3cc77fbcf77ba9b86c21c8dd6b16da9772a3959ba86893659a922709",
+"2e7fd79c6cb42433b7d439bb989e401c90223163a9c420bb3abd437dd3474f01",
+"3dc67cc5e7c357fecf77d4a3fcc0ca5be06e4c2019819f6a774bca555297bebd",
+"41f845e01861c9de70a612763d3723b824eee3836fdb176295d65d53320e3be5",
+"4f0dc410a0d80b0ca77f4b5b586ad307810ab4ea44185aa7053d68bdefbb7f84",
+"77946d5b71dc52e3115e166628792c8cc3a98ceaeec68e5e5965a0ff02138432",
+"77ae1d0fd173a5748b262ea807983562e2d83649e163c3af75de8a4380e76d2d",
+"88d9af6259887de75cc896ece29d3429008b889321972c42c71dcb6faacea673",
+"8aaff4c0b0a307cdfc6aa10ccf89f64e72d721324260af0c7cf7d93185f36e80",
+"96b698045b0bc4dbbf82dd7cc9d7a14330ad5f89e761185ef3f348534553ad85",
+"cfe6f4665f089594488660c709e1c496f4819b6acd6efb8933a677560015755c",
+"e30cd19a81d2b39d7d79623f2a1712890098f2e222b971ea120e0412617bbd0e",
+"e724ce4969ab2c3fe06e3d4b3d818c8b008591552bbd66e4d7925a59c6c348ac",
+"f3d9dcac04eee762d3af6c3f0bd0930a7c4118eb6ede0a09d03d3050b1e6d8e3"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"000acaf4269a62f991c74c3cb69248ec8ecd15553c7b60291ea44628530d318b",
+"029cc62ce0915a40af219e4192a5ece87451bcb85e8e274409761f2a563b6211",
+"031f57bff30fe6bacdfd4edc7ea6e0901c02da191ac80f049a11f17056add639",
+"06561f07ed511d5d8e720cbbd8b52e79cb70d26f0a30865ab07814838fea6897",
+"1462a09c19cbbd8a073d48ce6a296f7f8680c1b3e0b2d98b249a0d4861cce367",
+"1af586ec3cc77fbcf77ba9b86c21c8dd6b16da9772a3959ba86893659a922709",
+"2e7fd79c6cb42433b7d439bb989e401c90223163a9c420bb3abd437dd3474f01",
+"3dc67cc5e7c357fecf77d4a3fcc0ca5be06e4c2019819f6a774bca555297bebd",
+"41f845e01861c9de70a612763d3723b824eee3836fdb176295d65d53320e3be5",
+"4f0dc410a0d80b0ca77f4b5b586ad307810ab4ea44185aa7053d68bdefbb7f84",
+"77946d5b71dc52e3115e166628792c8cc3a98ceaeec68e5e5965a0ff02138432",
+"77ae1d0fd173a5748b262ea807983562e2d83649e163c3af75de8a4380e76d2d",
+"88d9af6259887de75cc896ece29d3429008b889321972c42c71dcb6faacea673",
+"8aaff4c0b0a307cdfc6aa10ccf89f64e72d721324260af0c7cf7d93185f36e80",
+"96b698045b0bc4dbbf82dd7cc9d7a14330ad5f89e761185ef3f348534553ad85",
+"cfe6f4665f089594488660c709e1c496f4819b6acd6efb8933a677560015755c",
+"e30cd19a81d2b39d7d79623f2a1712890098f2e222b971ea120e0412617bbd0e",
+"e724ce4969ab2c3fe06e3d4b3d818c8b008591552bbd66e4d7925a59c6c348ac",
+"f3d9dcac04eee762d3af6c3f0bd0930a7c4118eb6ede0a09d03d3050b1e6d8e3"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"000acaf4269a62f991c74c3cb69248ec8ecd15553c7b60291ea44628530d318b",
+"029cc62ce0915a40af219e4192a5ece87451bcb85e8e274409761f2a563b6211",
+"031f57bff30fe6bacdfd4edc7ea6e0901c02da191ac80f049a11f17056add639",
+"06561f07ed511d5d8e720cbbd8b52e79cb70d26f0a30865ab07814838fea6897",
+"1462a09c19cbbd8a073d48ce6a296f7f8680c1b3e0b2d98b249a0d4861cce367",
+"1af586ec3cc77fbcf77ba9b86c21c8dd6b16da9772a3959ba86893659a922709",
+"2e7fd79c6cb42433b7d439bb989e401c90223163a9c420bb3abd437dd3474f01",
+"3dc67cc5e7c357fecf77d4a3fcc0ca5be06e4c2019819f6a774bca555297bebd",
+"41f845e01861c9de70a612763d3723b824eee3836fdb176295d65d53320e3be5",
+"4f0dc410a0d80b0ca77f4b5b586ad307810ab4ea44185aa7053d68bdefbb7f84",
+"77946d5b71dc52e3115e166628792c8cc3a98ceaeec68e5e5965a0ff02138432",
+"77ae1d0fd173a5748b262ea807983562e2d83649e163c3af75de8a4380e76d2d",
+"88d9af6259887de75cc896ece29d3429008b889321972c42c71dcb6faacea673",
+"8aaff4c0b0a307cdfc6aa10ccf89f64e72d721324260af0c7cf7d93185f36e80",
+"96b698045b0bc4dbbf82dd7cc9d7a14330ad5f89e761185ef3f348534553ad85",
+"cfe6f4665f089594488660c709e1c496f4819b6acd6efb8933a677560015755c",
+"e30cd19a81d2b39d7d79623f2a1712890098f2e222b971ea120e0412617bbd0e",
+"e724ce4969ab2c3fe06e3d4b3d818c8b008591552bbd66e4d7925a59c6c348ac",
+"f3d9dcac04eee762d3af6c3f0bd0930a7c4118eb6ede0a09d03d3050b1e6d8e3"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"000acaf4269a62f991c74c3cb69248ec8ecd15553c7b60291ea44628530d318b",
+"029cc62ce0915a40af219e4192a5ece87451bcb85e8e274409761f2a563b6211",
+"031f57bff30fe6bacdfd4edc7ea6e0901c02da191ac80f049a11f17056add639",
+"06561f07ed511d5d8e720cbbd8b52e79cb70d26f0a30865ab07814838fea6897",
+"1462a09c19cbbd8a073d48ce6a296f7f8680c1b3e0b2d98b249a0d4861cce367",
+"1af586ec3cc77fbcf77ba9b86c21c8dd6b16da9772a3959ba86893659a922709",
+"2e7fd79c6cb42433b7d439bb989e401c90223163a9c420bb3abd437dd3474f01",
+"3dc67cc5e7c357fecf77d4a3fcc0ca5be06e4c2019819f6a774bca555297bebd",
+"41f845e01861c9de70a612763d3723b824eee3836fdb176295d65d53320e3be5",
+"4f0dc410a0d80b0ca77f4b5b586ad307810ab4ea44185aa7053d68bdefbb7f84",
+"77946d5b71dc52e3115e166628792c8cc3a98ceaeec68e5e5965a0ff02138432",
+"77ae1d0fd173a5748b262ea807983562e2d83649e163c3af75de8a4380e76d2d",
+"88d9af6259887de75cc896ece29d3429008b889321972c42c71dcb6faacea673",
+"8aaff4c0b0a307cdfc6aa10ccf89f64e72d721324260af0c7cf7d93185f36e80",
+"96b698045b0bc4dbbf82dd7cc9d7a14330ad5f89e761185ef3f348534553ad85",
+"cfe6f4665f089594488660c709e1c496f4819b6acd6efb8933a677560015755c",
+"e30cd19a81d2b39d7d79623f2a1712890098f2e222b971ea120e0412617bbd0e",
+"e724ce4969ab2c3fe06e3d4b3d818c8b008591552bbd66e4d7925a59c6c348ac",
+"f3d9dcac04eee762d3af6c3f0bd0930a7c4118eb6ede0a09d03d3050b1e6d8e3"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "offsetconceptstore.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+}
+},
+"ids": {}
+},
+{
+"host": "redcactusvintage.com",
+"country": "GB",
+"country_inferred": {
+"country": "GB",
+"evidence_sha256": "c2a3069689eb4d437cad3d3ac68299a52c261692f2f031af2165eef8ba39289b",
+"rule": "C-215-18"
+},
+"pass_checks": 0,
+"decision": "REJECT",
+"reasons": [
+"S02_UNITED_KINGDOM_EXCLUDED"
+],
+"checks": {
+"S02_EU": {
+"status": "FAIL",
+"evidence_url": "https://www.redcactusvintage.com/meta.json",
+"evidence_sha256": "c2a3069689eb4d437cad3d3ac68299a52c261692f2f031af2165eef8ba39289b",
+"observed_at_utc": "2026-12-27T18:01:08.260720+00:00",
+"reason": "C-215-18: el sistema de la botiga declara que és a GB, fora de la UE",
+"rule": "C-215-18"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «orking days and we can provide additional help. International Delivery: We ship worldwide European shipping is charged at a flat rate of £10. Rest of world shipping is c»; termini d’entrega a Espanya no declarat (només terminis GENERIC)",
+"examined_sha256": [
+"c612a7e8c87f7b081b19c066212515822f95f56ab47e3a17e92abf2874677c2d"
+],
+"missing_field": "S11.termini_entrega_espanya",
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"3bdebd70f361d2ea532724344bcb82c60a8d6f609b1a93cead34d317567d75d4",
+"fd2d67536b5d601fe5b9247e04839f7b18998171713e80777e570ea358c89a1c"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"23f0a45ef248706fd85d6e6e3ce1719f82b04151816b03e27afd6f8630a413ec",
+"3bdebd70f361d2ea532724344bcb82c60a8d6f609b1a93cead34d317567d75d4",
+"466880b4c0bee2b55b1b73827a6983035de1acb347d65b22540115883ea2fd9e",
+"47fd7b981eae8cad160ffdd979e2ad7150a6a60bb2379f57514f907bcbe373dd",
+"5ca3a2db473a969381f013f31a11457b14750dc31197688ad5d5994c846f680a",
+"ac4ec93a8c5426287af0a06d502aaf1d965794e5c47ff85dbdbf09094ee55dd2",
+"b23b09d4146ff9d62ee9a385eac6ff56965f818bd94bcf14dfd354fae2ecb661",
+"c2a3069689eb4d437cad3d3ac68299a52c261692f2f031af2165eef8ba39289b",
+"c612a7e8c87f7b081b19c066212515822f95f56ab47e3a17e92abf2874677c2d",
+"d57b1f7eb3d0c50da501b9693eb290fa4c0d59e8086934d097f5904888f8acc9",
+"fd2d67536b5d601fe5b9247e04839f7b18998171713e80777e570ea358c89a1c"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"23f0a45ef248706fd85d6e6e3ce1719f82b04151816b03e27afd6f8630a413ec",
+"3bdebd70f361d2ea532724344bcb82c60a8d6f609b1a93cead34d317567d75d4",
+"466880b4c0bee2b55b1b73827a6983035de1acb347d65b22540115883ea2fd9e",
+"47fd7b981eae8cad160ffdd979e2ad7150a6a60bb2379f57514f907bcbe373dd",
+"5ca3a2db473a969381f013f31a11457b14750dc31197688ad5d5994c846f680a",
+"ac4ec93a8c5426287af0a06d502aaf1d965794e5c47ff85dbdbf09094ee55dd2",
+"b23b09d4146ff9d62ee9a385eac6ff56965f818bd94bcf14dfd354fae2ecb661",
+"c2a3069689eb4d437cad3d3ac68299a52c261692f2f031af2165eef8ba39289b",
+"c612a7e8c87f7b081b19c066212515822f95f56ab47e3a17e92abf2874677c2d",
+"d57b1f7eb3d0c50da501b9693eb290fa4c0d59e8086934d097f5904888f8acc9",
+"fd2d67536b5d601fe5b9247e04839f7b18998171713e80777e570ea358c89a1c"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"23f0a45ef248706fd85d6e6e3ce1719f82b04151816b03e27afd6f8630a413ec",
+"3bdebd70f361d2ea532724344bcb82c60a8d6f609b1a93cead34d317567d75d4",
+"466880b4c0bee2b55b1b73827a6983035de1acb347d65b22540115883ea2fd9e",
+"47fd7b981eae8cad160ffdd979e2ad7150a6a60bb2379f57514f907bcbe373dd",
+"5ca3a2db473a969381f013f31a11457b14750dc31197688ad5d5994c846f680a",
+"ac4ec93a8c5426287af0a06d502aaf1d965794e5c47ff85dbdbf09094ee55dd2",
+"b23b09d4146ff9d62ee9a385eac6ff56965f818bd94bcf14dfd354fae2ecb661",
+"c2a3069689eb4d437cad3d3ac68299a52c261692f2f031af2165eef8ba39289b",
+"c612a7e8c87f7b081b19c066212515822f95f56ab47e3a17e92abf2874677c2d",
+"d57b1f7eb3d0c50da501b9693eb290fa4c0d59e8086934d097f5904888f8acc9",
+"fd2d67536b5d601fe5b9247e04839f7b18998171713e80777e570ea358c89a1c"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"23f0a45ef248706fd85d6e6e3ce1719f82b04151816b03e27afd6f8630a413ec",
+"3bdebd70f361d2ea532724344bcb82c60a8d6f609b1a93cead34d317567d75d4",
+"466880b4c0bee2b55b1b73827a6983035de1acb347d65b22540115883ea2fd9e",
+"47fd7b981eae8cad160ffdd979e2ad7150a6a60bb2379f57514f907bcbe373dd",
+"5ca3a2db473a969381f013f31a11457b14750dc31197688ad5d5994c846f680a",
+"ac4ec93a8c5426287af0a06d502aaf1d965794e5c47ff85dbdbf09094ee55dd2",
+"b23b09d4146ff9d62ee9a385eac6ff56965f818bd94bcf14dfd354fae2ecb661",
+"c2a3069689eb4d437cad3d3ac68299a52c261692f2f031af2165eef8ba39289b",
+"c612a7e8c87f7b081b19c066212515822f95f56ab47e3a17e92abf2874677c2d",
+"d57b1f7eb3d0c50da501b9693eb290fa4c0d59e8086934d097f5904888f8acc9",
+"fd2d67536b5d601fe5b9247e04839f7b18998171713e80777e570ea358c89a1c"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"23f0a45ef248706fd85d6e6e3ce1719f82b04151816b03e27afd6f8630a413ec",
+"3bdebd70f361d2ea532724344bcb82c60a8d6f609b1a93cead34d317567d75d4",
+"466880b4c0bee2b55b1b73827a6983035de1acb347d65b22540115883ea2fd9e",
+"47fd7b981eae8cad160ffdd979e2ad7150a6a60bb2379f57514f907bcbe373dd",
+"5ca3a2db473a969381f013f31a11457b14750dc31197688ad5d5994c846f680a",
+"ac4ec93a8c5426287af0a06d502aaf1d965794e5c47ff85dbdbf09094ee55dd2",
+"b23b09d4146ff9d62ee9a385eac6ff56965f818bd94bcf14dfd354fae2ecb661",
+"c2a3069689eb4d437cad3d3ac68299a52c261692f2f031af2165eef8ba39289b",
+"c612a7e8c87f7b081b19c066212515822f95f56ab47e3a17e92abf2874677c2d",
+"d57b1f7eb3d0c50da501b9693eb290fa4c0d59e8086934d097f5904888f8acc9",
+"fd2d67536b5d601fe5b9247e04839f7b18998171713e80777e570ea358c89a1c"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"23f0a45ef248706fd85d6e6e3ce1719f82b04151816b03e27afd6f8630a413ec",
+"3bdebd70f361d2ea532724344bcb82c60a8d6f609b1a93cead34d317567d75d4",
+"466880b4c0bee2b55b1b73827a6983035de1acb347d65b22540115883ea2fd9e",
+"47fd7b981eae8cad160ffdd979e2ad7150a6a60bb2379f57514f907bcbe373dd",
+"5ca3a2db473a969381f013f31a11457b14750dc31197688ad5d5994c846f680a",
+"ac4ec93a8c5426287af0a06d502aaf1d965794e5c47ff85dbdbf09094ee55dd2",
+"b23b09d4146ff9d62ee9a385eac6ff56965f818bd94bcf14dfd354fae2ecb661",
+"c2a3069689eb4d437cad3d3ac68299a52c261692f2f031af2165eef8ba39289b",
+"c612a7e8c87f7b081b19c066212515822f95f56ab47e3a17e92abf2874677c2d",
+"d57b1f7eb3d0c50da501b9693eb290fa4c0d59e8086934d097f5904888f8acc9",
+"fd2d67536b5d601fe5b9247e04839f7b18998171713e80777e570ea358c89a1c"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"23f0a45ef248706fd85d6e6e3ce1719f82b04151816b03e27afd6f8630a413ec",
+"3bdebd70f361d2ea532724344bcb82c60a8d6f609b1a93cead34d317567d75d4",
+"466880b4c0bee2b55b1b73827a6983035de1acb347d65b22540115883ea2fd9e",
+"47fd7b981eae8cad160ffdd979e2ad7150a6a60bb2379f57514f907bcbe373dd",
+"5ca3a2db473a969381f013f31a11457b14750dc31197688ad5d5994c846f680a",
+"ac4ec93a8c5426287af0a06d502aaf1d965794e5c47ff85dbdbf09094ee55dd2",
+"b23b09d4146ff9d62ee9a385eac6ff56965f818bd94bcf14dfd354fae2ecb661",
+"c2a3069689eb4d437cad3d3ac68299a52c261692f2f031af2165eef8ba39289b",
+"c612a7e8c87f7b081b19c066212515822f95f56ab47e3a17e92abf2874677c2d",
+"d57b1f7eb3d0c50da501b9693eb290fa4c0d59e8086934d097f5904888f8acc9",
+"fd2d67536b5d601fe5b9247e04839f7b18998171713e80777e570ea358c89a1c"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"23f0a45ef248706fd85d6e6e3ce1719f82b04151816b03e27afd6f8630a413ec",
+"3bdebd70f361d2ea532724344bcb82c60a8d6f609b1a93cead34d317567d75d4",
+"466880b4c0bee2b55b1b73827a6983035de1acb347d65b22540115883ea2fd9e",
+"47fd7b981eae8cad160ffdd979e2ad7150a6a60bb2379f57514f907bcbe373dd",
+"5ca3a2db473a969381f013f31a11457b14750dc31197688ad5d5994c846f680a",
+"ac4ec93a8c5426287af0a06d502aaf1d965794e5c47ff85dbdbf09094ee55dd2",
+"b23b09d4146ff9d62ee9a385eac6ff56965f818bd94bcf14dfd354fae2ecb661",
+"c2a3069689eb4d437cad3d3ac68299a52c261692f2f031af2165eef8ba39289b",
+"c612a7e8c87f7b081b19c066212515822f95f56ab47e3a17e92abf2874677c2d",
+"d57b1f7eb3d0c50da501b9693eb290fa4c0d59e8086934d097f5904888f8acc9",
+"fd2d67536b5d601fe5b9247e04839f7b18998171713e80777e570ea358c89a1c"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"23f0a45ef248706fd85d6e6e3ce1719f82b04151816b03e27afd6f8630a413ec",
+"3bdebd70f361d2ea532724344bcb82c60a8d6f609b1a93cead34d317567d75d4",
+"466880b4c0bee2b55b1b73827a6983035de1acb347d65b22540115883ea2fd9e",
+"47fd7b981eae8cad160ffdd979e2ad7150a6a60bb2379f57514f907bcbe373dd",
+"5ca3a2db473a969381f013f31a11457b14750dc31197688ad5d5994c846f680a",
+"ac4ec93a8c5426287af0a06d502aaf1d965794e5c47ff85dbdbf09094ee55dd2",
+"b23b09d4146ff9d62ee9a385eac6ff56965f818bd94bcf14dfd354fae2ecb661",
+"c2a3069689eb4d437cad3d3ac68299a52c261692f2f031af2165eef8ba39289b",
+"c612a7e8c87f7b081b19c066212515822f95f56ab47e3a17e92abf2874677c2d",
+"d57b1f7eb3d0c50da501b9693eb290fa4c0d59e8086934d097f5904888f8acc9",
+"fd2d67536b5d601fe5b9247e04839f7b18998171713e80777e570ea358c89a1c"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "secondchance-eu.com",
+"country": "DE",
+"country_inferred": {
+"country": "DE",
+"evidence_sha256": "23e71d85a75003adc5ce8e65b8cfb2a396d9e551e846ee94ee8aafd77596d38e",
+"rule": "C-215-18"
+},
+"pass_checks": 2,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://secondchance-eu.com/password",
+"evidence_sha256": "00bbeceb0ef2b7ca888c07f2590d1dcba04858b695ca03282deb85e955324721",
+"observed_at_utc": "2026-12-27T18:04:56.511136+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://secondchance-eu.com/password",
+"evidence_sha256": "00bbeceb0ef2b7ca888c07f2590d1dcba04858b695ca03282deb85e955324721",
+"observed_at_utc": "2026-12-27T18:04:56.511136+00:00",
+"reason": "adreça a DE a l’avís legal"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "C-215-17: la botiga té enviament a Espanya configurat però no consta que hi vengui (selector de país de l’inici)",
+"examined_sha256": [
+"a10b4ba66206ab1a37f8d93f30905c99684465635ff628dcd10eed920628d8bb",
+"23e71d85a75003adc5ce8e65b8cfb2a396d9e551e846ee94ee8aafd77596d38e"
+],
+"missing_field": "S11.espanya_pais_de_venda"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"8e81b2b8872a6edf7ea4c76b23757828d7fe7f5a1b29e2f73214118519ffa2a8",
+"0773a00ff34abb8d9e6eddad4881d0676d38f75498cf99a351d893bbe006cd99"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"00bbeceb0ef2b7ca888c07f2590d1dcba04858b695ca03282deb85e955324721",
+"0773a00ff34abb8d9e6eddad4881d0676d38f75498cf99a351d893bbe006cd99",
+"23e71d85a75003adc5ce8e65b8cfb2a396d9e551e846ee94ee8aafd77596d38e",
+"63a763def8a0600d8437d7878eb47cefed2fb0c1974f8bb02731144dfe55b044",
+"81a82095a48a76e964d01716c931577729873d46604d9ca3f478260ab046580a",
+"8e81b2b8872a6edf7ea4c76b23757828d7fe7f5a1b29e2f73214118519ffa2a8",
+"a10b4ba66206ab1a37f8d93f30905c99684465635ff628dcd10eed920628d8bb",
+"a4f8822dd5fae89b4b6dedd96da61b297008c4df7a84866ddd5a54dab9e14456",
+"ef8c81ce4549619da5bc80d5e14e4375a4b89f9fb0d6a89682816fb06e940aa7"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"00bbeceb0ef2b7ca888c07f2590d1dcba04858b695ca03282deb85e955324721",
+"0773a00ff34abb8d9e6eddad4881d0676d38f75498cf99a351d893bbe006cd99",
+"23e71d85a75003adc5ce8e65b8cfb2a396d9e551e846ee94ee8aafd77596d38e",
+"63a763def8a0600d8437d7878eb47cefed2fb0c1974f8bb02731144dfe55b044",
+"81a82095a48a76e964d01716c931577729873d46604d9ca3f478260ab046580a",
+"8e81b2b8872a6edf7ea4c76b23757828d7fe7f5a1b29e2f73214118519ffa2a8",
+"a10b4ba66206ab1a37f8d93f30905c99684465635ff628dcd10eed920628d8bb",
+"a4f8822dd5fae89b4b6dedd96da61b297008c4df7a84866ddd5a54dab9e14456",
+"ef8c81ce4549619da5bc80d5e14e4375a4b89f9fb0d6a89682816fb06e940aa7"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"00bbeceb0ef2b7ca888c07f2590d1dcba04858b695ca03282deb85e955324721",
+"0773a00ff34abb8d9e6eddad4881d0676d38f75498cf99a351d893bbe006cd99",
+"23e71d85a75003adc5ce8e65b8cfb2a396d9e551e846ee94ee8aafd77596d38e",
+"63a763def8a0600d8437d7878eb47cefed2fb0c1974f8bb02731144dfe55b044",
+"81a82095a48a76e964d01716c931577729873d46604d9ca3f478260ab046580a",
+"8e81b2b8872a6edf7ea4c76b23757828d7fe7f5a1b29e2f73214118519ffa2a8",
+"a10b4ba66206ab1a37f8d93f30905c99684465635ff628dcd10eed920628d8bb",
+"a4f8822dd5fae89b4b6dedd96da61b297008c4df7a84866ddd5a54dab9e14456",
+"ef8c81ce4549619da5bc80d5e14e4375a4b89f9fb0d6a89682816fb06e940aa7"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"00bbeceb0ef2b7ca888c07f2590d1dcba04858b695ca03282deb85e955324721",
+"0773a00ff34abb8d9e6eddad4881d0676d38f75498cf99a351d893bbe006cd99",
+"23e71d85a75003adc5ce8e65b8cfb2a396d9e551e846ee94ee8aafd77596d38e",
+"63a763def8a0600d8437d7878eb47cefed2fb0c1974f8bb02731144dfe55b044",
+"81a82095a48a76e964d01716c931577729873d46604d9ca3f478260ab046580a",
+"8e81b2b8872a6edf7ea4c76b23757828d7fe7f5a1b29e2f73214118519ffa2a8",
+"a10b4ba66206ab1a37f8d93f30905c99684465635ff628dcd10eed920628d8bb",
+"a4f8822dd5fae89b4b6dedd96da61b297008c4df7a84866ddd5a54dab9e14456",
+"ef8c81ce4549619da5bc80d5e14e4375a4b89f9fb0d6a89682816fb06e940aa7"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"00bbeceb0ef2b7ca888c07f2590d1dcba04858b695ca03282deb85e955324721",
+"0773a00ff34abb8d9e6eddad4881d0676d38f75498cf99a351d893bbe006cd99",
+"23e71d85a75003adc5ce8e65b8cfb2a396d9e551e846ee94ee8aafd77596d38e",
+"63a763def8a0600d8437d7878eb47cefed2fb0c1974f8bb02731144dfe55b044",
+"81a82095a48a76e964d01716c931577729873d46604d9ca3f478260ab046580a",
+"8e81b2b8872a6edf7ea4c76b23757828d7fe7f5a1b29e2f73214118519ffa2a8",
+"a10b4ba66206ab1a37f8d93f30905c99684465635ff628dcd10eed920628d8bb",
+"a4f8822dd5fae89b4b6dedd96da61b297008c4df7a84866ddd5a54dab9e14456",
+"ef8c81ce4549619da5bc80d5e14e4375a4b89f9fb0d6a89682816fb06e940aa7"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"00bbeceb0ef2b7ca888c07f2590d1dcba04858b695ca03282deb85e955324721",
+"0773a00ff34abb8d9e6eddad4881d0676d38f75498cf99a351d893bbe006cd99",
+"23e71d85a75003adc5ce8e65b8cfb2a396d9e551e846ee94ee8aafd77596d38e",
+"63a763def8a0600d8437d7878eb47cefed2fb0c1974f8bb02731144dfe55b044",
+"81a82095a48a76e964d01716c931577729873d46604d9ca3f478260ab046580a",
+"8e81b2b8872a6edf7ea4c76b23757828d7fe7f5a1b29e2f73214118519ffa2a8",
+"a10b4ba66206ab1a37f8d93f30905c99684465635ff628dcd10eed920628d8bb",
+"a4f8822dd5fae89b4b6dedd96da61b297008c4df7a84866ddd5a54dab9e14456",
+"ef8c81ce4549619da5bc80d5e14e4375a4b89f9fb0d6a89682816fb06e940aa7"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"00bbeceb0ef2b7ca888c07f2590d1dcba04858b695ca03282deb85e955324721",
+"0773a00ff34abb8d9e6eddad4881d0676d38f75498cf99a351d893bbe006cd99",
+"23e71d85a75003adc5ce8e65b8cfb2a396d9e551e846ee94ee8aafd77596d38e",
+"63a763def8a0600d8437d7878eb47cefed2fb0c1974f8bb02731144dfe55b044",
+"81a82095a48a76e964d01716c931577729873d46604d9ca3f478260ab046580a",
+"8e81b2b8872a6edf7ea4c76b23757828d7fe7f5a1b29e2f73214118519ffa2a8",
+"a10b4ba66206ab1a37f8d93f30905c99684465635ff628dcd10eed920628d8bb",
+"a4f8822dd5fae89b4b6dedd96da61b297008c4df7a84866ddd5a54dab9e14456",
+"ef8c81ce4549619da5bc80d5e14e4375a4b89f9fb0d6a89682816fb06e940aa7"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"00bbeceb0ef2b7ca888c07f2590d1dcba04858b695ca03282deb85e955324721",
+"0773a00ff34abb8d9e6eddad4881d0676d38f75498cf99a351d893bbe006cd99",
+"23e71d85a75003adc5ce8e65b8cfb2a396d9e551e846ee94ee8aafd77596d38e",
+"63a763def8a0600d8437d7878eb47cefed2fb0c1974f8bb02731144dfe55b044",
+"81a82095a48a76e964d01716c931577729873d46604d9ca3f478260ab046580a",
+"8e81b2b8872a6edf7ea4c76b23757828d7fe7f5a1b29e2f73214118519ffa2a8",
+"a10b4ba66206ab1a37f8d93f30905c99684465635ff628dcd10eed920628d8bb",
+"a4f8822dd5fae89b4b6dedd96da61b297008c4df7a84866ddd5a54dab9e14456",
+"ef8c81ce4549619da5bc80d5e14e4375a4b89f9fb0d6a89682816fb06e940aa7"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "technologyeventhub.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0241f6dec77fe98c8dd577b618fe7410490a7ddcbb0bceef27976dec8d2a0793",
+"06340ef271635ec49478c5c54db6ab86196d6e6cf52efa72d2496ebc115ca5eb",
+"0ba8a6cdbaa67a51b31c4b8e5b9d2547c312204a18bb568e0653284d8c0a6717",
+"259c003dcb0e2927729e4409035eef46968edcd4eee48c8544c4fe7f28fc790e",
+"3c9ace51455d89405cfdf27adc04dcb1909417f25e3082ae3f3524852be61f3e",
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"6529aaa6b83949a6004c424eb75e06faead816b13dd21ee830c234ae36070529",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab",
+"97823aae962ee94482b54241c629937885032066476025c8cef7afe740ee3c0d",
+"c013c14c2cda16062d8d81ec1e687088eba5d0637078a85739b421ddd5c45851",
+"fab023eafd853f874c73eb958d7610dfef7aca68955019a074bfca0fe3c947c0"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0241f6dec77fe98c8dd577b618fe7410490a7ddcbb0bceef27976dec8d2a0793",
+"06340ef271635ec49478c5c54db6ab86196d6e6cf52efa72d2496ebc115ca5eb",
+"0ba8a6cdbaa67a51b31c4b8e5b9d2547c312204a18bb568e0653284d8c0a6717",
+"259c003dcb0e2927729e4409035eef46968edcd4eee48c8544c4fe7f28fc790e",
+"3c9ace51455d89405cfdf27adc04dcb1909417f25e3082ae3f3524852be61f3e",
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"6529aaa6b83949a6004c424eb75e06faead816b13dd21ee830c234ae36070529",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab",
+"97823aae962ee94482b54241c629937885032066476025c8cef7afe740ee3c0d",
+"c013c14c2cda16062d8d81ec1e687088eba5d0637078a85739b421ddd5c45851",
+"fab023eafd853f874c73eb958d7610dfef7aca68955019a074bfca0fe3c947c0"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0241f6dec77fe98c8dd577b618fe7410490a7ddcbb0bceef27976dec8d2a0793",
+"06340ef271635ec49478c5c54db6ab86196d6e6cf52efa72d2496ebc115ca5eb",
+"0ba8a6cdbaa67a51b31c4b8e5b9d2547c312204a18bb568e0653284d8c0a6717",
+"259c003dcb0e2927729e4409035eef46968edcd4eee48c8544c4fe7f28fc790e",
+"3c9ace51455d89405cfdf27adc04dcb1909417f25e3082ae3f3524852be61f3e",
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"6529aaa6b83949a6004c424eb75e06faead816b13dd21ee830c234ae36070529",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab",
+"97823aae962ee94482b54241c629937885032066476025c8cef7afe740ee3c0d",
+"c013c14c2cda16062d8d81ec1e687088eba5d0637078a85739b421ddd5c45851",
+"fab023eafd853f874c73eb958d7610dfef7aca68955019a074bfca0fe3c947c0"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0241f6dec77fe98c8dd577b618fe7410490a7ddcbb0bceef27976dec8d2a0793",
+"06340ef271635ec49478c5c54db6ab86196d6e6cf52efa72d2496ebc115ca5eb",
+"0ba8a6cdbaa67a51b31c4b8e5b9d2547c312204a18bb568e0653284d8c0a6717",
+"259c003dcb0e2927729e4409035eef46968edcd4eee48c8544c4fe7f28fc790e",
+"3c9ace51455d89405cfdf27adc04dcb1909417f25e3082ae3f3524852be61f3e",
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"6529aaa6b83949a6004c424eb75e06faead816b13dd21ee830c234ae36070529",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab",
+"97823aae962ee94482b54241c629937885032066476025c8cef7afe740ee3c0d",
+"c013c14c2cda16062d8d81ec1e687088eba5d0637078a85739b421ddd5c45851",
+"fab023eafd853f874c73eb958d7610dfef7aca68955019a074bfca0fe3c947c0"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0241f6dec77fe98c8dd577b618fe7410490a7ddcbb0bceef27976dec8d2a0793",
+"06340ef271635ec49478c5c54db6ab86196d6e6cf52efa72d2496ebc115ca5eb",
+"0ba8a6cdbaa67a51b31c4b8e5b9d2547c312204a18bb568e0653284d8c0a6717",
+"259c003dcb0e2927729e4409035eef46968edcd4eee48c8544c4fe7f28fc790e",
+"3c9ace51455d89405cfdf27adc04dcb1909417f25e3082ae3f3524852be61f3e",
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"6529aaa6b83949a6004c424eb75e06faead816b13dd21ee830c234ae36070529",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab",
+"97823aae962ee94482b54241c629937885032066476025c8cef7afe740ee3c0d",
+"c013c14c2cda16062d8d81ec1e687088eba5d0637078a85739b421ddd5c45851",
+"fab023eafd853f874c73eb958d7610dfef7aca68955019a074bfca0fe3c947c0"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0241f6dec77fe98c8dd577b618fe7410490a7ddcbb0bceef27976dec8d2a0793",
+"06340ef271635ec49478c5c54db6ab86196d6e6cf52efa72d2496ebc115ca5eb",
+"0ba8a6cdbaa67a51b31c4b8e5b9d2547c312204a18bb568e0653284d8c0a6717",
+"259c003dcb0e2927729e4409035eef46968edcd4eee48c8544c4fe7f28fc790e",
+"3c9ace51455d89405cfdf27adc04dcb1909417f25e3082ae3f3524852be61f3e",
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"6529aaa6b83949a6004c424eb75e06faead816b13dd21ee830c234ae36070529",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab",
+"97823aae962ee94482b54241c629937885032066476025c8cef7afe740ee3c0d",
+"c013c14c2cda16062d8d81ec1e687088eba5d0637078a85739b421ddd5c45851",
+"fab023eafd853f874c73eb958d7610dfef7aca68955019a074bfca0fe3c947c0"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0241f6dec77fe98c8dd577b618fe7410490a7ddcbb0bceef27976dec8d2a0793",
+"06340ef271635ec49478c5c54db6ab86196d6e6cf52efa72d2496ebc115ca5eb",
+"0ba8a6cdbaa67a51b31c4b8e5b9d2547c312204a18bb568e0653284d8c0a6717",
+"259c003dcb0e2927729e4409035eef46968edcd4eee48c8544c4fe7f28fc790e",
+"3c9ace51455d89405cfdf27adc04dcb1909417f25e3082ae3f3524852be61f3e",
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"6529aaa6b83949a6004c424eb75e06faead816b13dd21ee830c234ae36070529",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab",
+"97823aae962ee94482b54241c629937885032066476025c8cef7afe740ee3c0d",
+"c013c14c2cda16062d8d81ec1e687088eba5d0637078a85739b421ddd5c45851",
+"fab023eafd853f874c73eb958d7610dfef7aca68955019a074bfca0fe3c947c0"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0241f6dec77fe98c8dd577b618fe7410490a7ddcbb0bceef27976dec8d2a0793",
+"06340ef271635ec49478c5c54db6ab86196d6e6cf52efa72d2496ebc115ca5eb",
+"0ba8a6cdbaa67a51b31c4b8e5b9d2547c312204a18bb568e0653284d8c0a6717",
+"259c003dcb0e2927729e4409035eef46968edcd4eee48c8544c4fe7f28fc790e",
+"3c9ace51455d89405cfdf27adc04dcb1909417f25e3082ae3f3524852be61f3e",
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"6529aaa6b83949a6004c424eb75e06faead816b13dd21ee830c234ae36070529",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab",
+"97823aae962ee94482b54241c629937885032066476025c8cef7afe740ee3c0d",
+"c013c14c2cda16062d8d81ec1e687088eba5d0637078a85739b421ddd5c45851",
+"fab023eafd853f874c73eb958d7610dfef7aca68955019a074bfca0fe3c947c0"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0241f6dec77fe98c8dd577b618fe7410490a7ddcbb0bceef27976dec8d2a0793",
+"06340ef271635ec49478c5c54db6ab86196d6e6cf52efa72d2496ebc115ca5eb",
+"0ba8a6cdbaa67a51b31c4b8e5b9d2547c312204a18bb568e0653284d8c0a6717",
+"259c003dcb0e2927729e4409035eef46968edcd4eee48c8544c4fe7f28fc790e",
+"3c9ace51455d89405cfdf27adc04dcb1909417f25e3082ae3f3524852be61f3e",
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"6529aaa6b83949a6004c424eb75e06faead816b13dd21ee830c234ae36070529",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab",
+"97823aae962ee94482b54241c629937885032066476025c8cef7afe740ee3c0d",
+"c013c14c2cda16062d8d81ec1e687088eba5d0637078a85739b421ddd5c45851",
+"fab023eafd853f874c73eb958d7610dfef7aca68955019a074bfca0fe3c947c0"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0241f6dec77fe98c8dd577b618fe7410490a7ddcbb0bceef27976dec8d2a0793",
+"06340ef271635ec49478c5c54db6ab86196d6e6cf52efa72d2496ebc115ca5eb",
+"0ba8a6cdbaa67a51b31c4b8e5b9d2547c312204a18bb568e0653284d8c0a6717",
+"259c003dcb0e2927729e4409035eef46968edcd4eee48c8544c4fe7f28fc790e",
+"3c9ace51455d89405cfdf27adc04dcb1909417f25e3082ae3f3524852be61f3e",
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"6529aaa6b83949a6004c424eb75e06faead816b13dd21ee830c234ae36070529",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab",
+"97823aae962ee94482b54241c629937885032066476025c8cef7afe740ee3c0d",
+"c013c14c2cda16062d8d81ec1e687088eba5d0637078a85739b421ddd5c45851",
+"fab023eafd853f874c73eb958d7610dfef7aca68955019a074bfca0fe3c947c0"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0241f6dec77fe98c8dd577b618fe7410490a7ddcbb0bceef27976dec8d2a0793",
+"06340ef271635ec49478c5c54db6ab86196d6e6cf52efa72d2496ebc115ca5eb",
+"0ba8a6cdbaa67a51b31c4b8e5b9d2547c312204a18bb568e0653284d8c0a6717",
+"259c003dcb0e2927729e4409035eef46968edcd4eee48c8544c4fe7f28fc790e",
+"3c9ace51455d89405cfdf27adc04dcb1909417f25e3082ae3f3524852be61f3e",
+"4ff7e936f01b12e752444c066b92dc03be68e218457756a9a06b7bb0c9c44987",
+"6529aaa6b83949a6004c424eb75e06faead816b13dd21ee830c234ae36070529",
+"874e0d69101b971389edaedde8f495bc9445f650b90ecc6835ba5ca9ff91b7ab",
+"97823aae962ee94482b54241c629937885032066476025c8cef7afe740ee3c0d",
+"c013c14c2cda16062d8d81ec1e687088eba5d0637078a85739b421ddd5c45851",
+"fab023eafd853f874c73eb958d7610dfef7aca68955019a074bfca0fe3c947c0"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "tweedledee.fr",
+"country": "",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+}
+},
+"ids": {}
+},
+{
+"host": "vintage77.it",
+"country": "",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+}
+},
+"ids": {}
+},
+{
+"host": "vivastreet.it",
+"country": "IT",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+}
+},
+"ids": {}
+},
+{
+"host": "www.ilpanetwork.org",
+"country": "",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+}
+},
+"ids": {}
+},
+{
+"host": "mapachevintagewhosales.com",
+"country": "ES",
+"country_inferred": {
+"country": "ES",
+"evidence_sha256": "f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469",
+"rule": "C-215-18"
+},
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1f225183e069073d56ea555beff4aa5aa22cdf68569de83e3efc19e02d51e99f",
+"6ed6e8b3cfa73b18a032fda8158cd248d4e1055431e5306b942444d3fd8c8dbd",
+"7c27db0764eeb031df53d8a44283024f341bd8fb61f5c19e1dc2905503f8168c",
+"a9ee208378ec14ba7a0709d3d208e964df474fd12fd0ae6ef0eb17e5ed001024",
+"c989769a9478df9ed82dbb61eb8554a52852ece02e60061f61d8d4f9d68a0bf1",
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d",
+"f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1f225183e069073d56ea555beff4aa5aa22cdf68569de83e3efc19e02d51e99f",
+"6ed6e8b3cfa73b18a032fda8158cd248d4e1055431e5306b942444d3fd8c8dbd",
+"7c27db0764eeb031df53d8a44283024f341bd8fb61f5c19e1dc2905503f8168c",
+"a9ee208378ec14ba7a0709d3d208e964df474fd12fd0ae6ef0eb17e5ed001024",
+"c989769a9478df9ed82dbb61eb8554a52852ece02e60061f61d8d4f9d68a0bf1",
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d",
+"f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1f225183e069073d56ea555beff4aa5aa22cdf68569de83e3efc19e02d51e99f",
+"6ed6e8b3cfa73b18a032fda8158cd248d4e1055431e5306b942444d3fd8c8dbd",
+"7c27db0764eeb031df53d8a44283024f341bd8fb61f5c19e1dc2905503f8168c",
+"a9ee208378ec14ba7a0709d3d208e964df474fd12fd0ae6ef0eb17e5ed001024",
+"c989769a9478df9ed82dbb61eb8554a52852ece02e60061f61d8d4f9d68a0bf1",
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d",
+"f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1f225183e069073d56ea555beff4aa5aa22cdf68569de83e3efc19e02d51e99f",
+"6ed6e8b3cfa73b18a032fda8158cd248d4e1055431e5306b942444d3fd8c8dbd",
+"7c27db0764eeb031df53d8a44283024f341bd8fb61f5c19e1dc2905503f8168c",
+"a9ee208378ec14ba7a0709d3d208e964df474fd12fd0ae6ef0eb17e5ed001024",
+"c989769a9478df9ed82dbb61eb8554a52852ece02e60061f61d8d4f9d68a0bf1",
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d",
+"f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1f225183e069073d56ea555beff4aa5aa22cdf68569de83e3efc19e02d51e99f",
+"6ed6e8b3cfa73b18a032fda8158cd248d4e1055431e5306b942444d3fd8c8dbd",
+"7c27db0764eeb031df53d8a44283024f341bd8fb61f5c19e1dc2905503f8168c",
+"a9ee208378ec14ba7a0709d3d208e964df474fd12fd0ae6ef0eb17e5ed001024",
+"c989769a9478df9ed82dbb61eb8554a52852ece02e60061f61d8d4f9d68a0bf1",
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d",
+"f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1f225183e069073d56ea555beff4aa5aa22cdf68569de83e3efc19e02d51e99f",
+"6ed6e8b3cfa73b18a032fda8158cd248d4e1055431e5306b942444d3fd8c8dbd",
+"7c27db0764eeb031df53d8a44283024f341bd8fb61f5c19e1dc2905503f8168c",
+"a9ee208378ec14ba7a0709d3d208e964df474fd12fd0ae6ef0eb17e5ed001024",
+"c989769a9478df9ed82dbb61eb8554a52852ece02e60061f61d8d4f9d68a0bf1",
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d",
+"f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1f225183e069073d56ea555beff4aa5aa22cdf68569de83e3efc19e02d51e99f",
+"6ed6e8b3cfa73b18a032fda8158cd248d4e1055431e5306b942444d3fd8c8dbd",
+"7c27db0764eeb031df53d8a44283024f341bd8fb61f5c19e1dc2905503f8168c",
+"a9ee208378ec14ba7a0709d3d208e964df474fd12fd0ae6ef0eb17e5ed001024",
+"c989769a9478df9ed82dbb61eb8554a52852ece02e60061f61d8d4f9d68a0bf1",
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d",
+"f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1f225183e069073d56ea555beff4aa5aa22cdf68569de83e3efc19e02d51e99f",
+"6ed6e8b3cfa73b18a032fda8158cd248d4e1055431e5306b942444d3fd8c8dbd",
+"7c27db0764eeb031df53d8a44283024f341bd8fb61f5c19e1dc2905503f8168c",
+"a9ee208378ec14ba7a0709d3d208e964df474fd12fd0ae6ef0eb17e5ed001024",
+"c989769a9478df9ed82dbb61eb8554a52852ece02e60061f61d8d4f9d68a0bf1",
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d",
+"f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1f225183e069073d56ea555beff4aa5aa22cdf68569de83e3efc19e02d51e99f",
+"6ed6e8b3cfa73b18a032fda8158cd248d4e1055431e5306b942444d3fd8c8dbd",
+"7c27db0764eeb031df53d8a44283024f341bd8fb61f5c19e1dc2905503f8168c",
+"a9ee208378ec14ba7a0709d3d208e964df474fd12fd0ae6ef0eb17e5ed001024",
+"c989769a9478df9ed82dbb61eb8554a52852ece02e60061f61d8d4f9d68a0bf1",
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d",
+"f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1f225183e069073d56ea555beff4aa5aa22cdf68569de83e3efc19e02d51e99f",
+"6ed6e8b3cfa73b18a032fda8158cd248d4e1055431e5306b942444d3fd8c8dbd",
+"7c27db0764eeb031df53d8a44283024f341bd8fb61f5c19e1dc2905503f8168c",
+"a9ee208378ec14ba7a0709d3d208e964df474fd12fd0ae6ef0eb17e5ed001024",
+"c989769a9478df9ed82dbb61eb8554a52852ece02e60061f61d8d4f9d68a0bf1",
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d",
+"f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"1f225183e069073d56ea555beff4aa5aa22cdf68569de83e3efc19e02d51e99f",
+"6ed6e8b3cfa73b18a032fda8158cd248d4e1055431e5306b942444d3fd8c8dbd",
+"7c27db0764eeb031df53d8a44283024f341bd8fb61f5c19e1dc2905503f8168c",
+"a9ee208378ec14ba7a0709d3d208e964df474fd12fd0ae6ef0eb17e5ed001024",
+"c989769a9478df9ed82dbb61eb8554a52852ece02e60061f61d8d4f9d68a0bf1",
+"e55888ed6efc059e6ba9de7efd3458ab4d9342d1323134a053be743efa876b4d",
+"f96a09830498ef92423dd782c41c427ce2af06e46ebaef0c18ed64c478637469"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "vintagekilowholesale.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+}
+},
+"ids": {}
+}
+]
+}
