@@ -1,0 +1,83 @@
+{
+ "bbc": {
+  "stop": null,
+  "requests": [
+   {
+    "url": "http://news.bbc.co.uk/robots.txt",
+    "final": "http://news.bbc.co.uk/robots.txt",
+    "http": 200,
+    "at": "2026-12-27T14:59:10.563964+00:00",
+    "sha256": "dc2bdeab854de1224b487d6f35c0f2ef91a71519ef2f20662b6177861c3d8e35",
+    "bytes": 1813
+   },
+   {
+    "url": "http://news.bbc.co.uk/2/hi/uk_news/magazine/8126053.stm",
+    "final": "http://news.bbc.co.uk/1/hi/magazine/8126053.stm",
+    "http": 200,
+    "at": "2026-12-27T14:59:17.424249+00:00",
+    "sha256": "bcfc245ee0737829976d47258cd178ef70db8ca376ae51fab5398575702f09f9",
+    "bytes": 73396
+   }
+  ]
+ },
+ "independent": {
+  "stop": null,
+  "requests": [
+   {
+    "url": "https://www.independent.co.uk/robots.txt",
+    "final": "https://www.independent.co.uk/robots.txt",
+    "http": 200,
+    "at": "2026-12-27T14:59:10.186336+00:00",
+    "sha256": "eac6e656a41e83ccd4ca0ecb1e0307df8ee4e5d2ad1ab84a5c887f6aaa889881",
+    "bytes": 496
+   },
+   {
+    "url": "https://www.independent.co.uk/life-style/fashion/everyone-for-tennis-fred-perry-celebrates-60-years-as-a-sportswear-icon-8207561.html",
+    "final": "https://www.the-independent.com/life-style/fashion/everyone-for-tennis-fred-perry-celebrates-60-years-as-a-sportswear-icon-8207561.html",
+    "http": 200,
+    "at": "2026-12-27T14:59:16.976205+00:00",
+    "sha256": "7a352545ee934ec3c496f8a4186d6a70e4eadaddc53b67547be5399bcd013a9a",
+    "bytes": 270607
+   }
+  ]
+ },
+ "make": {
+  "stop": "ROBOTS_403",
+  "requests": [
+   {
+    "url": "https://makemagazine.co.uk/robots.txt",
+    "final": "https://makemagazine.co.uk/robots.txt",
+    "http": 403,
+    "at": "2026-12-27T14:59:10.493656+00:00",
+    "sha256": null,
+    "bytes": 0
+   },
+   {
+    "url": "https://makemagazine.co.uk/issue/issue-7-the-british-issue/icons-the-fred-perry-shirt/",
+    "http": null,
+    "skipped": "ROBOTS_403"
+   }
+  ]
+ },
+ "fmd": {
+  "stop": null,
+  "requests": [
+   {
+    "url": "https://www.fashionmodeldirectory.com/robots.txt",
+    "final": "https://www.fashionmodeldirectory.com/robots.txt",
+    "http": 200,
+    "at": "2026-12-27T14:59:10.624233+00:00",
+    "sha256": "8fa3036c68bfcbd32365f6225d24333264093b7cd38d306e106b4dbdc934fd5b",
+    "bytes": 1248
+   },
+   {
+    "url": "https://www.fashionmodeldirectory.com/brands/fred-perry/",
+    "final": "https://www.fmdb.com/brands/fred-perry",
+    "http": 200,
+    "at": "2026-12-27T14:59:17.186263+00:00",
+    "sha256": "235a14321f5055d5cc2663e624c5f39dbaf444eceb0cc320d8c46c5eff8d8e4d",
+    "bytes": 5046
+   }
+  ]
+ }
+}
