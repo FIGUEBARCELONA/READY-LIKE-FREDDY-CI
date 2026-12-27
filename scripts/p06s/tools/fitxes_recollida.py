@@ -512,7 +512,7 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
             if not fetch(prods, policy.max_products):
                 fetch(home_prods, policy.max_home_products)
             if policy.brand_page:
-                _brand_pages(rp, scheme, netloc, get, policy.brand_page)
+                _brand_pages(rp, scheme, netloc, get, policy.brand_page, [u for u, _ in links])
 
         site_pages: list[str] | None = None
         for name, rx in TERMS.items():
@@ -611,6 +611,7 @@ def _product_maps(subs: list[str]) -> list[str]:
 
 
 BRAND_MAP = re.compile(r'(?:^|[/_-])(?:marcas?|brands?|marques?|marken?|merk(?:en)?|marche|marki|znacky)[_-]?sitemap\d*\.xml', re.I)
+BRAND_INDEX = re.compile(r'/(?:marcas|brands|marques|marken|merken|marche|marki|znacky|designers?)/?$', re.I)
 NEXT_PAGE = re.compile(rb'<(?:link|a)\b(?=[^>]*(?:\brel=["\']next["\']|\bclass=["\'][^"\']*\bnext\b))[^>]*?\bhref=["\']([^"\']+)["\']', re.I)
 MAX_BRAND_PAGES = 10
 
@@ -621,23 +622,35 @@ def next_page(body: bytes) -> str:
     return html.unescape(m.group(1).decode('utf-8', 'replace')) if m else ''
 
 
-def _brand_pages(rp: urllib.robotparser.RobotFileParser, scheme: str, netloc: str, get: Callable[[str, str], tuple[dict[str, Any], bytes] | None], brand: str) -> None:
-    """C-215-56: una botiga que no publica cap mapa de fitxes però sí el de les seves marques («pa_marca-sitemap.xml») diu què ven d'una marca a la pàgina d'aquella marca. La baixa sencera, amb les
+def _brand_pages(rp: urllib.robotparser.RobotFileParser, scheme: str, netloc: str, get: Callable[[str, str], tuple[dict[str, Any], bytes] | None], brand: str, links: list[str]) -> None:
+    """C-215-56: una botiga que no publica cap mapa de fitxes però sí el de les seves marques («pa_marca-sitemap.xml») diu què ven d'una marca a la pàgina d'aquella marca. L'adreça surt del mapa de marques o,
+    si no la hi posa, de la pàgina «Marcas» que la botiga enllaça (`links`); no s'inventa mai. La baixa sencera, amb les
     pàgines següents (com a màxim MAX_BRAND_PAGES); el que en quedi per llegir ho diu l'enllaç de l'última pàgina desada."""
+    def read(url: str, kind: str) -> bytes:
+        g = get(url, kind)
+        return g[1] if g and g[0]['http'] == 200 else b''
+
+    def named(urls: list[str]) -> list[str]:
+        paths = [(u, urllib.parse.urlsplit(u)) for u in dict.fromkeys(urls)]
+        return [u for u, p in paths if p.netloc.lower() == netloc.lower() and re.search(brand, p.path, re.I) and not is_product_path(p.path)]
+
+    found: list[str] = []
     for s in (list(rp.site_maps() or []) or [f'{scheme}://{netloc}/sitemap.xml'])[:2]:
-        g = get(s, 'sitemap')
-        subs = _locs(g[1]) if g and g[0]['http'] == 200 else []
+        subs = _locs(read(s, 'sitemap'))
         if _product_maps(subs):
             return
         for m in [x for x in subs if BRAND_MAP.search(x)][:2]:
-            g = get(m, 'sitemap')
-            for url in [u for u in (_locs(g[1]) if g and g[0]['http'] == 200 else []) if re.search(brand, urllib.parse.urlsplit(u).path, re.I)]:
-                for _ in range(MAX_BRAND_PAGES):
-                    page = get(url, 'brand_list')
-                    follow = next_page(page[1]) if page and page[0]['http'] == 200 else ''
-                    if not follow:
-                        break
-                    url = urllib.parse.urljoin(url, follow)
+            found += named(_locs(read(m, 'sitemap')))
+    for index in [u for u in dict.fromkeys(links) if BRAND_INDEX.search(urllib.parse.urlsplit(u).path)][:2] if not found else []:
+        page = Links()
+        page.feed(read(index, 'brand_index').decode('utf-8', 'replace'))
+        found += named([urllib.parse.urljoin(index, href).split('#')[0] for href, _ in page.links])
+    for url in dict.fromkeys(found):
+        for _ in range(MAX_BRAND_PAGES):
+            follow = next_page(read(url, 'brand_list'))
+            if not follow:
+                break
+            url = urllib.parse.urljoin(url, follow)
 
 
 def _sitemap_pages(rp: urllib.robotparser.RobotFileParser, scheme: str, netloc: str,
