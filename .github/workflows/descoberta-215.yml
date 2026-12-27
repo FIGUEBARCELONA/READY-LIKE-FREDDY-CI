@@ -1,0 +1,29 @@
+name: "New discovery pass: hosts naming Fred Perry or casual brands in archive editions no earlier search has read (lot 215)"
+on:
+  push:
+    branches: [qa/descoberta-215]
+    paths: ['scripts/ccidx/brand_hosts.py', '.github/workflows/descoberta-215.yml']
+permissions:
+  contents: write
+concurrency: {group: descoberta-215}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {crawl: [CC-MAIN-2026-43, CC-MAIN-2026-30, CC-MAIN-2026-08, CC-MAIN-2025-51]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb && cd scripts/ccidx && python3 brand_hosts.py --selftest
+      - run: cd scripts/ccidx && python3 brand_hosts.py ${{ matrix.crawl }} ../../hosts_${{ matrix.crawl }}.json.gz
+      - name: Persist facts
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir out && cp hosts_*.json.gz out/ && cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "cc brand hosts run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/descoberta-215-r${{ github.run_number }}-${{ matrix.crawl }}

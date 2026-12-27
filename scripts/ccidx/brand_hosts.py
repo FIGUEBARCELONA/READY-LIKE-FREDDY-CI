@@ -2,7 +2,8 @@
 
 For every host under an EU ccTLD or a generic TLD: URLs per brand with two sample paths, and how many of those brand URLs also carry a
 second-hand word. Facts only (host, path, counts). Marketplaces and the brands' own sites are left out.
-Usage: brand_hosts.py nth:K OUT_JSON_GZ (K = the K-th most recent crawl) | brand_hosts.py --selftest."""
+Usage: brand_hosts.py nth:K|CRAWL-ID OUT_JSON_GZ (K = the K-th most recent crawl) | brand_hosts.py --selftest.
+What is found so far is saved every ten files, so that a job that runs out of time still leaves its reading."""
 import gzip, json, sys, tempfile, time
 import duckdb
 from extract import BASE, EU, GENERIC, get
@@ -27,7 +28,7 @@ def sql(src):
 
 
 def main(k, out):
-    crawl = json.loads(get('https://index.commoncrawl.org/collinfo.json'))[int(k[4:])]['id']
+    crawl = json.loads(get('https://index.commoncrawl.org/collinfo.json'))[int(k[4:])]['id'] if k.startswith('nth:') else k
     paths = [p for p in gzip.decompress(get(f'{BASE}crawl-data/{crawl}/cc-index-table.paths.gz')).decode().split() if '/subset=warc/' in p]
     con = duckdb.connect()
     con.execute('INSTALL httpfs; LOAD httpfs; SET http_retries=8; SET http_retry_wait_ms=5000;')
@@ -42,6 +43,11 @@ def main(k, out):
                 time.sleep(w)
         return None
     hosts, failed, t0 = {}, [], time.time()
+
+    def save(read):
+        with gzip.open(out, 'wt') as f:
+            json.dump({'contract': 'RLF-CC-BRAND-HOSTS/1.1', 'crawl': crawl, 'files': len(paths), 'files_read': read, 'failed': failed, 'brands': BRANDS, 'used_re': USED,
+                       'hosts': hosts}, f)
     for i, p in enumerate(paths):
         r = q(f"SELECT min(stats_min_value), max(stats_max_value) FROM parquet_metadata('{BASE + p}') WHERE path_in_schema='url_host_tld'")
         if r and r[0][0] is not None and not any(r[0][0] <= t <= r[0][1] for t in TLDS):
@@ -57,8 +63,9 @@ def main(k, out):
             e['samples'] = sorted({*e['samples'], a, z})[:2]
         print(i, len(rows), len(hosts), round(time.time() - t0), flush=True)
         time.sleep(3)
-    with gzip.open(out, 'wt') as f:
-        json.dump({'contract': 'RLF-CC-BRAND-HOSTS/1.0', 'crawl': crawl, 'files': len(paths), 'failed': failed, 'brands': BRANDS, 'used_re': USED, 'hosts': hosts}, f)
+        if i % 10 == 9:
+            save(i + 1)
+    save(len(paths))
     print(json.dumps({'crawl': crawl, 'hosts': len(hosts), 'failed': len(failed), 'seconds': round(time.time() - t0)}))
 
 
