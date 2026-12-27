@@ -1,0 +1,134 @@
+{
+"run": "eval-p06-206-52167492901-c0",
+"tar": "collect_p06s_c0.tar",
+"tar_sha256": "0fdcd7b2e4ed60da04185d7f72f38583b15dbd77e4e620541fcda6777057e41e",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "e755d08b13d447ce783b8ead0dc26894fc32f6f5357ab8712ba89ec79d370edf",
+"tools/s11_termini.py": "3c88cdfc4013508947eab202ad376cd456978695f83d7d16187a35c13a208bb1",
+"tools/s11_transportista.py": "ac0684af657023605ef65a6bd62842eb0c0c00860669ca4a59dfef4ea86c66f8",
+"tools/p05_dedup.py": "94c5e51a2daf185bf6ea9560a49d894e03387e6d1f50a703fde107cd12e42052",
+"data/governance/s11_transportistes.json": "afc6c9d2b0f88b8a0827846a9b5a6b8145a398db1a047dbe9353d6b323f437b5"
+},
+"hosts": 1,
+"decisions": {
+"HOLD": 1
+},
+"pass_checks_distribution": {
+"12": 1
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"PASS": 1
+},
+"dossiers": [
+{
+"host": "kameleonvintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 12,
+"decision": "HOLD",
+"reasons": [
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/aviso-legal/",
+"evidence_sha256": "ee5e375fb50b6c4933dd69967c86913748ee517f930b382282dc4394f427d632",
+"observed_at_utc": "2026-12-27T21:05:22.387801+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/aviso-legal/",
+"evidence_sha256": "ee5e375fb50b6c4933dd69967c86913748ee517f930b382282dc4394f427d632",
+"observed_at_utc": "2026-12-27T21:05:22.387801+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/producto/fred-perry-slim-fit-camisa-de-rayas-m/",
+"evidence_sha256": "713cb22ad8adab00986ab6e7c1f0d34aaf1da46eaf4f76143b35d9ad09e014c6",
+"observed_at_utc": "2026-12-27T21:07:37.510873+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/producto/fred-perry-slim-fit-camisa-de-rayas-m/",
+"evidence_sha256": "713cb22ad8adab00986ab6e7c1f0d34aaf1da46eaf4f76143b35d9ad09e014c6",
+"observed_at_utc": "2026-12-27T21:07:37.510873+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/producto/fred-perry-slim-fit-camisa-de-rayas-m/",
+"evidence_sha256": "713cb22ad8adab00986ab6e7c1f0d34aaf1da46eaf4f76143b35d9ad09e014c6",
+"observed_at_utc": "2026-12-27T21:07:37.510873+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/producto/fred-perry-slim-fit-camisa-de-rayas-m/",
+"evidence_sha256": "713cb22ad8adab00986ab6e7c1f0d34aaf1da46eaf4f76143b35d9ad09e014c6",
+"observed_at_utc": "2026-12-27T21:07:37.510873+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/producto/fred-perry-slim-fit-camisa-de-rayas-m/",
+"evidence_sha256": "713cb22ad8adab00986ab6e7c1f0d34aaf1da46eaf4f76143b35d9ad09e014c6",
+"observed_at_utc": "2026-12-27T21:07:37.510873+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/producto/fred-perry-slim-fit-camisa-de-rayas-m/",
+"evidence_sha256": "713cb22ad8adab00986ab6e7c1f0d34aaf1da46eaf4f76143b35d9ad09e014c6",
+"observed_at_utc": "2026-12-27T21:07:37.510873+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/preguntas-frecuentes/",
+"evidence_sha256": "289ac62a1b0c55f509add26027b37d6fcdb6e7fda4046dce6255c79a16c319a0",
+"observed_at_utc": "2026-12-27T21:06:30.997800+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («tarjeta» a les preguntes freqüents (C-189-04)) i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/producto/fred-perry-slim-fit-camisa-de-rayas-m/",
+"evidence_sha256": "713cb22ad8adab00986ab6e7c1f0d34aaf1da46eaf4f76143b35d9ad09e014c6",
+"observed_at_utc": "2026-12-27T21:07:37.510873+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/preguntas-frecuentes/",
+"evidence_sha256": "289ac62a1b0c55f509add26027b37d6fcdb6e7fda4046dce6255c79a16c319a0",
+"observed_at_utc": "2026-12-27T21:06:30.997800+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 2); botiga establerta a Espanya, enviament domèstic (C-189-05): «aquí para ver la opciones de ENVÍOS y DEVOLUCIONES INTERNACIONALES Envío 24/48h España: Nuestros productos son enviados en un servicio de mensajería 24/48h, pero la e»",
+"term_days_max": 2,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://kameleonvintage.com/aviso-legal/",
+"evidence_sha256": "ee5e375fb50b6c4933dd69967c86913748ee517f930b382282dc4394f427d632",
+"observed_at_utc": "2026-12-27T21:05:22.387801+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"ES:53797306F": {
+"literal": "NIF: 53797306F",
+"pages": [
+"ee5e375fb50b6c4933dd69967c86913748ee517f930b382282dc4394f427d632"
+],
+"context": " obligación de preavisar o poner en conocimiento de los usuarios dichas obligaciones, entendiéndose como suficiente con la publicación en el sitio web de Felipe Ces Diz. DATOS IDENTIFICATIVOS Nombre de dominio: kameleonvintage.com Nombre comercial: Felipe Ces Diz Denominación social: Felipe Ces Diz NIF: 53797306F Domicilio social: Calle República Argentina N° 11 Sótano 1 Puerta 2, 15701, Santiago (A CORUÑA) Teléfono: ………………………………………….. e-mail: kameleonvintage@gmail.com Inscrita en el Registro (Mercantil / Público): DERECHOS DE PROPIEDAD INTELECTUAL E INDUSTRIAL El sitio web, incluyendo a título enunciativo "
+}
+}
+}
+]
+}
