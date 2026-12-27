@@ -14,12 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 4
       matrix:
         include:
-          - {chunk: 0, hosts: "../harxiu/hosts_0.json"}
-          - {chunk: 1, hosts: "../harxiu/hosts_1.json"}
-          - {chunk: 2, hosts: "../harxiu/hosts_2.json"}
+          - {chunk: 3, hosts: "../harxiu/hosts_3.json"}
+          - {chunk: 4, hosts: "../harxiu/hosts_4.json"}
+          - {chunk: 5, hosts: "../harxiu/hosts_5.json"}
+          - {chunk: 6, hosts: "../harxiu/hosts_6.json"}
     steps:
       - uses: actions/checkout@v4
       - name: S01-S12 collection (GET only, robots fail-closed, >= 6 s per domain, no cart, checkout or account)
