@@ -84,9 +84,15 @@ def shopify_images(body):
     return out
 
 
+def gallery(body):
+    """Photos of the product gallery block of a Shopify page: the structured data often names only the first one."""
+    m = re.search(r'<media-gallery\b.*?</media-gallery>', body, re.S | re.I)
+    return [html.unescape(u) for u in re.findall(r'\bsrc=["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', m[0], re.I)] if m else []
+
+
 def urls(page, body, prods):
     """Product photos named by the archived page; no request is made here."""
-    first = [urllib.parse.urljoin(page, u) for u in shopify_images(body)]
+    first = [urllib.parse.urljoin(page, u) for u in shopify_images(body) or gallery(body)]
     client = type('Off', (), {'get': staticmethod(lambda *_a: (_ for _ in ()).throw(OSError('archived page: no live request')))})
     seen, out = set(), []
     for u in first + k.image_urls(page, body, prods, client):

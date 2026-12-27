@@ -32,4 +32,18 @@ with tempfile.TemporaryDirectory() as d:
     assert row['status'] == 'NO_PHOTO' and row['images'] == [{'url': 'https://cdn.example/a.jpg'}] and len(list(Path(d).iterdir())) == 1, row
     row = s.read_piece({'page': 'https://x.example/products/polo', 'at': '', 'file': 'w2', 'offset': 0, 'length': 0, 'digest': ''}, Path(d))
     assert row['status'] == 'NOT_FRED_PERRY' and len(list(Path(d).iterdir())) == 1
+    class Shop:
+        def get(self, url, pause):
+            assert pause >= 3.0
+            if url.endswith('/closed'):
+                raise k.Parked('ROBOTS')
+            return url, bodies['w1'], 'text/html'
+    row = s.read_piece({'page': 'https://x.example/products/fred-perry-90s'}, Path(d), Shop())
+    assert row['status'] == 'NO_PHOTO' and row['archive'] is None, row
+    assert s.read_piece({'page': 'https://x.example/products/closed'}, Path(d), Shop())['status'] == 'PARKED:ROBOTS'
+GALLERY = ('<media-gallery id="g"><li><img src="//x.example/cdn/shop/files/A.jpg?v=1&amp;width=1100" srcset="//x.example/cdn/shop/files/A.jpg?v=1&amp;width=246 246w"></li>'
+           '<li><img src="//x.example/cdn/shop/files/B.jpg?v=1&amp;width=1100"></li></media-gallery><product-recommendations><img src="//x.example/cdn/shop/files/OTHER.jpg?v=1"></product-recommendations>')
+one = [{'name': 'Fred Perry 80s polo', 'image': 'https://x.example/cdn/shop/files/A.jpg?v=1&width=1920'}]
+got = a.urls('https://x.example/products/fred-perry-80s-polo', GALLERY, one)
+assert [u.split('/')[-1].split('?')[0] for u in got] == ['A.jpg', 'B.jpg'] and all(u.startswith('https://x.example/') and 'width=246' not in u and '&amp;' not in u for u in got), got
 print('segona ok')
