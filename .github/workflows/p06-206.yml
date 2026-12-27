@@ -37,9 +37,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p "$RUNNER_TEMP/vies" "$RUNNER_TEMP/r5"
-          git init -q "$RUNNER_TEMP/r5" && git -C "$RUNNER_TEMP/r5" fetch -q --depth 1 "https://github.com/${{ github.repository }}" refs/heads/custody/p02-segona-215-r5-c9
-          git -C "$RUNNER_TEMP/r5" archive FETCH_HEAD plain | tar x -C "$RUNNER_TEMP/r5"
-          (cd scripts/p06s && python3 ../vies/from_capture.py "$RUNNER_TEMP/queries.json" laperxa.com=../../out_data/collect_p06s_c0.tar kameleonvintage.com="$RUNNER_TEMP/r5/plain/collect_206_c9_candidats.tar")
+          (cd scripts/p06s && python3 ../vies/from_capture.py "$RUNNER_TEMP/queries.json" kameleonvintage.com=../../out_data/collect_p06s_c0.tar)
           cp "$RUNNER_TEMP/queries.json" "$RUNNER_TEMP/vies/" && python3 scripts/vies/check.py "$RUNNER_TEMP/queries.json" "$RUNNER_TEMP/vies"
           tar -C "$RUNNER_TEMP/vies" -cf "$RUNNER_TEMP/vies.tar" .
           mkdir -p out_data/vies_enc && sha256sum < "$RUNNER_TEMP/vies.tar" > out_data/vies_enc/plain_sha256.txt

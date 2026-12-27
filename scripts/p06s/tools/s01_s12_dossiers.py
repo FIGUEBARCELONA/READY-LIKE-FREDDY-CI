@@ -463,6 +463,24 @@ def declares_second_hand(text: str) -> re.Match | None:
         before = CLAUSE_END.split(text[max(0, m.start() - 40):m.start()])[-1]
         if not NEGATION.search(before) and not re.match(r'\s*works?\b', text[m.end():m.end() + 8], re.I) and not shop_clause(text, m):
             return m
+    return vintage_worn(text)
+
+
+# C-215-40: «vintage» sol pot ser un estil; una frase que diu que les peces vintage porten signes d'ús declara roba usada.
+WORN = re.compile(r"(?:signos?|se[ñn]ales?|marcas?)\s+de\s+(?:uso|desgaste)|senyals?\s+d[’']ús|signs?\s+of\s+(?:wear|use|age)|Gebrauchsspuren|Tragespuren|(?:traces?|signes?)\s+d[’'](?:usure|usage)|segni\s+(?:di\s+|d[’'])(?:uso|usura)|"
+                  r"gebruikssporen|(?:tekenen|sporen)\s+van\s+gebruik|[śs]lady\s+(?:u[żz]ytkowania|noszenia)|sinais\s+de\s+uso|brugsspor|spår\s+av\s+användning|bruksspår", re.I)
+GIVE_BACK = re.compile(r'devol|devuel|return|r[üu]ck|retour|renvo|reso\b|resi\b|restitu|zwrot|cambi(?:o|ar)\b|umtausch|exchange|[ée]chang|terug|retur', re.I)
+
+
+def vintage_worn(text: str) -> re.Match | None:
+    """C-215-40. Args: text d'una pàgina de la botiga. Returns: la menció de signes d'ús dins d'una frase que parla de peces vintage, sense negació ni
+    condicions de devolució a la mateixa frase; o None."""
+    for m in WORN.finditer(text):
+        start = max((x.end() for x in re.finditer(r'[.;:!?]\s', text[max(0, m.start() - 250):m.start()])), default=0) + max(0, m.start() - 250)
+        end = re.search(r'[.;!?](?:\s|$)', text[m.end():m.end() + 250])
+        phrase = text[start:m.end() + (end.start() if end else 250)]
+        if re.search(r'\bvintage\b', phrase, re.I) and not GIVE_BACK.search(phrase) and not NEGATION.search(text[start:m.start()][-40:]) and not re.search(r'\b(?:sin|ohne|without|sans|senza|zonder|bez|sem|sense)\W+(?:\w+\W+){0,2}$', text[start:m.start()], re.I):
+            return m
     return None
 
 
@@ -616,6 +634,35 @@ def shop_payment(text: str, labels: str) -> re.Match | None:
                 continue
             if PAY_WORD.search(text[max(0, m.start() - 80):m.end() + 80]):
                 return m
+    return None
+
+
+# C-215-43: la comanda més petita que accepta la botiga. Un terme, com a molt quatre paraules d'enllaç, i la quantitat amb la unitat
+_MIN_UNITS = {'kg': r'kg|kilos?|kilogram\w*', 'EUR': r'€|eur(?:os?)?\b', 'peces': r'prendas?|piezas?|art[ií]culos?|productos?|unidades|peces?|pieces?|items?|garments?|st[üu]ck|teilen?|artikel\w*|'
+              r'pi[èe]ces?|articles?|v[êe]tements?|capi|pezzi|articoli|stuks?|pe[çc]as?|artigos?|sztuk\w*'}
+_MIN_WORDS = {'un': 1, 'uno': 1, 'una': 1, 'one': 1, 'a': 1, 'ein': 1, 'eine': 1, 'einem': 1, 'een': 1, 'um': 1, 'uma': 1, 'une': 1, 'dos': 2, 'two': 2, 'zwei': 2, 'deux': 2, 'due': 2, 'twee': 2, 'dois': 2,
+              'tres': 3, 'three': 3, 'drei': 3, 'trois': 3, 'tre': 3, 'drie': 3, 'cinco': 5, 'five': 5, 'fünf': 5, 'cinq': 5, 'cinque': 5, 'vijf': 5, 'diez': 10, 'ten': 10, 'zehn': 10, 'dix': 10, 'dieci': 10, 'tien': 10}
+_MIN_NUM = r'(?P<n{0}>\d+(?:[.,]\d{{1,2}})?|(?:' + '|'.join(sorted(_MIN_WORDS, key=len, reverse=True)) + r')\b)'
+MIN_ORDER = re.compile(r"(?<!\w)(?:(?:compra|pedido|comanda|encomenda)\s+m[ií]nim[oa]|(?:importe|import|valor|cantidad|quantitat)\s+m[ií]nim[oa]?\s+de\s+(?:la\s+)?(?:compra|pedido|comanda|encomenda)|"
+                       r"m[ií]nimo?\s+de\s+(?:compra|pedido|comanda|encomenda)|minimum\s+(?:order|purchase)(?:\s+(?:value|amount|quantity|size))?|mindest(?:bestell|einkaufs|auftrags|abnahme)\w*|"
+                       r"(?:minimum|montant\s+minimum)\s+de\s+commande|commande\s+minim(?:um|ale)|(?:ordine|acquisto)\s+minimo|(?:quantit[àa]|importo)\s+minim[oa]\s+d[i'’]\s?(?:ordine|acquisto)|"
+                       r"minim(?:ale|um)\s?bestel\w*|minimaln\w+\s+(?:warto\w+\s+)?zam[oó]wieni\w*)\s*(?:(?:es|is|est|è|é|ist|beträgt|liegt|bedraagt|wynosi|de|di|of|bei|von|para|per|at|least)\s+|[:=–-]\s*){0,4}"
+                       r"(?:(?:€|EUR)\s*(?P<eur>\d+(?:[.,]\d{1,2})?)|" + _MIN_NUM.format('') + r'\s*(?P<u>' + '|'.join(_MIN_UNITS.values()) + r'))', re.I)
+_MIN_PROMO = re.compile(r'gratis|gratuit\w*|\bfree\b|kostenlos\w*|versandkostenfrei\w*|cup[oó]n\w*|coupon\w*|c[oó]digo|gutschein\w*|voucher\w*|descuento\w*|descompte\w*|discount\w*|rabatt\w*|remise\w*|r[ée]duction\w*|sconto|korting\w*|darmow\w*|rabat\w*', re.I)
+
+
+def min_order(text: str) -> tuple[float, str, re.Match] | None:
+    """C-215-43. Args: text d'una pàgina de la botiga. Returns: (quantitat, 'kg' | 'peces' | 'EUR', coincidència) de la comanda mínima que declara, o None. Un llindar per a l'enviament
+    gratis o per a un descompte a la mateixa frase no és cap mínim, ni ho és una sola peça."""
+    for m in MIN_ORDER.finditer(text):
+        around = re.split(r'[.!?]\s', text[max(0, m.start() - 70):m.start()])[-1] + ' | ' + re.split(r'[.!?](?:\s|$)', text[m.end():m.end() + 70])[0]
+        if _MIN_PROMO.search(around):
+            continue
+        said = m['eur'] or m['n']
+        amount = float(_MIN_WORDS.get(said.lower()) or said.replace(',', '.'))
+        unit = 'EUR' if m['eur'] else next(k for k, p in _MIN_UNITS.items() if re.match(p, m['u'], re.I))
+        if amount > 0 and not (unit == 'peces' and amount <= 1):
+            return amount, unit, m
     return None
 
 
@@ -876,7 +923,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             checks['S02_EU'] = {**ev(pg['destins'], 'FAIL', f'C-215-18: el sistema de la botiga declara que és a {system}, fora de la UE'), 'rule': 'C-215-18'}
     if prod:
         ptxt, paytxt = col.text(prod['sha256']), col.text(pg.get('zahlung'))
-        checks['S03_SECOND_HAND'] = ev(prod['sha256'], 'PASS', 'fitxa amb senyal de segona mà') if ('Used' in str(prod.get('condition')) or second_hand_fashion_term(ptxt)) else unk('fitxa sense senyal de segona mà', [prod['sha256']])
+        checks['S03_SECOND_HAND'] = ev(prod['sha256'], 'PASS', 'fitxa amb senyal de segona mà') if ('Used' in str(prod.get('condition')) or second_hand_fashion_term(ptxt) or vintage_worn(ptxt)) else unk('fitxa sense senyal de segona mà', [prod['sha256']])
         if checks['S03_SECOND_HAND']['status'] != 'PASS':  # «second hand works» (drets d'autor) no és una botiga de segona mà
             # C-189-04 (repesca): la botiga declara que ven segona mà (inici, condicions o preguntes freqüents), amb terme inequívoc
             for kind in ('home', 'agb', 'faq', 'about'):  # C-211-25: també «Sobre nosotros»
@@ -930,6 +977,21 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
                                        if has_cart and pay_src
                                        else unk('pagament amb protecció del comprador no indicat a la fitxa ni a la pàgina de pagament' if has_cart
                                                 else 'sense enllaç de compra immediata a la fitxa', [prod['sha256'], pg.get('zahlung')]))
+        # C-215-43: RLF compra una sola peça per a cada client; una botiga que demana més d'una peça, o un pes, no li'n pot vendre cap
+        for sha in dict.fromkeys(x for x in (*(pg.get(k) for k in ('faq', 'agb', 'versand', 'zahlung', 'home')), prod['sha256']) if x):
+            txt = col.text(sha)
+            least = min_order(txt)
+            if least is None or checks['S10_CARD_CHECKOUT']['status'] != 'PASS':
+                continue
+            amount, unit, m = least
+            said, price = f'C-215-43: comanda mínima de {amount:g} {unit}: «{_excerpt(txt, m)}»', re.sub(r'[^\d.]', '', str(prod.get('price') or '').replace(',', '.'))
+            if unit != 'EUR':
+                checks['S10_CARD_CHECKOUT'] = ev(sha, 'FAIL', said)
+            elif price and float(price) >= amount:
+                checks['S10_CARD_CHECKOUT']['reason'] += f'; {said}, que la peça de prova ja compleix'
+            else:
+                checks['S10_CARD_CHECKOUT'] = unk(said, [sha])
+            break
     # D-111-03 (N-09): n'hi ha prou que la botiga tingui estoc actiu. Compta qualsevol fitxa o llistat de la botiga amb una peça
     # InStock (no un val regal); la disponibilitat de cada peça concreta es comprova abans de comprar-la (B07-04).
     stock = next((p for p in r.get('products', []) if 'InStock' in str(p.get('availability')) and p.get('sha256')

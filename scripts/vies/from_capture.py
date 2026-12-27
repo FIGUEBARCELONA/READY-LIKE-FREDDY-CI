@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path.cwd()))
 from tools import s01_s12_dossiers as sd  # noqa: E402
 
-NAME = re.compile(r'(?:Denominaci[oó]n social|Raz[oó]n social|Titular)\s*:?\s*([A-ZÀ-Ú][\wÀ-ú.\'-]+(?:\s+[A-ZÀ-Ú][\wÀ-ú.\'-]+){1,4}?)(?=\s+(?:Nombre|N\.?I\.?F|C\.?I\.?F|DNI|Domicilio|Direcci|Tel|E-?mail|Correo|con\b)|\s*[,.;:(])', re.I)
+NAME = re.compile(r'(?:Denominaci[oó]n social|Raz[oó]n social|\bTitular\b)\s*:?\s*([A-ZÀ-Ú][\wÀ-ú.\'-]+(?:\s+[A-ZÀ-Ú][\wÀ-ú.\'-]+){1,4}?)(?=\s+(?:Nombre|N\.?I\.?F|C\.?I\.?F|DNI|Domicilio|Direcci|Tel|E-?mail|Correo|con\b)|\s*[,.;:(])', re.I)
 PLACE = re.compile(r'((?:calle|c/|carrer|av\.|avda\.?|avenida|avinguda|pla[zç]a|paseo|passeig|ronda|camino)\s?[^:;|]{2,60}?\d{1,4}\b)[^:;|]{0,40}?\b(\d{5}),?\s+([A-ZÀ-Ú][\wÀ-ú]+(?:\s+(?:de|del|la|las|los)\s+[A-ZÀ-Ú]\w+)*)', re.I)
 
 
