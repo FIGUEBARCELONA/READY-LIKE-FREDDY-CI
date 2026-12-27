@@ -12,12 +12,12 @@ jobs:
     timeout-minutes: 110
     strategy:
       fail-fast: false
-      matrix: {part: [0, 1, 2, 3, 4, 5]}
+      matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7]}  # 0-3: the address names the code; 4-7: the page's own product data must name it
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pillow==11.3.0
       - run: cd scripts/kbfotos && python3 test_codes.py
-      - run: mkdir -p data out && python3 scripts/kbfotos/collect_arxiu.py scripts/kbfotos/arxiu17_${{ matrix.part }}.json data | tee out/summary.json
+      - run: mkdir -p data out && python3 scripts/kbfotos/collect_arxiu.py scripts/kbfotos/arxiu18_${{ matrix.part }}.json data ${{ matrix.part > 3 && 'scripts/kbfotos/codis.json scripts/kbfotos/extra.json' || '' }} | tee out/summary.json
       - name: "Persist: photos encrypted, inventory as facts"
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
