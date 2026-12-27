@@ -1,0 +1,3564 @@
+{
+"run": "eval-segona-215-52135428552-c20",
+"tar": "collect_206_c20.tar",
+"tar_sha256": "a451dac7d479ad8cb56131da1a61f3223e088e3199201508cf7e6e9defb88b1e",
+"evaluator_sha256": {
+"tools/s01_s12_dossiers.py": "8b56452ec0eefa1ee70c6db2e96455a38ef51153c8745747f2cb6d3b6b85a490",
+"tools/s11_termini.py": "3c81c96cd412bf4d47f3fa089a0b4a0fca04c91abfe1405daf44fb676d668a74",
+"tools/s11_transportista.py": "ac0684af657023605ef65a6bd62842eb0c0c00860669ca4a59dfef4ea86c66f8",
+"tools/p05_dedup.py": "94c5e51a2daf185bf6ea9560a49d894e03387e6d1f50a703fde107cd12e42052",
+"data/governance/s11_transportistes.json": "afc6c9d2b0f88b8a0827846a9b5a6b8145a398db1a047dbe9353d6b323f437b5"
+},
+"hosts": 31,
+"decisions": {
+"HOLD": 30,
+"REJECT": 1
+},
+"pass_checks_distribution": {
+"0": 2,
+"7": 5,
+"8": 6,
+"9": 10,
+"10": 5,
+"11": 3
+},
+"validated": 0,
+"pages_with_bad_hash": [],
+"S11": {
+"UNKNOWN": 27,
+"PASS": 4
+},
+"dossiers": [
+{
+"host": "crooklynvintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 10,
+"decision": "HOLD",
+"reasons": [
+"S01_LEGAL_ID_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"883a0194b934d19a3f15491bde32e54756571ccc4cf8524d0bcf754571c0e56f"
+]
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://crooklynvintage.com/de/policies/legal-notice",
+"evidence_sha256": "883a0194b934d19a3f15491bde32e54756571ccc4cf8524d0bcf754571c0e56f",
+"observed_at_utc": "2026-12-27T19:05:47.504982+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://crooklynvintage.com/de/products/pantalon-nike-tn-vintage-xl-xxl",
+"evidence_sha256": "0deb5a2b372400a7751dcdac781976a45e6832aa28a852a1b902a1939f47bc07",
+"observed_at_utc": "2026-12-27T19:09:56.580092+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://crooklynvintage.com/de/products/pantalon-nike-tn-vintage-xl-xxl",
+"evidence_sha256": "0deb5a2b372400a7751dcdac781976a45e6832aa28a852a1b902a1939f47bc07",
+"observed_at_utc": "2026-12-27T19:09:56.580092+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://crooklynvintage.com/de/products/pantalon-nike-tn-vintage-xl-xxl",
+"evidence_sha256": "0deb5a2b372400a7751dcdac781976a45e6832aa28a852a1b902a1939f47bc07",
+"observed_at_utc": "2026-12-27T19:09:56.580092+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://crooklynvintage.com/de/products/pantalon-nike-tn-vintage-xl-xxl",
+"evidence_sha256": "0deb5a2b372400a7751dcdac781976a45e6832aa28a852a1b902a1939f47bc07",
+"observed_at_utc": "2026-12-27T19:09:56.580092+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://crooklynvintage.com/de/products/pantalon-nike-tn-vintage-xl-xxl",
+"evidence_sha256": "0deb5a2b372400a7751dcdac781976a45e6832aa28a852a1b902a1939f47bc07",
+"observed_at_utc": "2026-12-27T19:09:56.580092+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://crooklynvintage.com/de/products/pantalon-nike-tn-vintage-xl-xxl",
+"evidence_sha256": "0deb5a2b372400a7751dcdac781976a45e6832aa28a852a1b902a1939f47bc07",
+"observed_at_utc": "2026-12-27T19:09:56.580092+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://crooklynvintage.com/de/products/pantalon-nike-tn-vintage-xl-xxl",
+"evidence_sha256": "0deb5a2b372400a7751dcdac781976a45e6832aa28a852a1b902a1939f47bc07",
+"observed_at_utc": "2026-12-27T19:09:56.580092+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://crooklynvintage.com/de/products/pantalon-nike-tn-vintage-xl-xxl",
+"evidence_sha256": "0deb5a2b372400a7751dcdac781976a45e6832aa28a852a1b902a1939f47bc07",
+"observed_at_utc": "2026-12-27T19:09:56.580092+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "botiga establerta a Espanya, enviament domèstic (C-189-05): «ono: 684621213 Dirección: Calle 17 de agosto, 3, Bajo D, 33205 Gijón (Asturias) SPAIN Nos comprometemos a brindarle el mejor servicio posible y agradecemos su compre»; termini d’entrega a Espanya no declarat",
+"examined_sha256": [
+"6b73fb7dafdb921ab92b98cc96599b6bdda7637612600edad0e2ab20f95fe918"
+],
+"missing_field": "S11.termini_entrega_espanya",
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://crooklynvintage.com/de/policies/terms-of-service",
+"evidence_sha256": "c0ede60ba674f4d47a102572571521c7dd138c83d1e31377616c1577195adc47",
+"observed_at_utc": "2026-12-27T19:06:08.193537+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {}
+},
+{
+"host": "wear-store.nl",
+"country": "NL",
+"country_inferred": null,
+"pass_checks": 11,
+"decision": "HOLD",
+"reasons": [
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://wear-store.nl/policies/terms-of-service",
+"evidence_sha256": "30a1e5b36b2e39c9c8a84d37220e1237c5ca9beb7fa87d7cf58ba9fd7600d057",
+"observed_at_utc": "2026-12-27T19:12:42.267050+00:00",
+"reason": "C-189-04: forma jurídica/identificador i adreça a les condicions generals: «imte hoeven te zijn samengekomen. Artikel 2 – Identiteit van de ondernemer WEAR B.V.; Bankwerkerstraat 3; 3077MB, Rotterdam Telefoonnummer: +31 10 322 000 9 E-maila»"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://wear-store.nl/policies/terms-of-service",
+"evidence_sha256": "30a1e5b36b2e39c9c8a84d37220e1237c5ca9beb7fa87d7cf58ba9fd7600d057",
+"observed_at_utc": "2026-12-27T19:12:42.267050+00:00",
+"reason": "C-189-04: adreça a NL a les condicions generals"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://wear-store.nl/products/wear-eco-friendly-sneaker-cleaning-kit",
+"evidence_sha256": "7cd20f992aaa96fdf1b1811e627913916e7075ad60f7d2f38e07716f57fe9935",
+"observed_at_utc": "2026-12-27T19:17:11.354292+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://wear-store.nl/products/wear-eco-friendly-sneaker-cleaning-kit",
+"evidence_sha256": "7cd20f992aaa96fdf1b1811e627913916e7075ad60f7d2f38e07716f57fe9935",
+"observed_at_utc": "2026-12-27T19:17:11.354292+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://wear-store.nl/products/wear-eco-friendly-sneaker-cleaning-kit",
+"evidence_sha256": "7cd20f992aaa96fdf1b1811e627913916e7075ad60f7d2f38e07716f57fe9935",
+"observed_at_utc": "2026-12-27T19:17:11.354292+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://wear-store.nl/products/wear-eco-friendly-sneaker-cleaning-kit",
+"evidence_sha256": "7cd20f992aaa96fdf1b1811e627913916e7075ad60f7d2f38e07716f57fe9935",
+"observed_at_utc": "2026-12-27T19:17:11.354292+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://wear-store.nl/products/wear-eco-friendly-sneaker-cleaning-kit",
+"evidence_sha256": "7cd20f992aaa96fdf1b1811e627913916e7075ad60f7d2f38e07716f57fe9935",
+"observed_at_utc": "2026-12-27T19:17:11.354292+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://wear-store.nl/products/wear-eco-friendly-sneaker-cleaning-kit",
+"evidence_sha256": "7cd20f992aaa96fdf1b1811e627913916e7075ad60f7d2f38e07716f57fe9935",
+"observed_at_utc": "2026-12-27T19:17:11.354292+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://wear-store.nl/products/wear-eco-friendly-sneaker-cleaning-kit",
+"evidence_sha256": "7cd20f992aaa96fdf1b1811e627913916e7075ad60f7d2f38e07716f57fe9935",
+"observed_at_utc": "2026-12-27T19:17:11.354292+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://wear-store.nl/products/wear-eco-friendly-sneaker-cleaning-kit",
+"evidence_sha256": "7cd20f992aaa96fdf1b1811e627913916e7075ad60f7d2f38e07716f57fe9935",
+"observed_at_utc": "2026-12-27T19:17:11.354292+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "C-215-17: la botiga té enviament a Espanya configurat però no consta que hi vengui (selector de país de l’inici)",
+"examined_sha256": [
+"d8c2db8f171c4b7c6323fd6b1e0b51ec92a024956fb5b84c2937720e42b44617",
+"7e3110b8cb53b80a73112843fc027d55266ad7550264f1c879ee9e3d6c6de45e"
+],
+"missing_field": "S11.espanya_pais_de_venda"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://wear-store.nl/policies/terms-of-service",
+"evidence_sha256": "30a1e5b36b2e39c9c8a84d37220e1237c5ca9beb7fa87d7cf58ba9fd7600d057",
+"observed_at_utc": "2026-12-27T19:12:42.267050+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"NL:KVK:82624704": {
+"literal": "KvK-nummer: 82624704",
+"pages": [
+"30a1e5b36b2e39c9c8a84d37220e1237c5ca9beb7fa87d7cf58ba9fd7600d057"
+],
+"context": " gebruikt voor het sluiten van een overeenkomst, zonder dat consument en ondernemer gelijktijdig in dezelfde ruimte hoeven te zijn samengekomen. Artikel 2 – Identiteit van de ondernemer WEAR B.V.; Bankwerkerstraat 3; 3077MB, Rotterdam Telefoonnummer: +31 10 322 000 9 E-mailadres: info@wear-store.nl KvK-nummer: 82624704 Btw-identificatienummer: NL862543757B01 Artikel 3 – Toepasselijkheid Deze algemene voorwaarden zijn van toepassing op elk aanbod van de ondernemer en op elke tot stand gekomen overeenkomst op afstand tussen ondernemer en consument. Voordat de overeenkomst op afstand wordt gesloten, wordt de tekst v"
+},
+"NL:VAT:862543757B01": {
+"literal": "NL862543757B01",
+"pages": [
+"30a1e5b36b2e39c9c8a84d37220e1237c5ca9beb7fa87d7cf58ba9fd7600d057"
+],
+"context": "t, zonder dat consument en ondernemer gelijktijdig in dezelfde ruimte hoeven te zijn samengekomen. Artikel 2 – Identiteit van de ondernemer WEAR B.V.; Bankwerkerstraat 3; 3077MB, Rotterdam Telefoonnummer: +31 10 322 000 9 E-mailadres: info@wear-store.nl KvK-nummer: 82624704 Btw-identificatienummer: NL862543757B01 Artikel 3 – Toepasselijkheid Deze algemene voorwaarden zijn van toepassing op elk aanbod van de ondernemer en op elke tot stand gekomen overeenkomst op afstand tussen ondernemer en consument. Voordat de overeenkomst op afstand wordt gesloten, wordt de tekst van deze algemene voorwaarden aan de cons"
+}
+}
+},
+{
+"host": "fuchsvintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://fuchsvintage.com/policies/legal-notice",
+"evidence_sha256": "b1a63cc28e119c3b5b8dde55cf6a3f6c793867b19da80438aa28d9c2d52e350e",
+"observed_at_utc": "2026-12-27T19:18:53.540506+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://fuchsvintage.com/policies/legal-notice",
+"evidence_sha256": "b1a63cc28e119c3b5b8dde55cf6a3f6c793867b19da80438aa28d9c2d52e350e",
+"observed_at_utc": "2026-12-27T19:18:53.540506+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://fuchsvintage.com/policies/terms-of-service",
+"evidence_sha256": "9eed3123127baee01a3cfc34ee86a96becf0a04b73d25f7686b9624e887b5d37",
+"observed_at_utc": "2026-12-27T19:19:14.409882+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «requirements. The statutory right of withdrawal applies to eligible vintage and second-hand clothing purchases. The age or uniqueness of an item does not, in itself, remov»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://fuchsvintage.com/products/1950s-lovely-birds-novelty-rayon-top-w30-76cm",
+"evidence_sha256": "554bd3071b5636214934facc506fe67c9fd4bd51ccdfdda499e74dc45572a3ec",
+"observed_at_utc": "2026-12-27T19:23:01.696156+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://fuchsvintage.com/products/1950s-lovely-birds-novelty-rayon-top-w30-76cm",
+"evidence_sha256": "554bd3071b5636214934facc506fe67c9fd4bd51ccdfdda499e74dc45572a3ec",
+"observed_at_utc": "2026-12-27T19:23:01.696156+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "fitxa sense fotografia",
+"examined_sha256": [
+"554bd3071b5636214934facc506fe67c9fd4bd51ccdfdda499e74dc45572a3ec"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://fuchsvintage.com/products/1950s-lovely-birds-novelty-rayon-top-w30-76cm",
+"evidence_sha256": "554bd3071b5636214934facc506fe67c9fd4bd51ccdfdda499e74dc45572a3ec",
+"observed_at_utc": "2026-12-27T19:23:01.696156+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://fuchsvintage.com/products/1950s-lovely-birds-novelty-rayon-top-w30-76cm",
+"evidence_sha256": "554bd3071b5636214934facc506fe67c9fd4bd51ccdfdda499e74dc45572a3ec",
+"observed_at_utc": "2026-12-27T19:23:01.696156+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://fuchsvintage.com/products/1950s-lovely-birds-novelty-rayon-top-w30-76cm",
+"evidence_sha256": "554bd3071b5636214934facc506fe67c9fd4bd51ccdfdda499e74dc45572a3ec",
+"observed_at_utc": "2026-12-27T19:23:01.696156+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "cap peça amb estoc actiu observada a la botiga",
+"examined_sha256": [
+"554bd3071b5636214934facc506fe67c9fd4bd51ccdfdda499e74dc45572a3ec",
+"2d3b2b160658a39c1f5c88fcfeaa162478b96cc33019933b1fb59c1d53489e60",
+"4f0b8032c04925cb98bac9d005408edd08a2560c0fee8812fa43929a453fc458",
+"880263c39ebfc5188e2a6b9df2341ab423b165dbc9ecd18cbf9eb845b8a00647",
+"6b88e5b4605d59b1e6ce715869501259dad26ad5085325602bf8c4399b9fa3b9",
+"454dd967efe5985cdf9241c392357956ee5fb5cf73ceb80d03cbeef9c623e6c6"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «EU please read: 9. CUSTOMS DUTIES AND INTERNATIONAL IMPORTS For orders shipped within the European Union, applicable VAT will be handled in accordance with relevant European and Spanis»; termini d’entrega a Espanya no declarat",
+"examined_sha256": [
+"9eed3123127baee01a3cfc34ee86a96becf0a04b73d25f7686b9624e887b5d37"
+],
+"missing_field": "S11.termini_entrega_espanya",
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://fuchsvintage.com/policies/terms-of-service",
+"evidence_sha256": "9eed3123127baee01a3cfc34ee86a96becf0a04b73d25f7686b9624e887b5d37",
+"observed_at_utc": "2026-12-27T19:19:14.409882+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {}
+},
+{
+"host": "calciovintage.com",
+"country": "GB",
+"country_inferred": {
+"country": "GB",
+"evidence_sha256": "6e9a8649c4af5481de9c60bcf5225a59e0de857d05aa1d737f157dfa437cec74",
+"rule": "C-215-18"
+},
+"pass_checks": 8,
+"decision": "REJECT",
+"reasons": [
+"S02_UNITED_KINGDOM_EXCLUDED"
+],
+"checks": {
+"S02_EU": {
+"status": "FAIL",
+"evidence_url": "https://calciovintage.com/meta.json",
+"evidence_sha256": "6e9a8649c4af5481de9c60bcf5225a59e0de857d05aa1d737f157dfa437cec74",
+"observed_at_utc": "2026-12-27T19:29:34.529127+00:00",
+"reason": "C-215-18: el sistema de la botiga declara que és a GB, fora de la UE",
+"rule": "C-215-18"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"48c49a7223c2359b16b589eb7813be76a7782c11fc7c8196323e724ce4f6fea0"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://calciovintage.com/products/90s-le-felpe-dei-grandi-cagliari-sweatshirt-l",
+"evidence_sha256": "48c49a7223c2359b16b589eb7813be76a7782c11fc7c8196323e724ce4f6fea0",
+"observed_at_utc": "2026-12-27T19:32:20.632664+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://calciovintage.com/products/90s-le-felpe-dei-grandi-cagliari-sweatshirt-l",
+"evidence_sha256": "48c49a7223c2359b16b589eb7813be76a7782c11fc7c8196323e724ce4f6fea0",
+"observed_at_utc": "2026-12-27T19:32:20.632664+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://calciovintage.com/products/90s-le-felpe-dei-grandi-cagliari-sweatshirt-l",
+"evidence_sha256": "48c49a7223c2359b16b589eb7813be76a7782c11fc7c8196323e724ce4f6fea0",
+"observed_at_utc": "2026-12-27T19:32:20.632664+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://calciovintage.com/products/90s-le-felpe-dei-grandi-cagliari-sweatshirt-l",
+"evidence_sha256": "48c49a7223c2359b16b589eb7813be76a7782c11fc7c8196323e724ce4f6fea0",
+"observed_at_utc": "2026-12-27T19:32:20.632664+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://calciovintage.com/products/90s-le-felpe-dei-grandi-cagliari-sweatshirt-l",
+"evidence_sha256": "48c49a7223c2359b16b589eb7813be76a7782c11fc7c8196323e724ce4f6fea0",
+"observed_at_utc": "2026-12-27T19:32:20.632664+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "pagament amb protecció del comprador no indicat a la fitxa ni a la pàgina de pagament",
+"examined_sha256": [
+"48c49a7223c2359b16b589eb7813be76a7782c11fc7c8196323e724ce4f6fea0"
+]
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://calciovintage.com/products/90s-le-felpe-dei-grandi-cagliari-sweatshirt-l",
+"evidence_sha256": "48c49a7223c2359b16b589eb7813be76a7782c11fc7c8196323e724ce4f6fea0",
+"observed_at_utc": "2026-12-27T19:32:20.632664+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://calciovintage.com/policies/shipping-policy",
+"evidence_sha256": "c73bf81ca3f9f72e66d8c66641ad33b63e59fcd19e96d47e740ee51ea74b89ab",
+"observed_at_utc": "2026-12-27T19:27:51.189249+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 7); enviament a Espanya o a tota la UE: «ded to your cart View cart Check out Continue shopping Shipping policy We offer worldwide shipping with all our items sent using the Royal Mail Tracked 24 service within»",
+"term_days_max": 7,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://calciovintage.com/policies/terms-of-service",
+"evidence_sha256": "bb81295b69ad6668210e256579986a9077a7161a74ebcab6a427bab9a1c3121e",
+"observed_at_utc": "2026-12-27T19:27:30.021978+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"355b98474a8473908dce258a71ea84d204568c354714893cc319f30546876af4",
+"48c49a7223c2359b16b589eb7813be76a7782c11fc7c8196323e724ce4f6fea0",
+"5130a4a9de5d106bdba177b06b01eff16bdb311f99513ada2ad6f06973f99e5e",
+"554f88183fd0bde1818b3289bb221d6a4d39bed32adea0fd670b2cc4b586fdab",
+"5a68a5eec46ecb92a1c5f1ce3fa51a7aa615ed0f75cb591c284ff9001f9421a5",
+"6301fbc3546949020140f547ebda074589244b70669582a3a2282220bba32a65",
+"6e9a8649c4af5481de9c60bcf5225a59e0de857d05aa1d737f157dfa437cec74",
+"7baf4ed25424e5beecca71441feadc65e33b3e227abf3854dcac023e11d39f52",
+"88431dca8a50b870e82593b6c274e9d182d11474f14e04d972619ef7c3f79084",
+"b0507d25f54cfca05a66eb49b8faf53fae00788a9843f6c3e2237cf1a779402c",
+"bb81295b69ad6668210e256579986a9077a7161a74ebcab6a427bab9a1c3121e",
+"c73bf81ca3f9f72e66d8c66641ad33b63e59fcd19e96d47e740ee51ea74b89ab",
+"cada7bab4380e7c5d471ee7845a4a9014ebe4bbf4e5af382d16f32ae1bb3319e",
+"ccf5a939cb75168375c77147e1ece546cb114ab9a7533bb1621d949caf138a44",
+"d27647e2539906ba4379cdd87ff25ea29bf9c905fd6408b416448ecd1b2c431a",
+"d2d1a14e25fe5839c4d662eca77c8a94667f30a873809f7caa45ed182ab52342",
+"df09c9556e6a4800436787d655a1346d764e87c7e5e684275dc85e724976db80"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "shopboardwalkvintage.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 7,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://shopboardwalkvintage.com/shop/as-is-made-in-italy-shiny-black-goat-hair-snow-boots-shearling-lined-chunky-rubber-outsole",
+"evidence_sha256": "f772d2bb5df92c2a37000953279ba0365b280f9b2f291cefaa5b9dc4ed548ba4",
+"observed_at_utc": "2026-12-27T19:10:42.263890+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://shopboardwalkvintage.com/shop/as-is-made-in-italy-shiny-black-goat-hair-snow-boots-shearling-lined-chunky-rubber-outsole",
+"evidence_sha256": "f772d2bb5df92c2a37000953279ba0365b280f9b2f291cefaa5b9dc4ed548ba4",
+"observed_at_utc": "2026-12-27T19:10:42.263890+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://shopboardwalkvintage.com/shop/as-is-made-in-italy-shiny-black-goat-hair-snow-boots-shearling-lined-chunky-rubber-outsole",
+"evidence_sha256": "f772d2bb5df92c2a37000953279ba0365b280f9b2f291cefaa5b9dc4ed548ba4",
+"observed_at_utc": "2026-12-27T19:10:42.263890+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://shopboardwalkvintage.com/shop/as-is-made-in-italy-shiny-black-goat-hair-snow-boots-shearling-lined-chunky-rubber-outsole",
+"evidence_sha256": "f772d2bb5df92c2a37000953279ba0365b280f9b2f291cefaa5b9dc4ed548ba4",
+"observed_at_utc": "2026-12-27T19:10:42.263890+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://shopboardwalkvintage.com/shop/as-is-made-in-italy-shiny-black-goat-hair-snow-boots-shearling-lined-chunky-rubber-outsole",
+"evidence_sha256": "f772d2bb5df92c2a37000953279ba0365b280f9b2f291cefaa5b9dc4ed548ba4",
+"observed_at_utc": "2026-12-27T19:10:42.263890+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://shopboardwalkvintage.com/shop/as-is-made-in-italy-shiny-black-goat-hair-snow-boots-shearling-lined-chunky-rubber-outsole",
+"evidence_sha256": "f772d2bb5df92c2a37000953279ba0365b280f9b2f291cefaa5b9dc4ed548ba4",
+"observed_at_utc": "2026-12-27T19:10:42.263890+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "pagament amb protecció del comprador no indicat a la fitxa ni a la pàgina de pagament",
+"examined_sha256": [
+"f772d2bb5df92c2a37000953279ba0365b280f9b2f291cefaa5b9dc4ed548ba4"
+]
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://shopboardwalkvintage.com/shop/as-is-made-in-italy-shiny-black-goat-hair-snow-boots-shearling-lined-chunky-rubber-outsole",
+"evidence_sha256": "f772d2bb5df92c2a37000953279ba0365b280f9b2f291cefaa5b9dc4ed548ba4",
+"observed_at_utc": "2026-12-27T19:10:42.263890+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "condicions amb restricció possible: «spider» (a la segona passada d’auditoria interna de l’agent, D-111-11)",
+"examined_sha256": [
+"25c972845d058add5f7c4441e8f8c3bf4d7b594d3195e353cc3c21c163f0e4d4"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0390bb9e5eb7a88effb81c1e7796d858858f026ee674c97907fa8e07f0d4bed9",
+"1b1f725ab1d6606a16e53d9237fbd7c89bcdb5d7d46fb46b1f6926a628b8d763",
+"1bc5719439f633434ea70b2cf03c44255e87daebc58a7f6c94e51c0c1f7704be",
+"25c972845d058add5f7c4441e8f8c3bf4d7b594d3195e353cc3c21c163f0e4d4",
+"2a49052e54394566392525d1b68ba8596bd85794fba25ce4f77bae433ff9ee46",
+"2c7044e19bc7bf1db9b6b7399d28c1d9fcb2291a5dbe0a6f4f750bddf5081515",
+"40cca7607f58cc088f0a368f5057c1ba3e247e6c723c7a859639723e2476df69",
+"4cbea96543dd2e8ed7495c08c12fbf53c2f7adce0d13082246d6e2d435b01830",
+"5b318e0ebf02fc9d973d2aa2f83d5024ca984d0a6ff8755326ccb47e77e212bc",
+"8261e44d5a37b976ba0454c4c1ec6328fe5d6d98416fa9a127f89db652962f16",
+"8b690504e9d2cdfa538d3198ac3f5e88488a29112a7e5b9b1bf3fca4d139e075",
+"8e66d025de29d94ee8d8c90c8ecd55978a6f8abce419613e87f227d76c92a0fe",
+"b10b92fd671fe0ae054afa6aafc2baa061039f5fdb67d02cb86ddb81b345f382",
+"c71ab5dd4f8ae572af682a8a60c368013c8a254f0d12dfebb152e5ee8417c165",
+"cf54edebb3b7e308b919796f97b667219dd9b95c89ca072de09c82206ea5672f",
+"f772d2bb5df92c2a37000953279ba0365b280f9b2f291cefaa5b9dc4ed548ba4"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0390bb9e5eb7a88effb81c1e7796d858858f026ee674c97907fa8e07f0d4bed9",
+"1b1f725ab1d6606a16e53d9237fbd7c89bcdb5d7d46fb46b1f6926a628b8d763",
+"1bc5719439f633434ea70b2cf03c44255e87daebc58a7f6c94e51c0c1f7704be",
+"25c972845d058add5f7c4441e8f8c3bf4d7b594d3195e353cc3c21c163f0e4d4",
+"2a49052e54394566392525d1b68ba8596bd85794fba25ce4f77bae433ff9ee46",
+"2c7044e19bc7bf1db9b6b7399d28c1d9fcb2291a5dbe0a6f4f750bddf5081515",
+"40cca7607f58cc088f0a368f5057c1ba3e247e6c723c7a859639723e2476df69",
+"4cbea96543dd2e8ed7495c08c12fbf53c2f7adce0d13082246d6e2d435b01830",
+"5b318e0ebf02fc9d973d2aa2f83d5024ca984d0a6ff8755326ccb47e77e212bc",
+"8261e44d5a37b976ba0454c4c1ec6328fe5d6d98416fa9a127f89db652962f16",
+"8b690504e9d2cdfa538d3198ac3f5e88488a29112a7e5b9b1bf3fca4d139e075",
+"8e66d025de29d94ee8d8c90c8ecd55978a6f8abce419613e87f227d76c92a0fe",
+"b10b92fd671fe0ae054afa6aafc2baa061039f5fdb67d02cb86ddb81b345f382",
+"c71ab5dd4f8ae572af682a8a60c368013c8a254f0d12dfebb152e5ee8417c165",
+"cf54edebb3b7e308b919796f97b667219dd9b95c89ca072de09c82206ea5672f",
+"f772d2bb5df92c2a37000953279ba0365b280f9b2f291cefaa5b9dc4ed548ba4"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0390bb9e5eb7a88effb81c1e7796d858858f026ee674c97907fa8e07f0d4bed9",
+"1b1f725ab1d6606a16e53d9237fbd7c89bcdb5d7d46fb46b1f6926a628b8d763",
+"1bc5719439f633434ea70b2cf03c44255e87daebc58a7f6c94e51c0c1f7704be",
+"25c972845d058add5f7c4441e8f8c3bf4d7b594d3195e353cc3c21c163f0e4d4",
+"2a49052e54394566392525d1b68ba8596bd85794fba25ce4f77bae433ff9ee46",
+"2c7044e19bc7bf1db9b6b7399d28c1d9fcb2291a5dbe0a6f4f750bddf5081515",
+"40cca7607f58cc088f0a368f5057c1ba3e247e6c723c7a859639723e2476df69",
+"4cbea96543dd2e8ed7495c08c12fbf53c2f7adce0d13082246d6e2d435b01830",
+"5b318e0ebf02fc9d973d2aa2f83d5024ca984d0a6ff8755326ccb47e77e212bc",
+"8261e44d5a37b976ba0454c4c1ec6328fe5d6d98416fa9a127f89db652962f16",
+"8b690504e9d2cdfa538d3198ac3f5e88488a29112a7e5b9b1bf3fca4d139e075",
+"8e66d025de29d94ee8d8c90c8ecd55978a6f8abce419613e87f227d76c92a0fe",
+"b10b92fd671fe0ae054afa6aafc2baa061039f5fdb67d02cb86ddb81b345f382",
+"c71ab5dd4f8ae572af682a8a60c368013c8a254f0d12dfebb152e5ee8417c165",
+"cf54edebb3b7e308b919796f97b667219dd9b95c89ca072de09c82206ea5672f",
+"f772d2bb5df92c2a37000953279ba0365b280f9b2f291cefaa5b9dc4ed548ba4"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "busatostore.com",
+"country": "IT",
+"country_inferred": null,
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://busatostore.com/",
+"evidence_sha256": "e8484f101c434e49542aae360db6d478cf484b16712b73d2c1e37ca4fe219209",
+"observed_at_utc": "2026-12-27T19:33:42.869268+00:00",
+"reason": "C-189-04: forma jurídica/identificador i adreça al peu de l’inici: «usa Prezzo unitario / per Visualizza tutto B2B Vendite dedicate A possessori di Partita IVA € Spedizione gratuita Per ordini superiori ai 1000 € ✓ Acquisti sicuri Pagament»"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://busatostore.com/",
+"evidence_sha256": "e8484f101c434e49542aae360db6d478cf484b16712b73d2c1e37ca4fe219209",
+"observed_at_utc": "2026-12-27T19:33:42.869268+00:00",
+"reason": "C-189-04: adreça a IT al peu de l’inici"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://busatostore.com/products/huggies-little-swimmers-3-8kg-2-3",
+"evidence_sha256": "ccfd757b5079a3ff9496c1559a6a56dcb2d397d310935e555b9ac2f1739e975e",
+"observed_at_utc": "2026-12-27T19:38:11.999180+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://busatostore.com/products/huggies-little-swimmers-3-8kg-2-3",
+"evidence_sha256": "ccfd757b5079a3ff9496c1559a6a56dcb2d397d310935e555b9ac2f1739e975e",
+"observed_at_utc": "2026-12-27T19:38:11.999180+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://busatostore.com/products/huggies-little-swimmers-3-8kg-2-3",
+"evidence_sha256": "ccfd757b5079a3ff9496c1559a6a56dcb2d397d310935e555b9ac2f1739e975e",
+"observed_at_utc": "2026-12-27T19:38:11.999180+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://busatostore.com/products/huggies-little-swimmers-3-8kg-2-3",
+"evidence_sha256": "ccfd757b5079a3ff9496c1559a6a56dcb2d397d310935e555b9ac2f1739e975e",
+"observed_at_utc": "2026-12-27T19:38:11.999180+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://busatostore.com/products/huggies-little-swimmers-3-8kg-2-3",
+"evidence_sha256": "ccfd757b5079a3ff9496c1559a6a56dcb2d397d310935e555b9ac2f1739e975e",
+"observed_at_utc": "2026-12-27T19:38:11.999180+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "sense enllaç de compra reconegut",
+"examined_sha256": [
+"ccfd757b5079a3ff9496c1559a6a56dcb2d397d310935e555b9ac2f1739e975e"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "sense enllaç de compra immediata a la fitxa",
+"examined_sha256": [
+"ccfd757b5079a3ff9496c1559a6a56dcb2d397d310935e555b9ac2f1739e975e"
+]
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://busatostore.com/products/huggies-little-swimmers-3-8kg-2-3",
+"evidence_sha256": "ccfd757b5079a3ff9496c1559a6a56dcb2d397d310935e555b9ac2f1739e975e",
+"observed_at_utc": "2026-12-27T19:38:11.999180+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "C-215-17: la botiga té enviament a Espanya configurat però no consta que hi vengui (selector de país de l’inici)",
+"examined_sha256": [
+"bebe5b1515216214d23cc9e2dd8f9dd6e500876447a3047da103c4d762b20394",
+"06ddfd5e3da0f27982c678612bbbb956053a0aaf82b9b97955598f71a14458cb"
+],
+"missing_field": "S11.espanya_pais_de_venda"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://busatostore.com/policies/terms-of-service",
+"evidence_sha256": "fe151636c0633074656273e380b9e96e71c0ae75c48066374df230103611d01a",
+"observed_at_utc": "2026-12-27T19:35:06.317938+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"IT:00904230240": {
+"literal": "P.iva 00904230240",
+"pages": [
+"e8484f101c434e49542aae360db6d478cf484b16712b73d2c1e37ca4fe219209",
+"1a787dcb46220adc772e45fdfc3b6609ce47f42ac7c7aac5cbec2bb49799397e",
+"fe151636c0633074656273e380b9e96e71c0ae75c48066374df230103611d01a",
+"bebe5b1515216214d23cc9e2dd8f9dd6e500876447a3047da103c4d762b20394",
+"4054461fae8e75897237afed5c7147b8af6dca27ecd2b990aa6f793ab0b2b10f",
+"71aa13be0c73a9353042cc1074543694ee197fb872e1cd12706a86ba6c2b83fa",
+"8c03a233467ac0c8043a133bc203c32783584c14c3fef924c1e9a39db3bebe42",
+"ccfd757b5079a3ff9496c1559a6a56dcb2d397d310935e555b9ac2f1739e975e"
+],
+"context": "€ ✓ Acquisti sicuri Pagamenti e processo d’ordine semplificato 15k Oltre 15000 prodotti Una gamma ampia di prodotti ISCRIVITI ALLA NEWSLETTER Scopri per primo le nuove collezioni e le offerte esclusive! Indirizzo email Dati Aziendali Via A. de Gasperi 53/1 36040 Grisignano di Zocco (Vicenza) Italia P.iva 00904230240 +39 0444 414457 store@busatosrl.com 8:30 - 12:30 / 14:30 - 18:30 Info Privacy Policy Resi e Rimborsi Spedizione e Consegna Termini e Condizioni Informazioni di Contatto Account Login Registrazione Iscriviti alla nostra newsletter Indirizzo email Facebook Instagram Metodi di pagamento American Expre"
+}
+}
+},
+{
+"host": "moonflowervintage.nl",
+"country": "NL",
+"country_inferred": null,
+"pass_checks": 11,
+"decision": "HOLD",
+"reasons": [
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://moonflowervintage.nl/policies/legal-notice",
+"evidence_sha256": "105d957c87d53d603ff83f3a22081768a7659def5f2aed4f059c46747092d367",
+"observed_at_utc": "2026-12-27T19:40:38.095162+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://moonflowervintage.nl/policies/legal-notice",
+"evidence_sha256": "105d957c87d53d603ff83f3a22081768a7659def5f2aed4f059c46747092d367",
+"observed_at_utc": "2026-12-27T19:40:38.095162+00:00",
+"reason": "adreça a NL a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://moonflowervintage.nl/products/ring-re-sizen",
+"evidence_sha256": "507c02eedd3c97a17165d8fbc3c6129dff7aef3deecab4f7317161d6ebf5a846",
+"observed_at_utc": "2026-12-27T19:44:05.042179+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://moonflowervintage.nl/products/ring-re-sizen",
+"evidence_sha256": "507c02eedd3c97a17165d8fbc3c6129dff7aef3deecab4f7317161d6ebf5a846",
+"observed_at_utc": "2026-12-27T19:44:05.042179+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://moonflowervintage.nl/products/ring-re-sizen",
+"evidence_sha256": "507c02eedd3c97a17165d8fbc3c6129dff7aef3deecab4f7317161d6ebf5a846",
+"observed_at_utc": "2026-12-27T19:44:05.042179+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://moonflowervintage.nl/products/ring-re-sizen",
+"evidence_sha256": "507c02eedd3c97a17165d8fbc3c6129dff7aef3deecab4f7317161d6ebf5a846",
+"observed_at_utc": "2026-12-27T19:44:05.042179+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://moonflowervintage.nl/products/ring-re-sizen",
+"evidence_sha256": "507c02eedd3c97a17165d8fbc3c6129dff7aef3deecab4f7317161d6ebf5a846",
+"observed_at_utc": "2026-12-27T19:44:05.042179+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://moonflowervintage.nl/products/ring-re-sizen",
+"evidence_sha256": "507c02eedd3c97a17165d8fbc3c6129dff7aef3deecab4f7317161d6ebf5a846",
+"observed_at_utc": "2026-12-27T19:44:05.042179+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://moonflowervintage.nl/products/ring-re-sizen",
+"evidence_sha256": "507c02eedd3c97a17165d8fbc3c6129dff7aef3deecab4f7317161d6ebf5a846",
+"observed_at_utc": "2026-12-27T19:44:05.042179+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://moonflowervintage.nl/products/ring-re-sizen",
+"evidence_sha256": "507c02eedd3c97a17165d8fbc3c6129dff7aef3deecab4f7317161d6ebf5a846",
+"observed_at_utc": "2026-12-27T19:44:05.042179+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "C-215-17: la botiga té enviament a Espanya configurat però no consta que hi vengui (selector de país de l’inici)",
+"examined_sha256": [
+"9d1550cef4014d9c3296d843f024ccca33ce7279878b87b3d38504530939e4ba",
+"43222f8135548ea916bf0715ddae04128573c1414acf4ec53f76de08b649503f"
+],
+"missing_field": "S11.espanya_pais_de_venda"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://moonflowervintage.nl/policies/terms-of-service",
+"evidence_sha256": "a9533acfab76bdfa49352f5ca2e2d383c000ee487c84f55334252cdd220be0e4",
+"observed_at_utc": "2026-12-27T19:40:58.464656+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"NL:KVK:82150648": {
+"literal": "KvK-nummer: 82150648",
+"pages": [
+"105d957c87d53d603ff83f3a22081768a7659def5f2aed4f059c46747092d367",
+"a9533acfab76bdfa49352f5ca2e2d383c000ee487c84f55334252cdd220be0e4"
+],
+"context": "k Menu wisselen Bottega Veneta Burberry Chanel Celine Chloe Christian Dior D&G Fendi Gucci Loewe Louis Vuitton MIU MIU Prada YSL Appointment Re-size service Gift card Contact Wettelijke kennisgeving Moon flower vintage E-mailadres: service@moonflowervintage.nl Adres: Postbus 2175, 3800CD Amersfoort KvK-nummer: 82150648 Btw-identificatienummer: NL003644840B70 Hulp & info Shop Over ons Vacature Gift cards Ring sizes Re-sizen Care Guide Shopping appointment Retourneren Algemene voorwaarden Privacy Policy Vragen? Heb je vragen over een item in de webshop? Vul ons contactformulier in of stuur een mail naar service@moo"
+},
+"NL:VAT:003644840B70": {
+"literal": "NL003644840B70",
+"pages": [
+"105d957c87d53d603ff83f3a22081768a7659def5f2aed4f059c46747092d367",
+"a9533acfab76bdfa49352f5ca2e2d383c000ee487c84f55334252cdd220be0e4"
+],
+"context": " Celine Chloe Christian Dior D&G Fendi Gucci Loewe Louis Vuitton MIU MIU Prada YSL Appointment Re-size service Gift card Contact Wettelijke kennisgeving Moon flower vintage E-mailadres: service@moonflowervintage.nl Adres: Postbus 2175, 3800CD Amersfoort KvK-nummer: 82150648 Btw-identificatienummer: NL003644840B70 Hulp & info Shop Over ons Vacature Gift cards Ring sizes Re-sizen Care Guide Shopping appointment Retourneren Algemene voorwaarden Privacy Policy Vragen? Heb je vragen over een item in de webshop? Vul ons contactformulier in of stuur een mail naar service@moonflowervintage.nl We reageren binnen 48 "
+}
+}
+},
+{
+"host": "solvintage.com",
+"country": "DE",
+"country_inferred": null,
+"pass_checks": 11,
+"decision": "HOLD",
+"reasons": [
+"S03_SECOND_HAND_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://solvintage.com/pages/impressum",
+"evidence_sha256": "0c25fbab80463151d60b6638e2249eef66851bf03b13cb7a8c15016dd6010da7",
+"observed_at_utc": "2026-12-27T19:45:49.510079+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://solvintage.com/pages/impressum",
+"evidence_sha256": "0c25fbab80463151d60b6638e2249eef66851bf03b13cb7a8c15016dd6010da7",
+"observed_at_utc": "2026-12-27T19:45:49.510079+00:00",
+"reason": "adreça a DE a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"27f3447d59ef76cc1fd4a1c8f341582c0d6e0b321d80fc409313bfe853acaf50"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://solvintage.com/products/bottega-veneta-pouch-chain",
+"evidence_sha256": "27f3447d59ef76cc1fd4a1c8f341582c0d6e0b321d80fc409313bfe853acaf50",
+"observed_at_utc": "2026-12-27T19:50:40.272240+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://solvintage.com/products/bottega-veneta-pouch-chain",
+"evidence_sha256": "27f3447d59ef76cc1fd4a1c8f341582c0d6e0b321d80fc409313bfe853acaf50",
+"observed_at_utc": "2026-12-27T19:50:40.272240+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://solvintage.com/products/bottega-veneta-pouch-chain",
+"evidence_sha256": "27f3447d59ef76cc1fd4a1c8f341582c0d6e0b321d80fc409313bfe853acaf50",
+"observed_at_utc": "2026-12-27T19:50:40.272240+00:00",
+"reason": "D-075-01 (C-198-04): foto de l’article a la fitxa pròpia (og:image, sense imatge al JSON-LD)"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://solvintage.com/products/bottega-veneta-pouch-chain",
+"evidence_sha256": "27f3447d59ef76cc1fd4a1c8f341582c0d6e0b321d80fc409313bfe853acaf50",
+"observed_at_utc": "2026-12-27T19:50:40.272240+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://solvintage.com/products/bottega-veneta-pouch-chain",
+"evidence_sha256": "27f3447d59ef76cc1fd4a1c8f341582c0d6e0b321d80fc409313bfe853acaf50",
+"observed_at_utc": "2026-12-27T19:50:40.272240+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://solvintage.com/products/bottega-veneta-pouch-chain",
+"evidence_sha256": "27f3447d59ef76cc1fd4a1c8f341582c0d6e0b321d80fc409313bfe853acaf50",
+"observed_at_utc": "2026-12-27T19:50:40.272240+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://solvintage.com/products/bottega-veneta-pouch-chain",
+"evidence_sha256": "27f3447d59ef76cc1fd4a1c8f341582c0d6e0b321d80fc409313bfe853acaf50",
+"observed_at_utc": "2026-12-27T19:50:40.272240+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://solvintage.com/policies/shipping-policy",
+"evidence_sha256": "7e3ceaf7cf6750cf8589a0046d8e2b5c945b426610e57da6af45b39a0c322530",
+"observed_at_utc": "2026-12-27T19:47:13.130331+00:00",
+"reason": "D-189-02: transportista declarat DHL_DE (3-4 Werktage) des de DE: cas pitjor 6 dies naturals, dins de 5 dies laborables; enviament a Espanya o a tota la UE: «n Preis: 37,49€ Zone 4: Großbritannien, Italien, Schweden, Slowakei, Slowenien, Spanien Preis: 38,49€ Zone 5 (EU): Bulgarien, Estland, Finnland, Griechenland, Irland,»; termini d’entrega a Espanya no declarat (només terminis GENERIC)",
+"rule": "D-189-02",
+"carrier": "DHL_DE",
+"term_days_max": 6
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://solvintage.com/policies/terms-of-service",
+"evidence_sha256": "861bba9fb0612cbc04a20062d935bda74113e0d34a38d1ef9910b699ffbc04bf",
+"observed_at_utc": "2026-12-27T19:46:10.538549+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"DE:VAT:304274066": {
+"literal": "DE 304274066",
+"pages": [
+"0c25fbab80463151d60b6638e2249eef66851bf03b13cb7a8c15016dd6010da7"
+],
+"context": "ES BLOG Kundenkontoseite 0 Dein Warenkorb ist leer Taschen entdecken Zurücksetzen Schließen Impressum Herausgeber der Internetseite solvintage.com ist: SignsOfLife Einzelunternehmen Neue Schönhauser Strasse 6 10178 Berlin Deutschland E-Mail: contact@solvintage.com Geschäftsinhaber: Erik Scholz USt: DE 304274066 DESIGN & DEVELOPMENT BY UPLIFTS E-COMMERCE AGENCY Plattform der EU-Kommission zur Online-Streitbeilegung: https://ec.europa.eu/consumers/odr Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet, noch bereit. Google AnalyticsDiese Websi"
+}
+}
+},
+{
+"host": "0311vintage.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 8,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"0edae0789abd2d9fd78fa5b11ce4a182b4fe6be6414c233fdf9056e9fe39c006"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://www.0311vintage.com/products/indian-made-rayon-long-scarf-",
+"evidence_sha256": "0edae0789abd2d9fd78fa5b11ce4a182b4fe6be6414c233fdf9056e9fe39c006",
+"observed_at_utc": "2026-12-27T19:10:54.261411+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://www.0311vintage.com/products/indian-made-rayon-long-scarf-",
+"evidence_sha256": "0edae0789abd2d9fd78fa5b11ce4a182b4fe6be6414c233fdf9056e9fe39c006",
+"observed_at_utc": "2026-12-27T19:10:54.261411+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://www.0311vintage.com/products/indian-made-rayon-long-scarf-",
+"evidence_sha256": "0edae0789abd2d9fd78fa5b11ce4a182b4fe6be6414c233fdf9056e9fe39c006",
+"observed_at_utc": "2026-12-27T19:10:54.261411+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://www.0311vintage.com/products/indian-made-rayon-long-scarf-",
+"evidence_sha256": "0edae0789abd2d9fd78fa5b11ce4a182b4fe6be6414c233fdf9056e9fe39c006",
+"observed_at_utc": "2026-12-27T19:10:54.261411+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://www.0311vintage.com/products/indian-made-rayon-long-scarf-",
+"evidence_sha256": "0edae0789abd2d9fd78fa5b11ce4a182b4fe6be6414c233fdf9056e9fe39c006",
+"observed_at_utc": "2026-12-27T19:10:54.261411+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://www.0311vintage.com/products/indian-made-rayon-long-scarf-",
+"evidence_sha256": "0edae0789abd2d9fd78fa5b11ce4a182b4fe6be6414c233fdf9056e9fe39c006",
+"observed_at_utc": "2026-12-27T19:10:54.261411+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («Credit Card») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://www.0311vintage.com/products/indian-made-rayon-long-scarf-",
+"evidence_sha256": "0edae0789abd2d9fd78fa5b11ce4a182b4fe6be6414c233fdf9056e9fe39c006",
+"observed_at_utc": "2026-12-27T19:10:54.261411+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «ls. MESSAGE Description Shipping & Payment Customer Reviews Share Description • worldwide shipping please DM (Instagram：Vintage_0311 ) • 全站 消費滿$3,000元，即享「 免運 」 另賣場販售下身 ｜»; termini d’entrega a Espanya no declarat",
+"examined_sha256": [
+"9c501390c6fd01a0cd0f042fe3a941edb4042b51949992296bf89d40ed61af3e"
+],
+"missing_field": "S11.termini_entrega_espanya",
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://www.0311vintage.com/about/terms",
+"evidence_sha256": "6a6b6166fd783d76747e8d1b323a42a7acecc4a02a89c4bb07300c9a5ad451e4",
+"observed_at_utc": "2026-12-27T19:07:15.627516+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0edae0789abd2d9fd78fa5b11ce4a182b4fe6be6414c233fdf9056e9fe39c006",
+"1046e366bb5d6667801ae221d160db2dadb3aad770e5b61b071b6e80106d6ffc",
+"13e40dfe03a1fb5cf14ce56cf5a8db00dbeb0ecf44e9728481538f656d67f993",
+"5240150b835cf2517efb91b87100b4c6928f9bcc9f54826de5858b18896794fd",
+"5a57ca0bbe939038f40e58b90db816d97f4e5aab897e67c7d73ebfde38b10db7",
+"6a6b6166fd783d76747e8d1b323a42a7acecc4a02a89c4bb07300c9a5ad451e4",
+"9c501390c6fd01a0cd0f042fe3a941edb4042b51949992296bf89d40ed61af3e",
+"9f0a2cd99267e2c4ff83e5ded97fbb81686841b7bb0c57cd7e403769df5cd870",
+"c10b6e2b95f4fbc5f56ced07d7cbd36cec1f6d1712aadd5ce7d22c45a87ffea8",
+"c7bcabd7ae687cdbb5a567c6cf3532609bdec075153dcf78d068748c8ec5419b",
+"fd39c9bfa53dbcdc8912032d53397dae94bef85268edda69d2115b24918d72f0"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0edae0789abd2d9fd78fa5b11ce4a182b4fe6be6414c233fdf9056e9fe39c006",
+"1046e366bb5d6667801ae221d160db2dadb3aad770e5b61b071b6e80106d6ffc",
+"13e40dfe03a1fb5cf14ce56cf5a8db00dbeb0ecf44e9728481538f656d67f993",
+"5240150b835cf2517efb91b87100b4c6928f9bcc9f54826de5858b18896794fd",
+"5a57ca0bbe939038f40e58b90db816d97f4e5aab897e67c7d73ebfde38b10db7",
+"6a6b6166fd783d76747e8d1b323a42a7acecc4a02a89c4bb07300c9a5ad451e4",
+"9c501390c6fd01a0cd0f042fe3a941edb4042b51949992296bf89d40ed61af3e",
+"9f0a2cd99267e2c4ff83e5ded97fbb81686841b7bb0c57cd7e403769df5cd870",
+"c10b6e2b95f4fbc5f56ced07d7cbd36cec1f6d1712aadd5ce7d22c45a87ffea8",
+"c7bcabd7ae687cdbb5a567c6cf3532609bdec075153dcf78d068748c8ec5419b",
+"fd39c9bfa53dbcdc8912032d53397dae94bef85268edda69d2115b24918d72f0"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "icharta.com",
+"country": "IT",
+"country_inferred": null,
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S03_SECOND_HAND_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://icharta.com/",
+"evidence_sha256": "140253753a2d85740c920194187bc45a26fe43b87191a6b83a2fb61da427aeee",
+"observed_at_utc": "2026-12-27T19:05:29.255302+00:00",
+"reason": "C-189-04: forma jurídica/identificador i adreça al peu de l’inici: «o Davanzati 49, 20158 Milano Tel: +39 02 49524286 Mail: icharta@gmail.com C.F e P.IVA 09776590961 REA MI-2112723 Navigieren Chi siamo Spedizioni e resi Costi di sped»"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://icharta.com/",
+"evidence_sha256": "140253753a2d85740c920194187bc45a26fe43b87191a6b83a2fb61da427aeee",
+"observed_at_utc": "2026-12-27T19:05:29.255302+00:00",
+"reason": "C-189-04: adreça a IT al peu de l’inici"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"aad603154a0f8dcdd3cad7042c3d09d674881de74aeb4e63ea4f7af4fcfcdf59"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://icharta.com/1960-ca-leningrad-pieghevole-turistico-illustrato-in-lingua-inglese/",
+"evidence_sha256": "aad603154a0f8dcdd3cad7042c3d09d674881de74aeb4e63ea4f7af4fcfcdf59",
+"observed_at_utc": "2026-12-27T19:09:01.082070+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://icharta.com/1960-ca-leningrad-pieghevole-turistico-illustrato-in-lingua-inglese/",
+"evidence_sha256": "aad603154a0f8dcdd3cad7042c3d09d674881de74aeb4e63ea4f7af4fcfcdf59",
+"observed_at_utc": "2026-12-27T19:09:01.082070+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://icharta.com/1960-ca-leningrad-pieghevole-turistico-illustrato-in-lingua-inglese/",
+"evidence_sha256": "aad603154a0f8dcdd3cad7042c3d09d674881de74aeb4e63ea4f7af4fcfcdf59",
+"observed_at_utc": "2026-12-27T19:09:01.082070+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://icharta.com/1960-ca-leningrad-pieghevole-turistico-illustrato-in-lingua-inglese/",
+"evidence_sha256": "aad603154a0f8dcdd3cad7042c3d09d674881de74aeb4e63ea4f7af4fcfcdf59",
+"observed_at_utc": "2026-12-27T19:09:01.082070+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://icharta.com/1960-ca-leningrad-pieghevole-turistico-illustrato-in-lingua-inglese/",
+"evidence_sha256": "aad603154a0f8dcdd3cad7042c3d09d674881de74aeb4e63ea4f7af4fcfcdf59",
+"observed_at_utc": "2026-12-27T19:09:01.082070+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://icharta.com/payment-methods/",
+"evidence_sha256": "0cb0eaa907bc5b50fad6336d904228be034aecd5aeb48e34580c7f24850862f3",
+"observed_at_utc": "2026-12-27T19:07:15.486629+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («Visa») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://icharta.com/1960-ca-leningrad-pieghevole-turistico-illustrato-in-lingua-inglese/",
+"evidence_sha256": "aad603154a0f8dcdd3cad7042c3d09d674881de74aeb4e63ea4f7af4fcfcdf59",
+"observed_at_utc": "2026-12-27T19:09:01.082070+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"84ffd504143de218e822478ba70cc95de3dd57d0d4472eef54b11e65e7fdfd87"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0cb0eaa907bc5b50fad6336d904228be034aecd5aeb48e34580c7f24850862f3",
+"140253753a2d85740c920194187bc45a26fe43b87191a6b83a2fb61da427aeee",
+"2c37f4de6a49568b423447659da1e8cc251731749e1f717a0207b0dac25d976d",
+"6afdd75eb36027e61faa588cced362bb2387ced4e9e820c2d4c909db737d2114",
+"84ffd504143de218e822478ba70cc95de3dd57d0d4472eef54b11e65e7fdfd87",
+"8d7f82fcda8d61b5dd6977fee118e32844774e34a2954b9e190be75f42141491",
+"a18be7742572550088ef465cb5629db73a91f89c7c66d7b56f912456544dd85c",
+"aad603154a0f8dcdd3cad7042c3d09d674881de74aeb4e63ea4f7af4fcfcdf59",
+"c5287c75a683090f1d549923955233c26e63d97b169dc3bb3a66e700eb41b91a"
+]
+}
+},
+"ids": {
+"IT:09776590961": {
+"literal": "P.IVA 09776590961",
+"pages": [
+"140253753a2d85740c920194187bc45a26fe43b87191a6b83a2fb61da427aeee",
+"6afdd75eb36027e61faa588cced362bb2387ced4e9e820c2d4c909db737d2114",
+"0cb0eaa907bc5b50fad6336d904228be034aecd5aeb48e34580c7f24850862f3",
+"2c37f4de6a49568b423447659da1e8cc251731749e1f717a0207b0dac25d976d",
+"a18be7742572550088ef465cb5629db73a91f89c7c66d7b56f912456544dd85c",
+"aad603154a0f8dcdd3cad7042c3d09d674881de74aeb4e63ea4f7af4fcfcdf59"
+],
+"context": "NNIEREN Erhalten Sie exklusive Inhalte und besondere Angebote direkt in Ihrem Posteingang. 10 % RABATT AUF IHREN NÄCHSTEN EINKAUF 💌 Ich möchte meinen Rabatt Copyright 2025 © ICharta s.r.l. All Rights Reserved Via Bernardo Davanzati 49, 20158 Milano Tel: +39 02 49524286 Mail: icharta@gmail.com C.F e P.IVA 09776590961 REA MI-2112723 Navigieren Chi siamo Spedizioni e resi Costi di spedizione --> Metodi di pagamento Contatti Informativa sulla privacy Newsletter Sitemap © 2026 ICharta "
+}
+}
+},
+{
+"host": "santandervintage.com",
+"country": "ES",
+"country_inferred": null,
+"pass_checks": 10,
+"decision": "HOLD",
+"reasons": [
+"S03_SECOND_HAND_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://santandervintage.com/aviso-legal/",
+"evidence_sha256": "8c8402f4c7db2307083a5927a94c8be30d6729778b41e529130436c1c6adece5",
+"observed_at_utc": "2026-12-27T19:05:50.181406+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://santandervintage.com/aviso-legal/",
+"evidence_sha256": "8c8402f4c7db2307083a5927a94c8be30d6729778b41e529130436c1c6adece5",
+"observed_at_utc": "2026-12-27T19:05:50.181406+00:00",
+"reason": "adreça a ES a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"5e7dc2e5c6211e8ead3d1639c6e1c415f131b5d73bfad29c40697e7002102973"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://santandervintage.com/producto/detroit-pistons-nba-adidas-jersey/",
+"evidence_sha256": "5e7dc2e5c6211e8ead3d1639c6e1c415f131b5d73bfad29c40697e7002102973",
+"observed_at_utc": "2026-12-27T19:09:25.893438+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://santandervintage.com/producto/detroit-pistons-nba-adidas-jersey/",
+"evidence_sha256": "5e7dc2e5c6211e8ead3d1639c6e1c415f131b5d73bfad29c40697e7002102973",
+"observed_at_utc": "2026-12-27T19:09:25.893438+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://santandervintage.com/producto/detroit-pistons-nba-adidas-jersey/",
+"evidence_sha256": "5e7dc2e5c6211e8ead3d1639c6e1c415f131b5d73bfad29c40697e7002102973",
+"observed_at_utc": "2026-12-27T19:09:25.893438+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://santandervintage.com/producto/detroit-pistons-nba-adidas-jersey/",
+"evidence_sha256": "5e7dc2e5c6211e8ead3d1639c6e1c415f131b5d73bfad29c40697e7002102973",
+"observed_at_utc": "2026-12-27T19:09:25.893438+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://santandervintage.com/producto/detroit-pistons-nba-adidas-jersey/",
+"evidence_sha256": "5e7dc2e5c6211e8ead3d1639c6e1c415f131b5d73bfad29c40697e7002102973",
+"observed_at_utc": "2026-12-27T19:09:25.893438+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "pagament amb protecció del comprador no indicat a la fitxa ni a la pàgina de pagament",
+"examined_sha256": [
+"5e7dc2e5c6211e8ead3d1639c6e1c415f131b5d73bfad29c40697e7002102973"
+]
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://santandervintage.com/producto/detroit-pistons-nba-adidas-jersey/",
+"evidence_sha256": "5e7dc2e5c6211e8ead3d1639c6e1c415f131b5d73bfad29c40697e7002102973",
+"observed_at_utc": "2026-12-27T19:09:25.893438+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://santandervintage.com/envios/",
+"evidence_sha256": "a39f957a0778691e2c48a18551cb99549e17d331b11d5cd2fe24c9386b4d5c20",
+"observed_at_utc": "2026-12-27T19:06:12.142745+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 5); botiga establerta a Espanya, enviament domèstic (C-189-05): «electrónico: santandervintage@gmail.com Dirección: C/ Cubo 5, 39001 Santander, España Prendas con historia. Una nueva forma de verlas. EXPLORA Tienda Recién llegados»",
+"term_days_max": 5,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://santandervintage.com/envios/",
+"evidence_sha256": "a39f957a0778691e2c48a18551cb99549e17d331b11d5cd2fe24c9386b4d5c20",
+"observed_at_utc": "2026-12-27T19:06:12.142745+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"ES:72083899J": {
+"literal": "NIF: 72083899J",
+"pages": [
+"8c8402f4c7db2307083a5927a94c8be30d6729778b41e529130436c1c6adece5",
+"a53d41bf63773cd75b8b84b03593bfc4afd02ef1df10373f1c498d156eb415f6"
+],
+"context": "viso legal Aviso legal Datos identificativos En cumplimiento de lo dispuesto en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa a los usuarios de los siguientes datos: Nombre comercial: Santander Vintage NIF: 72083899J Domicilio: Calle Cubo, 5, 39001 Santander, Cantabria, España Correo electrónico: santandervintage@gmail.com Sitio web: Santander Vintage – Ropa Deportiva Vintage Única Objeto El presente sitio web tiene como finalidad la comercialización de ropa vintage, prendas deportivas y artículos de segunda ma"
+}
+}
+},
+{
+"host": "weighnpay.ie",
+"country": "IE",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S05_INDIVIDUAL_PRODUCT_URL_UNKNOWN",
+"S06_STOCK_UNKNOWN",
+"S07_REAL_THIRD_PARTY_PHOTO_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"421807f325b4b32d879fb3f534049157b56e2e3203e64c67a0d4e409cb9c1fb6"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "marketplace.asos.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 0,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S06_STOCK": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_CAPTURED",
+"examined_sha256": []
+}
+},
+"ids": {}
+},
+{
+"host": "angelevintage.com",
+"country": "FR",
+"country_inferred": {
+"country": "FR",
+"evidence_sha256": "24681475ab8e3e949a1b710cbef9733fd873a7d610a563f5bf57b065f7619dbf",
+"rule": "C-215-18"
+},
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"3cc0048c9ed6a8323ebf237b4e75880a9bb9af5ba71d33f526f32038db6e03f9"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "adreça no reconeguda",
+"examined_sha256": [
+"3cc0048c9ed6a8323ebf237b4e75880a9bb9af5ba71d33f526f32038db6e03f9"
+]
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://angelevintage.com/",
+"evidence_sha256": "4001ae2923d9bd389ec9ba52e49d5bdd16becba4bfd16cf931782a2992fe6ece",
+"observed_at_utc": "2026-12-27T19:53:06.128804+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «e matière noble, un style, une originalité, un truc quoi 🌼 Mes trouvailles sont seconde main et parfois en stock rétro encore neuf, le Deadstock ! Du pur Vintage, le vrai d»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://angelevintage.com/products/boucles-d-oreilles-orange-et-doree-mi-creoles-vintage-1980",
+"evidence_sha256": "4108df3c077bf10dc9ad1429d40ba4b0023ad397d54edcabacc76579ed42db79",
+"observed_at_utc": "2026-12-27T19:57:39.156601+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://angelevintage.com/products/boucles-d-oreilles-orange-et-doree-mi-creoles-vintage-1980",
+"evidence_sha256": "4108df3c077bf10dc9ad1429d40ba4b0023ad397d54edcabacc76579ed42db79",
+"observed_at_utc": "2026-12-27T19:57:39.156601+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://angelevintage.com/products/boucles-d-oreilles-orange-et-doree-mi-creoles-vintage-1980",
+"evidence_sha256": "4108df3c077bf10dc9ad1429d40ba4b0023ad397d54edcabacc76579ed42db79",
+"observed_at_utc": "2026-12-27T19:57:39.156601+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://angelevintage.com/products/boucles-d-oreilles-orange-et-doree-mi-creoles-vintage-1980",
+"evidence_sha256": "4108df3c077bf10dc9ad1429d40ba4b0023ad397d54edcabacc76579ed42db79",
+"observed_at_utc": "2026-12-27T19:57:39.156601+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://angelevintage.com/products/boucles-d-oreilles-orange-et-doree-mi-creoles-vintage-1980",
+"evidence_sha256": "4108df3c077bf10dc9ad1429d40ba4b0023ad397d54edcabacc76579ed42db79",
+"observed_at_utc": "2026-12-27T19:57:39.156601+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://angelevintage.com/products/boucles-d-oreilles-orange-et-doree-mi-creoles-vintage-1980",
+"evidence_sha256": "4108df3c077bf10dc9ad1429d40ba4b0023ad397d54edcabacc76579ed42db79",
+"observed_at_utc": "2026-12-27T19:57:39.156601+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://angelevintage.com/products/boucles-d-oreilles-orange-et-doree-mi-creoles-vintage-1980",
+"evidence_sha256": "4108df3c077bf10dc9ad1429d40ba4b0023ad397d54edcabacc76579ed42db79",
+"observed_at_utc": "2026-12-27T19:57:39.156601+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "C-215-17: la botiga té enviament a Espanya configurat però no consta que hi vengui (selector de país de l’inici)",
+"examined_sha256": [
+"aa734c42fa39773092d0fb1035c89c492ab34f36dbe16b2fc29e753e163c22b3",
+"24681475ab8e3e949a1b710cbef9733fd873a7d610a563f5bf57b065f7619dbf"
+],
+"missing_field": "S11.espanya_pais_de_venda"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://angelevintage.com/policies/terms-of-sale",
+"evidence_sha256": "32cfec70ec14c795a18598eeaa904519805a0348a3b93aac2416f84cf1c84dbc",
+"observed_at_utc": "2026-12-27T19:53:48.093259+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {}
+},
+{
+"host": "frenchvintagetresor.com",
+"country": "FR",
+"country_inferred": null,
+"pass_checks": 10,
+"decision": "HOLD",
+"reasons": [
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://frenchvintagetresor.com/policies/legal-notice",
+"evidence_sha256": "470dba4668d1a7c89f9d6bc5f0ca39b064b98171c77cc7be2298f4b9b80abb4d",
+"observed_at_utc": "2026-12-27T19:59:22.234564+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://frenchvintagetresor.com/policies/legal-notice",
+"evidence_sha256": "470dba4668d1a7c89f9d6bc5f0ca39b064b98171c77cc7be2298f4b9b80abb4d",
+"observed_at_utc": "2026-12-27T19:59:22.234564+00:00",
+"reason": "adreça a FR a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://frenchvintagetresor.com/policies/terms-of-sale",
+"evidence_sha256": "51853fe4a77c52a4a84c65ced98bc30cf506c83450e78cc3df6b86d1e6426f29",
+"observed_at_utc": "2026-12-27T19:59:43.119056+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «icated otherwise on the Site, all Products or Services are sold by me are used (second-hand) and may therefore present imperfections due to their age and/or previous use.»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://frenchvintagetresor.com/products/1960s-portland-pottery-cobridge-staffordshire-english-vintage-ironstone-porcelain-coffee-tea-cup-saucer-side-plate-made-in-england",
+"evidence_sha256": "4dfea0803709b7ecd829e3b193c828b264955b5d1ae19b8af06bd0d4f78db287",
+"observed_at_utc": "2026-12-27T20:03:48.978161+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://frenchvintagetresor.com/products/1960s-portland-pottery-cobridge-staffordshire-english-vintage-ironstone-porcelain-coffee-tea-cup-saucer-side-plate-made-in-england",
+"evidence_sha256": "4dfea0803709b7ecd829e3b193c828b264955b5d1ae19b8af06bd0d4f78db287",
+"observed_at_utc": "2026-12-27T20:03:48.978161+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://frenchvintagetresor.com/products/1960s-portland-pottery-cobridge-staffordshire-english-vintage-ironstone-porcelain-coffee-tea-cup-saucer-side-plate-made-in-england",
+"evidence_sha256": "4dfea0803709b7ecd829e3b193c828b264955b5d1ae19b8af06bd0d4f78db287",
+"observed_at_utc": "2026-12-27T20:03:48.978161+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://frenchvintagetresor.com/products/1960s-portland-pottery-cobridge-staffordshire-english-vintage-ironstone-porcelain-coffee-tea-cup-saucer-side-plate-made-in-england",
+"evidence_sha256": "4dfea0803709b7ecd829e3b193c828b264955b5d1ae19b8af06bd0d4f78db287",
+"observed_at_utc": "2026-12-27T20:03:48.978161+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://frenchvintagetresor.com/products/1960s-portland-pottery-cobridge-staffordshire-english-vintage-ironstone-porcelain-coffee-tea-cup-saucer-side-plate-made-in-england",
+"evidence_sha256": "4dfea0803709b7ecd829e3b193c828b264955b5d1ae19b8af06bd0d4f78db287",
+"observed_at_utc": "2026-12-27T20:03:48.978161+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://frenchvintagetresor.com/products/1960s-portland-pottery-cobridge-staffordshire-english-vintage-ironstone-porcelain-coffee-tea-cup-saucer-side-plate-made-in-england",
+"evidence_sha256": "4dfea0803709b7ecd829e3b193c828b264955b5d1ae19b8af06bd0d4f78db287",
+"observed_at_utc": "2026-12-27T20:03:48.978161+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://frenchvintagetresor.com/products/1960s-portland-pottery-cobridge-staffordshire-english-vintage-ironstone-porcelain-coffee-tea-cup-saucer-side-plate-made-in-england",
+"evidence_sha256": "4dfea0803709b7ecd829e3b193c828b264955b5d1ae19b8af06bd0d4f78db287",
+"observed_at_utc": "2026-12-27T20:03:48.978161+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «but at an additional cost with DHL services fees and taxes. Facebook Instagram Worldwide Shipping Available - All Taxes included in Price (except for USA Clients) Count»; termini d’entrega a Espanya no declarat; D-189-02: transportista COLISSIMO declarat però no deduïble des de FR (només un mínim («from D+3»), sense t",
+"examined_sha256": [
+"6241e7e2eeb8e0e3bff0070419fd59c1519a9b6f1635b4af4a92a08820f30d45"
+],
+"missing_field": "S11.termini_entrega_espanya",
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "condicions amb restricció possible: «spider» (a la segona passada d’auditoria interna de l’agent, D-111-11)",
+"examined_sha256": [
+"51853fe4a77c52a4a84c65ced98bc30cf506c83450e78cc3df6b86d1e6426f29"
+]
+}
+},
+"ids": {
+"FR:839232113": {
+"literal": "FR47839232113",
+"pages": [
+"470dba4668d1a7c89f9d6bc5f0ca39b064b98171c77cc7be2298f4b9b80abb4d"
+],
+"context": "t stock company, under the registered commercial name FRENCH VINTAGE TRÉSOR “Vendor”, with capital of 30,000 euros, whose head office is located at 42 rue de l'alma, 92400 Courbevoie FRANCE, registered in the NANTERRE Trade and Companies Register under SIREN number 839 232 113 and French VAT number FR47839232113. The Vendor is the author of the sale offer relating to the Products presented on its Website. To obtain additional information and assistance relating to the Website or online purchasing methods, the Customer may contact FRENCH VINTAGE TRÉSOR at one of the contact details indicated below: By mail:"
+}
+}
+},
+{
+"host": "italianvintagewholesale.com",
+"country": "IT",
+"country_inferred": {
+"country": "IT",
+"evidence_sha256": "b9e4e48a25eea2657ba2d5310ab8e8118cc986c3ecfc39cd50799a8adf214205",
+"rule": "C-215-18"
+},
+"pass_checks": 8,
+"decision": "HOLD",
+"reasons": [
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://italianvintagewholesale.com/",
+"evidence_sha256": "617363af6440f5bf8867b8eff6291e4fb371b794862c34f043be545647a0c50a",
+"observed_at_utc": "2026-12-27T20:05:11.877634+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «Italian Vintage Clothing | Second Hand Clothing Wholesale – Italian Vintage Wholesale Your cart is empty Continue shop»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://italianvintagewholesale.com/products/vintage-winter-mix-for-women-kilo-box",
+"evidence_sha256": "9e09d97b1a62c04db4237accc25fb24cfe087367e2598eca88c9ed84a9c5292d",
+"observed_at_utc": "2026-12-27T20:07:37.883985+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://italianvintagewholesale.com/products/vintage-winter-mix-for-women-kilo-box",
+"evidence_sha256": "9e09d97b1a62c04db4237accc25fb24cfe087367e2598eca88c9ed84a9c5292d",
+"observed_at_utc": "2026-12-27T20:07:37.883985+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://italianvintagewholesale.com/products/vintage-winter-mix-for-women-kilo-box",
+"evidence_sha256": "9e09d97b1a62c04db4237accc25fb24cfe087367e2598eca88c9ed84a9c5292d",
+"observed_at_utc": "2026-12-27T20:07:37.883985+00:00",
+"reason": "D-075-01 (C-198-04): foto de l’article a la fitxa pròpia (og:image, sense imatge al JSON-LD)"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://italianvintagewholesale.com/products/vintage-winter-mix-for-women-kilo-box",
+"evidence_sha256": "9e09d97b1a62c04db4237accc25fb24cfe087367e2598eca88c9ed84a9c5292d",
+"observed_at_utc": "2026-12-27T20:07:37.883985+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://italianvintagewholesale.com/products/vintage-winter-mix-for-women-kilo-box",
+"evidence_sha256": "9e09d97b1a62c04db4237accc25fb24cfe087367e2598eca88c9ed84a9c5292d",
+"observed_at_utc": "2026-12-27T20:07:37.883985+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://italianvintagewholesale.com/products/vintage-winter-mix-for-women-kilo-box",
+"evidence_sha256": "9e09d97b1a62c04db4237accc25fb24cfe087367e2598eca88c9ed84a9c5292d",
+"observed_at_utc": "2026-12-27T20:07:37.883985+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («Visa») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://italianvintagewholesale.com/products/vintage-winter-mix-for-women-kilo-box",
+"evidence_sha256": "9e09d97b1a62c04db4237accc25fb24cfe087367e2598eca88c9ed84a9c5292d",
+"observed_at_utc": "2026-12-27T20:07:37.883985+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "robots ROBOTS_RULE; condicions no capturades o sense fitxa",
+"examined_sha256": [
+"52c3b01a7568192c4974383f305dbbbb6224a8418dbeca3cac35c43a656401bb"
+]
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"52c3b01a7568192c4974383f305dbbbb6224a8418dbeca3cac35c43a656401bb",
+"5e80c5ffb3ee9a5869ce45e1e2de232ae45269a928be2cd8e58e46685a978f88",
+"617363af6440f5bf8867b8eff6291e4fb371b794862c34f043be545647a0c50a",
+"9a0d66a023df1cf06fe989a150acc8d880b39629b8d1d78d590fd08e86c34caf",
+"9e09d97b1a62c04db4237accc25fb24cfe087367e2598eca88c9ed84a9c5292d",
+"a28526d138f50d75b741fab5bb8a2f2df70aa58efeee30d0ff0e75d6fb375193",
+"aba75aa3d4fe1bfb11fae5c97433c574e55cdcebfec42ba1db9703e0a28b818a",
+"b9e4e48a25eea2657ba2d5310ab8e8118cc986c3ecfc39cd50799a8adf214205",
+"e84b930bec30fa714fc1ab4f41a8b700354e9b93e4e87289a7bbdf2f0c6b6726"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"52c3b01a7568192c4974383f305dbbbb6224a8418dbeca3cac35c43a656401bb",
+"5e80c5ffb3ee9a5869ce45e1e2de232ae45269a928be2cd8e58e46685a978f88",
+"617363af6440f5bf8867b8eff6291e4fb371b794862c34f043be545647a0c50a",
+"9a0d66a023df1cf06fe989a150acc8d880b39629b8d1d78d590fd08e86c34caf",
+"9e09d97b1a62c04db4237accc25fb24cfe087367e2598eca88c9ed84a9c5292d",
+"a28526d138f50d75b741fab5bb8a2f2df70aa58efeee30d0ff0e75d6fb375193",
+"aba75aa3d4fe1bfb11fae5c97433c574e55cdcebfec42ba1db9703e0a28b818a",
+"b9e4e48a25eea2657ba2d5310ab8e8118cc986c3ecfc39cd50799a8adf214205",
+"e84b930bec30fa714fc1ab4f41a8b700354e9b93e4e87289a7bbdf2f0c6b6726"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"52c3b01a7568192c4974383f305dbbbb6224a8418dbeca3cac35c43a656401bb",
+"5e80c5ffb3ee9a5869ce45e1e2de232ae45269a928be2cd8e58e46685a978f88",
+"617363af6440f5bf8867b8eff6291e4fb371b794862c34f043be545647a0c50a",
+"9a0d66a023df1cf06fe989a150acc8d880b39629b8d1d78d590fd08e86c34caf",
+"9e09d97b1a62c04db4237accc25fb24cfe087367e2598eca88c9ed84a9c5292d",
+"a28526d138f50d75b741fab5bb8a2f2df70aa58efeee30d0ff0e75d6fb375193",
+"aba75aa3d4fe1bfb11fae5c97433c574e55cdcebfec42ba1db9703e0a28b818a",
+"b9e4e48a25eea2657ba2d5310ab8e8118cc986c3ecfc39cd50799a8adf214205",
+"e84b930bec30fa714fc1ab4f41a8b700354e9b93e4e87289a7bbdf2f0c6b6726"
+]
+}
+},
+"ids": {
+"IT:09977331215": {
+"literal": "IT09977331215",
+"pages": [
+"617363af6440f5bf8867b8eff6291e4fb371b794862c34f043be545647a0c50a",
+"9a0d66a023df1cf06fe989a150acc8d880b39629b8d1d78d590fd08e86c34caf",
+"5e80c5ffb3ee9a5869ce45e1e2de232ae45269a928be2cd8e58e46685a978f88",
+"9e09d97b1a62c04db4237accc25fb24cfe087367e2598eca88c9ed84a9c5292d"
+],
+"context": "very payment is secure and encrypted. I need support, where can I contact you? Write to info@italianvintagewholesale.com: we reply within one working day (Monday to Friday, 9:00-13:00 and 14:00-17:30 CET). You can also leave your requests in the order notes at checkout. Contact People May SRL P.Iva IT09977331215 C.F. 09977331215 Via Luigi Volpicella 145, Napoli 80147. Italy Lun-Ven : 9:00 - 13:00 14:00 - 17.30 info@italianvintagewholesale.com Menu Home Shop Now Handpick Room Catalogue and Price List About Us Contact Info Privacy Policy Refund Policy Terms of Service F.A.Q. Payment system Social media © Ita"
+}
+}
+},
+{
+"host": "ma-robe-vintage.com",
+"country": "FR",
+"country_inferred": null,
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S01_LEGAL_ID_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"1190f2cd3bd7529f67561bb84cd57ad0e0abe6579243814eabf611ee5bfe43d8"
+]
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://ma-robe-vintage.com/pages/mentions-legales",
+"evidence_sha256": "1190f2cd3bd7529f67561bb84cd57ad0e0abe6579243814eabf611ee5bfe43d8",
+"observed_at_utc": "2026-12-27T20:09:21.277381+00:00",
+"reason": "adreça a FR a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"29ad8e4fa28a6ccfa6c721b6b22f1287e415e5aa94183d00920823cebe1af01c"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://ma-robe-vintage.com/products/robe-femme-vintage",
+"evidence_sha256": "29ad8e4fa28a6ccfa6c721b6b22f1287e415e5aa94183d00920823cebe1af01c",
+"observed_at_utc": "2026-12-27T20:12:47.955554+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://ma-robe-vintage.com/products/robe-femme-vintage",
+"evidence_sha256": "29ad8e4fa28a6ccfa6c721b6b22f1287e415e5aa94183d00920823cebe1af01c",
+"observed_at_utc": "2026-12-27T20:12:47.955554+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://ma-robe-vintage.com/products/robe-femme-vintage",
+"evidence_sha256": "29ad8e4fa28a6ccfa6c721b6b22f1287e415e5aa94183d00920823cebe1af01c",
+"observed_at_utc": "2026-12-27T20:12:47.955554+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://ma-robe-vintage.com/products/robe-femme-vintage",
+"evidence_sha256": "29ad8e4fa28a6ccfa6c721b6b22f1287e415e5aa94183d00920823cebe1af01c",
+"observed_at_utc": "2026-12-27T20:12:47.955554+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://ma-robe-vintage.com/products/robe-femme-vintage",
+"evidence_sha256": "29ad8e4fa28a6ccfa6c721b6b22f1287e415e5aa94183d00920823cebe1af01c",
+"observed_at_utc": "2026-12-27T20:12:47.955554+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://ma-robe-vintage.com/products/robe-femme-vintage",
+"evidence_sha256": "29ad8e4fa28a6ccfa6c721b6b22f1287e415e5aa94183d00920823cebe1af01c",
+"observed_at_utc": "2026-12-27T20:12:47.955554+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://ma-robe-vintage.com/products/robe-femme-vintage",
+"evidence_sha256": "29ad8e4fa28a6ccfa6c721b6b22f1287e415e5aa94183d00920823cebe1af01c",
+"observed_at_utc": "2026-12-27T20:12:47.955554+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament declarat limitat però també s’esmenta un destí estranger: contradicció a revisar",
+"examined_sha256": [
+"c8af7332328d0a34b27c28073ca0386a813f0a30f446b503509f77de315296de"
+]
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://ma-robe-vintage.com/pages/conditions-generales-de-vente-cgv",
+"evidence_sha256": "13e58d7d07018a7704598cb7ffd40273ea93969b3b59be9092045e4667bc48ba",
+"observed_at_utc": "2026-12-27T20:09:41.698522+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {}
+},
+{
+"host": "studiovintage.de",
+"country": "DE",
+"country_inferred": null,
+"pass_checks": 10,
+"decision": "HOLD",
+"reasons": [
+"S03_SECOND_HAND_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://studiovintage.de/policies/legal-notice",
+"evidence_sha256": "2d1d3a5a136bb181b9513cfe32ea34c6a9771e0cf423528652970d74950230a6",
+"observed_at_utc": "2026-12-27T20:14:32.161288+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://studiovintage.de/policies/legal-notice",
+"evidence_sha256": "2d1d3a5a136bb181b9513cfe32ea34c6a9771e0cf423528652970d74950230a6",
+"observed_at_utc": "2026-12-27T20:14:32.161288+00:00",
+"reason": "adreça a DE a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"bfb0757a18438c2ea97982da8ea8f0bcb3400a91238e21cf394cbf073de91be7"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://studiovintage.de/products/raw-table",
+"evidence_sha256": "bfb0757a18438c2ea97982da8ea8f0bcb3400a91238e21cf394cbf073de91be7",
+"observed_at_utc": "2026-12-27T20:18:42.105265+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://studiovintage.de/products/raw-table",
+"evidence_sha256": "bfb0757a18438c2ea97982da8ea8f0bcb3400a91238e21cf394cbf073de91be7",
+"observed_at_utc": "2026-12-27T20:18:42.105265+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://studiovintage.de/products/raw-table",
+"evidence_sha256": "bfb0757a18438c2ea97982da8ea8f0bcb3400a91238e21cf394cbf073de91be7",
+"observed_at_utc": "2026-12-27T20:18:42.105265+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://studiovintage.de/products/raw-table",
+"evidence_sha256": "bfb0757a18438c2ea97982da8ea8f0bcb3400a91238e21cf394cbf073de91be7",
+"observed_at_utc": "2026-12-27T20:18:42.105265+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://studiovintage.de/products/raw-table",
+"evidence_sha256": "bfb0757a18438c2ea97982da8ea8f0bcb3400a91238e21cf394cbf073de91be7",
+"observed_at_utc": "2026-12-27T20:18:42.105265+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://studiovintage.de/policies/terms-of-service",
+"evidence_sha256": "50985c6708792618a298651ec4d88f969c8eee8f92c2453839c0453bfd8a030b",
+"observed_at_utc": "2026-12-27T20:14:52.825233+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («PayPal» a les condicions (C-189-04)) i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://studiovintage.de/products/raw-table",
+"evidence_sha256": "bfb0757a18438c2ea97982da8ea8f0bcb3400a91238e21cf394cbf073de91be7",
+"observed_at_utc": "2026-12-27T20:18:42.105265+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "C-215-17: la botiga té enviament a Espanya configurat però no consta que hi vengui (selector de país de l’inici)",
+"examined_sha256": [
+"2a9daafb723068553572fc476a45e0ce3c56e2c584aa7b0d2e69e2ec507d6d47",
+"2f006edb1c6d5e6e915bb53d2be53d4e121bf63be7ecea828aec4443713bf80c"
+],
+"missing_field": "S11.espanya_pais_de_venda"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://studiovintage.de/policies/terms-of-service",
+"evidence_sha256": "50985c6708792618a298651ec4d88f969c8eee8f92c2453839c0453bfd8a030b",
+"observed_at_utc": "2026-12-27T20:14:52.825233+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {}
+},
+{
+"host": "vintagelovers.gr",
+"country": "GR",
+"country_inferred": null,
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S03_SECOND_HAND_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.gr/en/policies/legal-notice",
+"evidence_sha256": "d72d4a5b808c1cea98ccbd2ff0a50c91826815cd25c08930afe968228a4c30ee",
+"observed_at_utc": "2026-12-27T20:21:07.031814+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.gr/en/policies/legal-notice",
+"evidence_sha256": "d72d4a5b808c1cea98ccbd2ff0a50c91826815cd25c08930afe968228a4c30ee",
+"observed_at_utc": "2026-12-27T20:21:07.031814+00:00",
+"reason": "adreça a GR a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"b5eaa92fc58cefad0b774fa261590c6d9fefd1c073536d40463591171aa88d8a"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.gr/en/products/paidiko-christougenniatiko-piato-gia-party-agios-vasilis-foil-gingerray-8tmx-vintagelovers",
+"evidence_sha256": "b5eaa92fc58cefad0b774fa261590c6d9fefd1c073536d40463591171aa88d8a",
+"observed_at_utc": "2026-12-27T20:24:14.601326+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.gr/en/products/paidiko-christougenniatiko-piato-gia-party-agios-vasilis-foil-gingerray-8tmx-vintagelovers",
+"evidence_sha256": "b5eaa92fc58cefad0b774fa261590c6d9fefd1c073536d40463591171aa88d8a",
+"observed_at_utc": "2026-12-27T20:24:14.601326+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.gr/en/products/paidiko-christougenniatiko-piato-gia-party-agios-vasilis-foil-gingerray-8tmx-vintagelovers",
+"evidence_sha256": "b5eaa92fc58cefad0b774fa261590c6d9fefd1c073536d40463591171aa88d8a",
+"observed_at_utc": "2026-12-27T20:24:14.601326+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.gr/en/products/paidiko-christougenniatiko-piato-gia-party-agios-vasilis-foil-gingerray-8tmx-vintagelovers",
+"evidence_sha256": "b5eaa92fc58cefad0b774fa261590c6d9fefd1c073536d40463591171aa88d8a",
+"observed_at_utc": "2026-12-27T20:24:14.601326+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.gr/en/products/paidiko-christougenniatiko-piato-gia-party-agios-vasilis-foil-gingerray-8tmx-vintagelovers",
+"evidence_sha256": "b5eaa92fc58cefad0b774fa261590c6d9fefd1c073536d40463591171aa88d8a",
+"observed_at_utc": "2026-12-27T20:24:14.601326+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.gr/en/products/paidiko-christougenniatiko-piato-gia-party-agios-vasilis-foil-gingerray-8tmx-vintagelovers",
+"evidence_sha256": "b5eaa92fc58cefad0b774fa261590c6d9fefd1c073536d40463591171aa88d8a",
+"observed_at_utc": "2026-12-27T20:24:14.601326+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («PayPal») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://vintagelovers.gr/en/products/paidiko-christougenniatiko-piato-gia-party-agios-vasilis-foil-gingerray-8tmx-vintagelovers",
+"evidence_sha256": "b5eaa92fc58cefad0b774fa261590c6d9fefd1c073536d40463591171aa88d8a",
+"observed_at_utc": "2026-12-27T20:24:14.601326+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «ur Region: United States / EN So happy to see you! We ship to over 30 countries worldwide Place your order today! We ship superfast with DHL Country United States Begin»; termini d’entrega a Espanya no declarat",
+"examined_sha256": [
+"5c3c31a4e566faed52624fce850c63de639d385d4ba753d24843348cbb2dd6e0"
+],
+"missing_field": "S11.termini_entrega_espanya",
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "condicions amb restricció possible: «spider» (a la segona passada d’auditoria interna de l’agent, D-111-11)",
+"examined_sha256": [
+"3dfcfa73a6cadd00ec47fa6681333e99cf169369c48024870f3f33a03d3392c9"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "a2jackets.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 7,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"b559a8098510acaec97d805d39df4a5cf5192b2c24fbd668cc76aa23f1b20dbe"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://a2jackets.com/product/orioles-1966-authentic-black-jacket",
+"evidence_sha256": "b559a8098510acaec97d805d39df4a5cf5192b2c24fbd668cc76aa23f1b20dbe",
+"observed_at_utc": "2026-12-27T19:09:02.142216+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://a2jackets.com/product/orioles-1966-authentic-black-jacket",
+"evidence_sha256": "b559a8098510acaec97d805d39df4a5cf5192b2c24fbd668cc76aa23f1b20dbe",
+"observed_at_utc": "2026-12-27T19:09:02.142216+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://a2jackets.com/product/orioles-1966-authentic-black-jacket",
+"evidence_sha256": "b559a8098510acaec97d805d39df4a5cf5192b2c24fbd668cc76aa23f1b20dbe",
+"observed_at_utc": "2026-12-27T19:09:02.142216+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://a2jackets.com/product/orioles-1966-authentic-black-jacket",
+"evidence_sha256": "b559a8098510acaec97d805d39df4a5cf5192b2c24fbd668cc76aa23f1b20dbe",
+"observed_at_utc": "2026-12-27T19:09:02.142216+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://a2jackets.com/product/orioles-1966-authentic-black-jacket",
+"evidence_sha256": "b559a8098510acaec97d805d39df4a5cf5192b2c24fbd668cc76aa23f1b20dbe",
+"observed_at_utc": "2026-12-27T19:09:02.142216+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "pagament amb protecció del comprador no indicat a la fitxa ni a la pàgina de pagament",
+"examined_sha256": [
+"b559a8098510acaec97d805d39df4a5cf5192b2c24fbd668cc76aa23f1b20dbe"
+]
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://a2jackets.com/product/orioles-1966-authentic-black-jacket",
+"evidence_sha256": "b559a8098510acaec97d805d39df4a5cf5192b2c24fbd668cc76aa23f1b20dbe",
+"observed_at_utc": "2026-12-27T19:09:02.142216+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «der your own name or brand. Customs Duties and Taxes A2 Jackets offers standard worldwide shipping on all orders. However, customers are responsible for paying customs d»; termini d’entrega a Espanya no declarat",
+"examined_sha256": [
+"8daef7f9b8e21c95d890b8e43a8f5d45d15038ce39651a8dcb60285ccbb4b780"
+],
+"missing_field": "S11.termini_entrega_espanya",
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://a2jackets.com/terms-conditions",
+"evidence_sha256": "8daef7f9b8e21c95d890b8e43a8f5d45d15038ce39651a8dcb60285ccbb4b780",
+"observed_at_utc": "2026-12-27T19:06:31.477595+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0d04a96e650b5ba82648c985c31058d7d2a26a05531f41b6d952f3ee50d6573f",
+"256919061aa87e34f8097af89e071f82f832c1ed693dad54f0de15a0202b1e83",
+"409642939ecfabe43537169ed9dde71db79408ea852b71615e6d41eb013803c6",
+"5a1d6a54c8266fa42d4674a081ea452a90131ee453836b69a4a5259675efa015",
+"65eed672458dbc91651b09931c40b0c3a702bfd8b692e4c691543e92398bc20c",
+"7596ca14901b1ff00f9595a8d62e28a30bc035b833c37faf67c426489a12a240",
+"86e3492c9a2576eec66d05550d4be3c19c5821c4581fb6b27b4aaf607cefff79",
+"8daef7f9b8e21c95d890b8e43a8f5d45d15038ce39651a8dcb60285ccbb4b780",
+"92e2c4d82070fc79514ddf9e75501ffc75a112b45662959fcdf0fa796ff9ab86",
+"b559a8098510acaec97d805d39df4a5cf5192b2c24fbd668cc76aa23f1b20dbe",
+"e0241e48cf48b93e2379a779b1a74cfc62ff4b0d4c79def55c66e64e144e7c0b"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0d04a96e650b5ba82648c985c31058d7d2a26a05531f41b6d952f3ee50d6573f",
+"256919061aa87e34f8097af89e071f82f832c1ed693dad54f0de15a0202b1e83",
+"409642939ecfabe43537169ed9dde71db79408ea852b71615e6d41eb013803c6",
+"5a1d6a54c8266fa42d4674a081ea452a90131ee453836b69a4a5259675efa015",
+"65eed672458dbc91651b09931c40b0c3a702bfd8b692e4c691543e92398bc20c",
+"7596ca14901b1ff00f9595a8d62e28a30bc035b833c37faf67c426489a12a240",
+"86e3492c9a2576eec66d05550d4be3c19c5821c4581fb6b27b4aaf607cefff79",
+"8daef7f9b8e21c95d890b8e43a8f5d45d15038ce39651a8dcb60285ccbb4b780",
+"92e2c4d82070fc79514ddf9e75501ffc75a112b45662959fcdf0fa796ff9ab86",
+"b559a8098510acaec97d805d39df4a5cf5192b2c24fbd668cc76aa23f1b20dbe",
+"e0241e48cf48b93e2379a779b1a74cfc62ff4b0d4c79def55c66e64e144e7c0b"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "hamyardvintage.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://www.hamyardvintage.com/about",
+"evidence_sha256": "3516a78c595c4467add7cbd2fc6a16539b0ed016f1388ca04a31308fa4fbee82",
+"observed_at_utc": "2026-12-27T19:13:13.093612+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «lo , and Camden , selling top vintage gear and collectables. He has always worn second-hand, driven classic Italian scooters and German cars, and collected original 1960s»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://www.hamyardvintage.com/product/vintage-blue-pernod-ceramic-ashtray-perfect-1950s-blue-made-in-france",
+"evidence_sha256": "739846c2ab2b671d62127f06495532aaaaafb611a52af3a9e5e842f1716668db",
+"observed_at_utc": "2026-12-27T19:15:59.904908+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://www.hamyardvintage.com/product/vintage-blue-pernod-ceramic-ashtray-perfect-1950s-blue-made-in-france",
+"evidence_sha256": "739846c2ab2b671d62127f06495532aaaaafb611a52af3a9e5e842f1716668db",
+"observed_at_utc": "2026-12-27T19:15:59.904908+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://www.hamyardvintage.com/product/vintage-blue-pernod-ceramic-ashtray-perfect-1950s-blue-made-in-france",
+"evidence_sha256": "739846c2ab2b671d62127f06495532aaaaafb611a52af3a9e5e842f1716668db",
+"observed_at_utc": "2026-12-27T19:15:59.904908+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://www.hamyardvintage.com/product/vintage-blue-pernod-ceramic-ashtray-perfect-1950s-blue-made-in-france",
+"evidence_sha256": "739846c2ab2b671d62127f06495532aaaaafb611a52af3a9e5e842f1716668db",
+"observed_at_utc": "2026-12-27T19:15:59.904908+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://www.hamyardvintage.com/product/vintage-blue-pernod-ceramic-ashtray-perfect-1950s-blue-made-in-france",
+"evidence_sha256": "739846c2ab2b671d62127f06495532aaaaafb611a52af3a9e5e842f1716668db",
+"observed_at_utc": "2026-12-27T19:15:59.904908+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://www.hamyardvintage.com/terms-of-sale",
+"evidence_sha256": "f5d12f15bd4a6b9806be03849c9a09addd911e204e615248660c1f9382530423",
+"observed_at_utc": "2026-12-27T19:12:11.053519+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («PayPal» a les condicions (C-189-04)) i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://www.hamyardvintage.com/product/vintage-blue-pernod-ceramic-ashtray-perfect-1950s-blue-made-in-france",
+"evidence_sha256": "739846c2ab2b671d62127f06495532aaaaafb611a52af3a9e5e842f1716668db",
+"observed_at_utc": "2026-12-27T19:15:59.904908+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya no confirmat a la política d’enviament",
+"examined_sha256": [
+"30f93f58f5a426a5dc198e82fdf45d6e0913aa87af6ffbfd5337e75e676a0e99",
+"f5d12f15bd4a6b9806be03849c9a09addd911e204e615248660c1f9382530423"
+]
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://www.hamyardvintage.com/terms-of-sale",
+"evidence_sha256": "f5d12f15bd4a6b9806be03849c9a09addd911e204e615248660c1f9382530423",
+"observed_at_utc": "2026-12-27T19:12:11.053519+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"123feb6147f7be87fd18726df1acc286727a235554323e4cb13731af1b637f84",
+"30f7e753fc837c886672ef0e7580bc2707b2903ea63b7f8f904560a23701c5a7",
+"30f93f58f5a426a5dc198e82fdf45d6e0913aa87af6ffbfd5337e75e676a0e99",
+"3516a78c595c4467add7cbd2fc6a16539b0ed016f1388ca04a31308fa4fbee82",
+"3b3aa2a9e0d8ab8a5c18243e746a89d23ba4ac14d850152fa1af2a3a362b2621",
+"676414a6eb1c70d9eef0e25dd64e00f5c37be823215766938129638adcffbb1e",
+"739846c2ab2b671d62127f06495532aaaaafb611a52af3a9e5e842f1716668db",
+"794f9dd805acbf9b9548f12205d2cdb2146f6ede8b6a9706352f131e7c0fb6c3",
+"7bae0c27900cd71e5a4a30bbbcda53e6af9111eae0d18eaf632eb6afa65f8aba",
+"7f7e66a00ad0ba2895e17084089926ab5d1f73c5766a43093d73284021a085fd",
+"8b8e7951519973a8bc76938a4ab2b4fbeea5565c18d1e61b3fa7d1a82b410efc",
+"c8f19595e1ee0d8894eb350414d185348a982a246a46d5268eb564ad6614d4b4",
+"dea1a122fc2fd89cb8b5e394318a14d840b58c410ecab4cb8e6aff8448b34022",
+"f5d12f15bd4a6b9806be03849c9a09addd911e204e615248660c1f9382530423"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"123feb6147f7be87fd18726df1acc286727a235554323e4cb13731af1b637f84",
+"30f7e753fc837c886672ef0e7580bc2707b2903ea63b7f8f904560a23701c5a7",
+"30f93f58f5a426a5dc198e82fdf45d6e0913aa87af6ffbfd5337e75e676a0e99",
+"3516a78c595c4467add7cbd2fc6a16539b0ed016f1388ca04a31308fa4fbee82",
+"3b3aa2a9e0d8ab8a5c18243e746a89d23ba4ac14d850152fa1af2a3a362b2621",
+"676414a6eb1c70d9eef0e25dd64e00f5c37be823215766938129638adcffbb1e",
+"739846c2ab2b671d62127f06495532aaaaafb611a52af3a9e5e842f1716668db",
+"794f9dd805acbf9b9548f12205d2cdb2146f6ede8b6a9706352f131e7c0fb6c3",
+"7bae0c27900cd71e5a4a30bbbcda53e6af9111eae0d18eaf632eb6afa65f8aba",
+"7f7e66a00ad0ba2895e17084089926ab5d1f73c5766a43093d73284021a085fd",
+"8b8e7951519973a8bc76938a4ab2b4fbeea5565c18d1e61b3fa7d1a82b410efc",
+"c8f19595e1ee0d8894eb350414d185348a982a246a46d5268eb564ad6614d4b4",
+"dea1a122fc2fd89cb8b5e394318a14d840b58c410ecab4cb8e6aff8448b34022",
+"f5d12f15bd4a6b9806be03849c9a09addd911e204e615248660c1f9382530423"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "peaky-vintage.fi",
+"country": "FI",
+"country_inferred": null,
+"pass_checks": 8,
+"decision": "HOLD",
+"reasons": [
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"7f1afe762c30f9f7ba86714fdab88b69f936128c43f7403ef5f46378e1ca31b8"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "adreça no reconeguda",
+"examined_sha256": [
+"7f1afe762c30f9f7ba86714fdab88b69f936128c43f7403ef5f46378e1ca31b8"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"7f69c5ee1e76506ea06197a3383d6fde5271259a9200f68450079119903d0be8"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://peaky-vintage.fi/products/vintage-paroni-hihnat-285/",
+"evidence_sha256": "7f69c5ee1e76506ea06197a3383d6fde5271259a9200f68450079119903d0be8",
+"observed_at_utc": "2026-12-27T19:09:27.604416+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://peaky-vintage.fi/products/vintage-paroni-hihnat-285/",
+"evidence_sha256": "7f69c5ee1e76506ea06197a3383d6fde5271259a9200f68450079119903d0be8",
+"observed_at_utc": "2026-12-27T19:09:27.604416+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://peaky-vintage.fi/products/vintage-paroni-hihnat-285/",
+"evidence_sha256": "7f69c5ee1e76506ea06197a3383d6fde5271259a9200f68450079119903d0be8",
+"observed_at_utc": "2026-12-27T19:09:27.604416+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://peaky-vintage.fi/products/vintage-paroni-hihnat-285/",
+"evidence_sha256": "7f69c5ee1e76506ea06197a3383d6fde5271259a9200f68450079119903d0be8",
+"observed_at_utc": "2026-12-27T19:09:27.604416+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://peaky-vintage.fi/products/vintage-paroni-hihnat-285/",
+"evidence_sha256": "7f69c5ee1e76506ea06197a3383d6fde5271259a9200f68450079119903d0be8",
+"observed_at_utc": "2026-12-27T19:09:27.604416+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://peaky-vintage.fi/products/vintage-paroni-hihnat-285/",
+"evidence_sha256": "7f69c5ee1e76506ea06197a3383d6fde5271259a9200f68450079119903d0be8",
+"observed_at_utc": "2026-12-27T19:09:27.604416+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («Visa») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://peaky-vintage.fi/products/vintage-paroni-hihnat-285/",
+"evidence_sha256": "7f69c5ee1e76506ea06197a3383d6fde5271259a9200f68450079119903d0be8",
+"observed_at_utc": "2026-12-27T19:09:27.604416+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya no confirmat a la política d’enviament",
+"examined_sha256": [
+"af71f6d23c6b985124fbed8dd314642feac4bf90fa098a8fafdb95386ad9086f",
+"ba930c4fc4f3a71bfe42df4245ef97994f1efdc63922ff4ab9c2054578603910"
+]
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://peaky-vintage.fi/terms-of-service/",
+"evidence_sha256": "ba930c4fc4f3a71bfe42df4245ef97994f1efdc63922ff4ab9c2054578603910",
+"observed_at_utc": "2026-12-27T19:06:12.481825+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {}
+},
+{
+"host": "thrifty206.com",
+"country": "",
+"country_inferred": null,
+"pass_checks": 7,
+"decision": "HOLD",
+"reasons": [
+"S02_COUNTRY_UNKNOWN_OR_OUTSIDE_EU27"
+],
+"checks": {
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://thrifty206.com/product/OCI7JAQOIJMN72XOJW75VUFR",
+"evidence_sha256": "ef44f443948fffa7b4c0f28bc3615ab859cbc299631286fab10c561e6e73aef0",
+"observed_at_utc": "2026-12-27T19:08:43.051744+00:00",
+"reason": "fitxa amb senyal de segona mà"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://thrifty206.com/product/OCI7JAQOIJMN72XOJW75VUFR",
+"evidence_sha256": "ef44f443948fffa7b4c0f28bc3615ab859cbc299631286fab10c561e6e73aef0",
+"observed_at_utc": "2026-12-27T19:08:43.051744+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://thrifty206.com/product/OCI7JAQOIJMN72XOJW75VUFR",
+"evidence_sha256": "ef44f443948fffa7b4c0f28bc3615ab859cbc299631286fab10c561e6e73aef0",
+"observed_at_utc": "2026-12-27T19:08:43.051744+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://thrifty206.com/product/OCI7JAQOIJMN72XOJW75VUFR",
+"evidence_sha256": "ef44f443948fffa7b4c0f28bc3615ab859cbc299631286fab10c561e6e73aef0",
+"observed_at_utc": "2026-12-27T19:08:43.051744+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://thrifty206.com/product/OCI7JAQOIJMN72XOJW75VUFR",
+"evidence_sha256": "ef44f443948fffa7b4c0f28bc3615ab859cbc299631286fab10c561e6e73aef0",
+"observed_at_utc": "2026-12-27T19:08:43.051744+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "sense enllaç de compra reconegut",
+"examined_sha256": [
+"ef44f443948fffa7b4c0f28bc3615ab859cbc299631286fab10c561e6e73aef0"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "sense enllaç de compra immediata a la fitxa",
+"examined_sha256": [
+"ef44f443948fffa7b4c0f28bc3615ab859cbc299631286fab10c561e6e73aef0"
+]
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://thrifty206.com/product/OCI7JAQOIJMN72XOJW75VUFR",
+"evidence_sha256": "ef44f443948fffa7b4c0f28bc3615ab859cbc299631286fab10c561e6e73aef0",
+"observed_at_utc": "2026-12-27T19:08:43.051744+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya no confirmat a la política d’enviament",
+"examined_sha256": [
+"631fc5edd862329105797a881847ef4310831f3abcdd691d2b6fbe566a306604",
+"647e15fd260a2d524a7cfb31a3336089131e5aea0348d47f7b75453021c0b585"
+]
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://thrifty206.com/product/R7SF3LAGBJFC6ZHOJIYUZAIC",
+"evidence_sha256": "647e15fd260a2d524a7cfb31a3336089131e5aea0348d47f7b75453021c0b585",
+"observed_at_utc": "2026-12-27T19:06:32.456365+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+},
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0ed18b13354c112ad7bd6a6a11cd46edd4fb3a27441a42f70108164428719dc6",
+"631fc5edd862329105797a881847ef4310831f3abcdd691d2b6fbe566a306604",
+"647e15fd260a2d524a7cfb31a3336089131e5aea0348d47f7b75453021c0b585",
+"7021f3c512cf99ff4137065db9de6693933198c21d1ca836e9e56fa012a10632",
+"9c9a15662eb0bd058f9ed4c672ce3a1c06fea09e7ed499a44adc3a5aa529949f",
+"b676a9c08a81ab19520953ee6275d3e3597945f7518cde0080bf2a5ab0433d7c",
+"c041d724c28d5bb97855ba063911afd154429cc54c281c2bc2f43bf4cad66ff4",
+"ea8db2f389810bf7cb34d1943d658f7470f7fc6454233c024cb0357990312bc4",
+"ef44f443948fffa7b4c0f28bc3615ab859cbc299631286fab10c561e6e73aef0"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"0ed18b13354c112ad7bd6a6a11cd46edd4fb3a27441a42f70108164428719dc6",
+"631fc5edd862329105797a881847ef4310831f3abcdd691d2b6fbe566a306604",
+"647e15fd260a2d524a7cfb31a3336089131e5aea0348d47f7b75453021c0b585",
+"7021f3c512cf99ff4137065db9de6693933198c21d1ca836e9e56fa012a10632",
+"9c9a15662eb0bd058f9ed4c672ce3a1c06fea09e7ed499a44adc3a5aa529949f",
+"b676a9c08a81ab19520953ee6275d3e3597945f7518cde0080bf2a5ab0433d7c",
+"c041d724c28d5bb97855ba063911afd154429cc54c281c2bc2f43bf4cad66ff4",
+"ea8db2f389810bf7cb34d1943d658f7470f7fc6454233c024cb0357990312bc4",
+"ef44f443948fffa7b4c0f28bc3615ab859cbc299631286fab10c561e6e73aef0"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "webshop.bananakid.be",
+"country": "BE",
+"country_inferred": null,
+"pass_checks": 7,
+"decision": "HOLD",
+"reasons": [
+"SHOP_TYPE_NOT_ESTABLISHED",
+"S03_SECOND_HAND_UNKNOWN",
+"S04_OWN_WEBSITE_UNKNOWN",
+"S09_ADD_TO_CART_UNKNOWN",
+"S10_CARD_CHECKOUT_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://webshop.bananakid.be/nl/content/3-vwd2",
+"evidence_sha256": "860982a8ab54b29384b4747067342c202fdf16862f8c33f3d331e1f588106832",
+"observed_at_utc": "2026-12-27T19:06:14.147867+00:00",
+"reason": "C-189-04: forma jurídica/identificador i adreça a les condicions generals: «in op onze nieuwsbrief. Contacten Banana Kid , Heistraat 57 2610 Wilrijk België BE0461.163.140 info@bananakid.be 03/828.46.44 Informatie Nieuwe producten Onze winkels Contact»"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://webshop.bananakid.be/nl/content/3-vwd2",
+"evidence_sha256": "860982a8ab54b29384b4747067342c202fdf16862f8c33f3d331e1f588106832",
+"observed_at_utc": "2026-12-27T19:06:14.147867+00:00",
+"reason": "C-189-04: adreça a BE a les condicions generals"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"01c8cbec406125d1b339393f65fc3992bae5cc4cc2fe37f0b33e6b5af8893072"
+]
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://webshop.bananakid.be/nl/someone/50236-aniek-jasje-roos.html",
+"evidence_sha256": "01c8cbec406125d1b339393f65fc3992bae5cc4cc2fe37f0b33e6b5af8893072",
+"observed_at_utc": "2026-12-27T19:07:40.273170+00:00",
+"reason": "C-211-14: fitxa de producte a URL pròpia (OG_PRODUCT)"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://webshop.bananakid.be/nl/someone/50236-aniek-jasje-roos.html",
+"evidence_sha256": "01c8cbec406125d1b339393f65fc3992bae5cc4cc2fe37f0b33e6b5af8893072",
+"observed_at_utc": "2026-12-27T19:07:40.273170+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://webshop.bananakid.be/nl/someone/50236-aniek-jasje-roos.html",
+"evidence_sha256": "01c8cbec406125d1b339393f65fc3992bae5cc4cc2fe37f0b33e6b5af8893072",
+"observed_at_utc": "2026-12-27T19:07:40.273170+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "UNKNOWN",
+"reason": "sense enllaç de compra reconegut",
+"examined_sha256": [
+"01c8cbec406125d1b339393f65fc3992bae5cc4cc2fe37f0b33e6b5af8893072"
+]
+},
+"S10_CARD_CHECKOUT": {
+"status": "UNKNOWN",
+"reason": "sense enllaç de compra immediata a la fitxa",
+"examined_sha256": [
+"01c8cbec406125d1b339393f65fc3992bae5cc4cc2fe37f0b33e6b5af8893072"
+]
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://webshop.bananakid.be/nl/someone/50236-aniek-jasje-roos.html",
+"evidence_sha256": "01c8cbec406125d1b339393f65fc3992bae5cc4cc2fe37f0b33e6b5af8893072",
+"observed_at_utc": "2026-12-27T19:07:40.273170+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya no confirmat a la article de lliurament de les condicions (C-189-02)",
+"examined_sha256": [
+"860982a8ab54b29384b4747067342c202fdf16862f8c33f3d331e1f588106832",
+"860982a8ab54b29384b4747067342c202fdf16862f8c33f3d331e1f588106832"
+]
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://webshop.bananakid.be/nl/content/3-vwd2",
+"evidence_sha256": "860982a8ab54b29384b4747067342c202fdf16862f8c33f3d331e1f588106832",
+"observed_at_utc": "2026-12-27T19:06:14.147867+00:00",
+"reason": "robots ROBOTS_ABSENT permet la fitxa; condicions sense prohibició d’accés automatitzat"
+},
+"S04_OWN_WEBSITE": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"01c8cbec406125d1b339393f65fc3992bae5cc4cc2fe37f0b33e6b5af8893072",
+"82f0e0a2150d6591cc6d67af838ce89a9652ef23ed77e1caa5ff2017ac8bde71",
+"860982a8ab54b29384b4747067342c202fdf16862f8c33f3d331e1f588106832",
+"fcafad8650a790f00d30ab5bf3cada4ec0062b0ef73552140cac09d716eec7f8"
+]
+}
+},
+"ids": {
+"BE:0461163140": {
+"literal": "BE0461.163.140",
+"pages": [
+"82f0e0a2150d6591cc6d67af838ce89a9652ef23ed77e1caa5ff2017ac8bde71",
+"860982a8ab54b29384b4747067342c202fdf16862f8c33f3d331e1f588106832",
+"fcafad8650a790f00d30ab5bf3cada4ec0062b0ef73552140cac09d716eec7f8",
+"01c8cbec406125d1b339393f65fc3992bae5cc4cc2fe37f0b33e6b5af8893072"
+],
+"context": "een duffe winkel en met zekerheid geen saaie verkoopsters. Banana Kid staat voor plezier en dat merk je. Bekijk onze collectie voor meisjes Bekijk onze collectie voor jongens Blijf je graag op de hoogte? Schrijf je hier in op onze nieuwsbrief. Contacten Banana Kid , Heistraat 57 2610 Wilrijk België BE0461.163.140 info@bananakid.be 03/828.46.44 Informatie Nieuwe producten Onze winkels Contacteer ons Verkoopsvoorwaarden ODR-platform Sitemap Mijn account Mijn bestellingen Mijn geretourneerde producten Mijn creditnota's Mijn adressen Mijn gegevens Mijn waardebonnen Banana Kid B.V. "
+}
+}
+},
+{
+"host": "www.sleutelhangers.nl",
+"country": "NL",
+"country_inferred": null,
+"pass_checks": 10,
+"decision": "HOLD",
+"reasons": [
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://www.sleutelhangers.nl/algemenevoorwaarden",
+"evidence_sha256": "28309dd66a5e8ccab1f4e8dba49dc2024fab1c615466d9da3aa9fc22ebaf7cfc",
+"observed_at_utc": "2026-12-27T19:06:12.155530+00:00",
+"reason": "C-189-04: forma jurídica/identificador i adreça a les condicions generals: «act opnemen Over Lavista Over ons Adresgegevens Morsestraat 11 A-B 4004 JP Tiel KvK: 54142792 BTW: NL851187638B01 Inspiratie Brochure Volg ons Kies je land Nederla»"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://www.sleutelhangers.nl/algemenevoorwaarden",
+"evidence_sha256": "28309dd66a5e8ccab1f4e8dba49dc2024fab1c615466d9da3aa9fc22ebaf7cfc",
+"observed_at_utc": "2026-12-27T19:06:12.155530+00:00",
+"reason": "C-189-04: adreça a NL a les condicions generals"
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://www.sleutelhangers.nl/",
+"evidence_sha256": "25a1af06535df34c879098fc6968a37420348d4fa247a57fa531d10b824126cf",
+"observed_at_utc": "2026-12-27T19:05:29.417895+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «veel automerken en autodealers laten sleutelhangers maken. Als u een nieuwe of tweedehands auto koopt, dan doen ze deze al aan de sleutel. Zo’n mooie sleutelhanger met Po»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://www.sleutelhangers.nl/product/14123-sleutelhanger-copernicus",
+"evidence_sha256": "984d70b4528a55cc7758665f04064ed28d2d16c24c7a80bf1e0c9f826ef49d60",
+"observed_at_utc": "2026-12-27T19:08:42.551511+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://www.sleutelhangers.nl/product/14123-sleutelhanger-copernicus",
+"evidence_sha256": "984d70b4528a55cc7758665f04064ed28d2d16c24c7a80bf1e0c9f826ef49d60",
+"observed_at_utc": "2026-12-27T19:08:42.551511+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://www.sleutelhangers.nl/product/14123-sleutelhanger-copernicus",
+"evidence_sha256": "984d70b4528a55cc7758665f04064ed28d2d16c24c7a80bf1e0c9f826ef49d60",
+"observed_at_utc": "2026-12-27T19:08:42.551511+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "falta informació a la fitxa",
+"examined_sha256": [
+"984d70b4528a55cc7758665f04064ed28d2d16c24c7a80bf1e0c9f826ef49d60"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://www.sleutelhangers.nl/product/14123-sleutelhanger-copernicus",
+"evidence_sha256": "984d70b4528a55cc7758665f04064ed28d2d16c24c7a80bf1e0c9f826ef49d60",
+"observed_at_utc": "2026-12-27T19:08:42.551511+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://www.sleutelhangers.nl/faq",
+"evidence_sha256": "20c3707d882bed77e3b165fbfb6c11c9b7270882cad21240eaddbaa98cd58430",
+"observed_at_utc": "2026-12-27T19:07:16.994678+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («creditcard» a les preguntes freqüents (C-189-04)) i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://www.sleutelhangers.nl/product/14123-sleutelhanger-copernicus",
+"evidence_sha256": "984d70b4528a55cc7758665f04064ed28d2d16c24c7a80bf1e0c9f826ef49d60",
+"observed_at_utc": "2026-12-27T19:08:42.551511+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya no confirmat a la política d’enviament",
+"examined_sha256": [
+"f322b9209fe61a06893970803ab2916ad8a04c4ae67c77cdb9dba08993baefa6",
+"28309dd66a5e8ccab1f4e8dba49dc2024fab1c615466d9da3aa9fc22ebaf7cfc"
+]
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://www.sleutelhangers.nl/algemenevoorwaarden",
+"evidence_sha256": "28309dd66a5e8ccab1f4e8dba49dc2024fab1c615466d9da3aa9fc22ebaf7cfc",
+"observed_at_utc": "2026-12-27T19:06:12.155530+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"NL:KVK:54142792": {
+"literal": "KvK: 54142792",
+"pages": [
+"25a1af06535df34c879098fc6968a37420348d4fa247a57fa531d10b824126cf",
+"28309dd66a5e8ccab1f4e8dba49dc2024fab1c615466d9da3aa9fc22ebaf7cfc",
+"f322b9209fe61a06893970803ab2916ad8a04c4ae67c77cdb9dba08993baefa6",
+"27c7f9e5f2e3404e61d554d6cc44a7970277a43e5cb40f21d9d47b5cbd632fb5",
+"20c3707d882bed77e3b165fbfb6c11c9b7270882cad21240eaddbaa98cd58430",
+"b2514209f71f696bdfbd6574ea332f42137fc7c2c635272bc2a128cc02121e90",
+"dfec3540d7f538701b5aced0e85e9abf2f8f80edc7b2ef1c258783916735501d",
+"984d70b4528a55cc7758665f04064ed28d2d16c24c7a80bf1e0c9f826ef49d60"
+],
+"context": "Waaiers bedrukken Brooddoos bedrukken Fluohesjes bedrukken Meer informatie Klantenservice Bestelproces Digitaal aanleveren Digitale drukproef Druktechnieken Veilig betalen Verzending Retourbeleid Veelgestelde vragen Contact opnemen Over Lavista Over ons Adresgegevens Morsestraat 11 A-B 4004 JP Tiel KvK: 54142792 BTW: NL851187638B01 Inspiratie Brochure Volg ons Kies je land Nederland België Beoordeling door klanten: 9 / 604 - 100% beveelt ons aan! Voorwaarden Disclaimer Sitemap Privacy & Cookies Copyright © 2026 - Sleutelhangers.nl "
+},
+"NL:VAT:851187638B01": {
+"literal": "NL851187638B01",
+"pages": [
+"25a1af06535df34c879098fc6968a37420348d4fa247a57fa531d10b824126cf",
+"28309dd66a5e8ccab1f4e8dba49dc2024fab1c615466d9da3aa9fc22ebaf7cfc",
+"f322b9209fe61a06893970803ab2916ad8a04c4ae67c77cdb9dba08993baefa6",
+"27c7f9e5f2e3404e61d554d6cc44a7970277a43e5cb40f21d9d47b5cbd632fb5",
+"20c3707d882bed77e3b165fbfb6c11c9b7270882cad21240eaddbaa98cd58430",
+"b2514209f71f696bdfbd6574ea332f42137fc7c2c635272bc2a128cc02121e90",
+"dfec3540d7f538701b5aced0e85e9abf2f8f80edc7b2ef1c258783916735501d",
+"984d70b4528a55cc7758665f04064ed28d2d16c24c7a80bf1e0c9f826ef49d60"
+],
+"context": "rooddoos bedrukken Fluohesjes bedrukken Meer informatie Klantenservice Bestelproces Digitaal aanleveren Digitale drukproef Druktechnieken Veilig betalen Verzending Retourbeleid Veelgestelde vragen Contact opnemen Over Lavista Over ons Adresgegevens Morsestraat 11 A-B 4004 JP Tiel KvK: 54142792 BTW: NL851187638B01 Inspiratie Brochure Volg ons Kies je land Nederland België Beoordeling door klanten: 9 / 604 - 100% beveelt ons aan! Voorwaarden Disclaimer Sitemap Privacy & Cookies Copyright © 2026 - Sleutelhangers.nl "
+}
+}
+},
+{
+"host": "dispensavintage.it",
+"country": "IT",
+"country_inferred": null,
+"pass_checks": 8,
+"decision": "HOLD",
+"reasons": [
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"9bb26f6be6d1e938d19a8c89e53d9a8d2ae5ed3f603604a5f6dd52d28f3524f5"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "adreça no reconeguda",
+"examined_sha256": [
+"9bb26f6be6d1e938d19a8c89e53d9a8d2ae5ed3f603604a5f6dd52d28f3524f5"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "C-194-05: segona mà sense cap senyal de roba, calçat o complements de moda a l’inici ni a les fitxes (§3.3.20 S03, abast D-111-05)",
+"examined_sha256": [
+"49d0db53afa3780e045b84fe599006524705163711b8272aa392b4202c8f200a",
+"6ad70642c8cbe48c41e02ed301d373b161d4ab808a5ef746368d1fecf027089b"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://dispensavintage.it/products/cartello-stradale-vintage-pedoni-sul-lato-opposto-italia-1980",
+"evidence_sha256": "6ad70642c8cbe48c41e02ed301d373b161d4ab808a5ef746368d1fecf027089b",
+"observed_at_utc": "2026-12-27T20:30:07.885424+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://dispensavintage.it/products/cartello-stradale-vintage-pedoni-sul-lato-opposto-italia-1980",
+"evidence_sha256": "6ad70642c8cbe48c41e02ed301d373b161d4ab808a5ef746368d1fecf027089b",
+"observed_at_utc": "2026-12-27T20:30:07.885424+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://dispensavintage.it/products/cartello-stradale-vintage-pedoni-sul-lato-opposto-italia-1980",
+"evidence_sha256": "6ad70642c8cbe48c41e02ed301d373b161d4ab808a5ef746368d1fecf027089b",
+"observed_at_utc": "2026-12-27T20:30:07.885424+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://dispensavintage.it/products/cartello-stradale-vintage-pedoni-sul-lato-opposto-italia-1980",
+"evidence_sha256": "6ad70642c8cbe48c41e02ed301d373b161d4ab808a5ef746368d1fecf027089b",
+"observed_at_utc": "2026-12-27T20:30:07.885424+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://dispensavintage.it/products/cartello-stradale-vintage-pedoni-sul-lato-opposto-italia-1980",
+"evidence_sha256": "6ad70642c8cbe48c41e02ed301d373b161d4ab808a5ef746368d1fecf027089b",
+"observed_at_utc": "2026-12-27T20:30:07.885424+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://dispensavintage.it/products/cartello-stradale-vintage-pedoni-sul-lato-opposto-italia-1980",
+"evidence_sha256": "6ad70642c8cbe48c41e02ed301d373b161d4ab808a5ef746368d1fecf027089b",
+"observed_at_utc": "2026-12-27T20:30:07.885424+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://dispensavintage.it/products/cartello-stradale-vintage-pedoni-sul-lato-opposto-italia-1980",
+"evidence_sha256": "6ad70642c8cbe48c41e02ed301d373b161d4ab808a5ef746368d1fecf027089b",
+"observed_at_utc": "2026-12-27T20:30:07.885424+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "C-215-17: la botiga té enviament a Espanya configurat però no consta que hi vengui (selector de país de l’inici)",
+"examined_sha256": [
+"72696105ed3ad2ed45e5388e2623bd79ccf1ee3c96811a9f12cc7a45a736e1a3",
+"06ef511d8e7ff1266dc5b724df8c056f419e7802272fca20bdc3783eb9a56669"
+],
+"missing_field": "S11.espanya_pais_de_venda"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://dispensavintage.it/policies/terms-of-service",
+"evidence_sha256": "c61b28248e17056ff33265eeb1d45635daff8858a8ddab9988febad6ffcf4447",
+"observed_at_utc": "2026-12-27T20:26:19.344366+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {
+"IT:12119590011": {
+"literal": "IT12119590011",
+"pages": [
+"49d0db53afa3780e045b84fe599006524705163711b8272aa392b4202c8f200a",
+"9bb26f6be6d1e938d19a8c89e53d9a8d2ae5ed3f603604a5f6dd52d28f3524f5",
+"c61b28248e17056ff33265eeb1d45635daff8858a8ddab9988febad6ffcf4447",
+"72696105ed3ad2ed45e5388e2623bd79ccf1ee3c96811a9f12cc7a45a736e1a3",
+"3267c686c2b6a2f35fd66ff435914772eca06091f29e8c2e15afcca81af47f71",
+"6b8778745353923a3ec26b70b57b4583e56abe2363774fd795212237e464788b",
+"c385f5942e31f90d348bcf31e99dc9d2e9067d9e8415f785df69308e978aaf41",
+"e4eb093ceaf2b9a946a9ae12cc3da84f3ca43d45ddf89c2cdd4eceae41cb166f",
+"6ad70642c8cbe48c41e02ed301d373b161d4ab808a5ef746368d1fecf027089b"
+],
+"context": "o metti mano alla carta fuori casa. Scopri NordVPN → Link affiliato: se compri da qui sostieni il sito, senza spendere di più Vuoi subito uno sconto? Accedi a sconti, promozioni e nuovi arrivi: iscriviti alla newsletter! Indirizzo email Il tuo Negozio Online di Oggetti Vintage Crossmag S.r.l. P.IVA IT12119590011 © Tutti i diritti riservati, vietata la riproduzione. Shop - Compra - Valutazione antiquariato - Quanto vale il vintage - Mercatini vintage - Vendi - Glossario - Contatti - Sitemap Negozi vintage Torino - Negozi vintage Milano - Negozi vintage Verona - Negozi vintage Bologna - Negozi vintage Firenz"
+}
+}
+},
+{
+"host": "la-fee-vintage.fr",
+"country": "FR",
+"country_inferred": null,
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S03_SECOND_HAND_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://la-fee-vintage.fr/policies/legal-notice",
+"evidence_sha256": "369f14e16bdb63a658ecf20fbe9a4b0a2cc2aaea13143d606d3f8dcbfd71ede8",
+"observed_at_utc": "2026-12-27T20:31:50.732077+00:00",
+"reason": "avís legal amb forma jurídica/identificador i adreça"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://la-fee-vintage.fr/policies/legal-notice",
+"evidence_sha256": "369f14e16bdb63a658ecf20fbe9a4b0a2cc2aaea13143d606d3f8dcbfd71ede8",
+"observed_at_utc": "2026-12-27T20:31:50.732077+00:00",
+"reason": "adreça a FR a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"f1ae7eab4faa883b1904ed965f670c02c49bf72b5e7c436077d94e8c1a4aa434"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://la-fee-vintage.fr/products/robe-a-frange-annee-20",
+"evidence_sha256": "f1ae7eab4faa883b1904ed965f670c02c49bf72b5e7c436077d94e8c1a4aa434",
+"observed_at_utc": "2026-12-27T20:35:39.814881+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://la-fee-vintage.fr/products/robe-a-frange-annee-20",
+"evidence_sha256": "f1ae7eab4faa883b1904ed965f670c02c49bf72b5e7c436077d94e8c1a4aa434",
+"observed_at_utc": "2026-12-27T20:35:39.814881+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://la-fee-vintage.fr/products/robe-a-frange-annee-20",
+"evidence_sha256": "f1ae7eab4faa883b1904ed965f670c02c49bf72b5e7c436077d94e8c1a4aa434",
+"observed_at_utc": "2026-12-27T20:35:39.814881+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://la-fee-vintage.fr/products/robe-a-frange-annee-20",
+"evidence_sha256": "f1ae7eab4faa883b1904ed965f670c02c49bf72b5e7c436077d94e8c1a4aa434",
+"observed_at_utc": "2026-12-27T20:35:39.814881+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://la-fee-vintage.fr/products/robe-a-frange-annee-20",
+"evidence_sha256": "f1ae7eab4faa883b1904ed965f670c02c49bf72b5e7c436077d94e8c1a4aa434",
+"observed_at_utc": "2026-12-27T20:35:39.814881+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://la-fee-vintage.fr/products/robe-a-frange-annee-20",
+"evidence_sha256": "f1ae7eab4faa883b1904ed965f670c02c49bf72b5e7c436077d94e8c1a4aa434",
+"observed_at_utc": "2026-12-27T20:35:39.814881+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («Visa») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://la-fee-vintage.fr/products/robe-a-frange-annee-20",
+"evidence_sha256": "f1ae7eab4faa883b1904ed965f670c02c49bf72b5e7c436077d94e8c1a4aa434",
+"observed_at_utc": "2026-12-27T20:35:39.814881+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "la botiga ven a Espanya (selector de país) i hi té enviament configurat (C-215-17); termini d’entrega a Espanya no declarat; C-198-03: la botiga declara per al seu país fins a 28 dies naturals («es sont préparées sous 24 à 48h ouvrées. Le délai d'acheminement est ensuite de 10 à 20 jours ouvrés pour la France métr»), més de 5 dies laborables: no s'aplica D-189-02",
+"examined_sha256": [
+"58ea42f63f7cad9639cef5354c3c6ff3e1c21eb6a19a6190c8d8656a9466e560",
+"f8dcfd2ae283c6a6faec91ddfa0be88f2d3998099d998a75627d8cf8e4772fe5"
+],
+"missing_field": "S11.termini_entrega_espanya",
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "condicions amb restricció possible: «robots» (a la segona passada d’auditoria interna de l’agent, D-111-11)",
+"examined_sha256": [
+"f558f58c8c7d2cfd533d50acbbdd2f29259ff0ab2ed505166a745a831f0f11e8"
+]
+}
+},
+"ids": {
+"FR:940821762": {
+"literal": "FR38 940 821 762",
+"pages": [
+"a1244e0fe7afbe1bf2166d29773e485e99fd5176544af1a89c2cdb8f82211979",
+"369f14e16bdb63a658ecf20fbe9a4b0a2cc2aaea13143d606d3f8dcbfd71ede8",
+"f558f58c8c7d2cfd533d50acbbdd2f29259ff0ab2ed505166a745a831f0f11e8",
+"58ea42f63f7cad9639cef5354c3c6ff3e1c21eb6a19a6190c8d8656a9466e560",
+"47e961b554a3be3dd7a79978c884aa87c12e3e0163b05c1f92df9b09a325b1a2",
+"05fedc46a6822c18fab80504a69a74ee17b85eed49c2fbf05cf62eb9650c1199",
+"f1ae7eab4faa883b1904ed965f670c02c49bf72b5e7c436077d94e8c1a4aa434"
+],
+"context": " que vous ferez tourner les têtes ! Besoin d'aide ? Contact Suivre mon colis Devenir Partenaire La Fée Vintage Blog des robes vintages Formulaire de rétractation Informations légales LDO GROUP SAS au capital de 1 500 € 67 rue Magendie, 64110 Gelos RCS Pau 940 821 762 SIRET : 940 821 762 00017 TVA : FR38 940 821 762 Nos collections Robe années 20 Robe années 40 Robe années 60 Chaussures Vintage Sacs Vintage Contact Pour nous contacter : contact@la-fee-vintage.fr Pays/région États-Unis | EUR € Rechercher --> Afghanistan EUR € Afrique du Sud EUR € Albanie EUR € Algérie EUR € Allemagne EUR € Andorre EUR € Angola "
+}
+}
+},
+{
+"host": "moravintage.com",
+"country": "ES",
+"country_inferred": {
+"country": "ES",
+"evidence_sha256": "69fbc32b397996c4d3849a86b2a95427dfc3e91f7c35cc76bc02584c34e36677",
+"rule": "C-215-18"
+},
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S08_TEXT_AND_ATTRIBUTES_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"f9dc5ec2dea244598ab33ee7b42f3f23c3bcd4d889ae705993e5fa9e3ab2f1ea"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "adreça no reconeguda",
+"examined_sha256": [
+"f9dc5ec2dea244598ab33ee7b42f3f23c3bcd4d889ae705993e5fa9e3ab2f1ea"
+]
+},
+"S03_SECOND_HAND": {
+"status": "PASS",
+"evidence_url": "https://moravintage.com/policies/terms-of-service",
+"evidence_sha256": "46ec5ce79a3d6bb43a35c18b5029e6137ac534a9871f8eab8bb65a23f85919d7",
+"observed_at_utc": "2026-12-27T20:37:45.354036+00:00",
+"reason": "C-189-04: la botiga declara segona mà: «Contacto: moravintageco@gmail.com. 2. Productos Vendemos lotes de ropa vintage de segunda mano por peso (10 kg o 20 kg), en tres grados: Grado A (sin desperfectos), Grado B (»"
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://moravintage.com/products/lote-vintage-grado-a",
+"evidence_sha256": "5186156951a39700a653e652e725ef12113c8392c63b2ea896ebabd05ec65c5b",
+"observed_at_utc": "2026-12-27T20:41:11.136637+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://moravintage.com/products/lote-vintage-grado-a",
+"evidence_sha256": "5186156951a39700a653e652e725ef12113c8392c63b2ea896ebabd05ec65c5b",
+"observed_at_utc": "2026-12-27T20:41:11.136637+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://moravintage.com/products/lote-vintage-grado-a",
+"evidence_sha256": "5186156951a39700a653e652e725ef12113c8392c63b2ea896ebabd05ec65c5b",
+"observed_at_utc": "2026-12-27T20:41:11.136637+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "UNKNOWN",
+"reason": "falta informació a la fitxa",
+"examined_sha256": [
+"5186156951a39700a653e652e725ef12113c8392c63b2ea896ebabd05ec65c5b"
+]
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://moravintage.com/products/lote-vintage-grado-a",
+"evidence_sha256": "5186156951a39700a653e652e725ef12113c8392c63b2ea896ebabd05ec65c5b",
+"observed_at_utc": "2026-12-27T20:41:11.136637+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://moravintage.com/products/lote-vintage-grado-a",
+"evidence_sha256": "5186156951a39700a653e652e725ef12113c8392c63b2ea896ebabd05ec65c5b",
+"observed_at_utc": "2026-12-27T20:41:11.136637+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://moravintage.com/products/lote-vintage-grado-a",
+"evidence_sha256": "5186156951a39700a653e652e725ef12113c8392c63b2ea896ebabd05ec65c5b",
+"observed_at_utc": "2026-12-27T20:41:11.136637+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "PASS",
+"evidence_url": "https://moravintage.com/policies/shipping-policy",
+"evidence_sha256": "39ac1ddb988bed8846059e273bd0ba9ec41b3257a643a1f732d24cd25a0b9241",
+"observed_at_utc": "2026-12-27T20:38:05.856214+00:00",
+"reason": "D-211-03: termini a Espanya ≤5 dies laborables (cas pitjor, en dies naturals: 7); botiga establerta a Espanya, enviament domèstic (C-189-05): «a prenda revisada a mano ✦ 🏷️ Stock listo para subir a Vinted ✦ 📦 Envíos a toda España en 24-72 h ✦ ✋ Cada prenda revisada a mano ✦ 🏷️ Stock listo para subir a Vinted»",
+"term_days_max": 7,
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "PASS",
+"evidence_url": "https://moravintage.com/policies/terms-of-service",
+"evidence_sha256": "46ec5ce79a3d6bb43a35c18b5029e6137ac534a9871f8eab8bb65a23f85919d7",
+"observed_at_utc": "2026-12-27T20:37:45.354036+00:00",
+"reason": "robots ROBOTS_RULE permet la fitxa; condicions sense prohibició d’accés automatitzat"
+}
+},
+"ids": {}
+},
+{
+"host": "raesvintagewholesale.com",
+"country": "IT",
+"country_inferred": null,
+"pass_checks": 8,
+"decision": "HOLD",
+"reasons": [
+"S01_LEGAL_ID_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"5444f6719c0667f42a8fdf7fb0af14422d403712482f5f56227990ea76817178"
+]
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://raesvintagewholesale.com/policies/legal-notice",
+"evidence_sha256": "5444f6719c0667f42a8fdf7fb0af14422d403712482f5f56227990ea76817178",
+"observed_at_utc": "2026-12-27T20:42:54.037978+00:00",
+"reason": "adreça a IT a l’avís legal"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"ab73e9379fc9acb4a07a03f099a19a859ac1acba30581cae117540ea1b025f24"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://raesvintagewholesale.com/products/mix-brand-premium",
+"evidence_sha256": "ab73e9379fc9acb4a07a03f099a19a859ac1acba30581cae117540ea1b025f24",
+"observed_at_utc": "2026-12-27T20:47:01.393893+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://raesvintagewholesale.com/products/mix-brand-premium",
+"evidence_sha256": "ab73e9379fc9acb4a07a03f099a19a859ac1acba30581cae117540ea1b025f24",
+"observed_at_utc": "2026-12-27T20:47:01.393893+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://raesvintagewholesale.com/products/mix-brand-premium",
+"evidence_sha256": "ab73e9379fc9acb4a07a03f099a19a859ac1acba30581cae117540ea1b025f24",
+"observed_at_utc": "2026-12-27T20:47:01.393893+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://raesvintagewholesale.com/products/mix-brand-premium",
+"evidence_sha256": "ab73e9379fc9acb4a07a03f099a19a859ac1acba30581cae117540ea1b025f24",
+"observed_at_utc": "2026-12-27T20:47:01.393893+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://raesvintagewholesale.com/products/mix-brand-premium",
+"evidence_sha256": "ab73e9379fc9acb4a07a03f099a19a859ac1acba30581cae117540ea1b025f24",
+"observed_at_utc": "2026-12-27T20:47:01.393893+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://raesvintagewholesale.com/products/mix-brand-premium",
+"evidence_sha256": "ab73e9379fc9acb4a07a03f099a19a859ac1acba30581cae117540ea1b025f24",
+"observed_at_utc": "2026-12-27T20:47:01.393893+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://raesvintagewholesale.com/products/mix-brand-premium",
+"evidence_sha256": "ab73e9379fc9acb4a07a03f099a19a859ac1acba30581cae117540ea1b025f24",
+"observed_at_utc": "2026-12-27T20:47:01.393893+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "enviament a Espanya o a tota la UE en una altra pàgina de la botiga (C-189-03): «o vintage al chilo – RAES VINTAGE WHOLESALE Skip to content 20% OFF AT CHECKOUT WORLDWIDE SHIPPING RAES VINTAGE WHOLESALE HOME KILO SALE BY PIECES HANDPICK WHO WE ARE EU»; termini d’entrega a Espanya no declarat; D-189-02: transportista SDA declarat però no deduïble des de IT (sense entrada per a aquest origen)",
+"examined_sha256": [
+"1106c9be1d1405c86d1c47c8ec3f38d6a524654f534a7183abacea49711106d3"
+],
+"missing_field": "S11.termini_entrega_espanya",
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "condicions amb restricció possible: «spider» (a la segona passada d’auditoria interna de l’agent, D-111-11)",
+"examined_sha256": [
+"8d5efb0f04c25af3635b250e865b17bfb56b1175b27673d24fb32d524fc4655f"
+]
+}
+},
+"ids": {
+"IT:09404091218": {
+"literal": "IT09404091218",
+"pages": [
+"5444f6719c0667f42a8fdf7fb0af14422d403712482f5f56227990ea76817178",
+"689b7546220464e768592312dfbd38815770a638ca0d4e69ce96a3a8cd7c8362"
+],
+"context": "à di RAES di Raffaele Esposito, ditta individuale con sede legale in Viale delle camelie, 15, 80040 - Cercola (NA), P.I. 09404091218 e C.F. SPSRFL97H11F839S. Nome del proprietario: RAES di Raffaele Esposito Indirizzo dell’azienda: Viale delle camelie, 15, 80040 - Cercola (Napoli) Partita IVA (VAT): IT09404091218 C.F.: SPSRFL97H11F839S Email: raesvintage22@gmail.com 2. Accesso al sito web L’uso del sito web implica l’accettazione completa e senza riserve di ogni singola risoluzione descritta in questa sezione denominata \"Nota Legale\". Pertanto, l’utente deve leggere ed accettare le presenti informazioni leg"
+}
+}
+},
+{
+"host": "usatopoli.it",
+"country": "IT",
+"country_inferred": null,
+"pass_checks": 7,
+"decision": "HOLD",
+"reasons": [
+"S01_LEGAL_ID_UNKNOWN",
+"S02_EU_UNKNOWN",
+"S03_SECOND_HAND_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "UNKNOWN",
+"reason": "avís legal sense identificador o adreça reconeguda",
+"examined_sha256": [
+"540af828881d3e64b373c18c71d55b8cdb12e724cb3ce23b55e9c02867f2810f"
+]
+},
+"S02_EU": {
+"status": "UNKNOWN",
+"reason": "adreça no reconeguda",
+"examined_sha256": [
+"540af828881d3e64b373c18c71d55b8cdb12e724cb3ce23b55e9c02867f2810f"
+]
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "C-194-05: segona mà sense cap senyal de roba, calçat o complements de moda a l’inici ni a les fitxes (§3.3.20 S03, abast D-111-05)",
+"examined_sha256": [
+"93226d66c65ddc505607f19da944832db3b94b4d246f773db8ade5a664481d39",
+"816fd91269b53c90febcb5417f5d78d13109c0706c70fb4f7dd3e520a4d14abf"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://usatopoli.it/products/il-ribelle",
+"evidence_sha256": "816fd91269b53c90febcb5417f5d78d13109c0706c70fb4f7dd3e520a4d14abf",
+"observed_at_utc": "2026-12-27T20:52:33.774038+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://usatopoli.it/products/il-ribelle",
+"evidence_sha256": "816fd91269b53c90febcb5417f5d78d13109c0706c70fb4f7dd3e520a4d14abf",
+"observed_at_utc": "2026-12-27T20:52:33.774038+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://usatopoli.it/products/il-ribelle",
+"evidence_sha256": "816fd91269b53c90febcb5417f5d78d13109c0706c70fb4f7dd3e520a4d14abf",
+"observed_at_utc": "2026-12-27T20:52:33.774038+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://usatopoli.it/products/il-ribelle",
+"evidence_sha256": "816fd91269b53c90febcb5417f5d78d13109c0706c70fb4f7dd3e520a4d14abf",
+"observed_at_utc": "2026-12-27T20:52:33.774038+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://usatopoli.it/products/il-ribelle",
+"evidence_sha256": "816fd91269b53c90febcb5417f5d78d13109c0706c70fb4f7dd3e520a4d14abf",
+"observed_at_utc": "2026-12-27T20:52:33.774038+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://usatopoli.it/products/il-ribelle",
+"evidence_sha256": "816fd91269b53c90febcb5417f5d78d13109c0706c70fb4f7dd3e520a4d14abf",
+"observed_at_utc": "2026-12-27T20:52:33.774038+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://usatopoli.it/products/il-ribelle",
+"evidence_sha256": "816fd91269b53c90febcb5417f5d78d13109c0706c70fb4f7dd3e520a4d14abf",
+"observed_at_utc": "2026-12-27T20:52:33.774038+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "la botiga ven a Espanya (selector de país) i hi té enviament configurat (C-215-17); termini d’entrega a Espanya no declarat",
+"examined_sha256": [
+"6957a06588c5ce53838fd849d650651e9ebcc14a791db439c624984564cbc011",
+"15d48c89f8e422140bc43a06da9f3d6058a736fa53ef1992055aa717c516dcb3"
+],
+"missing_field": "S11.termini_entrega_espanya",
+"rule": "D-211-03"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "condicions amb restricció possible: «spider» (a la segona passada d’auditoria interna de l’agent, D-111-11)",
+"examined_sha256": [
+"9179522a19f3d829eb6f352fed8748add59fd5772ef246a50a702392c27d4d6e"
+]
+}
+},
+"ids": {}
+},
+{
+"host": "vintagesummerfashion.com",
+"country": "BG",
+"country_inferred": null,
+"pass_checks": 9,
+"decision": "HOLD",
+"reasons": [
+"S03_SECOND_HAND_UNKNOWN",
+"S11_TERMS_LOGISTICS_UNKNOWN",
+"S12_PUBLIC_MONITORING_ALLOWED_UNKNOWN",
+"DEDUPLICATION_NOT_PASS",
+"TWO_REVIEWS_REQUIRED"
+],
+"checks": {
+"S01_LEGAL_ID": {
+"status": "PASS",
+"evidence_url": "https://vintagesummerfashion.com/en-us/pages/general-terms",
+"evidence_sha256": "c2b92556f54df998126813500aae8558ac7e4c764b3710e67aa2f6f85d515203",
+"observed_at_utc": "2026-12-27T20:55:19.095680+00:00",
+"reason": "C-189-04: forma jurídica/identificador i adreça a les condicions generals: «884218, Consumer hotline: 0700 111 22, Website: www.kzp.bg VAT registration No. BG203592872. III. General Provisions The following terms apply to all orders placed by the»"
+},
+"S02_EU": {
+"status": "PASS",
+"evidence_url": "https://vintagesummerfashion.com/en-us/pages/general-terms",
+"evidence_sha256": "c2b92556f54df998126813500aae8558ac7e4c764b3710e67aa2f6f85d515203",
+"observed_at_utc": "2026-12-27T20:55:19.095680+00:00",
+"reason": "C-189-04: adreça a BG a les condicions generals"
+},
+"S03_SECOND_HAND": {
+"status": "UNKNOWN",
+"reason": "fitxa sense senyal de segona mà",
+"examined_sha256": [
+"18ef9a65b6026d152b395bdbbd4c970a1c2eeebd31edb406fb8114fab0a085fd"
+]
+},
+"S04_OWN_WEBSITE": {
+"status": "PASS",
+"evidence_url": "https://vintagesummerfashion.com/en-us/products/green-blouse-mama",
+"evidence_sha256": "18ef9a65b6026d152b395bdbbd4c970a1c2eeebd31edb406fb8114fab0a085fd",
+"observed_at_utc": "2026-12-27T20:58:26.366219+00:00",
+"reason": "fitxa i enllaç de compra al domini propi"
+},
+"S05_INDIVIDUAL_PRODUCT_URL": {
+"status": "PASS",
+"evidence_url": "https://vintagesummerfashion.com/en-us/products/green-blouse-mama",
+"evidence_sha256": "18ef9a65b6026d152b395bdbbd4c970a1c2eeebd31edb406fb8114fab0a085fd",
+"observed_at_utc": "2026-12-27T20:58:26.366219+00:00",
+"reason": "JSON-LD Product a URL pròpia"
+},
+"S07_REAL_THIRD_PARTY_PHOTO": {
+"status": "PASS",
+"evidence_url": "https://vintagesummerfashion.com/en-us/products/green-blouse-mama",
+"evidence_sha256": "18ef9a65b6026d152b395bdbbd4c970a1c2eeebd31edb406fb8114fab0a085fd",
+"observed_at_utc": "2026-12-27T20:58:26.366219+00:00",
+"reason": "D-075-01: fotos de l’article a la fitxa pròpia"
+},
+"S08_TEXT_AND_ATTRIBUTES": {
+"status": "PASS",
+"evidence_url": "https://vintagesummerfashion.com/en-us/products/green-blouse-mama",
+"evidence_sha256": "18ef9a65b6026d152b395bdbbd4c970a1c2eeebd31edb406fb8114fab0a085fd",
+"observed_at_utc": "2026-12-27T20:58:26.366219+00:00",
+"reason": "D-075-01: nom, preu, moneda i descripció a la fitxa"
+},
+"S09_ADD_TO_CART": {
+"status": "PASS",
+"evidence_url": "https://vintagesummerfashion.com/en-us/products/green-blouse-mama",
+"evidence_sha256": "18ef9a65b6026d152b395bdbbd4c970a1c2eeebd31edb406fb8114fab0a085fd",
+"observed_at_utc": "2026-12-27T20:58:26.366219+00:00",
+"reason": "enllaç/botó de compra a la fitxa (no activat)"
+},
+"S10_CARD_CHECKOUT": {
+"status": "PASS",
+"evidence_url": "https://vintagesummerfashion.com/en-us/products/green-blouse-mama",
+"evidence_sha256": "18ef9a65b6026d152b395bdbbd4c970a1c2eeebd31edb406fb8114fab0a085fd",
+"observed_at_utc": "2026-12-27T20:58:26.366219+00:00",
+"reason": "D-111-02: pagament amb protecció del comprador («American Express») i compra immediata amb l’enllaç de compra de la fitxa"
+},
+"S06_STOCK": {
+"status": "PASS",
+"evidence_url": "https://vintagesummerfashion.com/en-us/products/green-blouse-mama",
+"evidence_sha256": "18ef9a65b6026d152b395bdbbd4c970a1c2eeebd31edb406fb8114fab0a085fd",
+"observed_at_utc": "2026-12-27T20:58:26.366219+00:00",
+"reason": "D-111-03: estoc actiu a nivell de botiga (peça amb JSON-LD InStock)"
+},
+"S12_PUBLIC_MONITORING_ALLOWED": {
+"status": "UNKNOWN",
+"reason": "condicions amb restricció possible: «spider» (a la segona passada d’auditoria interna de l’agent, D-111-11)",
+"examined_sha256": [
+"c2b92556f54df998126813500aae8558ac7e4c764b3710e67aa2f6f85d515203"
+]
+},
+"S11_TERMS_LOGISTICS": {
+"status": "UNKNOWN",
+"reason": "NOT_OBSERVED",
+"examined_sha256": [
+"18ef9a65b6026d152b395bdbbd4c970a1c2eeebd31edb406fb8114fab0a085fd",
+"1bac881b81654886b21c655bc27fb790d51bcbdcda22a4bf65e18171b4266bf5",
+"5452ca24af5779be797f2b142625227b02b84aa1d49222b1376e1dfa392071cd",
+"62284f0d416890f144f17123b18c66d6d719c76fc1910ea666eb579d2b96d773",
+"6270eedd8948f14aced2173191caf100465459ea1d1dfc7dd847c81bdcf3700e",
+"630bb9fa2ec86561444b498abe6923a57dc5b5fb70b753fccc87f52bd95addd5",
+"870649cd4ac1cd18122ed29a3fed9d9edeaa21454d015a18b9dee972d3624974",
+"bf10f34172b413f4ffc483aea8b2f20b3ac0c04acbc841343c46154d63453f3a",
+"c2b92556f54df998126813500aae8558ac7e4c764b3710e67aa2f6f85d515203",
+"c8f4c2c4f736a0fd8470b008e8a564cba8e36cfd6a0e7325bcf3c2a75874d0a3",
+"d09c7cad9eda261ae660edaf1cc87e0ac8574516ad1f1a8638d1eaef035992b4",
+"df38c985e4e6dcac661265ccac7978af3629ce0e84f581d4211f69b4877ad774",
+"f712a3473afa7ce5ff13d7522e2a14087cb69d6c03ea56f67ce6ea6272d1d349"
+]
+}
+},
+"ids": {
+"BG:VAT:203592872": {
+"literal": "BG203592872",
+"pages": [
+"c2b92556f54df998126813500aae8558ac7e4c764b3710e67aa2f6f85d515203",
+"d09c7cad9eda261ae660edaf1cc87e0ac8574516ad1f1a8638d1eaef035992b4"
+],
+"context": "fia 1592, tel.: 02/91-53-518, fax: 02/91-53-525, Email: kzld@cpdp.bg, Website: www.cpdp.bg (2) Commission for Consumer Protection: Address: 4A Slaveykov Square, floors 3, 4 and 6, Sofia 1000, tel.: 02/933 0565, fax: 02/9884218, Consumer hotline: 0700 111 22, Website: www.kzp.bg VAT registration No. BG203592872. III. General Provisions The following terms apply to all orders placed by the customer (hereinafter referred to as “you” or the “user”) with Vintage Summer Ltd. (203592872, hereinafter referred to as “Vintage Summer”, “us” or “we”) on the website, its mobile version, or by telephone. Orders may on"
+}
+}
+}
+]
+}
