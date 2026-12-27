@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'n29'))
 import offers as n29  # noqa: E402
 
 MAX_PAGES = 60
+OLD = re.compile(r'(?<!\d)(?:19)?[5-9]0\W?s\b|made[\W_]in[\W_]england|vintage|(?<!\d)00\W?s\b|(?<!\d)19[5-9]\d(?!\d)|deadstock|retro', re.I)
 OUT = {'outofstock', 'soldout', 'discontinued'}
 
 
@@ -39,6 +40,11 @@ def listings(tar, shop):
             if n29.BRAND.search(urllib.parse.unquote(html.unescape(block))) and not re.search(r'/(?:collections?|categor\w*|product-category|brands?|marca|marques?|blogs?|tag|product-tag)/[^/]+/?$', u) and u not in out:
                 out.append(u)
     return out, total
+
+
+def order(urls):
+    """The same addresses, first the ones that date the piece by themselves (a decade, «made in England», «vintage»), so that the page limit never leaves them out."""
+    return sorted(urls, key=lambda u: not OLD.search(urllib.parse.unquote(urllib.parse.urlsplit(u).path)))
 
 
 def facts(body):
@@ -95,7 +101,7 @@ def main():
             continue
         rp = urllib.robotparser.RobotFileParser()
         rp.parse(body.decode('utf-8', 'replace').splitlines())
-        for u in urls[:MAX_PAGES]:
+        for u in order(urls)[:MAX_PAGES]:
             row = {'host': host, 'url': u, 'at_utc': datetime.now(timezone.utc).isoformat()}
             rows.append(row)
             if not rp.can_fetch(n29.UA, u):

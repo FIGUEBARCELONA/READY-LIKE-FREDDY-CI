@@ -25,4 +25,6 @@ page = '<title>T</title><script type="application/ld+json">' + json.dumps({'@gra
 assert estoc.facts(page) == {'price': '20.00', 'currency': 'EUR', 'availability': 'instock', 'title': 'Polo'}, estoc.facts(page)
 sold = estoc.facts('<title>S</title><meta property="og:price:amount" content="9"><script type="application/ld+json">{"@type":"Product","offers":{"availability":"http://schema.org/OutOfStock"}}</script>')
 assert sold == {'price': '9', 'currency': None, 'availability': 'outofstock', 'title': 'S'}, sold
+assert estoc.order(['https://vintage.es/p/fred-perry-polo', 'https://a.es/p/fred-perry-polo-90s', 'https://a.es/p/fp-b721-102', 'https://a.es/p/polo-made-in-england']) == [
+    'https://a.es/p/fred-perry-polo-90s', 'https://a.es/p/polo-made-in-england', 'https://vintage.es/p/fred-perry-polo', 'https://a.es/p/fp-b721-102']
 print('ok')
