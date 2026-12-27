@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'p06s'))
-from tools.fitxes_recollida import is_challenge  # noqa: E402
+from tools.fitxes_recollida import Links, _product_maps, is_challenge, is_product_path  # noqa: E402
 
 UA, GAP_S, MAX_OFFERS, MAX_PHOTOS = 'RLF-agent/1.0 (+public listing pages; GET only)', 20.0, 40, 12
 BRAND = re.compile(r'fred[-_ +]?perry', re.I)
@@ -36,13 +36,21 @@ def read(url: str) -> tuple[int, bytes, str]:
 
 
 def listings(tar: tarfile.TarFile, shop: dict) -> list[str]:
-    """Return the product URLs of the shop's sitemaps that name the brand."""
+    """Return the product URLs that name the brand, from the shop's product sitemaps or, when it has none, from its brand page (C-215-56)."""
     names, out = {Path(n).name.split('.')[0]: n for n in tar.getnames()}, []
     for r in shop.get('requests', []):
-        if r.get('kind') != 'sitemap' or r.get('http') != 200 or r.get('sha256') not in names:
+        if r.get('kind') not in ('sitemap', 'brand_list') or r.get('http') != 200 or r.get('sha256') not in names:
             continue
         raw = tar.extractfile(names[r['sha256']]).read()
         raw = gzip.decompress(raw) if raw[:2] == b'\x1f\x8b' else raw
+        if r['kind'] == 'brand_list':
+            page = Links()
+            page.feed(raw.decode('utf-8', 'replace'))
+            for href, text in page.links:
+                u = urllib.parse.urljoin(r['url'], href).split('#')[0]
+                if is_product_path(urllib.parse.urlsplit(u).path) and BRAND.search(f'{urllib.parse.unquote(u)} {text}') and u not in out:
+                    out.append(u)
+            continue
         for u in re.findall(r'<loc>\s*([^<\s]+)\s*</loc>', raw.decode('utf-8', 'replace')):
             u = html.unescape(u)
             if BRAND.search(urllib.parse.unquote(u)) and re.search(r'/products?/|/producto/', u) and u not in out:
@@ -56,7 +64,7 @@ def unread(tar: tarfile.TarFile, shop: dict) -> str | None:
         return shop['parked']
     names = {Path(n).name.split('.')[0]: n for n in tar.getnames()}
     for r in shop.get('requests', []):
-        if r.get('kind') == 'sitemap' and r.get('http') == 200 and re.search('product', r.get('url', '')) and r.get('sha256') in names:
+        if (r.get('kind') == 'brand_list' or r.get('kind') == 'sitemap' and _product_maps([r.get('url', '')])) and r.get('http') == 200 and r.get('sha256') in names:
             return None
     return shop.get('parked') or (shop.get('robots') if not shop.get('host_used') else None) or 'NO_PRODUCT_SITEMAP'
 

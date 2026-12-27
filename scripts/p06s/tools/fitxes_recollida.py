@@ -20,6 +20,7 @@ import argparse
 import dataclasses
 import datetime
 import hashlib
+import html
 import http.client
 import io
 import json
@@ -107,6 +108,7 @@ class Policy:
     allow_loopback_http: bool = False
     timeout_s: float = 25.0
     jitter_s: float = 1.0
+    brand_page: str = ''  # C-215-56: marca (regex de l'adreça) de què es llegeix la pàgina si la botiga no publica cap mapa de fitxes
 
 
 # C-192-01 (lot 192): errors de xarxa o de protocol d'una sola petició. http.client.InvalidURL (Sitemap de robots.txt amb espais)
@@ -509,6 +511,8 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
                 return False
             if not fetch(prods, policy.max_products):
                 fetch(home_prods, policy.max_home_products)
+            if policy.brand_page:
+                _brand_pages(rp, scheme, netloc, get, policy.brand_page)
 
         site_pages: list[str] | None = None
         for name, rx in TERMS.items():
@@ -578,7 +582,7 @@ def _sitemap_products(rp: urllib.robotparser.RobotFileParser, scheme: str, netlo
         subs = [x for x in locs if x.endswith('.xml') or 'sitemap' in x.lower()]
         if subs and len(subs) == len(locs):
             # C-211-33: «product_cat-sitemap.xml» llista categories; el de fitxes és «product-sitemap.xml»
-            own = [x for x in subs if re.search(r'product', x, re.I) and not re.search(r'product[_-]?(?:cat|tag|brand)|categor', x, re.I)]
+            own = _product_maps(subs)
             psub = own or [x for x in subs if re.search(r'product', x, re.I)] or subs
             listed = bool(own)
             g2 = get(psub[0], 'sitemap')
@@ -599,6 +603,41 @@ def _sitemap_products(rp: urllib.robotparser.RobotFileParser, scheme: str, netlo
                 prods = sorted(prods, key=lambda x: dated.get(x) or '', reverse=True)
             return prods
     return []
+
+
+def _product_maps(subs: list[str]) -> list[str]:
+    """Args: mapes que llista un índex. Returns: els de fitxes de producte, no els de categories, etiquetes ni marques."""
+    return [x for x in subs if re.search(r'product', x, re.I) and not re.search(r'product[_-]?(?:cat|tag|brand)|categor', x, re.I)]
+
+
+BRAND_MAP = re.compile(r'(?:^|[/_-])(?:marcas?|brands?|marques?|marken?|merk(?:en)?|marche|marki|znacky)[_-]?sitemap\d*\.xml', re.I)
+NEXT_PAGE = re.compile(rb'<(?:link|a)\b(?=[^>]*(?:\brel=["\']next["\']|\bclass=["\'][^"\']*\bnext\b))[^>]*?\bhref=["\']([^"\']+)["\']', re.I)
+MAX_BRAND_PAGES = 10
+
+
+def next_page(body: bytes) -> str:
+    """Args: pàgina d'una llista de fitxes. Returns: adreça de la pàgina següent, tal com la publica la botiga, o '' si és l'última."""
+    m = NEXT_PAGE.search(body)
+    return html.unescape(m.group(1).decode('utf-8', 'replace')) if m else ''
+
+
+def _brand_pages(rp: urllib.robotparser.RobotFileParser, scheme: str, netloc: str, get: Callable[[str, str], tuple[dict[str, Any], bytes] | None], brand: str) -> None:
+    """C-215-56: una botiga que no publica cap mapa de fitxes però sí el de les seves marques («pa_marca-sitemap.xml») diu què ven d'una marca a la pàgina d'aquella marca. La baixa sencera, amb les
+    pàgines següents (com a màxim MAX_BRAND_PAGES); el que en quedi per llegir ho diu l'enllaç de l'última pàgina desada."""
+    for s in (list(rp.site_maps() or []) or [f'{scheme}://{netloc}/sitemap.xml'])[:2]:
+        g = get(s, 'sitemap')
+        subs = _locs(g[1]) if g and g[0]['http'] == 200 else []
+        if _product_maps(subs):
+            return
+        for m in [x for x in subs if BRAND_MAP.search(x)][:2]:
+            g = get(m, 'sitemap')
+            for url in [u for u in (_locs(g[1]) if g and g[0]['http'] == 200 else []) if re.search(brand, urllib.parse.urlsplit(u).path, re.I)]:
+                for _ in range(MAX_BRAND_PAGES):
+                    page = get(url, 'brand_list')
+                    follow = next_page(page[1]) if page and page[0]['http'] == 200 else ''
+                    if not follow:
+                        break
+                    url = urllib.parse.urljoin(url, follow)
 
 
 def _sitemap_pages(rp: urllib.robotparser.RobotFileParser, scheme: str, netloc: str,
@@ -854,9 +893,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument('--run-id', default='')
     ap.add_argument('--workers', type=int, default=12)
     ap.add_argument('--min-gap', type=float, default=Policy.min_gap_s, help='C-203-02: separació mínima entre peticions al mateix domini (s)')
+    ap.add_argument('--brand-page', default='', help='C-215-56: marca de què es llegeix la pàgina si la botiga no publica cap mapa de fitxes')
     a = ap.parse_args(argv)
     r = run(json.loads(Path(a.hosts).read_text(encoding='utf-8')), a.out, run_id=a.run_id, workers=a.workers,
-            policy=dataclasses.replace(Policy(), min_gap_s=a.min_gap))
+            policy=dataclasses.replace(Policy(), min_gap_s=a.min_gap, brand_page=a.brand_page))
     print(json.dumps(r, ensure_ascii=False, indent=1))
     return 0 if r['status'] == 'SUCCESS' else 1
 
