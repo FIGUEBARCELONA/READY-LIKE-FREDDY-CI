@@ -1,0 +1,1066 @@
+{
+ "contract": "RLF-F2-CANDIDATES/1.0",
+ "task": "N-20",
+ "seeds_file": "seeds_v2.json",
+ "seeds_version": "2.0.0",
+ "user_agent": "RLF-CI/1.0 (+https://github.com/FIGUEBARCELONA/ready-like-freddy-ci; N-20 read-only)",
+ "started_at": "2026-12-27T17:00:10+00:00",
+ "finished_at": "2026-12-27T17:15:50+00:00",
+ "requests": [
+  {
+   "seed_id": "F2-101",
+   "url": "https://www.vienna.at/second-hand-und-vintage-shops-in-wien-im-ueberblick/4209262",
+   "outcome": "SENSE_PAGINA_HTML",
+   "http_status": 200,
+   "bytes": 40627
+  },
+  {
+   "seed_id": "F2-102",
+   "url": "https://www.1000thingsmagazine.com/de/a/3292/second-hand/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 1012441,
+   "sha256": "6b59b9073cee5a6deda793517b4096569700b9e12306b2326267d8c91556d991",
+   "candidates": 14
+  },
+  {
+   "seed_id": "F2-103",
+   "url": "https://www.1000thingsmagazine.com/de/a/4289/second-hand-shops-teil-2/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 872928,
+   "sha256": "6643ec7e5246f50b86400b9cd3f7bb6443a79ce8eb1ea1938256d967506a425e",
+   "candidates": 9
+  },
+  {
+   "seed_id": "F2-104",
+   "url": "https://www.herold.at/blog/ausmisten-flohmarkt-second-hand",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 88593,
+   "sha256": "385f65ce3c945b5fea711accf6b5b99fae9cc9a8c58b3239a564aedc86e388d9",
+   "candidates": 10
+  },
+  {
+   "seed_id": "F2-105",
+   "url": "https://www.wien.info/de/sehen-erleben/shopping/vintage-vienna-second-hand-mode-364522",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 174442,
+   "sha256": "cc8a9c8d801f440bd15e4069cae3f242129e511de9eb4b39482cf977c85bfad7",
+   "candidates": 12
+  },
+  {
+   "seed_id": "F2-106",
+   "url": "https://www.ganz-wien.at/lifestyle/second-hand.html",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 66988,
+   "sha256": "d22752df95babfe371ed4289eaad6f3953b57c5c7f53a6e46a47964f96c6de33",
+   "candidates": 7
+  },
+  {
+   "seed_id": "F2-107",
+   "url": "https://www.elle.be/nl/28403-10-leuke-online-vintage-webshops.html",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 258181,
+   "sha256": "6af9093da2da82cccf539e769910f8890d721f4ddf02d7db31a348c4437a58ea",
+   "candidates": 24
+  },
+  {
+   "seed_id": "F2-108",
+   "url": "https://www.elle.be/nl/436402-zeldzame-vondsten-scoren-deze-vintage-designerplatformen-kende-je-nog-niet.html",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 234860,
+   "sha256": "6883705e64bcc81f37df9060107f9298b92c4141c320ecced9b07dab5a0044c2",
+   "candidates": 4
+  },
+  {
+   "seed_id": "F2-109",
+   "url": "https://www.elle.be/nl/314743-ontdek-6-vintagewinkels-in-antwerpen.html",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 262721,
+   "sha256": "f82139fe7837900bd1668d94fe4a94c3ded30c5e836060acf4bc1fce8b2d8ab1",
+   "candidates": 4
+  },
+  {
+   "seed_id": "F2-110",
+   "url": "https://www.elle.be/nl/426012-de-beste-vintage-winkels-van-gent.html",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 251328,
+   "sha256": "f2043379980e15b83e3f09ca190f0940b55007d1d053f648b68b487071c37ab1",
+   "candidates": 4
+  },
+  {
+   "seed_id": "F2-111",
+   "url": "https://www.visit.brussels/nl/bezoekers/wat-te-doen/vintage-shoppen-a-volonte/boutiques-de-vetements-vintage-",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 151144,
+   "sha256": "b35d033672f89c782b01391a67fe2e7cefb903d060543d5d4ec60ffebe639bd0",
+   "candidates": 8
+  },
+  {
+   "seed_id": "F2-112",
+   "url": "https://cosh.eco/nl/blog/tweedehands-kleding-kopen-en-verkopen",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 240777,
+   "sha256": "589faf1b0c51bcb59a3ad0d3a44a810b433ccf10bb223c3719a1505376fa36c8",
+   "candidates": 1
+  },
+  {
+   "seed_id": "F2-113",
+   "url": "https://cosh.eco/nl/blog/ethische-tweedehands-shoppingkaart-antwerpen",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 176388,
+   "sha256": "c4507391398b9e64b1177d6ee6b45fbbc7d3fa476be1283daa8691ac6f40d751",
+   "candidates": 1
+  },
+  {
+   "seed_id": "F2-114",
+   "url": "https://visit.gent.be/nl/tag/tweedehands",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 71899,
+   "sha256": "f5b6238ee03bc1af37607f213b7218c70264fc49972842843a886e60f47d404b",
+   "candidates": 3
+  },
+  {
+   "seed_id": "F2-115",
+   "url": "https://bnr.bg/en/post/100734748/second-hand-clothes-love-at-first-sight",
+   "outcome": "ERROR_XARXA",
+   "error": "URLError"
+  },
+  {
+   "seed_id": "F2-116",
+   "url": "https://www.capital.bg/light/tema/2015/04/24/2519039_klientut_haresa_tova/",
+   "outcome": "DOMINI_ATURAT",
+   "http_status": 403
+  },
+  {
+   "seed_id": "F2-117",
+   "url": "https://www.capital.bg/biznes/predpriemach/2025/02/22/4734149_how_to_babushka_retro_moda_s_novo_lice/",
+   "outcome": "DOMINI_ATURAT"
+  },
+  {
+   "seed_id": "F2-118",
+   "url": "https://dom.com.cy/en/live/blogs/second-khendy-i-charity-shops-na-kipre/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 178912,
+   "sha256": "a6a36e9d9ea14d65da882dc546db15184ff01361a82c0c6281069624b9af9017",
+   "candidates": 0
+  },
+  {
+   "seed_id": "F2-119",
+   "url": "https://fastforward.com.cy/node/47921",
+   "outcome": "SENSE_PAGINA_HTML",
+   "http_status": 410,
+   "bytes": 0
+  },
+  {
+   "seed_id": "F2-120",
+   "url": "https://cyprus-mail.com/2025/12/15/the-joy-of-buying-secondhand",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 266579,
+   "sha256": "15dc32f11a51d4feb92394e037b4f5a2b01286716e1dba73871b41ed2262eb53",
+   "candidates": 5
+  },
+  {
+   "seed_id": "F2-121",
+   "url": "https://www.expats.cz/czech-news/article/secondhand-vintage-thrift-store-guide",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 81770,
+   "sha256": "c6c65e4cd5c5b52f31cbeeb753723ee555e97817e83cff46dd017ce736b2d825",
+   "candidates": 13
+  },
+  {
+   "seed_id": "F2-122",
+   "url": "https://www.expats.cz/czech-news/article/thrifter-paradise-neighborhood-guide-to-prague-secondhand-shops",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 89496,
+   "sha256": "49078f19f05209be06542e7325bffb53ba0a0c9c98f3e4e1cb115dc8197ec2b3",
+   "candidates": 39
+  },
+  {
+   "seed_id": "F2-123",
+   "url": "https://www.expats.cz/czech-news/article/a-new-generation-of-prague-secondhand-stores-appeal-to-eco-conscious-and-thrifty-shoppers",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 71834,
+   "sha256": "3ebb111b9c90ef6117c5bac6c4be937e116f753ee62e97ba0ecbab03614a5c1f",
+   "candidates": 4
+  },
+  {
+   "seed_id": "F2-124",
+   "url": "https://www.expats.cz/czech-news/article/vintage-secondhand-fashion-prague",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 71281,
+   "sha256": "25b449bba6e426203578973a299b96c18c729fd38c80dd11e97e9fb8bfdb2274",
+   "candidates": 3
+  },
+  {
+   "seed_id": "F2-125",
+   "url": "https://www.firmy.cz/stitek/vintage-moda",
+   "outcome": "ACCES_NO_PERMES",
+   "robots": "ROBOTS_RULE"
+  },
+  {
+   "seed_id": "F2-126",
+   "url": "https://www.visitczechia.com/en-us/news/2025/04/n-second-hand-stores-vintage-shops",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 754890,
+   "sha256": "ebe80d7127005646e51d0094b760bc97aa7a86f07cf0501234589982d015fcfd",
+   "candidates": 8
+  },
+  {
+   "seed_id": "F2-127",
+   "url": "https://www.carofairliebt.de/blog/vintage-shops",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 630350,
+   "sha256": "6bdc093df967b64b4d73f5cb7748d4e0cd189cf328d46fda0fc431cee481630c",
+   "candidates": 14
+  },
+  {
+   "seed_id": "F2-128",
+   "url": "https://www.carofairliebt.de/blog/second-hand-online-shops",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 1214750,
+   "sha256": "f5019ec8cb7a201fe81b53c1c5f0eb36d4503817ee4e4a8d1c88f9dedc364c56",
+   "candidates": 17
+  },
+  {
+   "seed_id": "F2-129",
+   "url": "https://www.vivabini.de/mode/second-hand-online-shops-vintage-klamotten",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 179979,
+   "sha256": "92c4cddcab55e8a9e72fcbde5a379fdf836f12218745a7613c10410236c4b68c",
+   "candidates": 7
+  },
+  {
+   "seed_id": "F2-130",
+   "url": "https://www.die-fundgrube.com/mode-und-accessoires-second-hand",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 74123,
+   "sha256": "e1aaf03697c7ce44a92e4a7336c124a161a43c9fdb75d32ddb122e09188f433b",
+   "candidates": 20
+  },
+  {
+   "seed_id": "F2-131",
+   "url": "https://fashionchangers.de/die-besten-online-vintageshops",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 191743,
+   "sha256": "fe4ac8f7b6f37922610f811bd5399b04de33566f0c76e3ee49f606669d60d053",
+   "candidates": 7
+  },
+  {
+   "seed_id": "F2-132",
+   "url": "https://www.desired.de/fashion/die-besten-secondhand-online-shops",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 187486,
+   "sha256": "7bdf0458e6cd9549098a917f2962c999f5b085b800f0dd4ebf5efd681261dd9a",
+   "candidates": 10
+  },
+  {
+   "seed_id": "F2-133",
+   "url": "https://www.voguescandinavia.com/articles/the-best-vintage-stores-in-copenhagen-right-now",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 144216,
+   "sha256": "ced5008f774a3373eb397e7e5864dc9914925dd004bcee6e2b4717009d33a641",
+   "candidates": 4
+  },
+  {
+   "seed_id": "F2-134",
+   "url": "https://www.traverse-blog.com/vintage-secondhand-shops-copenhagen/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 374786,
+   "sha256": "44a4b086c3ddcee624148747d82585a867ff33af74cbfed666172e1925a63482",
+   "candidates": 10
+  },
+  {
+   "seed_id": "F2-135",
+   "url": "https://vogueadria.com/copenhagen-vintage-shops",
+   "outcome": "DOMINI_ATURAT",
+   "http_status": 403
+  },
+  {
+   "seed_id": "F2-136",
+   "url": "https://internationalstaff.au.dk/living-in-denmark/second-hand-guide",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 82426,
+   "sha256": "ebb19a419b4378d16f7e923d3f3c128a7bfe027f35e93d47e2c4945ad6d31223",
+   "candidates": 15
+  },
+  {
+   "seed_id": "F2-137",
+   "url": "https://visittallinn.ee/eng/visitor/ideas-tips/tips-and-guides/best-vintage-and-thrift-stores-in-tallinn",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 1436004,
+   "sha256": "8dd986ba672c5849e1f8977165c9aeacbb399595544ab98a9eb495f5fed9e000",
+   "candidates": 13
+  },
+  {
+   "seed_id": "F2-138",
+   "url": "https://www.visitestonia.com/en/why-estonia/vintage-shopping-in-the-hipster-city-of-tallinn",
+   "outcome": "SENSE_PAGINA_HTML",
+   "http_status": 404,
+   "bytes": 0
+  },
+  {
+   "seed_id": "F2-139",
+   "url": "https://www.inyourpocket.com/72128ca",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 264225,
+   "sha256": "6eb6dc913b21ead6affadc946ad007e81831c878e99f7d860d5a0c06945b1f79",
+   "candidates": 0
+  },
+  {
+   "seed_id": "F2-140",
+   "url": "https://www.neo2.com/mejores-tiendas-online-moda-vintage-segunda-mano-espana",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 185193,
+   "sha256": "44dbaeb51d5c7eff5fe3938f392634c05d6eec422c5c5814de65b85919895169",
+   "candidates": 10
+  },
+  {
+   "seed_id": "F2-141",
+   "url": "https://www.mtvuutiset.fi/artikkeli/vintage-vaatteiden-persoonallisuus-kiehtoo-asiantuntijat-jakavat-vinkit-nettishoppailuun-ja-kertovat-mika-vintagessa-on-nyt-pinnalla/8524248",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 804274,
+   "sha256": "19e078fce840507c5eb92d7e4d205f43fcc90fe9c7c7d0814065631a44545e35",
+   "candidates": 8
+  },
+  {
+   "seed_id": "F2-142",
+   "url": "https://www.visitfinland.com/en/articles/second-hand-shops-in-helsinki/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 367518,
+   "sha256": "e18d6220b8d3f76180219b149a2a55a766daf5e9afc22356c0fdbf54e8f4afd6",
+   "candidates": 19
+  },
+  {
+   "seed_id": "F2-143",
+   "url": "https://www.voguescandinavia.com/articles/best-vintage-stores-to-visit-in-helsinki",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 106824,
+   "sha256": "168edd782b9c45338a7f4f3dc35f8afb05ba43bf70a43d836e1eb059c0c3aca6",
+   "candidates": 0
+  },
+  {
+   "seed_id": "F2-144",
+   "url": "https://www.strawberryhotels.com/blog/finland/vintage-shops-helsinki/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 204020,
+   "sha256": "8e72a9f4d77c351f2308a07d3ef58dc1d2667795616c7ff1a74a8a287fd576e7",
+   "candidates": 6
+  },
+  {
+   "seed_id": "F2-145",
+   "url": "https://www.commeuncamion.com/2022/03/22/10-sites-de-vetements-vintage-a-connaitre",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 151364,
+   "sha256": "f8a8fff29d5f4eb58d466537698ed51ba3b348b6f8c35dd8eb620a168b616069",
+   "candidates": 9
+  },
+  {
+   "seed_id": "F2-146",
+   "url": "https://friptadium.com/blogs/actualites/boutique-vintage-en-ligne-sites",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 586782,
+   "sha256": "2352d6f0a23101d4104b433284543a7a87ba4ea11aaf21abd256aeec9e178811",
+   "candidates": 11
+  },
+  {
+   "seed_id": "F2-147",
+   "url": "https://www.travel.gr/experiences/lifestyle/shopping/vintage-magazia-stin-athina-oi-kalyteres-diey/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 357212,
+   "sha256": "b2b02c9506f0770ecd61de5b125f6a9422559e10d64d58799fffe2a8704521d7",
+   "candidates": 8
+  },
+  {
+   "seed_id": "F2-148",
+   "url": "https://www.travel.gr/en/experiences-ee/lifestyle-en/shopping-en/best-vintage-fashion-shops-in-athens-2025",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 527600,
+   "sha256": "b844143563f8ff967cd93a54bd5cdce07c63d0aaa7ff38cf294e2cda8e39ddb6",
+   "candidates": 16
+  },
+  {
+   "seed_id": "F2-149",
+   "url": "https://www.travel.gr/en/experiences-ee/lifestyle-en/shopping-en/8-best-vintage-fashion-stops-in-athens",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 527600,
+   "sha256": "b844143563f8ff967cd93a54bd5cdce07c63d0aaa7ff38cf294e2cda8e39ddb6",
+   "candidates": 16
+  },
+  {
+   "seed_id": "F2-150",
+   "url": "https://www.thisisathens.org/shopping/vintage-fashion",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 207343,
+   "sha256": "882f071a8b3ccea2575c04ff64d3467562ec96f0680f587364c52f1f523235eb",
+   "candidates": 6
+  },
+  {
+   "seed_id": "F2-151",
+   "url": "https://en.protothema.gr/photosdestinations/wardrobe-reloading-26-athens-vintage-stores-that-inspire-change/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 104811,
+   "sha256": "93d942c8d873800ef4ae9e4e9dda48a7e9d4b010daba15bb0ca1097fe5eda352",
+   "candidates": 3
+  },
+  {
+   "seed_id": "F2-152",
+   "url": "https://www.vrisko.gr/dir/vintage-royxa/athina/",
+   "outcome": "ACCES_NO_PERMES",
+   "robots": "ROBOTS_HTTP_403"
+  },
+  {
+   "seed_id": "F2-153",
+   "url": "https://greekcitytimes.com/2023/12/11/vintage-shops-in-athens/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 256445,
+   "sha256": "b27f39a4fd76de6c4042f9009685d993033b769e9984a5b0eb0c972f87a728c9",
+   "candidates": 10
+  },
+  {
+   "seed_id": "F2-154",
+   "url": "https://www.inyourpocket.com/zagreb/second-hand-vintage-findings_80329f",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 233768,
+   "sha256": "b65eb340569ea42488f45190ca4445dc75937f071857dbdadc032f961b3cb8c4",
+   "candidates": 0
+  },
+  {
+   "seed_id": "F2-155",
+   "url": "https://www.croatiaweek.com/?p=26044",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 63912,
+   "sha256": "67642130efa0f3c8ed828ef1d6833b118974267e1a06759b363cae968175479e",
+   "candidates": 1
+  },
+  {
+   "seed_id": "F2-156",
+   "url": "https://www.index.hr/shopping/clanak/u-tijeku-je-velika-rasprodaja-u-poznatom-second-handu-evo-sto-se-nudi/2583793.aspx",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 216074,
+   "sha256": "e2a2ff6a87ea90faebad3012505dc4b264aee227ed06d30dc54b38ea7468e8d4",
+   "candidates": 0
+  },
+  {
+   "seed_id": "F2-157",
+   "url": "https://welovebudapest.com/toplista/turkalo-hasznalt-ruha-second-hand-vintage-budapest/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 113137,
+   "sha256": "478a4a993d9800e7db44a749a78a25d11024c989b33f7e54e56876a9952acc54",
+   "candidates": 4
+  },
+  {
+   "seed_id": "F2-158",
+   "url": "https://welovebudapest.com/en/toplist/2021/11/17/shopping-budapest-s-best-secondhand-clothes-shops/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 128328,
+   "sha256": "7fa66f44c589adb154a60742b20d37c06e6bd9eb55ff97ffd6900900273d0ec5",
+   "candidates": 5
+  },
+  {
+   "seed_id": "F2-159",
+   "url": "https://welovebudapest.com/cikk/2025/02/13/nem-olyan-turi-vintage-ruhabolt-turkalo-second-hand-budapest/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 119297,
+   "sha256": "620a64c8de0a0e00ee2f465af2f3450382415c7aea2c48ece0d043a6c1cf7cdc",
+   "candidates": 4
+  },
+  {
+   "seed_id": "F2-160",
+   "url": "https://welovebudapest.com/en/article/2024/11/15/shopping-vintage-second-hand-budapest-gery-vintage-online-shop/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 95911,
+   "sha256": "cfee0dff6723bf2d82769c767ecde52727afe515df48a1cf8c1d68c6b4c8e496",
+   "candidates": 4
+  },
+  {
+   "seed_id": "F2-161",
+   "url": "https://welovebudapest.com/cikk/2023/04/03/shopping-adomany-taxituri-hasznaltruha-webshop-vasarlas-adomanytaxi/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 105052,
+   "sha256": "dd7b1a002e7b339cf20ccb256b94fef6ad5d812e628a4e7bc838714a33f84758",
+   "candidates": 5
+  },
+  {
+   "seed_id": "F2-162",
+   "url": "https://www.rte.ie/lifestyle/fashion/2020/0506/1136797-5-of-the-best-online-shops-for-vintage-clothing",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 112402,
+   "sha256": "dbb962104873e276f17d8b124ce4aacc439e44e55fd338fe0f99a12fd9b277d4",
+   "candidates": 3
+  },
+  {
+   "seed_id": "F2-163",
+   "url": "https://www.visitdublin.com/guides/vintage-shops-dublin",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 189097,
+   "sha256": "5801f1b959ff4c6c899c8c3ca21201ea599c8e360b94e44a7da96bd8163e51f8",
+   "candidates": 22
+  },
+  {
+   "seed_id": "F2-164",
+   "url": "https://www.image.ie/style/the-best-secondhand-shops-in-ireland-according-to-team-image-831482",
+   "outcome": "DOMINI_ATURAT",
+   "http_status": 403
+  },
+  {
+   "seed_id": "F2-165",
+   "url": "https://thegloss.ie/visit-the-best-vintage-shops-in-ireland-2024",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 129449,
+   "sha256": "cc659afa7ac2eaa53ddeb597c7fb1a09ea4a5dffe404a3dba32ea4bae1b429ba",
+   "candidates": 6
+  },
+  {
+   "seed_id": "F2-166",
+   "url": "https://thegloss.ie/our-guide-to-the-best-vintage-clothes-shops-in-dublin/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 144335,
+   "sha256": "9148d172ff979358229e3ab6df44e2b0fc5244c71b91b2dd5339e09a9b5de1a9",
+   "candidates": 3
+  },
+  {
+   "seed_id": "F2-167",
+   "url": "https://lovindublin.com/best-of/vintage-shops-dublin",
+   "outcome": "SENSE_PAGINA_HTML",
+   "http_status": 404,
+   "bytes": 0
+  },
+  {
+   "seed_id": "F2-168",
+   "url": "https://www.hotpress.com/culture/fashion-special-guide-dublins-vintage-shops-22757766",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 88216,
+   "sha256": "39a940f18745b7c779e66a42f40580e0a2926c8425652cae1c6205704680afb7",
+   "candidates": 1
+  },
+  {
+   "seed_id": "F2-169",
+   "url": "https://her.ie/style/best-value-vintage-shops-in-dublin-and-cork-507078",
+   "outcome": "DOMINI_ATURAT",
+   "http_status": 403
+  },
+  {
+   "seed_id": "F2-170",
+   "url": "https://www.traverse-blog.com/dublin-vintage-secondhand-shopping-guide/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 351974,
+   "sha256": "a38b359307f3e25caa17c3684b81c7d7d25b193fd8afe3a79dcd09c2b4318bcc",
+   "candidates": 13
+  },
+  {
+   "seed_id": "F2-171",
+   "url": "https://www.mywaste.ie/?p=35181",
+   "outcome": "SENSE_PAGINA_HTML",
+   "http_status": 404,
+   "bytes": 0
+  },
+  {
+   "seed_id": "F2-172",
+   "url": "https://www.conoscounposto.com/siti-vintage-seconhand-online",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 348420,
+   "sha256": "6bf560d54545f796d7ba9745e9fd42108f7b5f28fe1c284797c62bc369ec2890",
+   "candidates": 24
+  },
+  {
+   "seed_id": "F2-173",
+   "url": "https://www.siamomine.com/negozi-vintage-second-hand-online-italia",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 211576,
+   "sha256": "8fc0af5111014d3b15a105f3b80267833131fe0c980cefc43e43f6bf19d2210c",
+   "candidates": 21
+  },
+  {
+   "seed_id": "F2-174",
+   "url": "https://www.rockandfiocc.com/moda/come-e-dove-comprare-abiti-vintage-online",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 79768,
+   "sha256": "9303e1d933f07c9a71ddafc5ee0acca252de6752ff494570b8a7d5133d58fd14",
+   "candidates": 14
+  },
+  {
+   "seed_id": "F2-175",
+   "url": "https://visit.kaunas.lt/en/kaunastic/second-hand-treasure-hunt-in-kaunas/",
+   "outcome": "ACCES_NO_PERMES",
+   "robots": "ROBOTS_HTTP_403"
+  },
+  {
+   "seed_id": "F2-176",
+   "url": "https://www.1551.lt/deveti-drabuziai-avalyne/8/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 156651,
+   "sha256": "b0976852154e8fdfd0f79d36f9260a343e4331670927cf05ded76bec981e1cd9",
+   "candidates": 26
+  },
+  {
+   "seed_id": "F2-177",
+   "url": "https://neakivaizdinisvilnius.lt/en/po-paskaitu/ex-materia-vintage-clothing-records",
+   "outcome": "SENSE_PAGINA_HTML",
+   "http_status": 404,
+   "bytes": 0
+  },
+  {
+   "seed_id": "F2-178",
+   "url": "https://www.spottedbylocals.com/vilnius/category/shopping",
+   "outcome": "ACCES_NO_PERMES",
+   "robots": "ROBOTS_HTTP_403"
+  },
+  {
+   "seed_id": "F2-179",
+   "url": "https://luxtoday.lu/en/knowledge/second-hand-shops-in-luxembourg",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 144663,
+   "sha256": "2460982944a71dc057f482d2f97e6a3ce730927e10ccefd68ac5010f418b9cfb",
+   "candidates": 12
+  },
+  {
+   "seed_id": "F2-180",
+   "url": "https://en.paperjam.lu/article/the-best-thrift-shops-of-luxembourgs-growing-second-hand-scene",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 155116,
+   "sha256": "311b0ab067f01e373dd929474ffdc4a0d7917764cb7c1615abbe5e94b67d8bb7",
+   "candidates": 7
+  },
+  {
+   "seed_id": "F2-181",
+   "url": "https://en.paperjam.lu/article/thrift-stores-in-luxembourg-ex",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 163901,
+   "sha256": "af76ace056752de1ec316c08ea1db2077a630b2bc3eda57f8d0a49962f6e6ef2",
+   "candidates": 6
+  },
+  {
+   "seed_id": "F2-182",
+   "url": "https://www.inyourpocket.com/luxembourg-city/secondhand-vintage-shops-in-luxembourg_76754f",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 206149,
+   "sha256": "ca13d8e52033781c1c50f04f7abeaa1adb5fc2b2f0baba3b57b83487a4c70ae9",
+   "candidates": 0
+  },
+  {
+   "seed_id": "F2-183",
+   "url": "https://www.riga-guide.com/?p=117244",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 142135,
+   "sha256": "cae6b6cb82fd2e6f223ee121a934ef2e0aadadc8d7a35ff155bbeceabe63faf0",
+   "candidates": 3
+  },
+  {
+   "seed_id": "F2-184",
+   "url": "https://srasstudents.org/thrifting-in-riga/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 227059,
+   "sha256": "7cebfac5143a8bcca0f7026753bb06c8d5ac9b1d08b566d577073c677728ebce",
+   "candidates": 11
+  },
+  {
+   "seed_id": "F2-185",
+   "url": "https://search-result.zl.lv/used+clothes",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 248733,
+   "sha256": "4760561e3bcc4d1b858b424c4e0d4f0dcadb145f160c33c6e82067b1f74ffd53",
+   "candidates": 7
+  },
+  {
+   "seed_id": "F2-186",
+   "url": "https://www.eatriga.lv/otra-elpa-second-hand",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 596023,
+   "sha256": "ff3ae1f8fcc62788e31677563c6d40c44010ebda6df27ef896625b84bd74b388",
+   "candidates": 1
+  },
+  {
+   "seed_id": "F2-187",
+   "url": "https://foemalta.org/blog/malta-thrift-shops-map-2/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 356051,
+   "sha256": "abdb24327e34bd68e9de5ebd9344201e111e8e6b76ac9e4d5e309f942d2a482e",
+   "candidates": 1
+  },
+  {
+   "seed_id": "F2-188",
+   "url": "https://www.guidememalta.com/en/fashionable-and-sustainable-here-are-13-thrift-shops-you-can-check-out-in-malta",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 157729,
+   "sha256": "8f7e2756b26605944057598af55ad8e438f4b9444e62636478a0e124f883836f",
+   "candidates": 17
+  },
+  {
+   "seed_id": "F2-189",
+   "url": "https://www.guidememalta.com/en/the-pre-loved-revolution-malta-s-new-era-of-thrifting",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 125882,
+   "sha256": "37c6f2603dfca359626359019a722a3837600b7bccbbb3c088696e3f7827bd0d",
+   "candidates": 18
+  },
+  {
+   "seed_id": "F2-190",
+   "url": "https://lovinmalta.com/lifestyle/living-in-malta/7-thrift-stores-to-check-out-around-malta-and-gozo",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 255047,
+   "sha256": "064410d2405f6bab73115fbe534ebc4f9f3736d1da157eab83e6352ffdfe7d06",
+   "candidates": 5
+  },
+  {
+   "seed_id": "F2-191",
+   "url": "https://lovinmalta.com/lifestyle/fashion/fashion-revolution-7-places-to-get-your-thrift-on-in-malta",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 220647,
+   "sha256": "fb825b656606772702873a5ca382881a0aeb3fe43c2593a384bb15ae88358125",
+   "candidates": 1
+  },
+  {
+   "seed_id": "F2-192",
+   "url": "https://www.whensarasmiles.nl/de-grote-online-vintage-guide-de-11-mooiste-nl-be-webshops",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 204035,
+   "sha256": "07bc1fca5abfeb43900c6ffae94f6f03f2536ad5511c4c56a82facfc8b4b363c",
+   "candidates": 10
+  },
+  {
+   "seed_id": "F2-193",
+   "url": "https://secondhandy.com.pl/najlepsze-lumpeksy-online-gdzie-warto-kupowac",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 655978,
+   "sha256": "d3f30a9113b97e8c9f7c88fd262d7788dc2e9ffd34aa95bc800319c49dbe7a5d",
+   "candidates": 5
+  },
+  {
+   "seed_id": "F2-194",
+   "url": "https://fashionbiznes.pl/secondhandy-internetowe",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 310859,
+   "sha256": "a72feced3dcebcfcbbd6eedf2c217220460d43db0c6a8115360a710dea42474d",
+   "candidates": 12
+  },
+  {
+   "seed_id": "F2-195",
+   "url": "https://szpila.com.pl/gdzie-kupowac-ubrania-vintage",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 221801,
+   "sha256": "f76ebdd242fb5362b8b73acb260e413c4fc782f9720a44cb53ca40a502548128",
+   "candidates": 0
+  },
+  {
+   "seed_id": "F2-196",
+   "url": "https://www.e-konomista.pt/melhores-lojas-online-comprar-roupa-vintage",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 334177,
+   "sha256": "c5b47041f86c3f5be0930580a4045aea13271738caf5ed883bdca18390bd152e",
+   "candidates": 7
+  },
+  {
+   "seed_id": "F2-197",
+   "url": "https://observador.pt/2026/05/17/44-lojas-e-feiras-para-comprar-vender-e-trocar-roupas-em-segunda-mao-em-lisboa/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 461898,
+   "sha256": "dc95f3e58c22208026d3485a83e9310015f390b211879ba58e4ce429949f3a8f",
+   "candidates": 8
+  },
+  {
+   "seed_id": "F2-198",
+   "url": "https://www.bugetul.ro/top-magazine-second-hand-din-romania-unii-le-iubesc-pentru-preturile-mici-altii-pentru-articolele-care-nu-se-mai-gasesc-in-mall-uri/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 451068,
+   "sha256": "a3fa16fa46a87dc9cf5adf6f12ed7dba84aa0f865e2e4aecdff235c81b87ecc7",
+   "candidates": 5
+  },
+  {
+   "seed_id": "F2-199",
+   "url": "https://zilesinopti.ro/?p=94509",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 314537,
+   "sha256": "1f0eb680ef948b0895663361f21cbe5833e479f59bb340078bbfb8a5cf0ac340",
+   "candidates": 5
+  },
+  {
+   "seed_id": "F2-200",
+   "url": "https://zilesinopti.ro/2023/07/14/haine-cool-preturi-accesibile-bucuresti/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 297098,
+   "sha256": "aaa05b9547dc7d794268baf8723ece830b3a0bcebe32a281a47d33a6d099ffe6",
+   "candidates": 7
+  },
+  {
+   "seed_id": "F2-201",
+   "url": "https://www.inyourpocket.com/romania/bucharest/articles/best-vintage-thrift-shops-in-bucharest",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 218988,
+   "sha256": "8f5b6796c68fa2a67a3b76b3113a9cfdadc08fbf1e9d78a4d1ad9714af6c2216",
+   "candidates": 0
+  },
+  {
+   "seed_id": "F2-202",
+   "url": "https://www.vice.com/ro/article/second-hand-uri-din-bucuresti/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 378355,
+   "sha256": "cd2509f5a4abb1297225431bb2b9187b4c7b3ea56db2f468f50b4153e61c35de",
+   "candidates": 1
+  },
+  {
+   "seed_id": "F2-203",
+   "url": "https://scena9.ro/en/article/buy-clothes-without-feeling-guilty-the-answer-second-hand",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 58894,
+   "sha256": "c5ceade5a18875cd3049aae351cbf900595bb0598ec2a2878fa15e7178474b2d",
+   "candidates": 4
+  },
+  {
+   "seed_id": "F2-204",
+   "url": "https://www.goteborg.com/guider/second-hand-och-vintage-i-goteborg",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 1353059,
+   "sha256": "5113b300c561e87e7a532be2d65546e770846c2ed8f4c377a162d75b2e68b822",
+   "candidates": 4
+  },
+  {
+   "seed_id": "F2-205",
+   "url": "https://www.goteborg.com/shopping/vintage-och-second-hand",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 1357376,
+   "sha256": "64b904716b02eb668edd1db671d180c81688c0cb50554630b54fded4093743d9",
+   "candidates": 4
+  },
+  {
+   "seed_id": "F2-206",
+   "url": "https://thatsup.co.uk/stockholm/guide/where-to-find-stockholm-s-best-vintage-and-second-hand-shops/",
+   "outcome": "DOMINI_ATURAT",
+   "http_status": 403
+  },
+  {
+   "seed_id": "F2-207",
+   "url": "https://www.voguescandinavia.com/articles/the-15-best-second-hand-stores-in-stockholm",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 107182,
+   "sha256": "e495550e13f6e127d886b6d4f6c1c6ef60c3ca6359d8bfe69b7014d90a57c99f",
+   "candidates": 0
+  },
+  {
+   "seed_id": "F2-208",
+   "url": "https://www.voguescandinavia.com/articles/here-are-the-7-hidden-vintage-gems-in-gothenburg",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 106546,
+   "sha256": "ecb3326d1fc2860aae23589fb11efd6e1db51707ac03621921e6e37799d2cdd8",
+   "candidates": 5
+  },
+  {
+   "seed_id": "F2-209",
+   "url": "https://www.voguescandinavia.com/articles/the-best-online-second-hand-platforms",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 113185,
+   "sha256": "2992163969b1fb52243ab017a5267f13bc86ec9f5e6745de62ae48f2f261d381",
+   "candidates": 0
+  },
+  {
+   "seed_id": "F2-210",
+   "url": "https://www.visitstockholm.com/see-do/shopping/lovely-vintage/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 292388,
+   "sha256": "a151993b2f45a2d5a0dd2e48fc287187c13247f84a485f8acc19165c6027825c",
+   "candidates": 6
+  },
+  {
+   "seed_id": "F2-211",
+   "url": "https://n1info.si/magazin/tudi-pri-nas-je-vse-bolj-priljubljena-moda-iz-druge-roke-izbor-ponudnikov/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 406852,
+   "sha256": "09d2c412df745742236c813d8baeeeb7d36dd45e190b3eefcbfa9119b5645f8c",
+   "candidates": 5
+  },
+  {
+   "seed_id": "F2-212",
+   "url": "https://www.inyourpocket.com/ljubljana/best-of-ljubljana-second-hand-vintage-stores_78984f",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 242835,
+   "sha256": "bc4cffbc209fc54d8e7b721587542c4e1b3c4286f14fc1abb01e4cd68fc1811b",
+   "candidates": 1
+  },
+  {
+   "seed_id": "F2-213",
+   "url": "https://www.inyourpocket.com/ljubljana/Shopping/second-hand-vintage-clothing",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 332723,
+   "sha256": "7d347cadfa47b1fc0676dce113bddadc5f99dc7bae359eae8a980441ee7ef629",
+   "candidates": 1
+  },
+  {
+   "seed_id": "F2-214",
+   "url": "https://www.rtvslo.si/zabava-in-slog/zakaj-kupovati-v-trgovini-second-hand-bolj-kakovostno-unikatno-predvsem-pa-ceneje/731099",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 352015,
+   "sha256": "49285d873b2f2ca1e3da39562be0faecef596e54304d4656a16a47c1e2e82e1e",
+   "candidates": 1
+  },
+  {
+   "seed_id": "F2-215",
+   "url": "https://spectator.sme.sk/culture-and-lifestyle/c/top-five-vintage-shops-in-bratislava",
+   "outcome": "DOMINI_ATURAT",
+   "http_status": 403
+  },
+  {
+   "seed_id": "F2-216",
+   "url": "https://www.startitup.sk/?p=336146",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 362310,
+   "sha256": "09ad92890da901c26dee19965eb36dff3d24932db8d0bcf9964e9ec07971d54d",
+   "candidates": 9
+  },
+  {
+   "seed_id": "F2-217",
+   "url": "https://www.startitup.sk/namiesto-800-e-som-zaplatil-50-sekac-je-pre-niekoho-tabu-pre-ineho-zlaty-gral-skusenost/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 359469,
+   "sha256": "5c7dff6e139c92bb1db7f5afad0f6cb98625e7e48dbd023723afd98c8eff7814",
+   "candidates": 6
+  },
+  {
+   "seed_id": "F2-218",
+   "url": "https://goodonyou.eco/where-to-buy-second-hand-clothing/",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 137758,
+   "sha256": "15d1f6706b253bb7d4aa828a7862fbe5334c3e18320072d8e02c31bb3cb77f0d",
+   "candidates": 34
+  },
+  {
+   "seed_id": "F2-219",
+   "url": "https://www.whowhatwear.com/best-online-vintage-clothing-stores-uk",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 1257752,
+   "sha256": "0263f53332272f5f28c87bae511a5311d8a97813883c10f2c05aa68f63560ef3",
+   "candidates": 14
+  },
+  {
+   "seed_id": "F2-220",
+   "url": "https://www.whowhatwear.com/uk/best-online-vintage-stores",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 1184238,
+   "sha256": "cbc584eba1540e3b1965de386d8d63d75818bc4287fc370a9689d4414e44ba0f",
+   "candidates": 12
+  },
+  {
+   "seed_id": "F2-221",
+   "url": "https://www.permanentstyle.com/?p=110253",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 239533,
+   "sha256": "475647ef233edcf3616efe2ff1b0b45a329841c263838b100004cef34230e0f3",
+   "candidates": 56
+  },
+  {
+   "seed_id": "F2-222",
+   "url": "https://www.almostzerowaste.com/secondhand-stores",
+   "outcome": "LLEGIDA",
+   "http_status": 200,
+   "bytes": 298557,
+   "sha256": "6836f7ca016432c11ea09f5dcd8e809afc17805504de79216520412c866adefc",
+   "candidates": 34
+  }
+ ],
+ "pages": 103,
+ "candidates": 696,
+ "files": {
+  "pages.tar": "a7542050cc4de517a62bb62df815707ca0a1c873f974a43b51f594ca4d7093a2",
+  "candidates.csv.gz": "3007e98c2235861cbeb6438ae61d5112007469068ccdba4f98b21e3cd813e1ba"
+ }
+}
