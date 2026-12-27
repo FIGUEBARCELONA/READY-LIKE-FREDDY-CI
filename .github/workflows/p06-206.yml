@@ -32,11 +32,18 @@ jobs:
         continue-on-error: true
         run: |
           [ -f out_data/collect_p06s_c${{ matrix.chunk }}.tar ] && cd scripts/p06s && python3 -I evaluate.py ../../out_data/collect_p06s_c${{ matrix.chunk }}.tar hosts_${{ matrix.chunk }}.json "eval-p06-206-${{ github.run_id }}-c${{ matrix.chunk }}" ../../out_data/resultat.json | tee ../../out_data/eval_summary.json
-      - name: VIES (official EC REST, GET only)
+      - name: VIES (official EC REST, GET only), questions built from the captured legal notices, answers only encrypted
         shell: bash
         continue-on-error: true
         run: |
-          mkdir -p out_data/vies && cp scripts/vies/queries.json out_data/vies/queries.json && python3 scripts/vies/check.py scripts/vies/queries.json out_data/vies
+          mkdir -p "$RUNNER_TEMP/vies" "$RUNNER_TEMP/r5"
+          git init -q "$RUNNER_TEMP/r5" && git -C "$RUNNER_TEMP/r5" fetch -q --depth 1 "https://github.com/${{ github.repository }}" refs/heads/custody/p02-segona-215-r5-c9
+          git -C "$RUNNER_TEMP/r5" archive FETCH_HEAD plain | tar x -C "$RUNNER_TEMP/r5"
+          (cd scripts/p06s && python3 ../vies/from_capture.py "$RUNNER_TEMP/queries.json" laperxa.com=../../out_data/collect_p06s_c0.tar kameleonvintage.com="$RUNNER_TEMP/r5/plain/collect_206_c9_candidats.tar")
+          cp "$RUNNER_TEMP/queries.json" "$RUNNER_TEMP/vies/" && python3 scripts/vies/check.py "$RUNNER_TEMP/queries.json" "$RUNNER_TEMP/vies"
+          tar -C "$RUNNER_TEMP/vies" -cf "$RUNNER_TEMP/vies.tar" .
+          mkdir -p out_data/vies_enc && sha256sum < "$RUNNER_TEMP/vies.tar" > out_data/vies_enc/plain_sha256.txt
+          openssl cms -encrypt -binary -aes-256-cbc -in "$RUNNER_TEMP/vies.tar" -outform DER -out out_data/vies_enc/vies.tar.cms scripts/vies/recipient.crt
       - name: Encrypt and persist custody, with a plain copy (D-187-01)
         if: always()
         shell: bash
@@ -82,7 +89,7 @@ jobs:
           # GitHub refuses files over 100 MB: split big plain files into 90 MB parts; whole-file hashes kept apart.
           (cd out_data && find . -type f -exec sha256sum {} +) > out/PLAIN_WHOLE_SHA256.txt
           for f in out_data/*; do [ -f "$f" ] || continue; n=$(basename "$f"); if [ "$(stat -c%s "$f")" -gt 94371840 ]; then split -b 90m -d -a 3 "$f" "out/plain/$n.part-"; else cp "$f" out/plain/; fi; done
-          [ -d out_data/vies ] && cp -r out_data/vies out/plain/vies
+          [ -d out_data/vies_enc ] && cp -r out_data/vies_enc out/plain/vies_enc
           (cd out && sha256sum *.part-* > SHA256SUMS.txt && (cd plain && find . -type f -exec sha256sum {} + > ../PLAIN_SHA256SUMS.txt))
           cd out && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
           git add -A && git commit -q -m "P-02 S01-S12 collection custody (P-06 lot 206, D-187-01 plain copy, C-189-01), run ${{ github.run_id }}"
@@ -97,7 +104,7 @@ jobs:
             rm -rf out/plain && mkdir out/plain
             (cd out_data && find . -type f -exec sha256sum {} +) > out/PLAIN_WHOLE_SHA256.txt
             for f in out_data/*; do [ -f "$f" ] || continue; n=$(basename "$f"); if [ "$(stat -c%s "$f")" -gt 94371840 ]; then split -b 90m -d -a 3 "$f" "out/plain/$n.part-"; else cp "$f" out/plain/; fi; done
-            [ -d out_data/vies ] && cp -r out_data/vies out/plain/vies
+            [ -d out_data/vies_enc ] && cp -r out_data/vies_enc out/plain/vies_enc
             (cd out/plain && find . -type f -exec sha256sum {} + > ../PLAIN_SHA256SUMS.txt)
             cd out && rm -rf .git && git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
             git add -A && git commit -q -m "P-02 S01-S12 collection custody (P-06 lot 206, plain copy filtered C-189-01), run ${{ github.run_id }}"

@@ -103,26 +103,6 @@
       ]
     },
     {
-      "id": "POSTNL_NL",
-      "origin": "NL",
-      "pattern": "\\bPostNL\\b",
-      "usable": false,
-      "service": "Pakket buitenland",
-      "declared": "3-5 days (packages)",
-      "days_hi": 5,
-      "business": true,
-      "unusable_reason": "cas pitjor 5 dies (laborables no exclosos) = 7 dies naturals > 6",
-      "sources": [
-        {
-          "capture_id": "postnl_intl_times",
-          "url": "https://www.postnl.nl/en/sending/sending-a-parcel/international-parcel/estimated-international-delivery-times/",
-          "quote": "Spain* | 3–4 days | 3–5 days | 1–9 days",
-          "sha256": null,
-          "capture_error": "ROBOTS_UNREADABLE_TimeoutError"
-        }
-      ]
-    },
-    {
       "id": "COLISSIMO_FR",
       "origin": "FR",
       "pattern": "\\bColissimo\\b|\\bLa\\s+Poste\\b",
@@ -324,26 +304,6 @@
       ]
     },
     {
-      "id": "DHL_BE",
-      "origin": "BE",
-      "pattern": "\\bDHL\\b",
-      "usable": true,
-      "service": "DHL Parcel Connect",
-      "declared": "3",
-      "days_hi": 3,
-      "business": true,
-      "sources": [
-        {
-          "capture_id": "dhl_be_tt",
-          "url": "https://www.dhlecommerce.be/sites/dhlparcel.be/files/content/docs/TT_BE_nl_v03-2026.pdf",
-          "quote": "Spanje 3 4-6 3",
-          "sha256": "60cee742d444147548ad3d6637d07652c6ffc8afbd511e3090086a27d4bdcb3f",
-          "captured_at_utc": "2026-12-22T03:15:40Z",
-          "file": "data/sources/s11_transportistes/run_50960881131/dhl_be_tt.bin"
-        }
-      ]
-    },
-    {
       "id": "DPD_AT",
       "origin": "AT",
       "pattern": "\\bDPD\\b",
@@ -360,6 +320,86 @@
           "sha256": "1622e3e8273e4edf0ea70c0b9c7926c54571fe2bff20779c6ac44dc949e114e2",
           "captured_at_utc": "2026-12-22T03:15:46Z",
           "file": "data/sources/s11_transportistes/run_50960881131/dpd_at_regellaufzeit.bin"
+        }
+      ]
+    },
+    {
+      "id": "POSTNL_NL",
+      "origin": "NL",
+      "pattern": "\\bPostNL\\b",
+      "usable": true,
+      "service": "Pakket naar Spanje",
+      "declared": "3 tot 5 dagen (cas pitjor: laborables)",
+      "days_hi": 5,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "postnl_spanje",
+          "url": "https://www.postnl.nl/versturen/pakket-versturen/pakket-buitenland/spanje/",
+          "quote": "binnen 3 tot 5 dagen bezorgd",
+          "sha256": "0ba3b482704b742e4490bcde5dbb709eaef3e63e3179665116040e4d4bb56770",
+          "captured_at_utc": "2026-12-27T15:09:27.779200+00:00",
+          "file": "data/sources/s11_transportistes/run_52127818599/postnl_spanje.bin"
+        }
+      ]
+    },
+    {
+      "id": "DPD_NL",
+      "origin": "NL",
+      "pattern": "\\bDPD\\b",
+      "usable": true,
+      "service": "DPD, entrega a domicili o en un punt",
+      "declared": "4 dies a domicili, 5 en un punt",
+      "days_hi": 5,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "dpd_nl_termijnen",
+          "url": "https://www.dpd.com/nl/en/support/faq/frequently_asked_questions/shipping-via-dpd-contract/how-long-will-it-take-for-my-parcel-to-reach-its-final-destination/",
+          "quote": "Spanje (ES) 4 5",
+          "sha256": "42502e669dfb6c8ea036941aa649f37c8120ee1de8f73d2444e04f24b7c4d9d2",
+          "captured_at_utc": "2026-12-27T15:09:21.378973+00:00",
+          "file": "data/sources/s11_transportistes/run_52127818599/dpd_nl_termijnen.bin"
+        }
+      ]
+    },
+    {
+      "id": "DHL_SE",
+      "origin": "SE",
+      "pattern": "\\bDHL\\b",
+      "usable": true,
+      "service": "DHL Parcel Connect",
+      "declared": "4 – 6 arbetsdagar",
+      "days_hi": 6,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "dhl_se_parcel_connect_plus",
+          "url": "https://www.dhl.com/content/dam/dhl/local/se/dhl-freight/documents/pdf/se-freight-parcel-connect-plus.pdf",
+          "quote": "Spain 4 – 6 days",
+          "sha256": "9214d705c27bf4ae10687637786fd3a4060aa3282db41afa8184bdb18af4ab8c",
+          "captured_at_utc": "2026-12-27T15:09:27.536921+00:00",
+          "file": "data/sources/s11_transportistes/run_52127818599/dhl_se_parcel_connect_plus.bin"
+        }
+      ]
+    },
+    {
+      "id": "DHL_BE",
+      "origin": "BE",
+      "pattern": "\\bDHL\\b",
+      "usable": true,
+      "service": "DHL Parcel Connect (taula de març de 2026)",
+      "declared": "3",
+      "days_hi": 3,
+      "business": true,
+      "sources": [
+        {
+          "capture_id": "dhl_be_tt_2026",
+          "url": "https://www.dhlecommerce.be/sites/dhlparcel.be/files/content/docs/TT_BE_en_v03-2026.pdf",
+          "quote": "Spain 3 4-6 3",
+          "sha256": "537d00a469817d9f88e307d86308426fcfe6143bb9efb6749a740bf0ee29f68a",
+          "captured_at_utc": "2026-12-27T15:09:20.968264+00:00",
+          "file": "data/sources/s11_transportistes/run_52127818599/dhl_be_tt_2026.bin"
         }
       ]
     }
@@ -382,5 +422,12 @@
     "manifest_sha256": "030d3998d194fe77d4615619cefd47996447736cfb4d237e952346c209c4a82c",
     "checked": "Cita de DHL_NL comprovada dins dels bytes capturats (lot 190). GLS_DE continua amb HTTP 403: segueix inactiu."
   },
-  "rule_d211_02": "El límit són 96 h de rellotge (4 dies naturals) en el cas pitjor; una entrada més lenta queda al registre perquè compti si la botiga la declara."
+  "rule_d211_03": "El límit són 5 dies laborables, és a dir 7 dies naturals en el cas pitjor; una entrada més lenta queda al registre perquè compti si la botiga la declara",
+  "capture_215": {
+    "run_id": 52127818599,
+    "branch": "custody/carriers-215-r1",
+    "dir": "data/sources/s11_transportistes/run_52127818599",
+    "manifest_sha256": "e69c5898d5bc95ab226bcc197a6127b203ffda6cfd12057ed5ecddcd2350e558",
+    "checked": "Cada cita comprovada dins dels bytes capturats (lot 215). PostNL i DPD des dels Països Baixos passen a ser utilitzables: 5 dies laborables com a màxim (D-211-03)."
+  }
 }

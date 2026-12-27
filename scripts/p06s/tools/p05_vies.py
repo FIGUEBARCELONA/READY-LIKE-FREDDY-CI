@@ -72,7 +72,7 @@ def load(root: str | Path = '.') -> dict[str, dict[str, str]]:
             continue
         for rec in json.loads((d / 'manifest.json').read_text(encoding='utf-8')):
             f = rec.get('file')
-            if not f or not (d / f).is_file():
+            if rec.get('kind') == 'APPROXIMATE' or not f or not (d / f).is_file():  # C-209-06: les comprovacions aproximades van a part
                 continue
             blob = (d / f).read_bytes()
             sha = hashlib.sha256(blob).hexdigest()
@@ -95,6 +95,8 @@ def summary(root: str | Path = '.') -> dict[str, Any]:
     for d in sorted(p for p in base.glob('run_*') if p.is_dir()) if base.is_dir() else []:
         c: dict[str, int] = {}
         for rec in json.loads((d / 'manifest.json').read_text(encoding='utf-8')):
+            if rec.get('kind') == 'APPROXIMATE':
+                continue
             k = 'SENSE_RESPOSTA'
             if rec.get('file') and (d / rec['file']).is_file():
                 k = json.loads((d / rec['file']).read_bytes()).get('userError') or 'SENSE_CODI'
@@ -138,3 +140,51 @@ def name_matches(name: str, host: str, context: str) -> str:
     if any(t in hs or re.search(r'\b' + re.escape(t) + r'\b', c) for t in toks):
         return 'OK'
     return 'NO_COINCIDEIX'
+
+
+# C-209-06 (lot 209): comprovació aproximada oficial de VIES (POST /check-vat-number amb el nom i l'adreça que declara la botiga).
+# Els estats membres que no publiquen el nom (ES, DE: «---») sí que diuen si el nom i l'adreça declarats coincideixen amb el seu
+# registre (traderNameMatch, traderStreetMatch, traderPostalCodeMatch: VALID / INVALID / NOT_PROCESSED). Una resposta VIES vàlida
+# sense nom pren com a titular el nom declarat només si l'estat membre diu VALID per al nom i també per a l'adreça (carrer o codi
+# postal); el registre resultant és `VIES+APROX`. Cap coincidència aproximada sola no corrobora res.
+APPROX_ADDR = ('traderStreetMatch', 'traderPostalCodeMatch')
+
+
+def approx_load(dirs: list[Path]) -> dict[str, list[dict[str, str]]]:
+    """Args: carpetes amb manifest.json (i SHA256SUMS.txt si n'hi ha). Returns: {clau: respostes aproximades verificades}, amb el
+    nom demanat, les coincidències, la data, la carpeta i el SHA-256. Una resposta amb hash que no quadra no compta."""
+    out: dict[str, list[dict[str, str]]] = {}
+    for d in dirs:
+        if not (d / 'manifest.json').is_file():
+            continue
+        sums = _sums(d) if (d / 'SHA256SUMS.txt').is_file() else {}
+        for rec in json.loads((d / 'manifest.json').read_text(encoding='utf-8')):
+            f = rec.get('file')
+            if rec.get('kind') != 'APPROXIMATE' or not f or not (d / f).is_file():
+                continue
+            blob = (d / f).read_bytes()
+            sha = hashlib.sha256(blob).hexdigest()
+            if sha != rec.get('sha256') or (sums and sha != sums.get(f)):
+                continue
+            ans = json.loads(blob)
+            if ans.get('valid') is not True:
+                continue
+            out.setdefault(rec['key'], []).append({'trader_name': (ans.get('traderName') or '').strip(), 'name_match': ans.get('traderNameMatch') or '',
+                                                   **{k: ans.get(k) or '' for k in APPROX_ADDR}, 'request_date': ans.get('requestDate') or '',
+                                                   'dir': d.as_posix(), 'file': f, 'source_sha256': sha})
+    return out
+
+
+def complete_approx(regs: dict[str, dict[str, str]], approx: dict[str, list[dict[str, str]]]) -> dict[str, dict[str, str]]:
+    """Args: registres VIES per clau i respostes aproximades. Returns: els registres on una resposta VIES sense nom pren el nom
+    declarat que l'estat membre dona per VALID (amb l'adreça també VALID); registre `VIES+APROX`. La resta queda igual."""
+    out = dict(regs)
+    for k, rec in regs.items():
+        if rec.get('register') != 'VIES' or name_matches(rec.get('legal_name', ''), '', '') != 'SENSE_NOM':
+            continue
+        ok = [a for a in approx.get(k, []) if a['name_match'] == 'VALID' and any(a[f] == 'VALID' for f in APPROX_ADDR)]
+        if ok:
+            a = ok[-1]
+            out[k] = {**rec, 'legal_name': a['trader_name'], 'register': 'VIES+APROX', 'approx_file': a['file'], 'approx_dir': a['dir'],
+                      'approx_sha256': a['source_sha256'], 'approx_request_date': a['request_date']}
+    return out

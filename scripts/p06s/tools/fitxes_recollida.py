@@ -6,7 +6,8 @@ Port a l'arbre del recol·lector del repositori CI (scripts/p02x/b02_16_retry.py
     cistella, checkout, compte o inici de sessió no es demana mai i queda registrada com a `E08_NO_CART_ACCOUNT_PAYMENT`;
   · robots.txt fail-closed: res més enllà de robots.txt si no s'ha llegit (200) o no existeix (404/410);
   · ≥ `min_gap_s` (6 s per defecte) entre dues peticions al mateix domini;
-  · HTTP 401/403/429 atura tota la feina sobre el host (`parked`);
+  · HTTP 401/403/429 atura tota la feina sobre el host (`parked`); una pàgina de control antirobot servida amb HTTP 200 val el mateix
+    (`BOT_CHALLENGE`, C-212-17): s'atura a la primera, no s'evita i no es llegeix com si fos la botiga;
   · verificació del certificat sempre activa; només HTTPS. L'única excepció és el bucle local (127.0.0.1, ::1, localhost) quan
     la política ho permet explícitament (`allow_loopback_http`): la botiga de prova de l'EP-14, mai un host d'Internet;
   · tres intents de diagnosi per host (0 s / ≥60 s / ≥180 s des del primer intent d'aquell host, C-103-01) i àlies www/apex.
@@ -89,6 +90,7 @@ EXTRA = {'impressum': ('/policies/legal-notice', '/impressum'), 'agb': ('/polici
          'zahlung': ('/pages/zahlungsarten', '/zahlungsarten'), 'faq': ('/pages/faq', '/faq')}
 GERMAN_PATHS = frozenset({'/impressum', '/agb', '/versand', '/widerruf', '/pages/zahlungsarten', '/zahlungsarten'})
 _LANG = re.compile(rb'<html[^>]*\blang=["\']?([a-z]{2})', re.I)
+SHOPIFY = re.compile(rb'cdn\.shopify\.com|\.myshopify\.com|/cdn/shop/')
 SITEMAP_PAGE_KINDS = ('versand', 'widerruf', 'faq', 'agb', 'impressum', 'about', 'privacy')  # C-189-03: si l'inici no hi enllaça, es busquen al sitemap de pàgines (C-211-20: també condicions i avís legal)
 BRANDS = ('fred perry', 'stone island', 'lacoste', 'ben sherman', 'lonsdale', 'sergio tacchini', 'fila', 'diadora', 'lyle & scott',
           'c.p. company', 'cp company')
@@ -367,8 +369,22 @@ def alias_of(netloc: str) -> str:
 
 RETRY_429_WAIT_S = 60  # C-203-01: espera abans de l'únic reintent després d'un HTTP 429
 
+# C-212-17: títols de les pàgines de control antirobot (en els idiomes vistos); són pàgines curtes, mai la botiga
+CHALLENGE_TITLE = re.compile(r"^\s*(?:just a moment|one moment,? please|einen moment,? bitte|un moment,? s'il vous pla[iî]t|un momento,? por favor"
+                             r"|attention required!|checking your browser|ddos[- ]guard|verifying you are human|un momento\s*(?:…|\.{3}|$))", re.I)
+CHALLENGE_MAX_BYTES = 60_000
+
+
+def is_challenge(body: bytes) -> bool:
+    """Args: cos d'una resposta HTTP 200. Returns: True si és una pàgina de control antirobot i no el contingut demanat."""
+    if not body or len(body) > CHALLENGE_MAX_BYTES:
+        return False
+    m = re.search(rb'<title[^>]*>(.{0,200}?)</title>', body[:8192], re.I | re.S)
+    return bool(m and CHALLENGE_TITLE.match(m[1].decode('utf-8', 'replace').replace('\u2019', "'").replace('&#39;', "'")))
+
+
 class _Stop(Exception):
-    """El host ha respost 401/403/429: s'atura tota la feina sobre aquest host."""
+    """El host ha respost 401/403/429 o amb un control antirobot: s'atura tota la feina sobre aquest host."""
 
 
 def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], pages: dict[str, bytes], policy: Policy,
@@ -414,6 +430,9 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
         rec['requests'].append(item)
         if st in (401, 403, 429):
             rec['parked'] = f'HTTP_{st}'
+            raise _Stop
+        if st == 200 and is_challenge(body):
+            item['challenge'], rec['parked'] = True, 'BOT_CHALLENGE'
             raise _Stop
         if st == 200:
             fetched[url] = (item, body)
@@ -510,6 +529,10 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
                 if g and g[0]['http'] == 200:
                     rec['pages'][name], rec[name + '_url'] = g[0]['sha256'], cand
                     break
+        if SHOPIFY.search(home[1]):  # C-215-17: a quins països envia la botiga, dit pel seu propi sistema (fitxer públic, sense cistella)
+            g = get(f'{scheme}://{netloc}/meta.json', 'destins')
+            if g and g[0]['http'] == 200:
+                rec['pages']['destins'] = g[0]['sha256']
         products()
         hometxt = ' '.join(p.text).lower()
         rec['home_signals'] = {k: (k in hometxt) for k in HOME_SIGNALS}
