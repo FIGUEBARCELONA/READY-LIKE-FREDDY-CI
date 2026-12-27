@@ -18,6 +18,7 @@ jobs:
       matrix:
         include:
           - {chunk: 0, hosts: "../hviva/hosts_0.json"}
+          - {chunk: 1, hosts: "../hviva/hosts_1.json"}
     steps:
       - uses: actions/checkout@v4
       - name: S01-S12 collection (GET only, robots fail-closed, >= 6 s per domain, no cart, checkout or account)
