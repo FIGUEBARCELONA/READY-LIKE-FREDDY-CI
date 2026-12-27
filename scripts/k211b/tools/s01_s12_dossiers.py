@@ -647,6 +647,16 @@ def countries_served(body: bytes | None) -> set[str] | None:
     return {str(c).upper() for c in listed} if isinstance(listed, list) and listed else None
 
 
+def system_country(body: bytes | None) -> str | None:
+    """C-215-18. Args: resposta de `/meta.json`. Returns: país (ISO-2) que el titular d'una botiga Shopify ha declarat al seu sistema, o None."""
+    try:
+        data = json.loads(body or b'')
+    except ValueError:
+        return None
+    said = str(data.get('country') or '').upper() if isinstance(data, dict) and data.get('myshopify_domain') else ''
+    return said if re.fullmatch('[A-Z]{2}', said) else None
+
+
 def sells_to_spain(home: bytes | None) -> bool:
     """C-215-17. Args: HTML de l'inici. Returns: si el selector de país de la botiga (només països on ven) ofereix Espanya."""
     text = (home or b'').decode('utf-8', 'replace')
@@ -781,12 +791,15 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
     inferred_src, inferred_rule = pg.get('impressum'), 'C-187-01'
     if inferred:  # C-187-01: país sense establir (TLD genèric) però l'avís legal el declara sense ambigüitat
         country = inferred
+    system = system_country(col.page(pg['destins'])) if pg.get('destins') else None
+    if system and country not in LEGAL:  # C-215-18: el sistema de la botiga diu el país; l'adreça ha de sortir igualment a l'avís legal
+        inferred, country, inferred_src, inferred_rule = system, system, pg['destins'], 'C-215-18'
     if imp and country not in LEGAL:  # lot 107: país sense patrons ⇒ UNKNOWN, mai PASS ni error
         checks['S01_LEGAL_ID'] = unk(f'patrons d’avís legal no definits per a {country}', [pg['impressum']])
         checks['S02_EU'] = unk(f'patrons d’adreça no definits per a {country}', [pg['impressum']])
     elif imp:
         legal = legal_block(imp, country)  # C-190-01 (el país inferit ja ha passat la comprovació de país d'infer_country)
-        addr = address_block(imp, country, known=not inferred) or legal  # el bloc legal ja porta una adreça del país
+        addr = address_block(imp, country, known=not inferred or inferred_rule == 'C-215-18') or legal  # el bloc legal ja porta una adreça del país
         checks['S01_LEGAL_ID'] = ev(pg['impressum'], 'PASS', 'avís legal amb forma jurídica/identificador i adreça') if legal and addr else unk('avís legal sense identificador o adreça reconeguda', [pg['impressum']])
         checks['S02_EU'] = ev(pg['impressum'], 'PASS', f'adreça a {country} a l’avís legal') if addr else unk('adreça no reconeguda', [pg['impressum']])
     if (checks.get('S01_LEGAL_ID') or {}).get('status') != 'PASS':
@@ -803,6 +816,13 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
                 checks['S01_LEGAL_ID'] = ev(sha, 'PASS', f'C-189-04: forma jurídica/identificador i adreça {where}: «{_excerpt(col.text(sha), lb[1])}»')
                 checks['S02_EU'] = ev(sha, 'PASS', f'C-189-04: adreça a {country} {where}')
                 break
+    if system and system not in LEGAL:  # C-215-18: els 27 països de la UE tenen patrons, qualsevol altre n'és fora
+        if (checks.get('S02_EU') or {}).get('status') == 'PASS':
+            checks['S02_EU'] = {**unk(f'C-215-18: l’avís legal dona una adreça a {country} però el sistema de la botiga declara {system}: contradicció a revisar',
+                                      [checks['S02_EU']['evidence_sha256'], pg['destins']]), 'rule': 'C-215-18'}
+        else:
+            country = system
+            checks['S02_EU'] = {**ev(pg['destins'], 'FAIL', f'C-215-18: el sistema de la botiga declara que és a {system}, fora de la UE'), 'rule': 'C-215-18'}
     if prod:
         ptxt, paytxt = col.text(prod['sha256']), col.text(pg.get('zahlung'))
         checks['S03_SECOND_HAND'] = ev(prod['sha256'], 'PASS', 'fitxa amb senyal de segona mà') if ('Used' in str(prod.get('condition')) or second_hand_fashion_term(ptxt)) else unk('fitxa sense senyal de segona mà', [prod['sha256']])
@@ -889,9 +909,10 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         elif dom:
             checks['S11_TERMS_LOGISTICS'] = ev(ver_sha, 'FAIL', f'àrea de lliurament declarada que no inclou Espanya: «{_excerpt(ver, dom)}»')
         elif es and not spanish and served is not None and 'ES' not in served:
-            checks['S11_TERMS_LOGISTICS'] = unk('la política diu que envia a Espanya però el sistema de la botiga no l’inclou (C-215-17): contradicció a revisar', [ver_sha, pg['destins']])
+            checks['S11_TERMS_LOGISTICS'] = {**unk('la política diu que envia a Espanya però el sistema de la botiga no l’inclou (C-215-17): contradicció a revisar', [ver_sha, pg['destins']]),
+                                             'rule': 'C-215-17'}
         elif not es and served is not None and 'ES' not in served:
-            checks['S11_TERMS_LOGISTICS'] = ev(pg['destins'], 'FAIL', f'C-215-17: el sistema de la botiga envia a {len(served)} països i Espanya no hi és')
+            pass  # ho decideix el sistema de la botiga, més avall
         elif not es and served is not None and not sells_to_spain(col.page(pg['home']) if pg.get('home') else None):
             checks['S11_TERMS_LOGISTICS'] = {**unk('C-215-17: la botiga té enviament a Espanya configurat però no consta que hi vengui (selector de país de l’inici)', [ver_sha, pg['destins']]),
                                              'missing_field': 'S11.espanya_pais_de_venda'}
@@ -996,6 +1017,9 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             if mc := closed_list_without_spain(tc):
                 checks['S11_TERMS_LOGISTICS'] = ev(pg[k], 'FAIL', f'C-211-44: la política d’enviament té una llista tancada de països sense Espanya: «{_excerpt(tc, mc)}»')
                 break
+    s11, served = checks.get('S11_TERMS_LOGISTICS'), countries_served(col.page(pg['destins'])) if pg.get('destins') else None
+    if country != 'ES' and served is not None and 'ES' not in served and (s11 is None or (s11['status'] == 'UNKNOWN' and 'contradicció' not in s11['reason'])):
+        checks['S11_TERMS_LOGISTICS'] = {**ev(pg['destins'], 'FAIL', f'C-215-17: el sistema de la botiga envia a {len(served)} països i Espanya no hi és'), 'rule': 'C-215-17'}
     if not pg.get('agb') and pg.get('impressum') and SITE_USE.search(col.text(pg['impressum'])):
         pg = {**pg, 'agb': pg['impressum']}  # C-211-57: l'avís legal que conté les condicions d'ús del web és el text que regula l'accés
     agb = col.text(pg.get('agb'))
