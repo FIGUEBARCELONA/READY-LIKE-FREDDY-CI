@@ -1,0 +1,58 @@
+name: "Official country sites of the brand (Japan and older ones) in the public web archive (lot 215)"
+on:
+  push:
+    branches: [qa/kb-oficials-215]
+    paths: ['scripts/oficials/**', '.github/workflows/kb-oficials-215.yml']
+permissions:
+  contents: write
+concurrency: {group: kb-oficials-215}
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {group: [0, 1]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd scripts/oficials && python3 test_oficials.py
+      - run: cd scripts/oficials && python3 index.py ${{ matrix.group }} 2 ../../index_${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'index-${{ matrix.group }}', path: 'index_*.json', retention-days: 14}
+      - name: Persist facts
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir out && gzip -9 -n -c index_${{ matrix.group }}.json > out/index_${{ matrix.group }}.json.gz && cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "kb-oficials index run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-oficials-215-r${{ github.run_number }}-i${{ matrix.group }}
+  pages:
+    needs: index
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'index-*', merge-multiple: true, path: idx}
+      - run: mkdir -p data && cd scripts/oficials && python3 fetch.py ${{ matrix.part }} 4 ../../data ../../idx/index_*.json
+      - name: Encrypt and persist custody
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir out && tar -C data -cf pages.tar . && sha256sum pages.tar > out/plain_sha256.txt
+          openssl cms -encrypt -binary -stream -aes-256-cbc -in pages.tar -outform DER -out pages.tar.cms scripts/oficials/recipient.crt
+          split -b 90m -d -a 3 pages.tar.cms out/pages.tar.cms.part-
+          cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "kb-oficials pages run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-oficials-215-r${{ github.run_number }}-c${{ matrix.part }}
