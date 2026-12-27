@@ -10,7 +10,8 @@ import urllib.parse
 
 from arxiu import INDEX, get
 
-DOMAINS = ('fredperry.jp', 'fredperry.us', 'fredperry.eu', 'fredperrysubculture.com', 'fredperry.co.jp', 'fred-perry.jp', 'fredperry.com.au', 'fredperry.co.uk')
+DOMAINS = ('fredperry.jp', 'fredperry.us', 'fredperry.eu', 'fredperrysubculture.com', 'fredperry.co.jp', 'fred-perry.jp', 'fredperry.com.au', 'fredperry.co.uk', 'fredperry.com')
+MAIN = '!~url:https?://(www[.])?fredperry[.]com(:[0-9]+)?/.*'  # the main site was read before: of its domain only the other hosts are asked for (australia., help., ...)
 
 
 def key_of(url):
@@ -39,7 +40,8 @@ def main(group, groups, out):
     seen, failed, counts = {}, [], {}
     for crawl in crawls:
         for d in DOMAINS:
-            q = urllib.parse.urlencode([('url', d), ('matchType', 'domain'), ('output', 'json'), ('filter', '=status:200'), ('fl', 'url,timestamp,filename,offset,length,digest')])
+            q = urllib.parse.urlencode([('url', d), ('matchType', 'domain'), ('output', 'json'), ('filter', '=status:200'), *([('filter', MAIN)] if d == 'fredperry.com' else []),
+                                        ('fl', 'url,timestamp,filename,offset,length,digest')])
             raw = get(f'{INDEX}{crawl}-index?{q}')
             time.sleep(1.5)
             if raw is None:

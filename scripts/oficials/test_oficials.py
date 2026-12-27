@@ -1,6 +1,7 @@
 """Offline checks. Usage: python3 test_oficials.py"""
 import gzip
 import json
+import re
 import tempfile
 
 import arxiu
@@ -11,6 +12,8 @@ J = 'https://www.fredperry.jp/shop/g/gM12-4525626751991/'
 assert index.key_of(J) == index.key_of('http://fredperry.jp/shop/g/gM12-4525626751991?utm_source=x') == 'fredperry.jp/shop/g/gM12-4525626751991'
 assert index.key_of('https://fredperry.jp/goods?code=1&utm_medium=y') == 'fredperry.jp/goods?code=1' and index.key_of('https://www.fredperry.jp/') == 'fredperry.jp/'
 row = lambda t: {'url': J, 'timestamp': t, 'filename': 'f' + t, 'offset': '1', 'length': '2', 'digest': 'D'}
+rx = index.MAIN.removeprefix('!~url:')
+assert [bool(re.match(rx, u)) for u in ('https://www.fredperry.com/x', 'http://fredperry.com:80/', 'https://australia.fredperry.com/x', 'https://help.fredperry.com/')] == [True, True, False, False]
 seen = {}
 index.keep(seen, 'C2', [row('2020')])
 index.keep(seen, 'C1', [row('2014'), row('2022')])
