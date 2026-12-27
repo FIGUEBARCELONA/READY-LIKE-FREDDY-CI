@@ -190,6 +190,10 @@ def _exchange_window(near: str) -> bool:
     return last >= 0 and last > max((x.start() for p in (DELIVERY, HANDLING) for x in p.finditer(near)), default=-1)
 
 
+# C-215-38: «Envío 24/48h»: la paraula d'entrega just davant d'un termini en hores; una paraula de devolució més enrere és d'un altre enllaç o títol.
+HOUR_HEADING = re.compile(r'\b(?:env[ií]os?|entregas?|enviaments?|lliuraments?|shipping|delivery|livraison|spedizion[ei]|consegna|versand|lieferung|verzending|levering|wysy[łl]ka|dostawa)\s*(?:en|in|:)?\s*$', re.I)
+
+
 def extract_terms(text: str, home: re.Pattern[str] | None = None, working_only: bool = False) -> list[dict[str, Any]]:
     """Args: text de la política d'enviament i, opcionalment, patró del país de la botiga. Returns: terminis declarats amb el màxim en
     dies naturals, el destí (APPLICABLE, DOMESTIC o GENERIC), si és exprés o temps de preparació, i l'extracte. `working_only`: una altra
@@ -228,7 +232,8 @@ def extract_terms(text: str, home: re.Pattern[str] | None = None, working_only: 
         in_spain = bool(IN_PENINSULA.match(text, m.end()))
         if not (row or in_spain or DELIVERY.search(before) or HANDLING.search(near) or EXPRESS.search(near) or STANDARD.search(near) or after_handling):
             continue
-        if RETURN.search(before + text[m.start():m.end() + 12]) or _exchange_window(near) or NOTIFY.search(near) or RETURN_AFTER.match(text, m.end()):
+        heading = bool(m.group('hour') and HOUR_HEADING.search(before))  # C-215-38
+        if (not heading and RETURN.search(before + text[m.start():m.end() + 12])) or _exchange_window(near) or NOTIFY.search(near) or RETURN_AFTER.match(text, m.end()):
             continue
         unit = m.group('week') or m.group('hour') or m.group('day')
         business = bool(m.group('day') or m.group('hour')) and bool(working_only or BUSINESS.search(unit) or (m.group('hour') and (HOUR_BUSINESS_AFTER.match(text, m.end()) or NO_WEEKEND.search(text[m.end():m.end() + 90]))))

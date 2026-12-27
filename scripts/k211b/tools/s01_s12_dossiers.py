@@ -284,6 +284,10 @@ ABROAD = re.compile(r'udland\w*|Ausland\w*|l[\'’]étranger|abroad|overseas|bui
 # anar seguit d'altres destinacions («en France et dans la plupart des pays européens»).
 _MORE = r"(?!\s*(?:,|et\b|und\b|sowie\b|e\b|y\b|and\b|ou\b|oder\b))"
 # C-199-02: adreces web (amb o sense esquema) que s'esborren abans de buscar destins estrangers
+# C-215-37: el text diu que ara no envia a fora; la llista de països del peu (idioma o moneda) no ho contradiu.
+NO_ABROAD = re.compile(r"(?:Versand|Lieferung(?:en)?)\s+(?:ins?|nach)\s+(?:das\s+)?(?:EU-)?Ausland\s+(?:oder\s+in\s+andere\s+Länder\s+)?(?:ist|sind)\s+(?:(?:derzeit|momentan|aktuell|zurzeit|leider)\s+)*nicht\s+möglich|"
+                       r"no\s+(?:realizamos|hacemos|efectuamos)\s+env[ií]os\s+(?:internacionales|al\s+extranjero|fuera\s+de)|we\s+(?:do\s+not|don[’']t)\s+(?:currently\s+)?(?:ship|deliver)\s+(?:abroad|internationally|outside)|"
+                       r"nous\s+ne\s+(?:livrons|exp[ée]dions)\s+pas\s+(?:à\s+l[’']étranger|hors|en\s+dehors)|non\s+spediamo\s+(?:all[’']estero|fuori)", re.I)
 WEB_ADDRESS = re.compile(r'(?:https?://|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:eu|com|org|net|int)(?:/\S*)?', re.I)
 DELIVERY_AREA = re.compile(r"(?:wir\s+(?:liefern|versenden)|Lieferung\s+erfolgt|liefern\s+wir|versenden\s+wir)\s+(?:\w+\s+){0,4}?(?:nur\s+|ausschließlich\s+)?innerhalb\s+(?:Deutschlands|Österreichs)" + _MORE
                            + r"|(?:nous\s+livrons|nous\s+exp[ée]dions|\blivre)\s+(?:\w+\s+){0,3}?en\s+France\b" + _MORE
@@ -397,9 +401,17 @@ def legal_block(text: str, country: str | None = None, window: int = 200) -> tup
 
 
 SITE_USE = re.compile(r'condiciones\s+(?:generales\s+)?de\s+(?:uso|acceso)|condicions\s+d[’\'](?:ús|accés)|Nutzungsbedingungen|condizioni\s+d[’\']uso|conditions\s+d[’\']utilisation|terms\s+of\s+use', re.I)
+RETURN_DAYS = re.compile(r'\b(?:1[4-9]|[23]\d)\s+(?:d[ií]as|dies|jours|giorni|Tagen?|days|dagen)\b', re.I)
 ES_NIF = re.compile(r'(?<!\w)(?:C\.?\s?I\.?\s?F|N\.?\s?I\.?\s?F|D\.?\s?N\.?\s?I)\.?\s?(?:n[ºo°]?\.?)?\s?:?\s?([A-Z0-9]-?\d{7}-?[A-Z0-9])(?!\w)', re.I)
-ES_STREET = re.compile(r'(?<!\w)(?:calle|c/|carrer|avda\.?|avenida|avinguda|pla[zç]a|paseo|passeig|ronda|camino|pol[íi]gono)\s?[^:;|]{2,60}?\d{1,4}\b[^:;|]{0,40}?(?<!\d)'
+ES_STREET = re.compile(r'(?<!\w)(?:calle|c/|carrer|avd?a?\.|avda|avenida|avinguda|pla[zç]a|paseo|passeig|ronda|camino|pol[íi]gono)\s?[^:;|]{2,60}?\d{1,4}\b[^:;|]{0,40}?(?<!\d)'
                        r'(?:0[1-9]|[1-4]\d|5[0-2])\d{3}\b,?\s+[A-ZÀ-Ú]\w+', re.I)
+
+
+def visible_conditions(col: Any, pg: dict[str, Any]) -> bool:
+    """C-215-35. Args: recollida i pàgines d'una botiga sense pàgina de condicions. Returns: si té igualment visibles les condicions, la devolució i el
+    transport que demana §3.3.20 S11: l'avís legal en declara les d'ús, i les pàgines d'enviament i de devolució hi són i diuen el termini de devolució."""
+    return bool(pg.get('versand') and pg.get('widerruf') and pg.get('impressum') and SITE_USE.search(col.text(pg['impressum']))
+                and RETURN_DAYS.search(col.text(pg['widerruf'])))
 
 
 def _es_nif_and_street(text: str) -> re.Match | None:
@@ -436,6 +448,33 @@ def shop_clause(text: str, m: re.Match) -> bool:
     if SHOP_NEVER.search(before):
         return True
     return bool(SHOP_CONDITIONAL.search(before)) and bool(SHOP_LEGAL.search(text[max(0, m.start() - 200):m.end() + 200]))
+
+
+
+# C-215-35: la negació ha de ser de la mateixa oració. «…no es fácil, y más aún una prenda de segunda mano» no nega res; una enumeració
+# negada («we do not sell second hand, vintage or pre-owned») sí, perquè després de la coma no hi comença cap oració coordinada.
+CLAUSE_END = re.compile(r'[.;:!?]\s|,\s+(?:y|i|e|and|und|et|pero|però|sino|sinó|but|aber|sondern|mais|ma|en|maar)\b', re.I)
+
+
+def declares_second_hand(text: str) -> re.Match | None:
+    """C-189-04 i C-215-35. Args: text d'una pàgina de la botiga. Returns: la primera declaració inequívoca que ven segona mà, sense negació a la
+    mateixa oració, que no sigui «second hand works» ni una clàusula legal genèrica; o None."""
+    for m in SECOND_SHOP.finditer(text):
+        before = CLAUSE_END.split(text[max(0, m.start() - 40):m.start()])[-1]
+        if not NEGATION.search(before) and not re.match(r'\s*works?\b', text[m.end():m.end() + 8], re.I) and not shop_clause(text, m):
+            return m
+    return None
+
+
+# C-215-36: P02 deixa fora els mercats entre particulars. Només compta la frase en què el lloc es declara mercat a si mateix, amb el seu nom.
+MARKETPLACE = re.compile(r'\b(?:ist|is|es|est|è|é|jest)\s+(?:ein|an?|una?|une|een|um)?\s*(?:[\w-]+[-\s]){0,2}?(?:Marktplatz|marketplace|market[\s-]place|place\s+de\s+march[ée]|marktplaats|mercado\s+(?:en\s+l[ií]nea|online))\b', re.I)
+
+
+def own_marketplace(text: str, host: str) -> re.Match | None:
+    """C-215-36. Args: text de les condicions o de «qui som» i amfitrió. Returns: la frase en què el lloc diu que ell mateix és un mercat, o None."""
+    name = re.sub(r'[^a-z0-9]', '', host.lower().removeprefix('www.').split('.')[0])
+    fold = str.maketrans({'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss', 'é': 'e', 'è': 'e'})
+    return next((m for m in MARKETPLACE.finditer(text) if name and re.sub(r'[^a-z0-9]', '', re.split(r'[.!?]\s', text[max(0, m.start() - 60):m.start()])[-1].lower().translate(fold)).endswith((name, name + re.sub(r'[^a-z0-9]', '', host.lower().rsplit('.', 1)[-1])))), None)
 
 
 # C-194-05 (lot 194): S03 és «activitat real de roba/complements usats» (§3.3.20) dins l'abast de D-111-05 (botigues que
@@ -740,7 +779,19 @@ def infer_country(imp: str) -> str | None:
     if len(hits) == 1:
         return hits[0]
     hits = [k for k in sorted(LEGAL) if _unique_id_block(stripped, k)]  # 4) identificador d'un sol país amb el seu codi postal
-    return hits[0] if len(hits) == 1 else None
+    if len(hits) == 1:
+        return hits[0]
+    return 'ES' if not hits and _es_owner_block(stripped) else None  # 5) C-215-39: NIF espanyol vàlid al costat d'una adreça completa
+
+
+def _es_owner_block(text: str, window: int = 300) -> re.Match | None:
+    """C-215-39. Args: text sense selectors. Returns: el NIF amb la seva etiqueta i el caràcter de control oficial correcte (un format que només té
+    Espanya) si a ≤`window` caràcters hi ha una adreça postal espanyola completa i cap país de fora de la UE; None si no."""
+    for m in ES_NIF.finditer(text):
+        win = text[max(0, m.start() - window):m.end() + window]
+        if es_nif_ok(re.sub(r'\W', '', m[1]).upper()) and ES_STREET.search(win) and not NON_EU.search(win):
+            return m
+    return None
 
 
 def _unique_id_block(text: str, country: str, window: int = 200) -> re.Match | None:
@@ -830,8 +881,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             # C-189-04 (repesca): la botiga declara que ven segona mà (inici, condicions o preguntes freqüents), amb terme inequívoc
             for kind in ('home', 'agb', 'faq', 'about'):  # C-211-25: també «Sobre nosotros»
                 t3 = col.text(pg.get(kind)) if pg.get(kind) else ''
-                m3 = next((x for x in SECOND_SHOP.finditer(t3) if not NEGATION.search(t3[max(0, x.start() - 40):x.start()])
-                           and not re.match(r'\s*works?\b', t3[x.end():x.end() + 8], re.I) and not shop_clause(t3, x)), None)
+                m3 = declares_second_hand(t3)
                 if m3:
                     checks['S03_SECOND_HAND'] = ev(pg[kind], 'PASS', f'C-189-04: la botiga declara segona mà: «{_excerpt(t3, m3)}»')
                     break
@@ -844,6 +894,11 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
                                                 'ni a les fitxes (§3.3.20 S03, abast D-111-05)', [s for s in (pg.get('home'), prod['sha256']) if s])
         if not any(p in host for p in EXCLUDED_PLATFORMS) and prod.get('cart_signals'):
             checks['S04_OWN_WEBSITE'] = ev(prod['sha256'], 'PASS', 'fitxa i enllaç de compra al domini propi')
+        for kind in ('agb', 'about'):  # C-215-36: P02 exclou els mercats entre particulars
+            tm = col.text(pg.get(kind)) if pg.get(kind) else ''
+            if mm := own_marketplace(tm, host):
+                checks['S04_OWN_WEBSITE'] = ev(pg[kind], 'FAIL', f'C-215-36: el lloc es declara mercat de tercers (P02): «{_excerpt(tm, mm)}»')
+                break
         checks['S05_INDIVIDUAL_PRODUCT_URL'] = ev(prod['sha256'], 'PASS', f"C-211-14: fitxa de producte a URL pròpia ({prod['html_card']})" if prod.get('html_card') else 'JSON-LD Product a URL pròpia')
         og = None if prod.get('image') else og_photo((col.page(prod['sha256']) or b'').decode('utf-8', 'replace'))
         checks['S07_REAL_THIRD_PARTY_PHOTO'] = (ev(prod['sha256'], 'PASS', 'D-075-01: fotos de l’article a la fitxa pròpia') if prod.get('image') else
@@ -894,7 +949,8 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
     # C-211-32: la botiga pot dir en qualsevol pàgina de condicions que només entrega en dies laborables
     wd_only = any(s11t.WORKING_DAYS_ONLY.search(col.text(pg[k])) for k in ('versand', 'agb', 'faq', 'home', 'about') if pg.get(k) and col.page(pg[k]) is not None)
     has_withdrawal = bool(pg.get('widerruf')) or bool(pg.get('agb') and terms_section(agb_text, 'widerruf'))
-    if pg.get('agb') and has_withdrawal and ver:
+    terms = bool(pg.get('agb')) or visible_conditions(col, pg)  # C-215-35
+    if terms and has_withdrawal and ver:
         area = DELIVERY_AREA.search(ver)
         dom = DOMESTIC.search(ver) or DOMESTIC_EU.search(ver) or area
         es = ships_to_spain(ver)
@@ -904,7 +960,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             dom, es = None, es or s11t.DELIVERY.search(ver)
         # C-199-02: un enllaç («europa.eu/youreurope/garantier» de l'avís de garantia legal) no és un destí d'enviament
         plain = WEB_ADDRESS.sub(' ', ver)
-        if dom and (FOREIGN.search(plain) or (not area and not DOMESTIC.search(plain) and ABROAD.search(plain))):
+        if dom and not NO_ABROAD.search(plain) and (FOREIGN.search(plain) or (not area and not DOMESTIC.search(plain) and ABROAD.search(plain))):
             checks['S11_TERMS_LOGISTICS'] = unk('enviament declarat limitat però també s’esmenta un destí estranger: contradicció a revisar', [ver_sha])
         elif dom:
             checks['S11_TERMS_LOGISTICS'] = ev(ver_sha, 'FAIL', f'àrea de lliurament declarada que no inclou Espanya: «{_excerpt(ver, dom)}»')
@@ -938,7 +994,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             checks['S11_TERMS_LOGISTICS'] = unk(f'enviament a Espanya no confirmat a la {ver_from}', [ver_sha, pg.get('agb')])
     s11 = checks.get('S11_TERMS_LOGISTICS')
     spain_ok = bool(s11 and s11['status'] == 'UNKNOWN' and s11.get('missing_field') == 'S11.termini_entrega_espanya')
-    if pg.get('agb') and has_withdrawal and (s11 is None or spain_ok or (s11['status'] == 'UNKNOWN' and 'rule' not in s11 and 'contradicció' not in s11['reason'])):
+    if terms and has_withdrawal and (s11 is None or spain_ok or (s11['status'] == 'UNKNOWN' and 'rule' not in s11 and 'contradicció' not in s11['reason'])):
         # C-189-03: sense declaració a la política, les preguntes freqüents, l'inici i les fitxes de la mateixa botiga (en aquest ordre);
         # C-211-63: amb el destí confirmat i sense termini, també les condicions («w Europie 3–10 dni roboczych»), abans del transportista
         others = [pg.get('faq'), pg.get('home')] + ([pg.get('agb')] if country == 'ES' or spain_ok else []) + [p.get('sha256') for p in r.get('products', [])]
