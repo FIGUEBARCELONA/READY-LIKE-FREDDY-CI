@@ -1,0 +1,155 @@
+{
+ "contract": "RLF-OFERTA-FP/1.0",
+ "shops": [
+  {
+   "host": "sellpy.com",
+   "listed": 0,
+   "addresses": 0,
+   "unread": "NO_PRODUCT_SITEMAP",
+   "state": "READ"
+  },
+  {
+   "host": "morevintageshop.com",
+   "listed": 3,
+   "addresses": 1009,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "rokit.co.uk",
+   "listed": 0,
+   "addresses": 53,
+   "unread": "HTTP_429",
+   "state": "READ"
+  },
+  {
+   "host": "vntgsmthg.com",
+   "listed": 7,
+   "addresses": 1122,
+   "unread": null,
+   "state": "READ"
+  }
+ ],
+ "rows": [
+  {
+   "host": "morevintageshop.com",
+   "url": "https://www.morevintageshop.com/products/polo-fred-perry-mangas-larga-vintage",
+   "at_utc": "2026-12-27T18:14:04.678983+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "e7846ecc98754c75bbe017a687d6fe1b6f92ea30998f5b20e6da06b56d1d2ecc",
+   "price": "28.99",
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Polo Fred Perry Mangas Larga Vintage"
+  },
+  {
+   "host": "morevintageshop.com",
+   "url": "https://www.morevintageshop.com/products/chaqueta-fred-perry-vintage-black",
+   "at_utc": "2026-12-27T18:14:25.258339+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "bacb991a513d04cc8cd52607f6bc24f6ceb3c6ab101bb4b1d77be0df971740f5",
+   "price": "38.99",
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Chaqueta Fred Perry Vintage Black"
+  },
+  {
+   "host": "morevintageshop.com",
+   "url": "https://www.morevintageshop.com/products/chaqueta-fred-perry-retro-light-colors",
+   "at_utc": "2026-12-27T18:14:45.489354+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "785618bbb23cb218ff3f459768bae917883620d29a4d8e2a1dd7004b6a6456bc",
+   "price": "35.99",
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Chaqueta Fred Perry Retro Light Colors"
+  },
+  {
+   "host": "vntgsmthg.com",
+   "url": "https://vntgsmthg.com/products/vintage-fred-perry-tennis-skirt",
+   "at_utc": "2026-12-27T18:15:05.775730+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "217d8e657e4e92e3d8d073b19f7d98080e7d8cad389cbc97a9008b825ae93003",
+   "price": "45.00",
+   "currency": "USD",
+   "availability": "instock",
+   "title": "FRED PERRY 70s Kids Tennis Skirt"
+  },
+  {
+   "host": "vntgsmthg.com",
+   "url": "https://vntgsmthg.com/products/fred-perry-70s-polo-shirt",
+   "at_utc": "2026-12-27T18:15:25.982802+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "2238a8c3a3290256eed4713e9750e27bcae49588c6243430c4190b86659d41d7",
+   "price": "85.00",
+   "currency": "USD",
+   "availability": "instock",
+   "title": "FRED PERRY 70s Polo Shirt"
+  },
+  {
+   "host": "vntgsmthg.com",
+   "url": "https://vntgsmthg.com/products/fred-perry-70s-v-neck-polo-shirt",
+   "at_utc": "2026-12-27T18:15:46.517190+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "faacd534d5dcebad096461ea0fb8611b88d56b6d9629182b65b4df9cd4385c07",
+   "price": "85.00",
+   "currency": "USD",
+   "availability": "instock",
+   "title": "FRED PERRY 70s V-Neck Polo Shirt"
+  },
+  {
+   "host": "vntgsmthg.com",
+   "url": "https://vntgsmthg.com/products/fred-perry-70s-mock-neck-top",
+   "at_utc": "2026-12-27T18:16:06.727105+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "c09843b62c1a397bf26744c7da27b09934c74ac31a8174fc1b92ec9f20a4da81",
+   "price": "65.00",
+   "currency": "USD",
+   "availability": "instock",
+   "title": "FRED PERRY 70s Mock Neck Top"
+  },
+  {
+   "host": "vntgsmthg.com",
+   "url": "https://vntgsmthg.com/products/fred-perry-70s-tennis-shorts",
+   "at_utc": "2026-12-27T18:16:26.964790+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "dd6823e74289c5121c555aecd5f4fd072b2b9eb281acb2f51ddd0bb7e2733440",
+   "price": "55.00",
+   "currency": "USD",
+   "availability": "outofstock",
+   "title": "FRED PERRY 70s Tennis Shorts"
+  },
+  {
+   "host": "vntgsmthg.com",
+   "url": "https://vntgsmthg.com/pages/fred-perry-size-chart",
+   "at_utc": "2026-12-27T18:16:47.241000+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "73fe81f450a3ce38f14eb31d9da9b6b1f08517d769baa200da0414c757ccf114",
+   "price": null,
+   "currency": null,
+   "availability": null,
+   "title": "Fred Perry Size Chart\n – Vintage Something"
+  },
+  {
+   "host": "vntgsmthg.com",
+   "url": "https://vntgsmthg.com/products/fred-perry-bermuda-shorts",
+   "at_utc": "2026-12-27T18:17:07.427164+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "83ce705b87f9e92d86acbd51ab1880d5f50496e561662ea99867e1ff78197886",
+   "price": "75.00",
+   "currency": "USD",
+   "availability": "instock",
+   "title": "FRED PERRY Bermuda Shorts"
+  }
+ ]
+}
