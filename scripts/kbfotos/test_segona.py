@@ -21,6 +21,9 @@ assert not piece('https://x.example/fred-perry', LD % 'A' + LD % 'B')
 assert piece('https://x.example/product/polo-fred-perry/', '<button class="single_add_to_cart_button">')
 assert not piece('https://x.example/blogs/news/fred-perry-history', '<p>history</p>')
 assert not piece('https://x.example/2014/09/fred-perry-soho-neon/', '<p>news</p>')
+for text, want in (('/products/fred-perry-90s', True), ('/products/fred-perry-polo-m', False), ('/products/fred-perry-80-s-polo', True), ('/products/fred-perry-size-90', False)):
+    assert s.states_period('https://x.example' + text, 'Fred Perry polo', []) is want, text
+assert s.states_period('https://x.example/p', 'Polo Fred Perry anni 80', []) and s.states_period('https://x.example/p', 'Fred Perry polo', [{'description': 'From the 1970s'}])
 with tempfile.TemporaryDirectory() as d:
     bodies = {'w1': (LD % 'Fred Perry 90s polo').encode(), 'w2': b'<title>Lonsdale</title>'}
     a.member = lambda it: (bodies[it['file']], True)

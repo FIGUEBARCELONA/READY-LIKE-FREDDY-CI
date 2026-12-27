@@ -23,6 +23,15 @@ ONE_PRODUCT = re.compile(r'property=["\']og:type["\'][^>]*content=["\'](?:og:)?p
                          r'itemprop=["\']price["\']|single_add_to_cart_button|"@type"\s*:\s*"Product"|/cart/add', re.I)
 
 
+HINT = re.compile(r"(?<![\w.])(?:19)?[5-9]0\s?['’]?(?:s|er|ies)\b|(?<![\w.])(?:20|'|-)?00['’]?s\b|\by2k\b|(?<![\w/.-])(?:19[5-9]\d|200\d)(?![\w/-])|\b(?:anys|a[nñ]os|anni|ann[eé]es|jaren|lata|anos)\s+['’]?(?:19)?[5-9]0\b", re.I)
+
+
+def states_period(page, name, prods):
+    """True when the address, the title or the product description may place the piece before 2010; only then are its photos asked for."""
+    path = re.sub(r'[-_/]+', ' ', urllib.parse.unquote(urllib.parse.urlsplit(page).path))
+    return bool(HINT.search(' . '.join([path, name] + [str(p.get('description') or '') for p in prods[:1]])))
+
+
 def is_piece(page, body, prods):
     """True when the archived page is the page of one product."""
     if LISTING.search(urllib.parse.urlsplit(page).path):
@@ -48,8 +57,10 @@ def read_piece(it, pages):
             row['status'] = 'NOT_ONE_PRODUCT'
         else:
             (pages / f"{row['page_sha256']}.html.gz").write_bytes(gzip.compress(raw, 6, mtime=0))
-            row['images'] = [{'url': u} for u in a.urls(it['page'], body, prods)]
-            row['status'] = 'NO_PHOTO'
+            row['status'] = 'NO_PERIOD'
+            if states_period(it['page'], name, prods):
+                row['images'] = [{'url': u} for u in a.urls(it['page'], body, prods)]
+                row['status'] = 'NO_PHOTO'
     except Exception as e:
         row['status'] = f'ARCHIVE:{type(e).__name__}'
     return row
