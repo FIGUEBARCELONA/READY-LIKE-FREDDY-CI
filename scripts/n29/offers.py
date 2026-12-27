@@ -52,6 +52,8 @@ def listings(tar: tarfile.TarFile, shop: dict) -> list[str]:
 
 def unread(tar: tarfile.TarFile, shop: dict) -> str | None:
     """Return why the shop's product list could not be read, or None when it was: 'no offers' and 'not read' are different facts."""
+    if shop.get('parked'):  # C-215-31: a shop that answered 401/403/429 is not read again in the same pass, even if its list was read before
+        return shop['parked']
     names = {Path(n).name.split('.')[0]: n for n in tar.getnames()}
     for r in shop.get('requests', []):
         if r.get('kind') == 'sitemap' and r.get('http') == 200 and re.search('product', r.get('url', '')) and r.get('sha256') in names:
