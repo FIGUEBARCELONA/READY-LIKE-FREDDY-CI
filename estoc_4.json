@@ -1,0 +1,684 @@
+{
+ "contract": "RLF-OFERTA-FP/1.0",
+ "shops": [
+  {
+   "host": "80-vintage.com",
+   "listed": 1,
+   "addresses": 899,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "arizonavintage.com",
+   "listed": 0,
+   "addresses": 31,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "bethrifty.store",
+   "listed": 0,
+   "addresses": 0,
+   "unread": "NO_PRODUCT_SITEMAP",
+   "state": "READ"
+  },
+  {
+   "host": "candystrtwr.com",
+   "listed": 5,
+   "addresses": 747,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "clubestetico.com",
+   "listed": 27,
+   "addresses": 1004,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "dogdaysofsummer.at",
+   "listed": 1,
+   "addresses": 1094,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "flamavintage.com",
+   "listed": 2,
+   "addresses": 1072,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "ghettoapparel.eu",
+   "listed": 0,
+   "addresses": 16,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "impalavintage.com",
+   "listed": 0,
+   "addresses": 0,
+   "unread": "NO_PRODUCT_SITEMAP",
+   "state": "READ"
+  },
+  {
+   "host": "labonnetenue.com",
+   "listed": 3,
+   "addresses": 1011,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "localvintagedealer.de",
+   "listed": 0,
+   "addresses": 0,
+   "unread": "ROBOTS_UNREADABLE_AFTER_RETRY",
+   "state": "READ"
+  },
+  {
+   "host": "messinahembry.com",
+   "listed": 0,
+   "addresses": 1040,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "newretro.ro",
+   "listed": 0,
+   "addresses": 0,
+   "unread": "ROBOTS_UNREADABLE_AFTER_RETRY",
+   "state": "READ"
+  },
+  {
+   "host": "paydayvintage.com",
+   "listed": 0,
+   "addresses": 17,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "raybrumby.com",
+   "listed": 0,
+   "addresses": 0,
+   "unread": "ROBOTS_UNREADABLE_AFTER_RETRY",
+   "state": "READ"
+  },
+  {
+   "host": "retrove.de",
+   "listed": 1,
+   "addresses": 207,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "www.seaanemoneonline.com",
+   "listed": 0,
+   "addresses": 0,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "soldoutvintage.com",
+   "listed": 0,
+   "addresses": 0,
+   "unread": "HTTP_403",
+   "state": "READ"
+  },
+  {
+   "host": "terrace-collective.com",
+   "listed": 0,
+   "addresses": 0,
+   "unread": "DNS_NXDOMAIN",
+   "state": "READ"
+  },
+  {
+   "host": "tmcvintage.com",
+   "listed": 0,
+   "addresses": 52,
+   "unread": "NO_PRODUCT_SITEMAP",
+   "state": "READ"
+  },
+  {
+   "host": "vendora.gr",
+   "listed": 0,
+   "addresses": 0,
+   "unread": "NO_PRODUCT_SITEMAP",
+   "state": "READ"
+  },
+  {
+   "host": "vintagegyvulys.com",
+   "listed": 3,
+   "addresses": 1005,
+   "unread": null,
+   "state": "READ"
+  },
+  {
+   "host": "vivastreet.it",
+   "listed": 0,
+   "addresses": 0,
+   "unread": "ROBOTS_UNREADABLE_AFTER_RETRY",
+   "state": "READ"
+  }
+ ],
+ "rows": [
+  {
+   "host": "80-vintage.com",
+   "url": "https://80-vintage.com/product/fred-perry-pink-shirt/",
+   "at_utc": "2026-12-27T15:38:38.498214+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "f2c7223a37e7d3ac61e605392c07f27dcae5be19a10bba2f22e15a5099261b4d",
+   "price": "750",
+   "currency": "THB",
+   "availability": "instock",
+   "title": "เสื้อเชิ้ต Fred Perry | เสื้อเชิ้ตมือสอง"
+  },
+  {
+   "host": "candystrtwr.com",
+   "url": "https://candystrtwr.com/products/fred-perry-crewneck-m-1",
+   "at_utc": "2026-12-27T15:39:01.303313+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "91df3cb0cfdc3539c8c0fd7bad077f44075084ac946114271d39213199f28aed",
+   "price": "41.95",
+   "currency": "EUR",
+   "availability": "instock",
+   "title": "Fred Perry Crewneck (M)"
+  },
+  {
+   "host": "candystrtwr.com",
+   "url": "https://candystrtwr.com/products/fred-perry-1-4-quarter-zip-up-xl",
+   "at_utc": "2026-12-27T15:39:21.737362+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "f0fae55304ccd3eafa2ebec19924455c5995c4d514d3be92c1ea7701fc3c441f",
+   "price": "50.95",
+   "currency": "EUR",
+   "availability": "instock",
+   "title": "Fred Perry 1/4 Quarter Zip Up (XL)"
+  },
+  {
+   "host": "candystrtwr.com",
+   "url": "https://candystrtwr.com/products/fred-perry-klasszikus-rovid-ujju-poloing",
+   "at_utc": "2026-12-27T15:39:42.235888+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "c45534da529625f7ac283fea31e30f97cb23f144efa2a19676a7c01006a2237e",
+   "price": "27.95",
+   "currency": "EUR",
+   "availability": "instock",
+   "title": "Fred Perry Poloshirt (L)"
+  },
+  {
+   "host": "candystrtwr.com",
+   "url": "https://candystrtwr.com/products/fred-perry-klasszikus-rovid-ujju-poloing-1",
+   "at_utc": "2026-12-27T15:40:02.685684+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "9030119065672afe0dd97dc555e80f3ec0b2caefded61d32d20b3fd748147922",
+   "price": "27.95",
+   "currency": "EUR",
+   "availability": "instock",
+   "title": "Fred Perry Poloshirt (L)"
+  },
+  {
+   "host": "candystrtwr.com",
+   "url": "https://candystrtwr.com/products/fred-perry-full-zip-up-l",
+   "at_utc": "2026-12-27T15:40:23.112766+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "64f5aa2ef66b572047f4b5b01f9d2bdffe66e3c06e77192df223f0e10b5912c3",
+   "price": "55.95",
+   "currency": "EUR",
+   "availability": "instock",
+   "title": "Fred Perry Full Zip Up (L)"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-80s-vintage-tennis-shorts-52-l-1",
+   "at_utc": "2026-12-27T15:40:43.734853+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "a2154c21664a901513327890f44fc880f38ce5a32bdfa3635a57b00dcb281f75",
+   "price": 25.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry 80s Vintage Tennis Shorts - 54 / XL"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-overshirt-56",
+   "at_utc": "2026-12-27T15:41:04.022947+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "26b91631d373248bde1926f4b079f005993e88883a4fe9331605e5909679b3f6",
+   "price": 45.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80s Overshirt - Deadstock - XL / 56 - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-overshirt-2-56-xl",
+   "at_utc": "2026-12-27T15:41:24.313513+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "7c1a10b395478bb013702b05b2fd4fafbc7c45b950025882e2506860ae8cfd0b",
+   "price": 45.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80s Overshirt - Deadstock - 56 / XL - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-overshirt-light-blue-52-l",
+   "at_utc": "2026-12-27T15:41:44.607957+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "e32d9bdcbec62df3c8caaedcf9376c279e3f2e9ab2aa9ec36976c22f493b03a6",
+   "price": 59.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80s  Overshirt Light Blue - Deadstock - 52 / L - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-wool-coat-navy-52-l",
+   "at_utc": "2026-12-27T15:42:04.909730+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "875fdad9d43065c6d7da48f095c8516004b7deef7e530dd8fcd467159f52061f",
+   "price": 79.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80s Wool Coat Navy - Deadtsock - 52 / L - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-anorak-58-xxl",
+   "at_utc": "2026-12-27T15:42:25.204901+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "78d18a44da25ab39a64fa61645f67cedc5b515acdc1540baf3f1bc03dedd2770",
+   "price": 59.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80s Anorak Brown-beige - Deadstock - 56 / XL - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-anorak-54-l",
+   "at_utc": "2026-12-27T15:42:45.492033+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "0261afe28f860729f988034237879052df8b9631b5895179e0ba1499e86275f6",
+   "price": 59.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Anorak Brown-beige - Deadstock - 54 / L - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-anorak-54-l-1",
+   "at_utc": "2026-12-27T15:43:05.799979+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "13405fa95d5e097c5c17ec17f713fd58387d1df0de7668e3c17cb8283ae28123",
+   "price": 59.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80s Anorak Light-beige - Deadstoock - 54 / L - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-anorak-light-beige-54-l",
+   "at_utc": "2026-12-27T15:43:26.108533+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "9543ebc6d49bc3097432798071340bb0b7cf1f78e76828f90b56f4674ed10605",
+   "price": 79.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80s Anorak Light-beige - Deadstock - 58 / XXL - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-red-cardigan-8-xxl",
+   "at_utc": "2026-12-27T15:43:46.435443+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "8c1f1c537ad60505be7bbb310c895f905b284f29ff8cc986d3d614b9d4a035ce",
+   "price": 49.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80 Red Cardigan - Deadstock - 4 / M - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-red-cardigan-8-xxl-1",
+   "at_utc": "2026-12-27T15:44:06.723367+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "00346bd20f3bc036f6246153029915783a02ab404835174e0f33a1a63f43d9d0",
+   "price": 49.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80s Red Cardigan - Deadstock - 8 / XXL - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-vintage-80-v-neck-knit-sweater-deadstock-2-s-made-in-spain",
+   "at_utc": "2026-12-27T15:44:27.008100+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "126c7758d64a014b81d02aeb1dd63b3ff6e532f21569fffcdf7ef2140ebebe90",
+   "price": 29.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80 V-Neck Knit Sweater - Deadstock - 2 / S - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-vintage-80-v-neck-knit-sweater-deadstock-2-s-made-in-spain-1",
+   "at_utc": "2026-12-27T15:44:47.301791+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "55a50d35acd1f8d586aa4f3b7ed453cd79473eb123052dce23c26be5dcf27f44",
+   "price": 29.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80 V-Neck Knit Sweater - Deadstock - 2 / S - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-vintage-80-v-neck-knit-sweater-deadstock-3-m-made-in-spain",
+   "at_utc": "2026-12-27T15:45:07.600565+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "b46aa187c47423be7d5dff643fdf85ca7fd6258a8a691aeac1c2acc1e349c9b6",
+   "price": 49.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80 V-Neck Knit Sweater - Deadstock - 3 / M - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-vintage-80-v-neck-knit-sweater-deadstock-3-m-made-in-spain-1",
+   "at_utc": "2026-12-27T15:45:27.864351+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "6f57f840a1134e3aa019c9b7b89e2c16fb32b3498c55202ced995221afc9df89",
+   "price": 35.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80 V-Neck Knit Sweater - Deadstock - 3 / M - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-vintage-80-v-neck-knit-sweater-deadstock-3-m-made-in-spain-2",
+   "at_utc": "2026-12-27T15:45:48.153700+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "fc892b5c32a12aefdca4b4edafaae193eb7ffc94a2985f87af32789301416f62",
+   "price": 45.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80 V-Neck Knit Sweater - Deadstock - 3 / M - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-vintage-80-v-neck-knit-sweater-deadstock-3-m-made-in-spain-3",
+   "at_utc": "2026-12-27T15:46:08.417668+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "3b071623001a360e56ed1f756adee7765f5aa307d58061995d0f2088b71d8be5",
+   "price": 35.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80 V-Neck Knit Sweater - Deadstock - 3 / M - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-vintage-80-v-neck-knit-sweater-deadstock-3-m-made-in-spain-4",
+   "at_utc": "2026-12-27T15:46:28.726458+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "7215aeaacfbb5c7ae5daf015df7937882a26b703ced1a9b988628a3e5ab83b43",
+   "price": 45.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry Vintage 80 V-Neck Knit Sweater - Deadstock - 3 / M - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-80s-tennis-polo-shirt-xl-made-in-england",
+   "at_utc": "2026-12-27T15:46:49.010463+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "cb1716abed7b0559935858425b372db948351335fb388af8c9c91927860af879",
+   "price": 29.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry 80s Tennis Polo Shirt - XL - Made in England"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-80s-vintage-kids-navy-shorts-2-xxs-made-in-spain",
+   "at_utc": "2026-12-27T15:47:09.323492+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "0283fdcc41ba83c81513d5c7f2edac2e2a703c7ee0e204a2dc6ce82d022269b7",
+   "price": 15.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry 80s Vintage Kids Navy Shorts - 2 /  XXS - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-80s-vintage-kids-azzuro-shorts-3-xs-made-in-spain-kopie",
+   "at_utc": "2026-12-27T15:47:29.631066+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "0dec05aa648cbaedcedba7e13d3ed48fe906e4c5254103beec4e5dd5cfbee525",
+   "price": 15.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry 80s Vintage Kids Azzuro Shorts - 3 /  XS - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-80s-vintage-navy-pinstripe-shorts-3-s-made-in-spain",
+   "at_utc": "2026-12-27T15:47:49.909796+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "17d9865a486c74ccc097dc333a55a37d8c4b2d4d0b7ba3520fd9706d17d4a98d",
+   "price": 15.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry 80s Vintage Navy Pinstripe Shorts - 3 /  S - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-80s-vintage-kids-white-shorts-2-xxs-made-in-spain",
+   "at_utc": "2026-12-27T15:48:10.205454+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "27ec1a76648f35353291bd9327cf4d0542918c4c0ddc876c67cfd3e3f5fd3cc9",
+   "price": 10.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry 80s Vintage Kids White Shorts - 2 / XS - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-80s-vintage-kids-white-shorts-3-xs-made-in-spain",
+   "at_utc": "2026-12-27T15:48:30.486118+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "299ebaef72ba298150dce368325fad73eace53aacfd1f6845cab5601f8b37efe",
+   "price": 15.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry 80s Vintage Kids White Shorts - 3 / XS - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-80s-vintage-kids-white-shorts-4-s-made-in-spain",
+   "at_utc": "2026-12-27T15:48:50.778670+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "7797205b0ee28a12c50b55d1a6888c9ca49606814eabc3cb11faedfe3cc81565",
+   "price": 15.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry 80s Vintage Kids White Shorts - 4 / S - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-80s-vintage-kids-white-red-shorts-3-xs-made-in-spain",
+   "at_utc": "2026-12-27T15:49:11.067328+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "03c6336441e7b95f387432a36ba7ac8ef809342b7068e4b145dfd1d6a5a5f649",
+   "price": 15.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry 80s Vintage Kids White/Red Shorts - 3 / XS - Made in Spain"
+  },
+  {
+   "host": "clubestetico.com",
+   "url": "https://clubestetico.com/products/fred-perry-80s-vintage-tennis-shorts-52-m-made-in-italy",
+   "at_utc": "2026-12-27T15:49:31.323549+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "3b68adaf21b8c5d014c3c73494463bae345658b9f30925fb3b04516aa483cc60",
+   "price": 45.0,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Fred Perry 80s Vintage Tennis Shorts - 52 / M - Made in Italy"
+  },
+  {
+   "host": "dogdaysofsummer.at",
+   "url": "https://dogdaysofsummer.at/en/p/white-fred-perry-t-shirt",
+   "at_utc": "2026-12-27T15:49:51.723406+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "c59aa788a8c689f06719457402643063e31cb20c8c64ea446141ea1fdce57241",
+   "price": "32.00",
+   "currency": "EUR",
+   "availability": "instock",
+   "title": "Fred Perry"
+  },
+  {
+   "host": "flamavintage.com",
+   "url": "https://flamavintage.com/producto/chaqueta-fred-perry-dual-blue-xl/",
+   "at_utc": "2026-12-27T15:50:13.103421+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "6dfeca37cb0579ebcdf53f77d31ed50d041c01e966aa85c9fbf6fb8e5753c8fe",
+   "price": null,
+   "currency": null,
+   "availability": null,
+   "title": "Chaqueta Fred Perry Dual Blue XL – Flama Vintage"
+  },
+  {
+   "host": "flamavintage.com",
+   "url": "https://flamavintage.com/producto/jersey-fred-perry-basic-black-xl/",
+   "at_utc": "2026-12-27T15:50:33.703857+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "7fe23bc86136d81ae5a1dfce81dec5fe6466c57476e9bb0a575c26cf7781d8ab",
+   "price": null,
+   "currency": null,
+   "availability": null,
+   "title": "Jersey Fred Perry Basic Black XL – Flama Vintage"
+  },
+  {
+   "host": "labonnetenue.com",
+   "url": "https://labonnetenue.com/products/t-shirt-stussy-x-fred-perry-vintage-made-in-portugal-m",
+   "at_utc": "2026-12-27T15:50:54.543641+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "e827479242dfe312217be4a42b5f70518b8b012ee67725fb72b6e3bfdd8cd7b1",
+   "price": 49.99,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "T-shirt Stussy x Fred Perry vintage Made in Portugal - M"
+  },
+  {
+   "host": "labonnetenue.com",
+   "url": "https://labonnetenue.com/products/veste-vintage-fred-perry-vert",
+   "at_utc": "2026-12-27T15:51:15.041577+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "570aa5f6a0bb24a56f2f41024f0efa178b04c7005fe5a693b22fb630d1748cdb",
+   "price": 49.99,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Veste vintage Fred Perry vert"
+  },
+  {
+   "host": "labonnetenue.com",
+   "url": "https://labonnetenue.com/products/veste-fred-perry-bleu-m",
+   "at_utc": "2026-12-27T15:51:35.538445+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "706f3e7d6c63e078001966b3ef719c3902714d9ac75cc4def7121edeb2e89d69",
+   "price": 49.99,
+   "currency": "EUR",
+   "availability": "outofstock",
+   "title": "Veste Fred Perry bleu - M"
+  },
+  {
+   "host": "retrove.de",
+   "url": "https://retrove.de/products/fred-perry-polo-kurzarm-schwarz-rot",
+   "at_utc": "2026-12-27T15:51:56.397475+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "3ea44d2c85e0f0352c5b49a8499ae57d2acb6eb7054fd39d7e5ac9da460f138a",
+   "price": "37.95",
+   "currency": "EUR",
+   "availability": "instock",
+   "title": "Fred Perry Polo Kurzarm Schwarz/Rot (S)"
+  },
+  {
+   "host": "vintagegyvulys.com",
+   "url": "https://vintagegyvulys.com/products/fred-perry-vintage-polo-shirt-size-l",
+   "at_utc": "2026-12-27T15:52:16.945635+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "5a37be1689508a70c43631530b23021843d225635d4141d06263f53f43ca21a2",
+   "price": 20.0,
+   "currency": "EUR",
+   "availability": "instock",
+   "title": "Fred Perry Vintage Polo Shirt Size: L"
+  },
+  {
+   "host": "vintagegyvulys.com",
+   "url": "https://vintagegyvulys.com/products/fred-perry-vintage-polo-shirt-size-xl",
+   "at_utc": "2026-12-27T15:52:37.246589+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "6a86cb52348fc69456fdc2270f3344330151512374e9f077ddefa365d0a195c7",
+   "price": 20.0,
+   "currency": "EUR",
+   "availability": "instock",
+   "title": "Fred Perry Vintage Polo Shirt Size: XL"
+  },
+  {
+   "host": "vintagegyvulys.com",
+   "url": "https://vintagegyvulys.com/products/fred-perry-vintage-stripped-shirt-size-xl",
+   "at_utc": "2026-12-27T15:52:57.532124+00:00",
+   "http": 200,
+   "state": "CAPTURED",
+   "sha256": "d8892e285c17ca47928ad06ebf6160aa05b166ac2ad2760f06ef4b63a2a41edd",
+   "price": 20.0,
+   "currency": "EUR",
+   "availability": "instock",
+   "title": "Fred Perry Vintage Stripped Shirt Size: XL"
+  }
+ ]
+}
