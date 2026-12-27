@@ -55,8 +55,15 @@ def member(it, tries=8):
         wait = min(wait * 2, 240.0)
     else:
         raise OSError('archive gave up')
-    http = raw.partition(b'\r\n\r\n')[2]
-    head, _, body = http.partition(b'\r\n\r\n')
+    # a WARC record has its own header block; the ARC files of 2008 to 2012 have one line (address, IP, date, type, length) before the answer
+    if raw[:5] == b'WARC/':
+        http = raw.partition(b'\r\n\r\n')[2]
+    else:
+        line, _, rest = raw.partition(b'\n')
+        http = rest[:int(line.split()[-1])]
+    head, sep, body = http.partition(b'\r\n\r\n')
+    if not sep:
+        head, _, body = http.partition(b'\n\n')
     body = body[:-4] if body.endswith(b'\r\n\r\n') else body
     ok = base64.b32encode(hashlib.sha1(body).digest()).decode() == it['digest']
     if re.search(rb'(?im)^content-encoding:\s*gzip', head) and body[:2] == b'\x1f\x8b':
