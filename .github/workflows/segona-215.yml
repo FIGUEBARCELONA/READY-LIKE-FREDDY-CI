@@ -35,12 +35,6 @@ jobs:
           - {chunk: 15, hosts: "../h215/hosts_15.json"}
           - {chunk: 16, hosts: "../h215/hosts_16.json"}
           - {chunk: 17, hosts: "../h215/hosts_17.json"}
-          - {chunk: 18, hosts: "../h215/hosts_18.json"}
-          - {chunk: 19, hosts: "../h215/hosts_19.json"}
-          - {chunk: 20, hosts: "../h215/hosts_20.json"}
-          - {chunk: 21, hosts: "../h215/hosts_21.json"}
-          - {chunk: 22, hosts: "../h215/hosts_22.json"}
-          - {chunk: 23, hosts: "../h215/hosts_23.json"}
     steps:
       - uses: actions/checkout@v4
       - name: S01-S12 collection (GET only, robots fail-closed, >= 6 s per domain, no cart, checkout or account)
