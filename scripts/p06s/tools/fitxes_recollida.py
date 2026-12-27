@@ -644,7 +644,7 @@ def _brand_pages(rp: urllib.robotparser.RobotFileParser, scheme: str, netloc: st
     for index in [u for u in dict.fromkeys(links) if BRAND_INDEX.search(urllib.parse.urlsplit(u).path)][:2] if not found else []:
         page = Links()
         page.feed(read(index, 'brand_index').decode('utf-8', 'replace'))
-        found += named([urllib.parse.urljoin(index, href).split('#')[0] for href, _ in page.links])
+        found += named([_own_scheme(urllib.parse.urljoin(index, href).split('#')[0], netloc, scheme) for href, _ in page.links])
     for url in dict.fromkeys(found):
         for _ in range(MAX_BRAND_PAGES):
             follow = next_page(read(url, 'brand_list'))
