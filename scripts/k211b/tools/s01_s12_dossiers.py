@@ -35,6 +35,7 @@ import tarfile
 from pathlib import Path
 from typing import Any
 
+from commercial.tax_id import es_nif_ok
 from projects.rlf_suppliers_eu27.supplier_eligibility import EXCLUDED_PLATFORMS, evaluate_supplier
 from shared.rlf_core.exit_contract import make_result
 from tools import fitxes_recollida as frc
@@ -47,7 +48,7 @@ CHECKS = ('S01_LEGAL_ID', 'S02_EU', 'S03_SECOND_HAND', 'S04_OWN_WEBSITE', 'S05_I
 RULE = 'D-075-01 + B02-16 lot 101 + D-111-02/03/04 (N-09, lot 127) + D-111-01 (N-10, lot 128) + C-187-01 (país de l’avís legal) + C-190-01 (bloc legal únic)'
 BLOCK = ('S04_OWN_WEBSITE', 'S05_INDIVIDUAL_PRODUCT_URL', 'S07_REAL_THIRD_PARTY_PHOTO', 'S08_TEXT_AND_ATTRIBUTES', 'S09_ADD_TO_CART')
 LEGAL = {'DE': r'\b(GmbH|UG|e\.\s?K\.|GbR|KG|AG|e\.\s?V\.|gGmbH|Inhaber(?:in)?|Inh\.)', 'AT': r'\b(GmbH|e\.\s?U\.|OG|KG|AG|Verein|Inhaber(?:in)?|UID|FN\s?\d+\s?[a-z]?)',
-         'FR': r'\b(SARL|SAS|SASU|EURL|SIRET|SIREN|RCS|auto-?entrepreneur|micro-?entreprise|association)', 'ES': r'\b(S\.\s?L\.|S\.\s?A\.|CIF|NIF|aut[oó]nom[oa])',
+         'FR': r'\b(SARL|SAS|SASU|EURL|SIRET|SIREN|RCS|auto-?entrepreneur|micro-?entreprise|association)', 'ES': r'\b(S\.\s?L\.?|S\.\s?A\.?|(?<=[A-ZÀ-Ú]\s)S,\s?L\b|CIF|NIF|aut[oó]nom[oa])',
          'IT': r'\b(S\.r\.l\.|S\.p\.A\.|s\.n\.c\.|s\.a\.s\.|P\.\s?IVA|Partita IVA|ditta individuale|cooperativa)'}
 ADDR = {k: r'\b\d{4,5},?\s+\(?\s*\w+' for k in LEGAL}
 # Lot 107: resta de la UE-27 (forma jurídica o identificador oficial, format de codi postal i nom del país o capital).
@@ -172,6 +173,9 @@ SPAIN_EXPLICIT = re.compile(r'Spanien|\bSpain\b|España|Espagne|Spagna|Spanje|Hi
                             # d'enviament per a tota la UE («EU (Europese Unie): €12,95») a la política d'enviament
                             r'\b(?:within|to|across|throughout)\s+(?:the\s+)?(?:European\s+Union|EU|Europe)\b|\b(?:all|every)\s+(?:European|EU)\s+(?:countries|member\s+states)|'
                             r'\b(?:binnen|naar)\s+(?:de\s+)?(?:EU|Europa|Europese\s+Unie)\b|\binnerhalb\s+(?:der\s+)?(?:EU|Europäischen\s+Union|Europas)\b|'
+                            # C-211-63: «in die Mitgliedstaaten der Europäischen Union» i les tarifes amb una llista de codis ISO («Europa 2 (FR, IT, ES, PT)»)
+                            r'\b(?:in|to|into)\s+(?:die|alle|the|all)\s+(?:Mitgliedstaaten|member\s+states)\s+(?:der|of\s+the)\s+(?:EU\b|Europäischen\s+Union|European\s+Union)|'
+                            r'(?-i:[(](?:[A-Z]{2},\s*){1,30}ES(?:,\s*[A-Z]{2}){1,30}\)|\(ES(?:,\s*[A-Z]{2}){2,30}\)|\((?:[A-Z]{2},\s*){2,30}ES\))|'
                             r'dans\s+l[\'’]Union\s+européenne|\b(?:EU|Europese\s+Unie|Europäische\s+Union|Union\s+européenne|Unión\s+Europea)\s*(?:\([^)]{0,25}\))?\s*:\s*€\s?\d', re.I)
 NEGATION = re.compile(r'\b(?:kein\w*|nicht|leider|nur|ausgenommen|außer|ausser|pas|sauf|except\w*|not|no|non|tranne|salvo|excepto|'
                       r'niet|geen|uitgezonderd|nie|ne|nezasíláme|nedoručujeme|inte|ej|ikke|ei|não|nao|nu|nem|δεν|όχι|nav|nėra|не|ma|'
@@ -387,7 +391,23 @@ def legal_block(text: str, country: str | None = None, window: int = 200) -> tup
             if not NON_EU.search(win) and _addr_near(win, k, need_word=not known):
                 hits[k] = m
                 break
+    if country == 'ES' and not hits and (m := _es_nif_and_street(text)):
+        return 'ES', m
     return next(iter(hits.items())) if len(hits) == 1 else None
+
+
+SITE_USE = re.compile(r'condiciones\s+(?:generales\s+)?de\s+(?:uso|acceso)|condicions\s+d[’\'](?:ús|accés)|Nutzungsbedingungen|condizioni\s+d[’\']uso|conditions\s+d[’\']utilisation|terms\s+of\s+use', re.I)
+ES_NIF = re.compile(r'(?<!\w)(?:C\.?\s?I\.?\s?F|N\.?\s?I\.?\s?F|D\.?\s?N\.?\s?I)\.?\s?(?:n[ºo°]?\.?)?\s?:?\s?([A-Z0-9]-?\d{7}-?[A-Z0-9])(?!\w)', re.I)
+ES_STREET = re.compile(r'(?<!\w)(?:calle|c/|carrer|avda\.?|avenida|avinguda|pla[zç]a|paseo|passeig|ronda|camino|pol[íi]gono)\s?[^:;|]{2,60}?\d{1,4}\b[^:;|]{0,40}?(?<!\d)'
+                       r'(?:0[1-9]|[1-4]\d|5[0-2])\d{3}\b,?\s+[A-ZÀ-Ú]\w+', re.I)
+
+
+def _es_nif_and_street(text: str) -> re.Match | None:
+    """C-211-55. Args: text de l'avís legal d'una botiga del domini espanyol. Returns: la coincidència del NIF si el text en publica un amb la
+    seva etiqueta i el caràcter de control oficial correcte, i també una adreça postal espanyola completa (via, número, codi postal i
+    població) encara que sigui a un altre paràgraf de la mateixa pàgina (l'avís legal al cos i la botiga al peu); None si en falta cap."""
+    nif = next((m for m in ES_NIF.finditer(text) if es_nif_ok(re.sub(r'\W', '', m[1]).upper())), None)
+    return nif if nif and ES_STREET.search(text) else None
 
 
 # C-189-04: declaració de segona mà a nivell de botiga (inici, condicions, preguntes freqüents). Només termes inequívocs: mai
@@ -616,6 +636,23 @@ NOT_FOUND = re.compile(r'\b404\b|seite (?:wurde )?nicht gefunden|page (?:not fou
                        r'cette page n.existe pas|diese seite existiert nicht', re.I)
 
 
+def countries_served(body: bytes | None) -> set[str] | None:
+    """C-215-17. Args: resposta de `/meta.json`. Returns: països amb enviament configurat a una botiga Shopify, o None si no ho diu. La llista peca
+    per excés (també hi surten mercats sense activar): que hi falti Espanya ho decideix, que hi sigui no n'hi ha prou (`sells_to_spain`)."""
+    try:
+        data = json.loads(body or b'')
+    except ValueError:
+        return None
+    listed = data.get('ships_to_countries') if isinstance(data, dict) and data.get('myshopify_domain') else None
+    return {str(c).upper() for c in listed} if isinstance(listed, list) and listed else None
+
+
+def sells_to_spain(home: bytes | None) -> bool:
+    """C-215-17. Args: HTML de l'inici. Returns: si el selector de país de la botiga (només països on ven) ofereix Espanya."""
+    text = (home or b'').decode('utf-8', 'replace')
+    return bool(re.search(r'name=["\'](?:country_code|locale_code)["\']', text) and re.search(r'\b(?:data-value|value|data-country(?:-code)?)=["\']ES["\']', text))
+
+
 def _page_is_real(col: Collection, kind: str, sha: str, pages: dict[str, str]) -> bool:
     """Returns: False si la pàgina d'un tipus de política és la pàgina d'inici o una plantilla «no trobada»."""
     if kind == 'home':
@@ -733,7 +770,8 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
     # 6 productes amb URL #item-N) o diversos Product independents no és la URL pròpia d'una peça. Les variants d'un ProductGroup
     # (hasVariant, p. ex. Shopify) sí ho són.
     # C-211-42: una fitxa recollida per una versió anterior, que no hi va trobar cap dada, es torna a llegir de la pàgina custodiada
-    saved = [p if p.get('jsonld_products') or p.get('html_card') or col.page(p.get('sha256')) is None
+    # i C-211-56: també la que hi va trobar un producte sense preu
+    saved = [p if (p.get('jsonld_products') or p.get('html_card')) and p.get('price') or col.page(p.get('sha256')) is None
              else {**p, **frc.product_info(p['url'], p['sha256'], col.page(p['sha256']))} for p in r.get('products', [])]
     prods = [p for p in saved if (p.get('jsonld_products') or p.get('html_card')) and not GIFT.search(f"{p.get('url', '')} {p.get('name') or ''}")
              and not (p['jsonld_products'] > 1 and _is_listing(col.page(p.get('sha256'))))]
@@ -840,6 +878,7 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
         area = DELIVERY_AREA.search(ver)
         dom = DOMESTIC.search(ver) or DOMESTIC_EU.search(ver) or area
         es = ships_to_spain(ver)
+        served = countries_served(col.page(pg['destins'])) if pg.get('destins') else None
         spanish = country == 'ES'  # C-189-05: una botiga establerta a Espanya hi envia amb el seu enviament domèstic
         if spanish:
             dom, es = None, es or s11t.DELIVERY.search(ver)
@@ -849,13 +888,22 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             checks['S11_TERMS_LOGISTICS'] = unk('enviament declarat limitat però també s’esmenta un destí estranger: contradicció a revisar', [ver_sha])
         elif dom:
             checks['S11_TERMS_LOGISTICS'] = ev(ver_sha, 'FAIL', f'àrea de lliurament declarada que no inclou Espanya: «{_excerpt(ver, dom)}»')
-        elif es:
+        elif es and not spanish and served is not None and 'ES' not in served:
+            checks['S11_TERMS_LOGISTICS'] = unk('la política diu que envia a Espanya però el sistema de la botiga no l’inclou (C-215-17): contradicció a revisar', [ver_sha, pg['destins']])
+        elif not es and served is not None and 'ES' not in served:
+            checks['S11_TERMS_LOGISTICS'] = ev(pg['destins'], 'FAIL', f'C-215-17: el sistema de la botiga envia a {len(served)} països i Espanya no hi és')
+        elif not es and served is not None and not sells_to_spain(col.page(pg['home']) if pg.get('home') else None):
+            checks['S11_TERMS_LOGISTICS'] = {**unk('C-215-17: la botiga té enviament a Espanya configurat però no consta que hi vengui (selector de país de l’inici)', [ver_sha, pg['destins']]),
+                                             'missing_field': 'S11.espanya_pais_de_venda'}
+        elif es or served is not None:
             # N-10 (D-111-01): a més del destí, el termini d'entrega a Espanya declarat ha de ser ≤5 dies laborables (cas pitjor, D-211-03)
             home = re.compile(COUNTRYWORD[country], re.I) if country in COUNTRYWORD else None
             term = s11t.evaluate(ver, home, domestic_is_spain=spanish, working_only=wd_only)
-            where = (f'botiga establerta a Espanya, enviament domèstic (C-189-05): «{_excerpt(ver, es)}»' if spanish
+            where = (f'botiga establerta a Espanya, enviament domèstic (C-189-05): «{_excerpt(ver, es)}»' if spanish and es
+                     else 'la botiga ven a Espanya (selector de país) i hi té enviament configurat (C-215-17)' if not es
                      else f'enviament a Espanya o a tota la UE: «{_excerpt(ver, es)}»')
             best = next((x for x in term['terms'] if x['destination'] == term['destination_level'] and not x['handling']), None)
+            ship_src = [ver_sha] if es else [ver_sha, pg['destins']]
             if term['status'] in ('PASS', 'FAIL'):
                 c = ev(ver_sha, term['status'], f"{term['reason']}; {where}")
                 if c['status'] == term['status']:
@@ -863,15 +911,16 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
                               'term_excerpt': best['excerpt'] if best else None, 'rule': s11t.RULE})
                 checks['S11_TERMS_LOGISTICS'] = c
             else:
-                checks['S11_TERMS_LOGISTICS'] = {**unk(f"{where}; {term['reason']}", [ver_sha]), 'missing_field': term['missing_field'],
+                checks['S11_TERMS_LOGISTICS'] = {**unk(f"{where}; {term['reason']}", ship_src), 'missing_field': term['missing_field'],
                                                  'rule': s11t.RULE, 'handling_days': term['handling_days']}
         else:
             checks['S11_TERMS_LOGISTICS'] = unk(f'enviament a Espanya no confirmat a la {ver_from}', [ver_sha, pg.get('agb')])
     s11 = checks.get('S11_TERMS_LOGISTICS')
     spain_ok = bool(s11 and s11['status'] == 'UNKNOWN' and s11.get('missing_field') == 'S11.termini_entrega_espanya')
     if pg.get('agb') and has_withdrawal and (s11 is None or spain_ok or (s11['status'] == 'UNKNOWN' and 'rule' not in s11 and 'contradicció' not in s11['reason'])):
-        # C-189-03: sense declaració a la política, les preguntes freqüents, l'inici i les fitxes de la mateixa botiga (en aquest ordre)
-        others = [pg.get('faq'), pg.get('home')] + ([pg.get('agb')] if country == 'ES' else []) + [p.get('sha256') for p in r.get('products', [])]
+        # C-189-03: sense declaració a la política, les preguntes freqüents, l'inici i les fitxes de la mateixa botiga (en aquest ordre);
+        # C-211-63: amb el destí confirmat i sense termini, també les condicions («w Europie 3–10 dni roboczych»), abans del transportista
+        others = [pg.get('faq'), pg.get('home')] + ([pg.get('agb')] if country == 'ES' or spain_ok else []) + [p.get('sha256') for p in r.get('products', [])]
         for sha in [x for x in dict.fromkeys(others) if x and col.page(x) is not None]:
             txt = SELECTOR_COUNTRIES.sub(' ', SELECTOR_SYMBOL.sub(' ', SELECTOR.sub(' ', col.text(sha))))
             m = ships_near(txt)
@@ -947,6 +996,8 @@ def dossier(col: Collection, r: dict[str, Any], country: str, carriers: list[dic
             if mc := closed_list_without_spain(tc):
                 checks['S11_TERMS_LOGISTICS'] = ev(pg[k], 'FAIL', f'C-211-44: la política d’enviament té una llista tancada de països sense Espanya: «{_excerpt(tc, mc)}»')
                 break
+    if not pg.get('agb') and pg.get('impressum') and SITE_USE.search(col.text(pg['impressum'])):
+        pg = {**pg, 'agb': pg['impressum']}  # C-211-57: l'avís legal que conté les condicions d'ús del web és el text que regula l'accés
     agb = col.text(pg.get('agb'))
     if r.get('robots') in ('ROBOTS_RULE', 'ROBOTS_ABSENT') and agb and prod is not None:
         hit = PROHIBIT.search(DATA_FILE.sub(' ', agb))

@@ -6,7 +6,8 @@ Port a l'arbre del recol·lector del repositori CI (scripts/p02x/b02_16_retry.py
     cistella, checkout, compte o inici de sessió no es demana mai i queda registrada com a `E08_NO_CART_ACCOUNT_PAYMENT`;
   · robots.txt fail-closed: res més enllà de robots.txt si no s'ha llegit (200) o no existeix (404/410);
   · ≥ `min_gap_s` (6 s per defecte) entre dues peticions al mateix domini;
-  · HTTP 401/403/429 atura tota la feina sobre el host (`parked`);
+  · HTTP 401/403/429 atura tota la feina sobre el host (`parked`); una pàgina de control antirobot servida amb HTTP 200 val el mateix
+    (`BOT_CHALLENGE`, C-212-17): s'atura a la primera, no s'evita i no es llegeix com si fos la botiga;
   · verificació del certificat sempre activa; només HTTPS. L'única excepció és el bucle local (127.0.0.1, ::1, localhost) quan
     la política ho permet explícitament (`allow_loopback_http`): la botiga de prova de l'EP-14, mai un host d'Internet;
   · tres intents de diagnosi per host (0 s / ≥60 s / ≥180 s des del primer intent d'aquell host, C-103-01) i àlies www/apex.
@@ -61,7 +62,7 @@ _TERMS_BASE = {
     'agb': r'agb|terms|conditions|geschaeftsbedingungen|geschäftsbedingungen|\bcgv\b|cgv|cgu|condizioni|t[ée]rminos|condiciones|condicions|termes[-_ ]i[-_ ]condicions',  # C-211-20: castellà i català
     'versand': r'versand|shipping|lieferung|delivery|livraison|exp[ée]dition|spedizion|consegna|env[ií]o|enviament',
     'widerruf': r'widerruf|returns?|rueckgabe|rückgabe|retoure|retour|r[ée]tractation|recesso|\bresi\b|\breso\b|devoluci|desist[ie]mi?ent|\bcambios\b',
-    'zahlung': r'zahlung|payment|paiement|pagament|pago|modalit[àa]',
+    'zahlung': r'zahlung|payment|paiement|pagament|pago|modalit[àa]|gu[íi]a[-_ ]de[-_ ]compra|c[óo]mo[-_ ]comprar',  # C-211-56: la guia de compra diu com es paga
     # C-189-03 (lot 189): les preguntes freqüents sovint declaren destins i terminis d'enviament que la botiga no posa enlloc més
     'faq': r'\bfaq\b|preguntas[-_ ]?frecuentes|questions[-_ ]?fr[ée]quentes|h[äa]ufige[-_ ]?fragen|domande[-_ ]?frequenti|\bhelp\b|\baide\b|ayuda|hilfe',
     # C-211-25: moltes botigues vintage només diuen que venen segona mà a «Sobre nosotros»; és l'última pàgina que es busca
@@ -89,6 +90,7 @@ EXTRA = {'impressum': ('/policies/legal-notice', '/impressum'), 'agb': ('/polici
          'zahlung': ('/pages/zahlungsarten', '/zahlungsarten'), 'faq': ('/pages/faq', '/faq')}
 GERMAN_PATHS = frozenset({'/impressum', '/agb', '/versand', '/widerruf', '/pages/zahlungsarten', '/zahlungsarten'})
 _LANG = re.compile(rb'<html[^>]*\blang=["\']?([a-z]{2})', re.I)
+SHOPIFY = re.compile(rb'cdn\.shopify\.com|\.myshopify\.com|/cdn/shop/')
 SITEMAP_PAGE_KINDS = ('versand', 'widerruf', 'faq', 'agb', 'impressum', 'about', 'privacy')  # C-189-03: si l'inici no hi enllaça, es busquen al sitemap de pàgines (C-211-20: també condicions i avís legal)
 BRANDS = ('fred perry', 'stone island', 'lacoste', 'ben sherman', 'lonsdale', 'sergio tacchini', 'fila', 'diadora', 'lyle & scott',
           'c.p. company', 'cp company')
@@ -367,8 +369,22 @@ def alias_of(netloc: str) -> str:
 
 RETRY_429_WAIT_S = 60  # C-203-01: espera abans de l'únic reintent després d'un HTTP 429
 
+# C-212-17: títols de les pàgines de control antirobot (en els idiomes vistos); són pàgines curtes, mai la botiga
+CHALLENGE_TITLE = re.compile(r"^\s*(?:just a moment|one moment,? please|einen moment,? bitte|un moment,? s'il vous pla[iî]t|un momento,? por favor"
+                             r"|attention required!|checking your browser|ddos[- ]guard|verifying you are human|un momento\s*(?:…|\.{3}|$))", re.I)
+CHALLENGE_MAX_BYTES = 60_000
+
+
+def is_challenge(body: bytes) -> bool:
+    """Args: cos d'una resposta HTTP 200. Returns: True si és una pàgina de control antirobot i no el contingut demanat."""
+    if not body or len(body) > CHALLENGE_MAX_BYTES:
+        return False
+    m = re.search(rb'<title[^>]*>(.{0,200}?)</title>', body[:8192], re.I | re.S)
+    return bool(m and CHALLENGE_TITLE.match(m[1].decode('utf-8', 'replace').replace('\u2019', "'").replace('&#39;', "'")))
+
+
 class _Stop(Exception):
-    """El host ha respost 401/403/429: s'atura tota la feina sobre aquest host."""
+    """El host ha respost 401/403/429 o amb un control antirobot: s'atura tota la feina sobre aquest host."""
 
 
 def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], pages: dict[str, bytes], policy: Policy,
@@ -414,6 +430,9 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
         rec['requests'].append(item)
         if st in (401, 403, 429):
             rec['parked'] = f'HTTP_{st}'
+            raise _Stop
+        if st == 200 and is_challenge(body):
+            item['challenge'], rec['parked'] = True, 'BOT_CHALLENGE'
             raise _Stop
         if st == 200:
             fetched[url] = (item, body)
@@ -496,7 +515,7 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
         for name, rx in TERMS.items():
             # C-211-20: primer les adreces que ho diuen; després el text curt d'un enllaç que no és cap fitxa
             matched = [u for u, _ in links if rx.search(u)] or [u for u, t in links if len(t) <= 60 and rx.search(t) and not is_product_path(urllib.parse.urlsplit(u).path)]
-            for u in matched:  # un enllaç de política que porta a la cistella, al checkout o al compte es refusa i queda registrat
+            for u in dict.fromkeys(u for u, t in links if rx.search(u) or rx.search(t)):  # C-211-53: un enllaç de política que porta a la cistella, al checkout o al compte es refusa i queda registrat, tingui o no una altra adreça bona
                 if FORBIDDEN_PATH.search(urllib.parse.urlsplit(u).path or '/'):
                     rec['requests'].append({'url': u, 'kind': name, 'skipped': 'E08_NO_CART_ACCOUNT_PAYMENT'})
             matched = [u for u in matched if not FORBIDDEN_PATH.search(urllib.parse.urlsplit(u).path or '/')]
@@ -510,6 +529,10 @@ def collect(h: dict[str, Any], netloc: str, pacer: Pacer, rec: dict[str, Any], p
                 if g and g[0]['http'] == 200:
                     rec['pages'][name], rec[name + '_url'] = g[0]['sha256'], cand
                     break
+        if SHOPIFY.search(home[1]):  # C-215-17: a quins països envia la botiga, dit pel seu propi sistema (fitxer públic, sense cistella)
+            g = get(f'{scheme}://{netloc}/meta.json', 'destins')
+            if g and g[0]['http'] == 200:
+                rec['pages']['destins'] = g[0]['sha256']
         products()
         hometxt = ' '.join(p.text).lower()
         rec['home_signals'] = {k: (k in hometxt) for k in HOME_SIGNALS}
@@ -624,7 +647,8 @@ def _locs(body: bytes) -> list[str]:
         root = ET.fromstring(body)
     except ET.ParseError:
         return []
-    return [e.text.strip() for e in root.iter() if e.tag.endswith('loc') and e.text]
+    # C-211-56: <image:loc> és una fotografia, no una pàgina («Envios-gratuitos-1.png» no és la política d'enviament)
+    return [e.text.strip() for e in root.iter() if e.tag.endswith('loc') and e.text and not ASSET.search(urllib.parse.urlsplit(e.text.strip()).path)]
 
 
 # C-211-39: obrir, tancar o editar la cistella de la capçalera («cart-drawer», «navbar-cart», «mini-cart») no és comprar aquesta peça
@@ -690,6 +714,9 @@ def product_info(url: str, sha: str | None, body: bytes) -> dict[str, Any]:
         o = lp[0]
         off = o.get('offers')
         off = off[0] if isinstance(off, list) and off else off if isinstance(off, dict) else {}
+        spec = off.get('priceSpecification')
+        spec = spec[0] if isinstance(spec, list) and spec else spec if isinstance(spec, dict) else {}
+        off = {**off, 'price': off.get('price') or spec.get('price'), 'priceCurrency': off.get('priceCurrency') or spec.get('priceCurrency')}  # C-211-56: WooCommerce
         img = o.get('image')
         img = img[0] if isinstance(img, list) and img else img
         brand = o.get('brand')

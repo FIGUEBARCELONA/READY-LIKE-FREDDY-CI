@@ -49,9 +49,11 @@ COLLAB_RULE = 'kb_tipus.OFFICIAL_COLLECTION'
 # Última peça del nom que no és cap dels tipus concrets de la matriu (kb/research_matrix DIMENSIONS_V1).
 OTHER_NAME = re.compile(r'\b(t-?shirts?|tee|dress|skirt|shorts?|trousers?|(sweat|track)?pants?|swimshorts?|overshirt|blazer|tank( top)?|vest)$', re.I)
 # Última peça del nom amb tipus concret: confirma la secció oficial contra una paraula clau que només descriu un detall.
-HEAD_NAME = (('SWEATSHIRT', r'\bsweatshirt$'), ('JACKET', r'\b(jacket|parka|bomber|coat|anorak|gilet)$'), ('JUMPER', r'\bjumper$'),
+HEAD_NAME = (('SWEATSHIRT', r'\bsweatshirt$'), ('JACKET', r'\b(jacket|parka|bomber|coat|anorak|gilet)$'), ('JUMPER', r'\b(jumper|sweater)$'),
              ('POLO', r'\b(polo|polo shirt|piqu[eé] shirt|fred perry shirt)$'), ('CARDIGAN', r'\bcardigan$'),
-             ('ACCESSORIS', r'\b(card ?holder|wallet|bag|scarf|cap|hat|beanie|socks|belt)$'))
+             ('ACCESSORIS', r'\b(card ?holder|wallet|bag|scarf|cap|hat|beanie|socks|belt|gloves)$'))
+# C-211-52: roba que cap tipus concret no pot absorbir, encara que el nom porti una paraula clau («Bomber Tape Swimshorts», «Parka Shirt Dress»).
+PLAIN_NAME = re.compile(r'\b(dress|skirt|(swim)?shorts|trousers)$', re.I)
 CATEGORY = {'the fred perry shirt': 'POLO', 'fred perry shirts': 'POLO', 'polo shirts': 'POLO', 'knitwear': 'JUMPER',
             'coats & jackets': 'JACKET', 'track jackets': 'JACKET', 'sweatshirts': 'SWEATSHIRT', 'footwear': 'CALÇAT',
             **dict.fromkeys(('t-shirts', 't-shirts & tops', 'shirts', 'dresses', 'trousers', 'shorts', 'skirts', 'trousers & skirts'), OTHER),
@@ -81,8 +83,8 @@ def head_fix(name: str, current: str | None) -> str | None:
     """Args: nom oficial i tipus actual. Returns: el tipus de la peça que tanca el nom si contradiu un tipus tret d'una paraula clau
     (C-211-03: «Bomber Collar Polo Shirt» no és una jaqueta). «Piqué shirt» no decideix (també n'hi ha de camiseria) i una peça de punt
     no canvia mai pel nom: la secció oficial de punt inclou polos, jaquetes i armilles."""
-    kind = head_type(name)
-    if kind in (None, current) or current == 'JUMPER' or re.search(r'\bpiqu[eé] shirt$', name, re.I):
+    kind = head_type(name) or (OTHER if PLAIN_NAME.search(name) else None)
+    if kind in (None, current) or current == 'JUMPER' and kind != 'ACCESSORIS' or re.search(r'\bpiqu[eé] shirt$', name, re.I):
         return None
     return kind
 
@@ -212,6 +214,16 @@ def listing_category(conn: sqlite3.Connection) -> dict[str, tuple[str, str]]:
     return {sku: min(by.items()) for sku, by in found.items() if len({CATEGORY[label.lower()] for label in by}) == 1}
 
 
+def name_url(conn: sqlite3.Connection, ident: str, sku: str, name: str) -> str:
+    """C-211-52. Args: connexió, identitat, SKU i nom. Returns: l'URL oficial menor que declara aquest nom per a aquest SKU encara que
+    l'adreça no porti el SKU (web antiga, 2008-2016); '' si cap evidència del nom no ho fa."""
+    found = [c['url'] for (blob,) in conn.execute(
+        "SELECT e.claims_blob FROM identity_field_evidence f JOIN evidence e ON e.id=f.evidence_id WHERE f.identity_id=? AND f.field_name='canonical_name'", (ident,))
+        for c in entries(blob) if c.get('sku') == sku and c.get('name') and name.lower().endswith(str(c['name']).strip().lower())
+        and re.match(r'https?://(www\.)?fredperry\.com/', c.get('url') or '')]
+    return min(found, default='')
+
+
 def plan(conn: sqlite3.Connection, merged: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """Args: connexió a kb.sqlite i fets oficials per SKU. Returns: SUCCESS amb els canvis (id, SKU, tipus vell i nou, regla, URL)."""
     urls, listed = official_urls(conn, merged), listing_category(conn)
@@ -242,15 +254,20 @@ def plan(conn: sqlite3.Connection, merged: dict[str, dict[str, Any]]) -> dict[st
             hit = (same[0], 'PREFIX', min(urls[ident], default=same[1]))
         if hit is None and (fix := head_fix(name or '', cur)):
             hit = (fix, 'NAME', min(urls[ident], default=''))
+        if hit and hit[1] == 'NAME' and hit[0] != cur and not hit[2]:
+            hit = (hit[0], 'NAME', name_url(conn, ident, sku, name))
         if hit is None:
             counts['UNRESOLVED_' + (cur or 'NONE')] += 1
         elif hit[0] == cur:
             counts['CONFIRMED'] += 1
+        elif hit[:2] == (OTHER, 'NAME') and cur == 'JUMPER' and _prefix(sku) in ('K', 'SK') and not PLAIN_NAME.search(name or ''):
+            counts['KNITWEAR_CODE_KEPT'] += 1  # C-211-52: codi de la família de punt («Cable Knit Tank Top»)
         elif status == 'FULL_CERTIFIED':
             counts['SKIPPED_CERTIFIED'] += 1
         elif not hit[2]:
             counts['NO_OFFICIAL_URL'] += 1
-        elif cur not in (None, OTHER) and hit[1] != 'NAME' and head_type(name or '') != hit[0]:
+        elif cur not in (None, OTHER) and hit[1] != 'NAME' and head_type(name or '') != hit[0] and not (
+                hit[0] == OTHER and PLAIN_NAME.search(name or '')):
             counts['DISCREPANCY'] += 1
         else:
             counts['CHANGED_' + hit[1]] += 1

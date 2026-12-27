@@ -173,6 +173,8 @@ def registers(root: str | Path = '.', vies: bool = False, lucid: bool = False) -
         if lucid:
             from tools import p05_lucid
             out = p05_lucid.complete(out, p05_lucid.load(root))
+            base = Path(root) / p05_vies.BASE_DIR  # C-209-06: una resposta sense nom pren el nom que VIES dona per VALID
+            out = p05_vies.complete_approx(out, p05_vies.approx_load(sorted(p for p in base.glob('run_*') if p.is_dir()) if base.is_dir() else []))
     for cc, typ in (('CZ', 'ICO'), ('EE', 'RK')):
         p = Path(root) / F3_DIR / f'records_{cc}.csv.gz'
         with gzip.open(p, 'rt', encoding='utf-8', newline='') as fh:
