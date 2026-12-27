@@ -1,4 +1,4 @@
-name: "Shop URLs naming Fred Perry and an official code, from the Common Crawl index with archive coordinates, 2025-2026 (lot 215)"
+name: "Shop URLs naming Fred Perry and an official code, from the Common Crawl index with archive coordinates, 2013-2018 (lot 215)"
 on:
   push:
     branches: [qa/ccfp-212]
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 5
-      matrix: {nth: ['2025-30', '2025-33', '2025-38', '2025-43', '2025-47', '2025-51', '2026-04', '2026-08', '2026-12', '2026-21', '2026-30', '2026-39', '2026-17', '2026-25', '2026-34', '2026-43', '2026-47', '2026-51']}
+      matrix: {nth: ['2013-20', '2013-48', '2014-10', '2014-23', '2014-42', '2015-06', '2015-18', '2015-35', '2016-07', '2016-22', '2016-36', '2016-50', '2017-13', '2017-26', '2017-43', '2018-05', '2018-22', '2018-34']}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q duckdb
