@@ -1,0 +1,29 @@
+name: "Guides and directories of second-hand shops in the 27 EU countries (canonical source F2, N-20, lot 215)"
+on:
+  push:
+    branches: [qa/f2-guies-215]
+    paths: ['scripts/guies/**', '.github/workflows/f2-guies-215.yml']
+permissions:
+  contents: write
+concurrency: {group: f2-guies-215}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p data out && python3 scripts/guies/guies.py data | tee out/summary.json
+      - name: "Persist: pages encrypted, facts in plain"
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cp data/fets.json data/f2/manifest.json out/
+          tar -C data -cf run.tar f2 homes.tar prefilter.json
+          sha256sum run.tar > out/plain_sha256.txt
+          openssl cms -encrypt -binary -stream -aes-256-cbc -in run.tar -outform DER -out run.tar.cms scripts/guies/recipient.crt
+          split -b 45m -d -a 3 run.tar.cms out/run.tar.cms.part-
+          cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "F2 guides custody (encrypted) and facts, run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/f2-guies-215-r${{ github.run_number }}

@@ -1,0 +1,1504 @@
+{
+ "contract": "RLF-F2-SEEDS/1.0",
+ "version": "2.0.0",
+ "task": "N-20",
+ "decision": "D-111-06",
+ "created_at": "2026-12-27",
+ "rule": "Llavor = pàgina pública de guia, directori o administració que llista botigues de segona mà d’una ciutat, trobada amb cerca web i registrada amb la consulta i la data. La llavor no és cap font de dades de proveïdor: només aporta enllaços a llocs web candidats. La versió 2 hi afegeix guies de botigues en línia (ciutat «en línia») i guies que abasten més d’un país (país «EU»); no repeteix cap pàgina de la versió 1.",
+ "countries_with_seeds": [
+  "AT",
+  "BE",
+  "BG",
+  "CY",
+  "CZ",
+  "DE",
+  "DK",
+  "EE",
+  "ES",
+  "FI",
+  "FR",
+  "GR",
+  "HR",
+  "HU",
+  "IE",
+  "IT",
+  "LT",
+  "LU",
+  "LV",
+  "MT",
+  "NL",
+  "PL",
+  "PT",
+  "RO",
+  "SE",
+  "SI",
+  "SK"
+ ],
+ "gaps": [],
+ "seeds": [
+  {
+   "id": "F2-101",
+   "country": "AT",
+   "city": "Wien",
+   "url": "https://www.vienna.at/second-hand-und-vintage-shops-in-wien-im-ueberblick/4209262",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "Second Hand Läden Wien Liste vintage Online Shop Österreich",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-102",
+   "country": "AT",
+   "city": "Wien",
+   "url": "https://www.1000thingsmagazine.com/de/a/3292/second-hand/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "Second Hand Läden Wien Liste vintage Online Shop Österreich",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-103",
+   "country": "AT",
+   "city": "Wien",
+   "url": "https://www.1000thingsmagazine.com/de/a/4289/second-hand-shops-teil-2/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "Second Hand Läden Wien Liste vintage Online Shop Österreich",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-104",
+   "country": "AT",
+   "city": "Wien",
+   "url": "https://www.herold.at/blog/ausmisten-flohmarkt-second-hand",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "Second Hand Läden Wien Liste vintage Online Shop Österreich",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-105",
+   "country": "AT",
+   "city": "Wien",
+   "url": "https://www.wien.info/de/sehen-erleben/shopping/vintage-vienna-second-hand-mode-364522",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "Second Hand Läden Wien Liste vintage Online Shop Österreich",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-106",
+   "country": "AT",
+   "city": "Wien",
+   "url": "https://www.ganz-wien.at/lifestyle/second-hand.html",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "Second Hand Läden Wien Liste vintage Online Shop Österreich",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-107",
+   "country": "BE",
+   "city": "en línia",
+   "url": "https://www.elle.be/nl/28403-10-leuke-online-vintage-webshops.html",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste tweedehands vintage kleding webshops België Antwerpen Gent lijst",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-108",
+   "country": "BE",
+   "city": "en línia",
+   "url": "https://www.elle.be/nl/436402-zeldzame-vondsten-scoren-deze-vintage-designerplatformen-kende-je-nog-niet.html",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste tweedehands vintage kleding webshops België Antwerpen Gent lijst",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-109",
+   "country": "BE",
+   "city": "Antwerpen",
+   "url": "https://www.elle.be/nl/314743-ontdek-6-vintagewinkels-in-antwerpen.html",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste tweedehands vintage kleding webshops België Antwerpen Gent lijst",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-110",
+   "country": "BE",
+   "city": "Gent",
+   "url": "https://www.elle.be/nl/426012-de-beste-vintage-winkels-van-gent.html",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste tweedehands vintage kleding webshops België Antwerpen Gent lijst",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-111",
+   "country": "BE",
+   "city": "Brussel",
+   "url": "https://www.visit.brussels/nl/bezoekers/wat-te-doen/vintage-shoppen-a-volonte/boutiques-de-vetements-vintage-",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste tweedehands vintage kleding webshops België Antwerpen Gent lijst",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-112",
+   "country": "BE",
+   "city": "en línia",
+   "url": "https://cosh.eco/nl/blog/tweedehands-kleding-kopen-en-verkopen",
+   "kind": "ONG",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste tweedehands vintage kleding webshops België Antwerpen Gent lijst",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-113",
+   "country": "BE",
+   "city": "Antwerpen",
+   "url": "https://cosh.eco/nl/blog/ethische-tweedehands-shoppingkaart-antwerpen",
+   "kind": "ONG",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste tweedehands vintage kleding webshops België Antwerpen Gent lijst",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-114",
+   "country": "BE",
+   "city": "Gent",
+   "url": "https://visit.gent.be/nl/tag/tweedehands",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste tweedehands vintage kleding webshops België Antwerpen Gent lijst",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-115",
+   "country": "BG",
+   "city": "София",
+   "url": "https://bnr.bg/en/post/100734748/second-hand-clothes-love-at-first-sight",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "магазини за дрехи втора употреба София винтидж second hand онлайн магазин най-добрите",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-116",
+   "country": "BG",
+   "city": "София",
+   "url": "https://www.capital.bg/light/tema/2015/04/24/2519039_klientut_haresa_tova/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "магазини за дрехи втора употреба София винтидж second hand онлайн магазин най-добрите",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-117",
+   "country": "BG",
+   "city": "София",
+   "url": "https://www.capital.bg/biznes/predpriemach/2025/02/22/4734149_how_to_babushka_retro_moda_s_novo_lice/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "магазини за дрехи втора употреба София винтидж second hand онлайн магазин най-добрите",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-118",
+   "country": "CY",
+   "city": "Λεμεσός",
+   "url": "https://dom.com.cy/en/live/blogs/second-khendy-i-charity-shops-na-kipre/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand vintage shops Nicosia Limassol Cyprus clothes list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-119",
+   "country": "CY",
+   "city": "Λευκωσία",
+   "url": "https://fastforward.com.cy/node/47921",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand vintage shops Nicosia Limassol Cyprus clothes list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-120",
+   "country": "CY",
+   "city": "Λευκωσία",
+   "url": "https://cyprus-mail.com/2025/12/15/the-joy-of-buying-secondhand",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand vintage shops Nicosia Limassol Cyprus clothes list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-121",
+   "country": "CZ",
+   "city": "Praha",
+   "url": "https://www.expats.cz/czech-news/article/secondhand-vintage-thrift-store-guide",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "nejlepší vintage second handy Praha Brno online e-shop seznam sekáče",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-122",
+   "country": "CZ",
+   "city": "Praha",
+   "url": "https://www.expats.cz/czech-news/article/thrifter-paradise-neighborhood-guide-to-prague-secondhand-shops",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "nejlepší vintage second handy Praha Brno online e-shop seznam sekáče",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-123",
+   "country": "CZ",
+   "city": "Praha",
+   "url": "https://www.expats.cz/czech-news/article/a-new-generation-of-prague-secondhand-stores-appeal-to-eco-conscious-and-thrifty-shoppers",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "nejlepší vintage second handy Praha Brno online e-shop seznam sekáče",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-124",
+   "country": "CZ",
+   "city": "Praha",
+   "url": "https://www.expats.cz/czech-news/article/vintage-secondhand-fashion-prague",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "nejlepší vintage second handy Praha Brno online e-shop seznam sekáče",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-125",
+   "country": "CZ",
+   "city": "Praha",
+   "url": "https://www.firmy.cz/stitek/vintage-moda",
+   "kind": "DIRECTORI",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "nejlepší vintage second handy Praha Brno online e-shop seznam sekáče",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-126",
+   "country": "CZ",
+   "city": "Praha",
+   "url": "https://www.visitczechia.com/en-us/news/2025/04/n-second-hand-stores-vintage-shops",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "nejlepší vintage second handy Praha Brno online e-shop seznam sekáče",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-127",
+   "country": "DE",
+   "city": "en línia",
+   "url": "https://www.carofairliebt.de/blog/vintage-shops",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste second hand vintage online shops Deutschland Liste",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-128",
+   "country": "DE",
+   "city": "en línia",
+   "url": "https://www.carofairliebt.de/blog/second-hand-online-shops",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste second hand vintage online shops Deutschland Liste",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-129",
+   "country": "DE",
+   "city": "en línia",
+   "url": "https://www.vivabini.de/mode/second-hand-online-shops-vintage-klamotten",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste second hand vintage online shops Deutschland Liste",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-130",
+   "country": "DE",
+   "city": "en línia",
+   "url": "https://www.die-fundgrube.com/mode-und-accessoires-second-hand",
+   "kind": "DIRECTORI",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste second hand vintage online shops Deutschland Liste",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-131",
+   "country": "DE",
+   "city": "en línia",
+   "url": "https://fashionchangers.de/die-besten-online-vintageshops",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste second hand vintage online shops Deutschland Liste",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-132",
+   "country": "DE",
+   "city": "en línia",
+   "url": "https://www.desired.de/fashion/die-besten-secondhand-online-shops",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste second hand vintage online shops Deutschland Liste",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-133",
+   "country": "DK",
+   "city": "København",
+   "url": "https://www.voguescandinavia.com/articles/the-best-vintage-stores-in-copenhagen-right-now",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "bedste vintage butikker København liste genbrugstøj webshop online Aarhus",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-134",
+   "country": "DK",
+   "city": "København",
+   "url": "https://www.traverse-blog.com/vintage-secondhand-shops-copenhagen/",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "bedste vintage butikker København liste genbrugstøj webshop online Aarhus",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-135",
+   "country": "DK",
+   "city": "København",
+   "url": "https://vogueadria.com/copenhagen-vintage-shops",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "bedste vintage butikker København liste genbrugstøj webshop online Aarhus",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-136",
+   "country": "DK",
+   "city": "Aarhus",
+   "url": "https://internationalstaff.au.dk/living-in-denmark/second-hand-guide",
+   "kind": "ADMINISTRACIO_PUBLICA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "bedste vintage butikker København liste genbrugstøj webshop online Aarhus",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-137",
+   "country": "EE",
+   "city": "Tallinn",
+   "url": "https://visittallinn.ee/eng/visitor/ideas-tips/tips-and-guides/best-vintage-and-thrift-stores-in-tallinn",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand vintage poed Tallinn nimekiri e-pood kasutatud riided",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-138",
+   "country": "EE",
+   "city": "Tallinn",
+   "url": "https://www.visitestonia.com/en/why-estonia/vintage-shopping-in-the-hipster-city-of-tallinn",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand vintage poed Tallinn nimekiri e-pood kasutatud riided",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-139",
+   "country": "EE",
+   "city": "Tallinn",
+   "url": "https://www.inyourpocket.com/72128ca",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand vintage poed Tallinn nimekiri e-pood kasutatud riided",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-140",
+   "country": "ES",
+   "city": "en línia",
+   "url": "https://www.neo2.com/mejores-tiendas-online-moda-vintage-segunda-mano-espana",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "mejores tiendas online moda vintage segunda mano España",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-141",
+   "country": "FI",
+   "city": "en línia",
+   "url": "https://www.mtvuutiset.fi/artikkeli/vintage-vaatteiden-persoonallisuus-kiehtoo-asiantuntijat-jakavat-vinkit-nettishoppailuun-ja-kertovat-mika-vintagessa-on-nyt-pinnalla/8524248",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "parhaat vintage second hand verkkokaupat Helsinki lista miesten vaatteet",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-142",
+   "country": "FI",
+   "city": "Helsinki",
+   "url": "https://www.visitfinland.com/en/articles/second-hand-shops-in-helsinki/",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "parhaat vintage second hand verkkokaupat Helsinki lista miesten vaatteet",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-143",
+   "country": "FI",
+   "city": "Helsinki",
+   "url": "https://www.voguescandinavia.com/articles/best-vintage-stores-to-visit-in-helsinki",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "parhaat vintage second hand verkkokaupat Helsinki lista miesten vaatteet",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-144",
+   "country": "FI",
+   "city": "Helsinki",
+   "url": "https://www.strawberryhotels.com/blog/finland/vintage-shops-helsinki/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "parhaat vintage second hand verkkokaupat Helsinki lista miesten vaatteet",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-145",
+   "country": "FR",
+   "city": "en línia",
+   "url": "https://www.commeuncamion.com/2022/03/22/10-sites-de-vetements-vintage-a-connaitre",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "meilleures boutiques vintage en ligne liste sites friperie",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-146",
+   "country": "FR",
+   "city": "en línia",
+   "url": "https://friptadium.com/blogs/actualites/boutique-vintage-en-ligne-sites",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "meilleures boutiques vintage en ligne liste sites friperie",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-147",
+   "country": "GR",
+   "city": "Αθήνα",
+   "url": "https://www.travel.gr/experiences/lifestyle/shopping/vintage-magazia-stin-athina-oi-kalyteres-diey/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand καταστήματα Αθήνα λίστα ρούχα online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-148",
+   "country": "GR",
+   "city": "Αθήνα",
+   "url": "https://www.travel.gr/en/experiences-ee/lifestyle-en/shopping-en/best-vintage-fashion-shops-in-athens-2025",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand καταστήματα Αθήνα λίστα ρούχα online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-149",
+   "country": "GR",
+   "city": "Αθήνα",
+   "url": "https://www.travel.gr/en/experiences-ee/lifestyle-en/shopping-en/8-best-vintage-fashion-stops-in-athens",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand καταστήματα Αθήνα λίστα ρούχα online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-150",
+   "country": "GR",
+   "city": "Αθήνα",
+   "url": "https://www.thisisathens.org/shopping/vintage-fashion",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand καταστήματα Αθήνα λίστα ρούχα online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-151",
+   "country": "GR",
+   "city": "Αθήνα",
+   "url": "https://en.protothema.gr/photosdestinations/wardrobe-reloading-26-athens-vintage-stores-that-inspire-change/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand καταστήματα Αθήνα λίστα ρούχα online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-152",
+   "country": "GR",
+   "city": "Αθήνα",
+   "url": "https://www.vrisko.gr/dir/vintage-royxa/athina/",
+   "kind": "DIRECTORI",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand καταστήματα Αθήνα λίστα ρούχα online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-153",
+   "country": "GR",
+   "city": "Αθήνα",
+   "url": "https://greekcitytimes.com/2023/12/11/vintage-shops-in-athens/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand καταστήματα Αθήνα λίστα ρούχα online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-154",
+   "country": "HR",
+   "city": "Zagreb",
+   "url": "https://www.inyourpocket.com/zagreb/second-hand-vintage-findings_80329f",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand trgovine Zagreb popis online shop",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-155",
+   "country": "HR",
+   "city": "Zagreb",
+   "url": "https://www.croatiaweek.com/?p=26044",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand trgovine Zagreb popis online shop",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-156",
+   "country": "HR",
+   "city": "Zagreb",
+   "url": "https://www.index.hr/shopping/clanak/u-tijeku-je-velika-rasprodaja-u-poznatom-second-handu-evo-sto-se-nudi/2583793.aspx",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand trgovine Zagreb popis online shop",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-157",
+   "country": "HU",
+   "city": "Budapest",
+   "url": "https://welovebudapest.com/toplista/turkalo-hasznalt-ruha-second-hand-vintage-budapest/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "legjobb vintage használt ruha webshop lista turkáló Budapest online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-158",
+   "country": "HU",
+   "city": "Budapest",
+   "url": "https://welovebudapest.com/en/toplist/2021/11/17/shopping-budapest-s-best-secondhand-clothes-shops/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "legjobb vintage használt ruha webshop lista turkáló Budapest online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-159",
+   "country": "HU",
+   "city": "Budapest",
+   "url": "https://welovebudapest.com/cikk/2025/02/13/nem-olyan-turi-vintage-ruhabolt-turkalo-second-hand-budapest/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "legjobb vintage használt ruha webshop lista turkáló Budapest online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-160",
+   "country": "HU",
+   "city": "en línia",
+   "url": "https://welovebudapest.com/en/article/2024/11/15/shopping-vintage-second-hand-budapest-gery-vintage-online-shop/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "legjobb vintage használt ruha webshop lista turkáló Budapest online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-161",
+   "country": "HU",
+   "city": "en línia",
+   "url": "https://welovebudapest.com/cikk/2023/04/03/shopping-adomany-taxituri-hasznaltruha-webshop-vasarlas-adomanytaxi/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "legjobb vintage használt ruha webshop lista turkáló Budapest online",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-162",
+   "country": "IE",
+   "city": "en línia",
+   "url": "https://www.rte.ie/lifestyle/fashion/2020/0506/1136797-5-of-the-best-online-shops-for-vintage-clothing",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best vintage shops Dublin Cork Galway online second hand clothing Ireland list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-163",
+   "country": "IE",
+   "city": "Dublin",
+   "url": "https://www.visitdublin.com/guides/vintage-shops-dublin",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best vintage shops Dublin Cork Galway online second hand clothing Ireland list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-164",
+   "country": "IE",
+   "city": "en línia",
+   "url": "https://www.image.ie/style/the-best-secondhand-shops-in-ireland-according-to-team-image-831482",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best vintage shops Dublin Cork Galway online second hand clothing Ireland list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-165",
+   "country": "IE",
+   "city": "en línia",
+   "url": "https://thegloss.ie/visit-the-best-vintage-shops-in-ireland-2024",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best vintage shops Dublin Cork Galway online second hand clothing Ireland list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-166",
+   "country": "IE",
+   "city": "Dublin",
+   "url": "https://thegloss.ie/our-guide-to-the-best-vintage-clothes-shops-in-dublin/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best vintage shops Dublin Cork Galway online second hand clothing Ireland list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-167",
+   "country": "IE",
+   "city": "Dublin",
+   "url": "https://lovindublin.com/best-of/vintage-shops-dublin",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best vintage shops Dublin Cork Galway online second hand clothing Ireland list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-168",
+   "country": "IE",
+   "city": "Dublin",
+   "url": "https://www.hotpress.com/culture/fashion-special-guide-dublins-vintage-shops-22757766",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best vintage shops Dublin Cork Galway online second hand clothing Ireland list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-169",
+   "country": "IE",
+   "city": "Cork",
+   "url": "https://her.ie/style/best-value-vintage-shops-in-dublin-and-cork-507078",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best vintage shops Dublin Cork Galway online second hand clothing Ireland list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-170",
+   "country": "IE",
+   "city": "Dublin",
+   "url": "https://www.traverse-blog.com/dublin-vintage-secondhand-shopping-guide/",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best vintage shops Dublin Cork Galway online second hand clothing Ireland list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-171",
+   "country": "IE",
+   "city": "en línia",
+   "url": "https://www.mywaste.ie/?p=35181",
+   "kind": "ADMINISTRACIO_PUBLICA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best vintage shops Dublin Cork Galway online second hand clothing Ireland list",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-172",
+   "country": "IT",
+   "city": "en línia",
+   "url": "https://www.conoscounposto.com/siti-vintage-seconhand-online",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "migliori negozi vintage second hand online Italia lista",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-173",
+   "country": "IT",
+   "city": "en línia",
+   "url": "https://www.siamomine.com/negozi-vintage-second-hand-online-italia",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "migliori negozi vintage second hand online Italia lista",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-174",
+   "country": "IT",
+   "city": "en línia",
+   "url": "https://www.rockandfiocc.com/moda/come-e-dove-comprare-abiti-vintage-online",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "migliori negozi vintage second hand online Italia lista",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-175",
+   "country": "LT",
+   "city": "Kaunas",
+   "url": "https://visit.kaunas.lt/en/kaunastic/second-hand-treasure-hunt-in-kaunas/",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "geriausios vintage dėvėtų drabužių parduotuvės Vilnius Kaunas internetu sąrašas",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-176",
+   "country": "LT",
+   "city": "Vilnius",
+   "url": "https://www.1551.lt/deveti-drabuziai-avalyne/8/",
+   "kind": "DIRECTORI",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "geriausios vintage dėvėtų drabužių parduotuvės Vilnius Kaunas internetu sąrašas",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-177",
+   "country": "LT",
+   "city": "Vilnius",
+   "url": "https://neakivaizdinisvilnius.lt/en/po-paskaitu/ex-materia-vintage-clothing-records",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "geriausios vintage dėvėtų drabužių parduotuvės Vilnius Kaunas internetu sąrašas",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-178",
+   "country": "LT",
+   "city": "Vilnius",
+   "url": "https://www.spottedbylocals.com/vilnius/category/shopping",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "geriausios vintage dėvėtų drabužių parduotuvės Vilnius Kaunas internetu sąrašas",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-179",
+   "country": "LU",
+   "city": "Luxembourg",
+   "url": "https://luxtoday.lu/en/knowledge/second-hand-shops-in-luxembourg",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage shops Luxembourg Malta Cyprus list second hand clothing online store",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-180",
+   "country": "LU",
+   "city": "Luxembourg",
+   "url": "https://en.paperjam.lu/article/the-best-thrift-shops-of-luxembourgs-growing-second-hand-scene",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage shops Luxembourg Malta Cyprus list second hand clothing online store",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-181",
+   "country": "LU",
+   "city": "Luxembourg",
+   "url": "https://en.paperjam.lu/article/thrift-stores-in-luxembourg-ex",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage shops Luxembourg Malta Cyprus list second hand clothing online store",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-182",
+   "country": "LU",
+   "city": "Luxembourg",
+   "url": "https://www.inyourpocket.com/luxembourg-city/secondhand-vintage-shops-in-luxembourg_76754f",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage shops Luxembourg Malta Cyprus list second hand clothing online store",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-183",
+   "country": "LV",
+   "city": "Rīga",
+   "url": "https://www.riga-guide.com/?p=117244",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "labākie vintage lietotu apģērbu veikali Rīgā interneta veikals humpalas",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-184",
+   "country": "LV",
+   "city": "Rīga",
+   "url": "https://srasstudents.org/thrifting-in-riga/",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "labākie vintage lietotu apģērbu veikali Rīgā interneta veikals humpalas",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-185",
+   "country": "LV",
+   "city": "Rīga",
+   "url": "https://search-result.zl.lv/used+clothes",
+   "kind": "DIRECTORI",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "labākie vintage lietotu apģērbu veikali Rīgā interneta veikals humpalas",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-186",
+   "country": "LV",
+   "city": "Rīga",
+   "url": "https://www.eatriga.lv/otra-elpa-second-hand",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "labākie vintage lietotu apģērbu veikali Rīgā interneta veikals humpalas",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-187",
+   "country": "MT",
+   "city": "Valletta",
+   "url": "https://foemalta.org/blog/malta-thrift-shops-map-2/",
+   "kind": "ONG",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage shops Luxembourg Malta Cyprus list second hand clothing online store",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-188",
+   "country": "MT",
+   "city": "Valletta",
+   "url": "https://www.guidememalta.com/en/fashionable-and-sustainable-here-are-13-thrift-shops-you-can-check-out-in-malta",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage shops Luxembourg Malta Cyprus list second hand clothing online store",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-189",
+   "country": "MT",
+   "city": "Valletta",
+   "url": "https://www.guidememalta.com/en/the-pre-loved-revolution-malta-s-new-era-of-thrifting",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage shops Luxembourg Malta Cyprus list second hand clothing online store",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-190",
+   "country": "MT",
+   "city": "Valletta",
+   "url": "https://lovinmalta.com/lifestyle/living-in-malta/7-thrift-stores-to-check-out-around-malta-and-gozo",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage shops Luxembourg Malta Cyprus list second hand clothing online store",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-191",
+   "country": "MT",
+   "city": "Valletta",
+   "url": "https://lovinmalta.com/lifestyle/fashion/fashion-revolution-7-places-to-get-your-thrift-on-in-malta",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage shops Luxembourg Malta Cyprus list second hand clothing online store",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-192",
+   "country": "NL",
+   "city": "en línia",
+   "url": "https://www.whensarasmiles.nl/de-grote-online-vintage-guide-de-11-mooiste-nl-be-webshops",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "beste online vintage webshops Nederland gids",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-193",
+   "country": "PL",
+   "city": "en línia",
+   "url": "https://secondhandy.com.pl/najlepsze-lumpeksy-online-gdzie-warto-kupowac",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "najlepsze second handy internetowe vintage lista",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-194",
+   "country": "PL",
+   "city": "en línia",
+   "url": "https://fashionbiznes.pl/secondhandy-internetowe",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "najlepsze second handy internetowe vintage lista",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-195",
+   "country": "PL",
+   "city": "en línia",
+   "url": "https://szpila.com.pl/gdzie-kupowac-ubrania-vintage",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "najlepsze second handy internetowe vintage lista",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-196",
+   "country": "PT",
+   "city": "en línia",
+   "url": "https://www.e-konomista.pt/melhores-lojas-online-comprar-roupa-vintage",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "melhores lojas vintage segunda mão online Lisboa Porto lista roupa homem",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-197",
+   "country": "PT",
+   "city": "Lisboa",
+   "url": "https://observador.pt/2026/05/17/44-lojas-e-feiras-para-comprar-vender-e-trocar-roupas-em-segunda-mao-em-lisboa/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "melhores lojas vintage segunda mão online Lisboa Porto lista roupa homem",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-198",
+   "country": "RO",
+   "city": "en línia",
+   "url": "https://www.bugetul.ro/top-magazine-second-hand-din-romania-unii-le-iubesc-pentru-preturile-mici-altii-pentru-articolele-care-nu-se-mai-gasesc-in-mall-uri/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "cele mai bune magazine second hand vintage online România București listă haine",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-199",
+   "country": "RO",
+   "city": "București",
+   "url": "https://zilesinopti.ro/?p=94509",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "cele mai bune magazine second hand vintage online România București listă haine",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-200",
+   "country": "RO",
+   "city": "București",
+   "url": "https://zilesinopti.ro/2023/07/14/haine-cool-preturi-accesibile-bucuresti/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "cele mai bune magazine second hand vintage online România București listă haine",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-201",
+   "country": "RO",
+   "city": "București",
+   "url": "https://www.inyourpocket.com/romania/bucharest/articles/best-vintage-thrift-shops-in-bucharest",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "cele mai bune magazine second hand vintage online România București listă haine",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-202",
+   "country": "RO",
+   "city": "București",
+   "url": "https://www.vice.com/ro/article/second-hand-uri-din-bucuresti/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "cele mai bune magazine second hand vintage online România București listă haine",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-203",
+   "country": "RO",
+   "city": "București",
+   "url": "https://scena9.ro/en/article/buy-clothes-without-feeling-guilty-the-answer-second-hand",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "cele mai bune magazine second hand vintage online România București listă haine",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-204",
+   "country": "SE",
+   "city": "Göteborg",
+   "url": "https://www.goteborg.com/guider/second-hand-och-vintage-i-goteborg",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "bästa vintage second hand butiker online Sverige lista Stockholm Göteborg herrkläder",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-205",
+   "country": "SE",
+   "city": "Göteborg",
+   "url": "https://www.goteborg.com/shopping/vintage-och-second-hand",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "bästa vintage second hand butiker online Sverige lista Stockholm Göteborg herrkläder",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-206",
+   "country": "SE",
+   "city": "Stockholm",
+   "url": "https://thatsup.co.uk/stockholm/guide/where-to-find-stockholm-s-best-vintage-and-second-hand-shops/",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "bästa vintage second hand butiker online Sverige lista Stockholm Göteborg herrkläder",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-207",
+   "country": "SE",
+   "city": "Stockholm",
+   "url": "https://www.voguescandinavia.com/articles/the-15-best-second-hand-stores-in-stockholm",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "bästa vintage second hand butiker online Sverige lista Stockholm Göteborg herrkläder",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-208",
+   "country": "SE",
+   "city": "Göteborg",
+   "url": "https://www.voguescandinavia.com/articles/here-are-the-7-hidden-vintage-gems-in-gothenburg",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "bästa vintage second hand butiker online Sverige lista Stockholm Göteborg herrkläder",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-209",
+   "country": "SE",
+   "city": "en línia",
+   "url": "https://www.voguescandinavia.com/articles/the-best-online-second-hand-platforms",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "bästa vintage second hand butiker online Sverige lista Stockholm Göteborg herrkläder",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-210",
+   "country": "SE",
+   "city": "Stockholm",
+   "url": "https://www.visitstockholm.com/see-do/shopping/lovely-vintage/",
+   "kind": "PORTAL_TURISTIC_OFICIAL",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "bästa vintage second hand butiker online Sverige lista Stockholm Göteborg herrkläder",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-211",
+   "country": "SI",
+   "city": "en línia",
+   "url": "https://n1info.si/magazin/tudi-pri-nas-je-vse-bolj-priljubljena-moda-iz-druge-roke-izbor-ponudnikov/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand trgovine Ljubljana seznam spletna trgovina rabljena oblačila",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-212",
+   "country": "SI",
+   "city": "Ljubljana",
+   "url": "https://www.inyourpocket.com/ljubljana/best-of-ljubljana-second-hand-vintage-stores_78984f",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand trgovine Ljubljana seznam spletna trgovina rabljena oblačila",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-213",
+   "country": "SI",
+   "city": "Ljubljana",
+   "url": "https://www.inyourpocket.com/ljubljana/Shopping/second-hand-vintage-clothing",
+   "kind": "GUIA_CIUTAT",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand trgovine Ljubljana seznam spletna trgovina rabljena oblačila",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-214",
+   "country": "SI",
+   "city": "Ljubljana",
+   "url": "https://www.rtvslo.si/zabava-in-slog/zakaj-kupovati-v-trgovini-second-hand-bolj-kakovostno-unikatno-predvsem-pa-ceneje/731099",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "vintage second hand trgovine Ljubljana seznam spletna trgovina rabljena oblačila",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-215",
+   "country": "SK",
+   "city": "Bratislava",
+   "url": "https://spectator.sme.sk/culture-and-lifestyle/c/top-five-vintage-shops-in-bratislava",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand vintage obchody Bratislava zoznam online sekáč",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-216",
+   "country": "SK",
+   "city": "Bratislava",
+   "url": "https://www.startitup.sk/?p=336146",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand vintage obchody Bratislava zoznam online sekáč",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-217",
+   "country": "SK",
+   "city": "Bratislava",
+   "url": "https://www.startitup.sk/namiesto-800-e-som-zaplatil-50-sekac-je-pre-niekoho-tabu-pre-ineho-zlaty-gral-skusenost/",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "second hand vintage obchody Bratislava zoznam online sekáč",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-218",
+   "country": "EU",
+   "city": "en línia",
+   "url": "https://goodonyou.eco/where-to-buy-second-hand-clothing/",
+   "kind": "ONG",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best online vintage clothing stores Europe guide",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-219",
+   "country": "EU",
+   "city": "en línia",
+   "url": "https://www.whowhatwear.com/best-online-vintage-clothing-stores-uk",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best online vintage clothing stores Europe guide",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-220",
+   "country": "EU",
+   "city": "en línia",
+   "url": "https://www.whowhatwear.com/uk/best-online-vintage-stores",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best online vintage clothing stores Europe guide",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-221",
+   "country": "EU",
+   "city": "en línia",
+   "url": "https://www.permanentstyle.com/?p=110253",
+   "kind": "PREMSA",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best online vintage clothing stores Europe guide",
+    "observed_at": "2026-12-27"
+   }
+  },
+  {
+   "id": "F2-222",
+   "country": "EU",
+   "city": "en línia",
+   "url": "https://www.almostzerowaste.com/secondhand-stores",
+   "kind": "BLOC",
+   "found_via": {
+    "tool": "WebSearch",
+    "query": "best online vintage clothing stores Europe guide",
+    "observed_at": "2026-12-27"
+   }
+  }
+ ]
+}
