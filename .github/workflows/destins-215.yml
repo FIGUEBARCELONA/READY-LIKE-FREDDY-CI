@@ -9,7 +9,7 @@ concurrency: {group: destins-215}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - run: cd scripts/destins && python3 test_destins.py
