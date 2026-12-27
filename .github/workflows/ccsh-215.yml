@@ -1,0 +1,36 @@
+name: "Second-hand Fred Perry pieces that shops had on sale from 2018 to 2026, from the Common Crawl index (lot 215)"
+on:
+  push:
+    branches: [qa/ccsh-215]
+    paths: ['scripts/ccidx/sh_urls.py', 'scripts/ccidx/sh_hosts.json', '.github/workflows/ccsh-215.yml']
+permissions:
+  contents: write
+concurrency: {group: ccsh-215}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {part: 0, crawls: "2026-51 2025-51 2024-51 2023-50 2022-49 2021-49 2020-50 2019-47 2018-47"}
+          - {part: 1, crawls: "2026-39 2025-38 2024-38 2023-40 2022-40 2021-39 2020-40 2019-35 2018-34"}
+          - {part: 2, crawls: "2026-25 2025-26 2024-26 2023-23 2022-27 2021-21 2020-24 2019-22 2018-22"}
+          - {part: 3, crawls: "2026-12 2025-18 2024-10 2023-06 2022-05 2021-04 2020-05 2019-04 2018-05"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb
+      - run: |
+          mkdir out
+          for c in ${{ matrix.crawls }}; do (cd scripts/ccidx && timeout 3300 python3 sh_urls.py CC-MAIN-$c sh_hosts.json ../../out/sh_$c.json) || echo "FAILED $c"; done
+      - name: Persist facts
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "ccsh urls run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/ccsh-215-r${{ github.run_number }}-p${{ matrix.part }}
