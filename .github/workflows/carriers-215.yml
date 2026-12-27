@@ -1,8 +1,8 @@
-name: "Press articles about the 1940s forerunner of the brand (lot 215)"
+name: "Delivery times to Spain that EU parcel carriers publish (lot 215)"
 on:
   push:
-    branches: [qa/kb-precursors-215]
-    paths: ['scripts/kbhist/**', '.github/workflows/kb-precursors-215.yml']
+    branches: [qa/carriers-215]
+    paths: ['scripts/kbhist/**', '.github/workflows/carriers-215.yml']
 permissions:
   contents: write
 jobs:
@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p data && python3 scripts/kbhist/precursors.py data
+      - run: mkdir -p data && python3 scripts/kbhist/carriers.py data
       - name: Encrypt and persist custody
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -22,5 +22,5 @@ jobs:
           openssl cms -encrypt -binary -stream -aes-256-cbc -in pages.tar -outform DER -out out/pages.tar.cms scripts/kbhist/recipient.crt
           cd out && sha256sum * > SHA256SUMS.txt
           git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
-          git add -A && git commit -q -m "kb-precursors run ${{ github.run_id }}"
-          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-precursors-215-r${{ github.run_number }}
+          git add -A && git commit -q -m "carriers run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/carriers-215-r${{ github.run_number }}
