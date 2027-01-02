@@ -1,0 +1,29 @@
+name: "Every archived address of the brand's official sites, from the public web archive index (lot 216)"
+on:
+  push:
+    branches: [qa/kb-oficial-216]
+    paths: ['scripts/fpindex/**', '.github/workflows/kb-oficial-216.yml']
+permissions:
+  contents: write
+concurrency: {group: kb-oficial-216}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb && cd scripts/fpindex && python3 test_official_index.py
+      - run: python3 scripts/fpindex/official_index.py data $(awk -v p=${{ matrix.part }} 'NR % 2 == p' scripts/fpindex/crawls.txt)
+      - name: Persist facts
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd data && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "official index run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/kb-oficial-216-r${{ github.run_number }}-c${{ matrix.part }}
