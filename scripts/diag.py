@@ -1,4 +1,4 @@
-"""What does a shop's server say when a photo answers 400? The same request as the photo collector, once per address; only status, headers and the start of the error text are printed."""
+"""What does a shop's server say when a photo answers 400? The same client, now saying which image formats it reads (standard Accept header, that the collector left out), once per address; only status, headers and the start of the error text are printed."""
 import sys
 import time
 import urllib.error
@@ -11,7 +11,7 @@ UA = 'RLF-CI/1.0 (READY LIKE FREDDY knowledge base; read-only; github.com/FIGUEB
 
 def ask(url):
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=25) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'image/webp,image/jpeg,image/png,*/*;q=0.8'}), timeout=25) as r:
             return r.status, dict(r.headers), r.read(200000)
     except urllib.error.HTTPError as e:
         return e.code, dict(e.headers), e.read(3000)
