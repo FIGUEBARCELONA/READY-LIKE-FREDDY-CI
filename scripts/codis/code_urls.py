@@ -3,7 +3,7 @@ All earlier searches asked for the brand's name in the address, so these pages w
  S  the address holds a whole official code, style and colour (m3600-100), of a list of public codes;
  T  the shop is known to have sold the brand and the address holds an official style together with the word of a garment.
 Facts only (host, path, archive coordinates of one good capture). Nothing is asked to any shop. The brand's own sites and marketplaces are left out.
-Usage: code_urls.py CRAWL-ID codes.json OUT_JSON [PART/PARTS]"""
+Usage: code_urls.py CRAWL-ID codes.json OUT_JSON [PART/PARTS [PREVIOUS_JSON]]  (a previous unfinished result of the same part is continued, never read again)"""
 import gzip
 import json
 import sys
@@ -52,7 +52,16 @@ def get(url, tries=6):
     raise SystemExit('unreachable ' + url)
 
 
-def main(crawl, codes_path, out, part='0/1'):
+def resume(paths, prev):
+    """Args: index files of the part, in order, and an earlier unfinished result or None. Returns: the files still to read, the pages found and how many files were read."""
+    if not prev or prev.get('finished') or prev['files'] != len(paths):
+        return list(paths), {}, 0
+    done = set(prev['done']) if 'done' in prev else set(paths[:prev['files_read']]) if not prev['failed'] else set()
+    return [p for p in paths if p not in done], {(h, u): v for h, u, *v in prev['urls']} if done else {}, len(done)
+
+
+def main(crawl, codes_path, out, part='0/1', previous=''):
+    import os
     import duckdb
     k, n = map(int, part.split('/'))
     paths = [p for p in gzip.decompress(get(f'{BASE}crawl-data/{crawl}/cc-index-table.paths.gz')).decode().split() if '/subset=warc/' in p]
@@ -72,17 +81,21 @@ def main(crawl, codes_path, out, part='0/1'):
                 time.sleep(w)
         return None
 
-    found, failed, read, t0 = {}, [], 0, time.time()
+    prev = json.load(open(previous)) if previous and os.path.exists(previous) else None
+    todo, found, read = resume(paths[k::n], prev if prev and prev['crawl'] == crawl and prev['part'] == part else None)
+    done_files, failed, t0 = [p for p in paths[k::n] if p not in set(todo)], [], time.time()
+    print('files', len(paths[k::n]), 'to read', len(todo), 'found before', len(found), flush=True)
 
     def save(done):
         with open(out, 'w') as fh:
-            json.dump({'contract': 'RLF-CC-CODIS/1.0', 'crawl': crawl, 'part': part, 'files': len(paths[k::n]), 'files_read': read, 'finished': done, 'failed': failed,
+            json.dump({'contract': 'RLF-CC-CODIS/1.0', 'crawl': crawl, 'part': part, 'files': len(paths[k::n]), 'files_read': read, 'finished': done, 'failed': failed, 'done': done_files,
                        'urls': sorted([*key, *v] for key, v in found.items())}, fh)
 
-    for p in paths[k::n]:
+    for p in todo:
         span = ask(f"SELECT min(stats_min_value), max(stats_max_value) FROM parquet_metadata('{BASE + p}') WHERE path_in_schema='url_host_tld'")
         if span and span[0][0] is not None and not any(span[0][0] <= t <= span[0][1] for t in TLDS):
             read += 1
+            done_files.append(p)
             continue
         rows = span and ask(sql(f"read_parquet('{BASE + p}')", f'AND url_host_tld IN ({tl})'))
         if rows is None:
@@ -102,6 +115,8 @@ def main(crawl, codes_path, out, part='0/1'):
             for u, query, *rest in full:
                 found[host, u[:400]] = [*kind[host, u], query, *rest]
         read += 1
+        if not any(x.startswith(p) for x in failed):
+            done_files.append(p)
         print(read, len(rows), len(kind), len(found), round(time.time() - t0), flush=True)
         if read % 5 == 0:  # what is found so far survives a job that runs out of time
             save(False)

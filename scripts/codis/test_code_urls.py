@@ -26,3 +26,19 @@ got = sorted((h, u, k, c) for h, u, k, c in con.execute(cu.sql(f"read_parquet('{
 assert got == [('www.known.example', '/harrington-jacket-j7320', 'T', 'j7320'), ('www.shop.example', '/en/polo-M3600-100-white.html', 'S', 'm3600100'),
                ('www.shop.example', '/p/m3600_100', 'S', 'm3600100'), ('www.shop.example', '/p/sm1150608', 'S', 'sm1150608')], got
 print('ok')
+
+
+def test_resume():
+    from code_urls import resume
+    paths = ['a', 'b', 'c']
+    row = ['h', '/u', 'S', 'm3600100', None, 'https', 't', 'w', 1, 2, 'd']
+    assert resume(paths, None) == (paths, {}, 0)
+    old = {'finished': False, 'files': 3, 'files_read': 2, 'failed': [], 'urls': [row]}
+    assert resume(paths, old) == (['c'], {('h', '/u'): row[2:]}, 2)
+    assert resume(paths, {**old, 'failed': ['a']}) == (paths, {}, 0)
+    assert resume(paths, {**old, 'failed': ['a'], 'done': ['b']}) == (['a', 'c'], {('h', '/u'): row[2:]}, 1)
+    assert resume(paths, {**old, 'finished': True}) == (paths, {}, 0) == resume(paths, {**old, 'files': 9})
+
+
+test_resume()
+print('resume ok')
