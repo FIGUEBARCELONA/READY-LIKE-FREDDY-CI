@@ -12,11 +12,11 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      matrix: {part: [0, 1]}
+      matrix: {part: [0, 1, 2, 3]}
     steps:
       - uses: actions/checkout@v4
       - run: cd scripts/oficials && python3 test_oficials.py
-      - run: mkdir -p data && cd scripts/oficials && python3 fetch.py ${{ matrix.part }} 2 ../../data peces216b.json
+      - run: mkdir -p data && cd scripts/oficials && python3 fetch.py ${{ matrix.part }} 4 ../../data peces216c.json
       - name: Encrypt and persist custody
         if: always()
         env:
