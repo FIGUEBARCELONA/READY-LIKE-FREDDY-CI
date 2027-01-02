@@ -1,0 +1,24 @@
+name: "Official euro reference rates of the European Central Bank (lot 216)"
+on:
+  push:
+    branches: [qa/bce-216]
+    paths: ['scripts/bce/**', '.github/workflows/bce-216.yml']
+permissions:
+  contents: write
+concurrency: {group: bce-216}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/bce/fetch.py data
+      - name: Persist facts
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd data && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "ECB rates run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/bce-216-r${{ github.run_number }}-c0
