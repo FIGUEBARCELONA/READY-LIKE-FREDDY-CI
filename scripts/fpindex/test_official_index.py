@@ -23,4 +23,21 @@ for n, part in enumerate((ROWS[:2], ROWS[2:5], ROWS[5:7], ROWS[7:])):
 got, opened = oi.listing(lambda q: con.execute(q).fetchall(), files)
 assert sorted((r[0], r[1], r[4]) for r in got) == [('eu.fredperry.com', '/old', 404), ('www.fredperry.com', '/m12.html', 200), ('www.fredperry.jp', '/b', 200), ('www.fredperrysubculture.com', '/a', 200)], got
 assert got[0][5] == '2014-01-02T03:04:05Z' and opened <= 4
+
+
+def blind(columns):
+    """A query function that answers as a snapshot whose footers keep no range for these columns."""
+    def ask(q):
+        rows = con.execute(q).fetchall()
+        return [(c, *((None, None) if c in columns else (a, b))) for c, a, b in rows] if 'parquet_metadata' in q else rows
+    return ask
+
+
+again, _ = oi.listing(blind({'url_surtkey'}), files)  # no range at all in these test files: the first rows are read
+assert again == got, again
+for f in files:  # the same files with the reversed host name, as the newer snapshots have
+    con.execute(f"COPY (SELECT *, array_to_string(list_reverse(string_split(url_host_name, '.')), '.') AS url_host_name_reversed FROM read_parquet('{f}')) TO '{f}.new' (FORMAT parquet)")
+new = [f + '.new' for f in files]
+third, _ = oi.listing(blind({'url_surtkey'}), new)
+assert third == got and oi.Spans(blind({'url_surtkey'}), new)(1) == ('com,fredperry,eu', 'com,fredperrysubculture,www'), (third, oi.Spans(blind({'url_surtkey'}), new)(1))
 print('ok')

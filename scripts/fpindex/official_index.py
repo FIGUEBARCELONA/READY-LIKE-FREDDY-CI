@@ -35,15 +35,31 @@ def files_for(key, spans):
 
 
 class Spans:
-    """First and last key of every index file of a crawl, read once each."""
+    """First and last key of every index file of a crawl, read once each. Snapshots from the end of 2017 on keep no range for the address, so the range of the reversed
+    host name is used instead (same order); without either, the first row of the file and of the next one."""
 
     def __init__(self, ask, sources):
-        self.ask, self.sources, self.seen, self.n = ask, sources, {}, len(sources)
+        self.ask, self.sources, self.seen, self.firsts, self.n = ask, sources, {}, {}, len(sources)
 
     def __call__(self, i):
         if i not in self.seen:
-            self.seen[i] = self.ask(f"SELECT min(stats_min_value), max(stats_max_value) FROM parquet_metadata('{self.sources[i]}') WHERE path_in_schema='url_surtkey'")[0]
+            kept = {c: (a, b) for c, a, b in self.ask(
+                f"SELECT path_in_schema, min(coalesce(stats_min_value, stats_min)), max(coalesce(stats_max_value, stats_max)) FROM parquet_metadata('{self.sources[i]}') "
+                "WHERE path_in_schema IN ('url_surtkey', 'url_host_name_reversed') GROUP BY 1")}
+            for column in ('url_surtkey', 'url_host_name_reversed'):
+                first, last = kept.get(column) or (None, None)
+                if first and last:
+                    self.seen[i] = (first.replace('.', ','), last.replace('.', ',')) if column != 'url_surtkey' else (first, last)
+                    break
+            else:
+                self.seen[i] = (self.first(i), self.first(i + 1) if i + 1 < self.n else '~')
         return self.seen[i]
+
+    def first(self, i):
+        """Args: file number. Returns: the key of its first row."""
+        if i not in self.firsts:
+            self.firsts[i] = self.ask(f"SELECT url_surtkey FROM read_parquet('{self.sources[i]}') LIMIT 1")[0][0]
+        return self.firsts[i]
 
 
 def rows_of(ask, source, key):
@@ -105,8 +121,8 @@ def main(out, crawls):
             rows, opened = listing(ask, sources)
             (root / f'{crawl}.json.gz').write_bytes(gzip.compress(json.dumps(rows).encode(), 9, mtime=0))
             report['crawls'][crawl] = {'files': len(sources), 'opened': opened, 'captures': len(rows), 'good': sum(r[4] == 200 for r in rows)}
-        except OSError as e:
-            report['failed'].append([crawl, str(e)[:80]])
+        except Exception as e:  # one snapshot that cannot be read never stops the others; it is written down as failed
+            report['failed'].append([crawl, f'{type(e).__name__}: {e}'[:160]])
         print(crawl, report['crawls'].get(crawl), len(report['failed']), round(time.time() - t0), flush=True)
         (root / 'report.json').write_text(json.dumps(report, indent=1) + '\n')
 
