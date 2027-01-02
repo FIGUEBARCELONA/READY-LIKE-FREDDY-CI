@@ -21,3 +21,6 @@ spans.n, spans.read = len(S), set()
 assert wma2.files_for('net,arkivum,westminster-atom', spans) == [1, 2], wma2.files_for('net,arkivum,westminster-atom', spans)
 assert wma2.files_for('org,m', spans) == [3] and wma2.files_for('zz', spans) == [] and wma2.files_for('a', spans) == [0]
 print('ok 2')
+assert [wma.name_of(B + p) for p in ('2018-54', 'index.php/track-jacket-3', 'track-jacket-3;isad?sf_culture=en', 'informationobject/browse', 'user/login', 'fred-perry/edit', 'x.css', '', 'index.php')] \
+    == ['2018-54', 'track-jacket-3', 'track-jacket-3', None, None, None, None, None, None]
+print('ok 3')

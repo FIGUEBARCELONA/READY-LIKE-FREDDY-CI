@@ -28,6 +28,16 @@ def slug_of(url):
     return m and m[1]
 
 
+ACTIONS = re.compile(r'^(?:about|user|actor|function|repository|taxonomy|digitalobject|physicalobject|search|admin|settings|clipboard|login|api|privacy|donor|'
+                     r'accession|deaccession|informationobject|term|jobs|plugins|css|js|images|uploads|downloads|home|favicon.ico|robots.txt|sitemap.xml|index.php)$', re.I)
+
+
+def name_of(url):
+    """Args: archived address. Returns: the catalogue number or the name in the address of a one-part page (2018-54, track-jacket-3); None for lists and actions."""
+    path = urllib.parse.unquote(urllib.parse.urlsplit(url).path).split(';')[0].removeprefix('/index.php').strip('/')
+    return path if path and '/' not in path and not ACTIONS.match(path) and not re.search(r'\.(?:css|js|png|jpe?g|gif|svg|ico|pdf|xml|woff2?)$', path, re.I) else None
+
+
 def body_of(member):
     """Args: one gzip member of a WARC file. Returns: the page as the server sent it, without the archive and HTTP headers."""
     head, _, rest = gzip.decompress(member).partition(b'\r\n\r\n')

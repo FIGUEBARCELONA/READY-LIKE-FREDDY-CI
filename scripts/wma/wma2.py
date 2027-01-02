@@ -11,7 +11,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from wma import BRAND, DATA, HOSTS, body_of, get, slug_of
+from wma import BRAND, DATA, HOSTS, body_of, get, name_of
 
 
 def surt(host):
@@ -65,7 +65,7 @@ def main(out, crawls):
                 time.sleep(min(300, 20 * 2 ** n))
         raise OSError('index without answer')
 
-    seen, failed, other, read_files, t0 = {}, [], {}, 0, time.time()
+    seen, failed, other, samples, read_files, t0 = {}, [], {}, [], 0, time.time()
     for crawl in crawls:
         try:
             paths = [p for p in gzip.decompress(get(f'{DATA}crawl-data/{crawl}/cc-index-table.paths.gz')).decode().split() if '/subset=warc/' in p]
@@ -75,11 +75,13 @@ def main(out, crawls):
                     rows = ask(f"SELECT url_path, strftime(fetch_time, '%Y%m%d%H%M%S'), warc_filename, warc_record_offset, warc_record_length, content_digest "
                                f"FROM read_parquet('{DATA + paths[i]}') WHERE url_host_name='{host}' AND fetch_status=200")
                     for path, stamp, name, offset, length, digest in rows:
-                        slug = slug_of(f'https://{host}{path}')
+                        slug = name_of(f'https://{host}{path}')
                         if slug and stamp > seen.get(slug, {}).get('timestamp', ''):
                             seen[slug] = {'url': f'https://{host}{path}', 'timestamp': stamp, 'filename': name, 'offset': offset, 'length': length, 'digest': digest}
                         elif not slug:
                             other[host] = other.get(host, 0) + 1
+                            if len(samples) < 60:
+                                samples.append(path[:120])
             read_files += len(spans.seen)
         except OSError as e:
             failed.append([crawl, str(e)[:80]])
@@ -105,7 +107,7 @@ def main(out, crawls):
                 rows.append({'slug': slug, 'url': r['url'], 'timestamp': r['timestamp'], 'sha256': sha, 'warc': [r['filename'], int(r['offset']), int(r['length'])],
                              'digest': r['digest']})
     report = {'contract': 'RLF-KB-WMA/1.0', 'crawls': len(crawls), 'crawl_ids': crawls, 'asked': read_files, 'index_failed': failed, 'objects_archived': len(seen),
-              'other_pages': other, 'objects_with_brand': len(rows), 'errors': errors, 'rows': rows}
+              'other_pages': other, 'other_samples': samples, 'objects_with_brand': len(rows), 'errors': errors, 'rows': rows}
     (root / 'report.json').write_text(json.dumps(report, indent=1) + '\n')
     print(json.dumps({k: v if isinstance(v, int) else len(v) for k, v in report.items() if k != 'contract'}))
 
