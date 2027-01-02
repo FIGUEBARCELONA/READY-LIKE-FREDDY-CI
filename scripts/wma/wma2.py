@@ -7,11 +7,15 @@ import gzip
 import hashlib
 import json
 import pathlib
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
 from wma import BRAND, DATA, HOSTS, body_of, get, name_of
+
+
+SKIP = re.compile(r'\.(?:css|js|png|jpe?g|gif|svg|ico|pdf|xml|woff2?)(?:\?|$)|/reports|user/|clipboard|;(?:dc|ead|eac|skos|csv)', re.I)
 
 
 def surt(host):
@@ -72,12 +76,13 @@ def main(out, crawls):
             spans = Spans(ask, paths)
             for host in HOSTS:
                 for i in files_for(surt(host), spans):
-                    rows = ask(f"SELECT url_path, strftime(fetch_time, '%Y%m%d%H%M%S'), warc_filename, warc_record_offset, warc_record_length, content_digest "
+                    rows = ask(f"SELECT url, strftime(fetch_time, '%Y%m%d%H%M%S'), warc_filename, warc_record_offset, warc_record_length, content_digest "
                                f"FROM read_parquet('{DATA + paths[i]}') WHERE url_host_name='{host}' AND fetch_status=200")
-                    for path, stamp, name, offset, length, digest in rows:
-                        slug = name_of(f'https://{host}{path}')
+                    for url, stamp, name, offset, length, digest in rows:
+                        path = url.split('/', 3)[-1]
+                        slug = name_of(url) or (None if SKIP.search(path) else path)  # lists name pieces too: every page of the catalogue is read once
                         if slug and stamp > seen.get(slug, {}).get('timestamp', ''):
-                            seen[slug] = {'url': f'https://{host}{path}', 'timestamp': stamp, 'filename': name, 'offset': offset, 'length': length, 'digest': digest}
+                            seen[slug] = {'url': url, 'timestamp': stamp, 'filename': name, 'offset': offset, 'length': length, 'digest': digest}
                         elif not slug:
                             other[host] = other.get(host, 0) + 1
                             if len(samples) < 60:
