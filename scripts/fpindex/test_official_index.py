@@ -25,19 +25,27 @@ assert sorted((r[0], r[1], r[4]) for r in got) == [('eu.fredperry.com', '/old', 
 assert got[0][5] == '2014-01-02T03:04:05Z' and opened <= 4
 
 
-def blind(columns):
-    """A query function that answers as a snapshot whose footers keep no range for these columns."""
-    def ask(q):
-        rows = con.execute(q).fetchall()
-        return [(c, *((None, None) if c in columns else (a, b))) for c, a, b in rows] if 'parquet_metadata' in q else rows
-    return ask
+def ask(q):
+    return con.execute(q).fetchall()
 
 
-again, _ = oi.listing(blind({'url_surtkey'}), files)  # no range at all in these test files: the first rows are read
-assert again == got, again
-for f in files:  # the same files with the reversed host name, as the newer snapshots have
-    con.execute(f"COPY (SELECT *, array_to_string(list_reverse(string_split(url_host_name, '.')), '.') AS url_host_name_reversed FROM read_parquet('{f}')) TO '{f}.new' (FORMAT parquet)")
-new = [f + '.new' for f in files]
-third, _ = oi.listing(blind({'url_surtkey'}), new)
-assert third == got and oi.Spans(blind({'url_surtkey'}), new)(1) == ('com,fredperry,eu', 'com,fredperrysubculture,www'), (third, oi.Spans(blind({'url_surtkey'}), new)(1))
+mixed, _ = oi.listing(ask, [files[i] for i in (3, 1, 0, 2)])  # the files of a snapshot in any order
+assert mixed == got, mixed
+
+
+def blind(q):
+    """A query function that answers as a snapshot whose footers keep no range for the address."""
+    return [r if r[1] != 'url_surtkey' else (*r[:2], None, None) for r in ask(q)] if 'parquet_metadata' in q else ask(q)
+
+
+assert oi.listing(blind, files)[0] == got  # no range at all: every file is read
+new = []
+for f in files:  # the same files with the host name and its ending, as the newer snapshots have
+    con.execute(f"COPY (SELECT *, array_to_string(list_reverse(string_split(url_host_name, '.')), '.') AS url_host_name_reversed, regexp_extract(url_host_name, '[^.]+$') AS url_host_tld "
+                f"FROM read_parquet('{f}')) TO '{f}.new' (FORMAT parquet)")
+    new.append(f + '.new')
+third, opened = oi.listing(blind, new)
+assert third == got and opened == 3, (third, opened)
+only_tld = oi.ranges(lambda q: [r for r in blind(q) if r[1] == 'url_host_tld'], new)
+assert only_tld[0] == ('com', 'com~') and oi.overlap('com,fredperry', only_tld[0]) and not oi.overlap('com,fredperry', only_tld[3]) and not oi.overlap('us,fredperry', only_tld[0]), only_tld
 print('ok')

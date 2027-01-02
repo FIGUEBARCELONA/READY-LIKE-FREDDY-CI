@@ -1,7 +1,7 @@
 """Every address of the brand's own sites that the public web archive (Common Crawl) holds, from its columnar index: a second, independent reading of the official pages.
 
 The first reading asked the address index for known kinds of page; this one takes every address of the four official domains, whatever it is, so a garment that
-was missed shows up. The index files are sorted by reversed host name: the few files that can hold a domain are found by halving. Facts only (address, status,
+was missed shows up. The footer of every index file says which addresses it can hold; only the files that can hold a domain are read. Facts only (address, status,
 time and archive coordinates); no page is downloaded and the live sites are never asked anything.
 Usage: official_index.py OUT_DIR CRAWL..."""
 import gzip
@@ -14,52 +14,27 @@ import urllib.request
 
 DATA = 'https://data.commoncrawl.org/'
 KEYS = ('com,fredperry', 'eu,fredperry', 'jp,fredperry', 'us,fredperry')  # the first one also covers fredperrysubculture.com
+COLUMNS = ('url_surtkey', 'url_host_name_reversed', 'url_host_tld')  # from the finest to the coarsest
 DOMAINS = ('fredperry.com', 'fredperrysubculture.com', 'fredperry.eu', 'fredperry.jp', 'fredperry.us')
 
 
-def files_for(key, spans):
-    """Args: start of a reversed host name and a function from file number to its first and last key, with the number of files as `spans.n`.
-    Returns: numbers of the files whose range can hold an address that starts that way, found by halving."""
-    lo, hi = 0, spans.n
-    while lo < hi:  # first file whose last key reaches the start
-        mid = (lo + hi) // 2
-        if spans(mid)[1] < key:
-            lo = mid + 1
-        else:
-            hi = mid
-    out = []
-    while lo < spans.n and spans(lo)[0][:len(key)] <= key:
-        out.append(lo)
-        lo += 1
-    return out
+def overlap(key, span):
+    """Args: start of a reversed host name and the (first, last) key of a file, or None when its footer keeps no range. Returns: True if the file can hold such an address."""
+    return span is None or (span[0][:len(key)] <= key and span[1] >= key)
 
 
-class Spans:
-    """First and last key of every index file of a crawl, read once each. Snapshots from the end of 2017 on keep no range for the address, so the range of the reversed
-    host name is used instead (same order); without either, the first row of the file and of the next one."""
-
-    def __init__(self, ask, sources):
-        self.ask, self.sources, self.seen, self.firsts, self.n = ask, sources, {}, {}, len(sources)
-
-    def __call__(self, i):
-        if i not in self.seen:
-            kept = {c: (a, b) for c, a, b in self.ask(
-                f"SELECT path_in_schema, min(coalesce(stats_min_value, stats_min)), max(coalesce(stats_max_value, stats_max)) FROM parquet_metadata('{self.sources[i]}') "
-                "WHERE path_in_schema IN ('url_surtkey', 'url_host_name_reversed') GROUP BY 1")}
-            for column in ('url_surtkey', 'url_host_name_reversed'):
-                first, last = kept.get(column) or (None, None)
-                if first and last:
-                    self.seen[i] = (first.replace('.', ','), last.replace('.', ',')) if column != 'url_surtkey' else (first, last)
-                    break
-            else:
-                self.seen[i] = (self.first(i), self.first(i + 1) if i + 1 < self.n else '~')
-        return self.seen[i]
-
-    def first(self, i):
-        """Args: file number. Returns: the key of its first row."""
-        if i not in self.firsts:
-            self.firsts[i] = self.ask(f"SELECT url_surtkey FROM read_parquet('{self.sources[i]}') LIMIT 1")[0][0]
-        return self.firsts[i]
+def ranges(ask, sources, step=40):
+    """Args: query function and the index files of one crawl. Returns: (first, last) key of each file, or None. Every footer is read: since the middle of 2020 the files of
+    a snapshot no longer follow each other in order of address, so halving misses them. Without a range for the address, the one of the host name or of the country ending is used."""
+    out = {}
+    for n in range(0, len(sources), step):
+        group = ','.join(f"'{s}'" for s in sources[n:n + step])
+        for name, column, first, last in ask(
+                "SELECT file_name, path_in_schema, min(coalesce(stats_min_value, stats_min)), max(coalesce(stats_max_value, stats_max)) "
+                f"FROM parquet_metadata([{group}]) WHERE path_in_schema IN {COLUMNS} GROUP BY 1, 2"):
+            if first and last:
+                out.setdefault(name, {})[column] = (first, last) if column == COLUMNS[0] else (first.replace('.', ','), last.replace('.', ',') + '~')
+    return [next((out[s][c] for c in COLUMNS if c in out.get(s, {})), None) for s in sources]
 
 
 def rows_of(ask, source, key):
@@ -71,11 +46,12 @@ def rows_of(ask, source, key):
 
 def listing(ask, sources):
     """Args: query function and the index files of one crawl. Returns: captures, without repeats, and how many files were opened."""
-    spans, found = Spans(ask, sources), set()
-    for key in KEYS:
-        for i in files_for(key, spans):
-            found.update(tuple(r) for r in rows_of(ask, sources[i], key))
-    return sorted(found, key=str), len(spans.seen)
+    spans = ranges(ask, sources)
+    print('ranges', sum(x is not None for x in spans), 'in order', all(x and y and x[0] <= y[0] for x, y in zip(spans, spans[1:])), spans[:2], flush=True)
+    todo, found = {(i, key) for key in KEYS for i, span in enumerate(spans) if overlap(key, span)}, set()
+    for i, key in sorted(todo):
+        found.update(tuple(r) for r in rows_of(ask, sources[i], key))
+    return sorted(found, key=str), len({i for i, _ in todo})
 
 
 def get(url, tries=6):
