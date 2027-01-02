@@ -1,0 +1,32 @@
+name: "Shop pages with an official style code and no brand name in the address, from the public web archive index (lot 216)"
+on:
+  push:
+    branches: [qa/cccodis-216]
+    paths: ['scripts/codis/**', '.github/workflows/cccodis-216.yml']
+permissions:
+  contents: write
+concurrency: {group: cccodis-216}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        crawl: ['2026-51']
+        part: ['0/12']
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb && cd scripts/codis && python3 test_code_urls.py
+      - run: python3 scripts/codis/code_urls.py CC-MAIN-${{ matrix.crawl }} scripts/codis/codes.json urls.json ${{ matrix.part }}
+      - name: Persist facts
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PART: ${{ matrix.part }}
+        run: |
+          mkdir out && cp urls.json out/ && cd out && sha256sum * > SHA256SUMS.txt
+          git init -q -b custody && git config user.name rlf-ci && git config user.email rlf-ci@users.noreply.github.com
+          git add -A && git commit -q -m "code urls run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/custody/cccodis-216-r${{ github.run_number }}-${{ matrix.crawl }}-${PART%%/*}
