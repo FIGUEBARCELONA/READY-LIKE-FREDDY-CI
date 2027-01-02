@@ -10,7 +10,8 @@ INDEX, DATA = 'https://index.commoncrawl.org/', 'https://data.commoncrawl.org/'
 
 def body_of(member):
     """Args: one gzip member of a WARC file. Returns: the page as the server sent it, without the archive and HTTP headers."""
-    head, _, rest = gzip.decompress(member).partition(b'\r\n\r\n')
+    raw = gzip.decompress(member)
+    _, _, rest = raw.partition(b'\r\n\r\n' if raw.startswith(b'WARC/') else b'\n')  # before 2013 the archive headed each page with one line only
     http, _, body = rest.partition(b'\r\n\r\n')
     body = body.removesuffix(b'\r\n\r\n')
     if re.search(rb'content-encoding:\s*gzip', http, re.I) and body[:2] == b'\x1f\x8b':
