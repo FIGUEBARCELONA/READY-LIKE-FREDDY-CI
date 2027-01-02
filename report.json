@@ -1,0 +1,68 @@
+{
+ "contract": "RLF-KB-WMA/1.0",
+ "crawls": 12,
+ "crawl_ids": [
+  "CC-MAIN-2026-39",
+  "CC-MAIN-2026-12",
+  "CC-MAIN-2025-38",
+  "CC-MAIN-2025-13",
+  "CC-MAIN-2024-38",
+  "CC-MAIN-2024-10",
+  "CC-MAIN-2022-49",
+  "CC-MAIN-2021-49",
+  "CC-MAIN-2021-17",
+  "CC-MAIN-2020-34",
+  "CC-MAIN-2019-51",
+  "CC-MAIN-2019-26"
+ ],
+ "asked": 142,
+ "index_failed": [],
+ "objects_archived": 524,
+ "other_pages": {
+  "westminster-atom.arkivum.net": 14
+ },
+ "other_samples": [
+  "",
+  "",
+  "index.php/2016-228/reports",
+  "index.php/cpc-1-d-11/reports",
+  "index.php/cpc-1-d-21/reports",
+  "index.php/cpc-1-h-36/reports",
+  "index.php/cul-box125/reports",
+  "index.php/rpi-1-11/reports",
+  "index.php/uow-5-5-2015-10/reports",
+  "",
+  "index.php/2016-228/reports",
+  "index.php/abc-5/reports",
+  "index.php/amd-3-5/reports",
+  "index.php/cul-box105/reports"
+ ],
+ "objects_with_brand": 2,
+ "errors": [],
+ "rows": [
+  {
+   "slug": "2016-093",
+   "url": "https://westminster-atom.arkivum.net/index.php/2016-093",
+   "timestamp": "20191212222026",
+   "sha256": "8f985c1c269155212744d344542108eee7888fcf8f4903e86860f84bde3e7545",
+   "warc": [
+    "crawl-data/CC-MAIN-2019-51/segments/1575540547165.98/warc/CC-MAIN-20191212205036-20191212233036-00405.warc.gz",
+    598653994,
+    7097
+   ],
+   "digest": "2K3BCWCCIFTSPOHX3KDROF33A6XGPTJR"
+  },
+  {
+   "slug": "polo-shirt",
+   "url": "https://westminster-atom.arkivum.net/index.php/polo-shirt",
+   "timestamp": "20191206150129",
+   "sha256": "84a9dfa2f6b0cf4d62b3ac1f920585ad3f818a907989a66b54e01d9b033e6592",
+   "warc": [
+    "crawl-data/CC-MAIN-2019-51/segments/1575540488870.33/warc/CC-MAIN-20191206145958-20191206173958-00224.warc.gz",
+    571373308,
+    6154
+   ],
+   "digest": "ML3ME2NW2RVBLDXPSVSH45Q5O2SHBOH3"
+  }
+ ]
+}
