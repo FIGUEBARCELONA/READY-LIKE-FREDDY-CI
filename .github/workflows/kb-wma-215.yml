@@ -12,14 +12,14 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      matrix: {part: [0, 1, 2, 3, 4, 5]}
+      matrix: {part: [0, 1]}
     steps:
       - uses: actions/checkout@v4
       - run: cd scripts/wma && python3 test_wma.py
       - run: pip install -q duckdb
       - run: |
           mkdir -p data
-          C=$(curl -sf --retry 8 --retry-delay 20 --retry-all-errors https://index.commoncrawl.org/collinfo.json | python3 -c "import json,re,sys; print(*[c['id'] for c in json.load(sys.stdin) if re.match(r'CC-MAIN-20(19|2\d)-', c['id'])][${{ matrix.part }}::6])")
+          C=$(awk -v p=${{ matrix.part }} 'NR % 2 == p' scripts/wma/crawls.txt)  # the two groups whose list of crawls did not answer in run 4
           echo "$C"; timeout 6000 python3 scripts/wma/wma2.py data $C
       - name: Encrypt and persist custody
         if: always()
