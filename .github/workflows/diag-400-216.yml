@@ -1,0 +1,13 @@
+name: "Why do a shop's photos answer 400 (lot 216)"
+on:
+  push:
+    branches: [qa/diag-400-216]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/diag.py "https://tobros.gr/wp-content/uploads/2021/02/polo-fred-perry_m3600-j95_7235.jpg" "https://futursport.pt/wp-content/uploads/2019/09/J7516.I56.jpg"
